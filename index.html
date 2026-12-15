@@ -7,6 +7,9 @@
     <meta name="description" content="Niv AI provides cutting-edge AI services and products for enterprises. Transform your business with custom AI solutions.">
     <link rel="icon" type="image/png" href="/images/fevicon.png">
     <link rel="shortcut icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -15,7 +18,9 @@
         }
 
         :root {
-            --primary-blue: #0066ff;
+            --primary-blue: #7b2ff7;
+            --accent-pink: #f107a3;
+            --accent-cyan: #00e5ff;
             --dark-gray: #1a1a1a;
             --light-gray: #f5f5f5;
             --border-gray: #e0e0e0;
@@ -29,17 +34,23 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             color: var(--text-dark);
             line-height: 1.6;
             background-color: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
         /* Header & Navigation */
         header {
             position: sticky;
             top: 0;
-            background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+            background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
             z-index: 100;
             padding: 0.75rem 2rem;
         }
@@ -50,9 +61,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(0, 30, 90, 0.4);
-            border: 1px solid rgba(100, 200, 255, 0.15);
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
             padding: 0.6rem 1.5rem;
         }
 
@@ -72,20 +83,20 @@
         }
 
         .logo-title {
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             font-weight: 800;
-            letter-spacing: -0.8px;
+            letter-spacing: -0.5px;
             line-height: 1;
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Outfit', sans-serif;
         }
 
         .logo-tagline {
             font-size: 0.65rem;
             font-weight: 500;
             letter-spacing: 0.5px;
-            color: #a0d4ff;
+            color: #ffe3f6;
             margin-top: 0.2rem;
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Outfit', sans-serif;
         }
 
         .logo img {
@@ -104,12 +115,12 @@
         }
 
         .logo-ai {
-            color: #00d4ff;
-            font-weight: 700;
+            color: #ffe066;
+            font-weight: 800;
         }
 
         .logo-labs {
-            color: #64c8ff;
+            color: #00e5ff;
             font-weight: 700;
             margin-left: 0.3rem;
         }
@@ -264,7 +275,7 @@
                 top: 65px;
                 left: 0;
                 right: 0;
-                background: linear-gradient(135deg, #001a4d 0%, #003d99 100%);
+                background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
                 flex-direction: column;
                 gap: 0;
                 padding: 0;
@@ -331,7 +342,9 @@
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 4.2rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
             margin-bottom: 1rem;
             color: var(--white);
             line-height: 1.2;
@@ -351,10 +364,10 @@
 
         .btn {
             padding: 1rem 2rem;
-            border-radius: 6px;
+            border-radius: 999px;
             border: none;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
             text-decoration: none;
@@ -362,14 +375,13 @@
         }
 
         .btn-primary {
-            background: var(--primary-blue);
+            background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
             color: var(--white);
         }
 
         .btn-primary:hover {
-            background: #0052cc;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.2);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(241, 7, 163, 0.35);
         }
 
         .btn-secondary {
@@ -407,7 +419,8 @@
         }
 
         section h2 {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
+            font-weight: 900;
             margin-bottom: 1rem;
             text-align: center;
             color: var(--dark-gray);
@@ -434,7 +447,7 @@
         .solution-card {
             background: var(--white);
             border: 1px solid var(--border-gray);
-            border-radius: 8px;
+            border-radius: 20px;
             padding: 2rem;
             transition: all 0.3s;
             text-align: center;
@@ -442,7 +455,7 @@
 
         .solution-card:hover {
             border-color: var(--primary-blue);
-            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.08);
+            box-shadow: 0 15px 40px rgba(123, 47, 247, 0.15);
             transform: translateY(-5px);
         }
 
@@ -473,6 +486,15 @@
             gap: 0.5rem;
         }
 
+        .solution-icon {
+            display: inline-block;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .solution-card:hover .solution-icon {
+            transform: scale(1.2) rotate(-8deg);
+        }
+
         /* Services Section */
         #services {
             background: var(--light-gray);
@@ -488,7 +510,7 @@
         .service-card {
             background: var(--white);
             padding: 2rem;
-            border-radius: 8px;
+            border-radius: 20px;
             border: 1px solid var(--border-gray);
         }
 
@@ -518,7 +540,7 @@
         .feature-box {
             padding: 2rem;
             background: var(--light-gray);
-            border-radius: 8px;
+            border-radius: 20px;
             border-left: 4px solid var(--primary-blue);
         }
 
@@ -534,7 +556,7 @@
 
         /* CTA Section */
         #cta {
-            background: var(--primary-blue);
+            background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 60%, #ff8a00 100%);
             color: var(--white);
             text-align: center;
             padding: 4rem 2rem;
@@ -634,7 +656,7 @@
         .testimonial {
             background: var(--white);
             border: 1px solid var(--border-gray);
-            border-radius: 8px;
+            border-radius: 20px;
             padding: 2rem;
         }
 
@@ -676,7 +698,7 @@
 
         .team-member {
             background: var(--light-gray);
-            border-radius: 8px;
+            border-radius: 20px;
             padding: 2rem;
             text-align: center;
             max-width: 320px;
@@ -686,14 +708,14 @@
 
         .team-member:hover {
             border-color: var(--primary-blue);
-            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.08);
+            box-shadow: 0 15px 40px rgba(123, 47, 247, 0.15);
             transform: translateY(-5px);
         }
 
         .team-avatar {
             width: 120px;
             height: 120px;
-            background: var(--primary-blue);
+            background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -917,13 +939,13 @@
             <div class="team-grid">
                 <div class="team-member">
                     <div class="team-avatar">👔</div>
-                    <h3>Ashok</h3>
+                    <h3>Pradeep Kothakota</h3>
                     <div class="team-role">CEO & Founder</div>
                     <p class="team-bio">Visionary leader with decades of experience in enterprise AI and digital transformation. Passionate about building world-class AI solutions that drive real business impact.</p>
                 </div>
                 <div class="team-member">
                     <div class="team-avatar">👨‍💻</div>
-                    <h3>Raghu</h3>
+                    <h3>Sahasra Kothakota</h3>
                     <div class="team-role">CTO & Co-Founder</div>
                     <p class="team-bio">Technical architect with expertise in machine learning, software infrastructure, and scalable AI systems. Leads the innovation and technical excellence across all projects.</p>
                 </div>
