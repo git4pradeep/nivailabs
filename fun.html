@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telugu Movies 2026 | Niv AI Labs</title>
-    <meta name="description" content="Telugu movies of 2026: what's in theatres, what's on OTT, recommended picks rated above 8/10, and upcoming OTT releases.">
+    <title>Telugu Movies | Niv AI Labs</title>
+    <meta name="description" content="Telugu movies: what's in theatres, what's on OTT, recommended picks rated above 8/10, and upcoming OTT releases.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nivailabs.online/fun.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Niv AI Labs">
-    <meta property="og:title" content="Telugu Movies 2026 | Niv AI Labs">
+    <meta property="og:title" content="Telugu Movies | Niv AI Labs">
     <meta property="og:description" content="Telugu movies in theatres, on OTT, recommended picks and upcoming OTT releases.">
     <meta property="og:url" content="https://nivailabs.online/fun.html">
     <link rel="icon" type="image/png" href="/images/fevicon.png">
@@ -21,17 +21,14 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --blue: #0b7fa8;
             --lime: #c6f432;
             --cyan: #00e5ff;
             --ink: #0d0f1f;
-            --ink-2: #1a1d33;
             --paper: #f4f6fb;
             --line: #e4e8f0;
             --text: #1f2330;
             --muted: #6b7280;
             --white: #ffffff;
-            --radius: 18px;
         }
 
         body {
@@ -47,242 +44,178 @@
         a { color: inherit; }
         [hidden] { display: none !important; }
 
-        /* Header (matches the home page) */
+        /* Banner: flat dark bar, text-tab navigation (8vc style) */
         header {
+            background: var(--ink);
+            color: var(--white);
             position: sticky;
             top: 0;
-            background: var(--ink);
-            border-bottom: 2px solid var(--lime);
             z-index: 100;
-            padding: 0.75rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        nav {
-            max-width: 1400px;
+        .banner {
+            max-width: 1280px;
             margin: 0 auto;
+            padding: 0 1.5rem;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 18px;
-            padding: 0.6rem 1.5rem;
-            position: relative;
+            justify-content: space-between;
+            gap: 1.5rem;
+            min-height: 64px;
         }
 
         .logo { text-decoration: none; display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
-        .logo img { height: 45px; width: auto; }
-        .logo-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; line-height: 1; color: var(--white); }
-        .logo-tagline { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.5px; color: #bff3ff; margin-top: 0.2rem; }
-        .logo-ai { color: var(--lime); font-weight: 800; }
-        .logo-labs { color: var(--cyan); font-weight: 700; margin-left: 0.3rem; }
+        .logo img { height: 38px; width: auto; }
+        .logo-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1; color: var(--white); }
+        .logo-ai { color: var(--lime); }
+        .logo-labs { color: var(--cyan); font-weight: 700; margin-left: 0.2rem; }
 
-        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--white); font-weight: 500; font-size: 0.95rem; padding-bottom: 0.3rem; }
-        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--cyan); }
+        .nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: stretch; height: 64px; }
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
 
         .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; background: none; border: none; padding: 0.5rem; }
         .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; display: block; }
 
         /* Hero */
-        .hero {
-            position: relative;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 12% 15%, rgba(198, 244, 50, 0.20), transparent 40%),
-                radial-gradient(circle at 88% 85%, rgba(0, 229, 255, 0.22), transparent 45%),
-                linear-gradient(135deg, #0d0f1f 0%, #16203a 100%);
-            color: var(--white);
-            padding: 2.25rem 1.5rem 2rem;
-        }
+        .hero { background: var(--ink); color: var(--white); padding: 2.5rem 1.5rem 3rem; }
+        .hero-inner { max-width: 1280px; margin: 0 auto; }
+        .eyebrow { color: var(--lime); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+        .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-top: 0.6rem; }
+        .intro { color: #aeb8cc; font-size: 0.95rem; margin-top: 0.8rem; }
 
-        .hero-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 1rem 2rem;
-        }
+        main { max-width: 1280px; width: 100%; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; flex: 1; }
 
-        .kicker {
-            color: var(--lime);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            font-size: 0.72rem;
-        }
-
-        .hero h1 {
-            font-size: clamp(2rem, 4.5vw, 3rem);
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            line-height: 1.05;
-            margin-top: 0.35rem;
-        }
-
-        .intro { color: #c9d3e6; font-size: 0.95rem; margin-top: 0.45rem; }
-
-        .stats { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .stat {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 14px;
-            padding: 0.55rem 0.9rem;
-            min-width: 110px;
-        }
-        .stat b { display: block; font-size: 1.4rem; font-weight: 800; color: var(--lime); line-height: 1.1; }
-        .stat span { font-size: 0.72rem; color: #c9d3e6; text-transform: uppercase; letter-spacing: 0.06em; }
-
-        main {
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 1.5rem 1.25rem 3rem;
-            flex: 1;
-        }
-
-        /* Segmented tabs */
+        /* Text tabs with underline */
         .tabs {
             display: flex;
-            gap: 0.35rem;
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 0.35rem;
-            margin-bottom: 1.1rem;
+            gap: 1.75rem;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 1.75rem;
             overflow-x: auto;
             scrollbar-width: none;
-            position: sticky;
-            top: 0.75rem;
-            z-index: 50;
-            box-shadow: 0 6px 20px rgba(13, 15, 31, 0.06);
         }
         .tabs::-webkit-scrollbar { display: none; }
 
         .tab {
-            flex: 1 0 auto;
             border: none;
-            background: transparent;
-            color: var(--text);
+            background: none;
+            color: var(--muted);
             font-family: 'Outfit', sans-serif;
-            font-size: 0.93rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            padding: 0.6rem 0.9rem;
-            border-radius: 12px;
+            padding: 0.7rem 0;
             cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             white-space: nowrap;
-            transition: background 0.2s, color 0.2s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
         }
-        .tab:hover { background: var(--paper); }
-        .tab[aria-selected="true"] { background: var(--ink); color: var(--white); box-shadow: 0 4px 12px rgba(13, 15, 31, 0.25); }
-        .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+        .tab:hover { color: var(--ink); }
+        .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+        .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-        .count {
-            background: var(--lime);
-            color: var(--ink);
-            font-size: 0.75rem;
-            font-weight: 800;
-            border-radius: 999px;
-            padding: 0.05rem 0.5rem;
-            min-width: 1.5rem;
-            text-align: center;
-        }
+        .count { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+        .tab[aria-selected="true"] .count { color: var(--ink); }
 
-        .panel-note { color: var(--muted); font-size: 0.88rem; margin: 0 0 1rem 0.25rem; }
+        .panel-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 1.25rem; }
 
-        /* Poster-first cards */
+        /* Year and month groups */
+        .year { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); margin: 1.75rem 0 0.25rem; }
+        .month { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 1rem 0 0.7rem; }
+
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-            gap: 1.1rem;
+            grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+            gap: 1rem;
         }
 
+        /* Compact cards */
         .card {
             background: var(--white);
             border: 1px solid var(--line);
-            border-radius: var(--radius);
+            border-radius: 12px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(13, 15, 31, 0.12); }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(13, 15, 31, 0.1); }
 
         .poster {
-            position: relative;
             aspect-ratio: 2 / 3;
             background: linear-gradient(160deg, #1a1d33, #0d0f1f);
             overflow: hidden;
         }
         .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
         .poster-fallback {
             height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 1rem;
+            padding: 0.8rem;
             color: var(--white);
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             line-height: 1.25;
         }
 
-        .badge {
-            position: absolute;
-            top: 0.6rem;
-            right: 0.6rem;
-            background: rgba(13, 15, 31, 0.82);
-            color: var(--white);
-            backdrop-filter: blur(6px);
-            font-weight: 800;
-            font-size: 0.85rem;
-            border-radius: 10px;
-            padding: 0.2rem 0.55rem;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        .badge small { font-size: 0.65rem; opacity: 0.7; font-weight: 600; }
-        .badge.pick { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+        .body { padding: 0.6rem 0.7rem 0.7rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
 
-        .body { padding: 0.8rem 0.9rem 0.95rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+        .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.4rem; }
 
-        .title {
-            font-size: 1rem;
+        .title { font-size: 0.92rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+
+        .rating {
+            flex-shrink: 0;
+            font-size: 0.75rem;
             font-weight: 800;
             color: var(--ink);
-            line-height: 1.2;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 0.05rem 0.35rem;
+            white-space: nowrap;
         }
+        .rating.pick { background: var(--lime); border-color: var(--lime); }
+        .rating small { font-size: 0.6rem; font-weight: 600; opacity: 0.7; }
 
-        .meta { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+        .meta { font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
 
-        .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.15rem; }
-
+        .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
         .chip {
-            font-size: 0.7rem;
-            font-weight: 700;
+            font-size: 0.68rem;
+            font-weight: 600;
             background: var(--paper);
             border: 1px solid var(--line);
             border-radius: 999px;
-            padding: 0.08rem 0.5rem;
+            padding: 0.05rem 0.45rem;
             color: var(--text);
         }
-        .chip.ott { background: var(--ink); color: var(--white); border-color: var(--ink); }
         .chip.date { background: #e6f9ff; border-color: #b9ecf9; color: #075e7d; }
         .chip.lang { background: #fff6d6; border-color: #f3e09a; color: #6b5300; }
 
         .summary {
-            font-size: 0.8rem;
+            font-size: 0.74rem;
             color: #3c4252;
-            margin-top: 0.25rem;
             display: -webkit-box;
-            -webkit-line-clamp: 3;
+            -webkit-line-clamp: 1;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
@@ -294,10 +227,10 @@
             padding: 2.5rem 1rem;
             background: var(--white);
             border: 1px dashed var(--line);
-            border-radius: var(--radius);
+            border-radius: 12px;
         }
 
-        .page-note { margin-top: 2rem; color: var(--muted); font-size: 0.82rem; text-align: center; }
+        .page-note { margin-top: 2.5rem; color: var(--muted); font-size: 0.8rem; }
 
         footer {
             background: var(--ink);
@@ -309,73 +242,65 @@
         footer a { color: rgba(255, 255, 255, 0.85); }
 
         /* Mobile */
-        @media (max-width: 768px) {
-            header { padding: 0.75rem 1rem; }
-            nav { flex-wrap: wrap; }
-            .hamburger { display: flex; margin-left: auto; }
+        @media (max-width: 860px) {
+            .hamburger { display: flex; }
             .nav-links {
                 position: absolute;
                 top: 100%;
                 left: 0;
                 right: 0;
-                margin-top: 0.5rem;
                 background: var(--ink);
                 flex-direction: column;
+                height: auto;
                 gap: 0;
-                border-radius: 14px;
-                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
                 max-height: 0;
                 overflow: hidden;
                 transition: max-height 0.3s ease;
             }
             .nav-links.active { max-height: 400px; }
-            .nav-links li { padding: 0.9rem 1.25rem; border-bottom: 1px solid rgba(100, 200, 255, 0.1); width: 100%; }
-            .nav-links li:last-child { border-bottom: none; }
-            .hero { padding: 1.75rem 1.25rem; }
-            .stat { min-width: 0; flex: 1 1 0; padding: 0.5rem 0.6rem; }
-            .stat b { font-size: 1.2rem; }
-            main { padding: 1.1rem 0.9rem 2.5rem; }
-            .grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-            .tab { font-size: 0.85rem; padding: 0.5rem 0.7rem; }
-            .title { font-size: 0.92rem; }
+            .nav-links a { height: auto; padding: 0.95rem 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+            .nav-links a[aria-current="page"] { border-bottom-color: rgba(255, 255, 255, 0.08); color: var(--lime); }
+            header { position: sticky; }
+        }
+        @media (max-width: 600px) {
+            .banner { padding: 0 1rem; }
+            .hero { padding: 2rem 1rem 2.25rem; }
+            main { padding: 1rem 1rem 2.5rem; }
+            .tabs { gap: 1.1rem; }
+            .tab { font-size: 0.88rem; }
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+            .title { font-size: 0.86rem; }
         }
     </style>
 </head>
 <body>
     <header>
-        <nav aria-label="Primary">
-            <a href="/" class="logo">
-                <img src="/images/logo.png" alt="Niv AI">
-                <div>
-                    <div class="logo-title"><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></div>
-                    <div class="logo-tagline">Build • Innovate • Transform</div>
-                </div>
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span class="logo-title"><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
             </a>
             <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                 <span></span><span></span><span></span>
             </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="/">Home</a></li>
-                <li><a href="/#solutions">Solutions</a></li>
-                <li><a href="/#services">Services</a></li>
-                <li><a href="/fun.html" aria-current="page">Fun</a></li>
-                <li><a href="/#team">Team</a></li>
-            </ul>
-        </nav>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#solutions">Solutions</a></li>
+                    <li><a href="/#services">Services</a></li>
+                    <li><a href="/fun.html" aria-current="page">Fun</a></li>
+                    <li><a href="/#team">Team</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <section class="hero">
         <div class="hero-inner">
-            <div>
-                <div class="kicker">Niv AI Labs · Fun</div>
-                <h1>Telugu Movies 2026</h1>
-                <p class="intro" id="intro">Loading...</p>
-            </div>
-            <div class="stats" aria-label="Summary">
-                <div class="stat"><b id="s-theatres">0</b><span>In theatres</span></div>
-                <div class="stat"><b id="s-ott">0</b><span>On OTT</span></div>
-                <div class="stat"><b id="s-recommended">0</b><span>Rated 8+</span></div>
-            </div>
+            <div class="eyebrow">[ Fun ]</div>
+            <h1>Telugu Movies</h1>
+            <p class="intro" id="intro">Loading...</p>
         </div>
     </section>
 
@@ -397,19 +322,19 @@
 
         <div role="tabpanel" id="panel-theatres" aria-labelledby="tab-theatres">
             <p class="panel-note">Released in the last 8 weeks and not yet on OTT.</p>
-            <div class="grid" id="list-theatres"></div>
+            <div id="list-theatres"></div>
         </div>
         <div role="tabpanel" id="panel-ott" aria-labelledby="tab-ott" hidden>
             <p class="panel-note">Streaming in India now. Movies that opened in theatres first are listed here once they reach OTT.</p>
-            <div class="grid" id="list-ott"></div>
+            <div id="list-ott"></div>
         </div>
         <div role="tabpanel" id="panel-recommended" aria-labelledby="tab-recommended" hidden>
             <p class="panel-note">Rated above 8/10. Ratings come from review sites first (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu), then IMDb and TMDB.</p>
-            <div class="grid" id="list-recommended"></div>
+            <div id="list-recommended"></div>
         </div>
         <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming" hidden>
             <p class="panel-note">Telugu films with a streaming date still to come in India.</p>
-            <div class="grid" id="list-upcoming"></div>
+            <div id="list-upcoming"></div>
         </div>
 
         <p class="page-note">Ratings: review sites (out of 5, shown out of 10), then IMDb and TMDB. Dubbed films show their original language. OTT listings can lag behind the platforms. Refreshed every Friday.</p>
@@ -439,6 +364,13 @@
             });
 
             var LANGS = { te: 'Telugu', ta: 'Tamil', ml: 'Malayalam', kn: 'Kannada', hi: 'Hindi', en: 'English', mr: 'Marathi', bn: 'Bengali' };
+            var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+            // Platform names as shown on the page: one Amazon entry, no "with Ads" variants.
+            function platformName(p) {
+                if (/^amazon prime video/i.test(p)) { return 'Amazon Prime'; }
+                return p.replace(/\s+with ads$/i, '');
+            }
 
             // All text is written with textContent, never innerHTML, so data cannot inject markup.
             function el(tag, cls, text) {
@@ -448,10 +380,10 @@
                 return node;
             }
 
-            function fmtDate(iso) {
+            function fmtDay(iso) {
                 if (!iso) { return ''; }
                 var d = new Date(iso + 'T00:00:00');
-                return isNaN(d) ? iso : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+                return isNaN(d) ? iso : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
             }
 
             function poster(m) {
@@ -465,13 +397,6 @@
                 } else {
                     wrap.appendChild(el('div', 'poster-fallback', m.title || 'No poster'));
                 }
-                if (m.rating) {
-                    var badge = el('span', 'badge' + (m.recommended ? ' pick' : ''));
-                    badge.appendChild(document.createTextNode(m.rating.toFixed(1)));
-                    badge.appendChild(el('small', null, '/10'));
-                    badge.title = m.rating_source ? 'Source: ' + m.rating_source : '';
-                    wrap.appendChild(badge);
-                }
                 return wrap;
             }
 
@@ -480,39 +405,87 @@
                 article.appendChild(poster(m));
 
                 var body = el('div', 'body');
-                body.appendChild(el('h2', 'title', m.title || 'Untitled'));
+
+                // Title and rating sit together, so the rating is easy to see
+                var row = el('div', 'title-row');
+                row.appendChild(el('h2', 'title', m.title || 'Untitled'));
+                if (m.rating) {
+                    var r = el('span', 'rating' + (m.recommended ? ' pick' : ''));
+                    r.appendChild(document.createTextNode(m.rating.toFixed(1)));
+                    r.appendChild(el('small', null, '/10'));
+                    r.title = m.rating_source ? 'Source: ' + m.rating_source : '';
+                    row.appendChild(r);
+                }
+                body.appendChild(row);
 
                 var metaBits = [];
                 if (m.director && m.director.length) { metaBits.push(m.director.slice(0, 2).join(', ')); }
                 if (m.genres && m.genres.length) { metaBits.push(m.genres.slice(0, 2).join(' · ')); }
-                if (metaBits.length) { body.appendChild(el('div', 'meta', metaBits.join('  ·  '))); }
+                if (metaBits.length) { body.appendChild(el('div', 'meta', metaBits.join(' · '))); }
 
                 var chips = el('div', 'chips');
                 if (mode === 'upcoming') {
-                    chips.appendChild(el('span', 'chip date', 'OTT ' + fmtDate(m.ott_date)));
+                    chips.appendChild(el('span', 'chip date', 'OTT ' + fmtDay(m.ott_date)));
                 } else if (mode === 'ott' || m.now_on_ott) {
-                    chips.appendChild(el('span', 'chip date', fmtDate(m.ott_date || m.release_date)));
+                    chips.appendChild(el('span', 'chip date', fmtDay(m.ott_date || m.release_date)));
                 } else {
-                    chips.appendChild(el('span', 'chip date', fmtDate(m.theatre_date || m.release_date)));
+                    chips.appendChild(el('span', 'chip date', fmtDay(m.theatre_date || m.release_date)));
                 }
-                if (m.ott_platforms_in && m.ott_platforms_in.length) {
-                    m.ott_platforms_in.slice(0, 2).forEach(function (p) { chips.appendChild(el('span', 'chip ott', p)); });
-                }
+                var seen = {};
+                (m.ott_platforms_in || []).forEach(function (p) {
+                    var name = platformName(p);
+                    if (seen[name] || chips.childElementCount >= 3) { return; }
+                    seen[name] = true;
+                    chips.appendChild(el('span', 'chip', name));
+                });
                 body.appendChild(chips);
 
                 // Original language, when the film was not made in Telugu (e.g. a Tamil film dubbed into Telugu)
                 if (m.original_language && m.original_language !== 'te') {
                     var orig = LANGS[m.original_language] || m.original_language;
-                    var label = 'Original: ' + orig + (m.dubbed_telugu ? ' · Telugu dub' : '');
-                    var langChip = el('div', 'chips');
-                    langChip.appendChild(el('span', 'chip lang', label));
-                    body.appendChild(langChip);
+                    body.appendChild(el('div', 'meta', 'Original: ' + orig + (m.dubbed_telugu ? ' · Telugu dub' : '')));
                 }
 
                 if (m.story) { body.appendChild(el('p', 'summary', m.story)); }
 
                 article.appendChild(body);
                 return article;
+            }
+
+            // The date that places a movie in a year/month group for each tab
+            function dateFor(m, mode) {
+                if (mode === 'theatres') { return m.theatre_date || m.release_date || ''; }
+                if (mode === 'upcoming') { return m.ott_date || ''; }
+                return m.ott_date || m.release_date || m.theatre_date || '';
+            }
+
+            // Groups movies into year -> month, newest first. Undated titles go last.
+            function groupByYearMonth(movies, mode) {
+                var years = {}, order = [];
+                movies.forEach(function (m) {
+                    var d = dateFor(m, mode);
+                    var y = d ? d.slice(0, 4) : 'Undated';
+                    var mo = d ? parseInt(d.slice(5, 7), 10) : 0;
+                    if (!years[y]) { years[y] = { label: y, months: {}, monthOrder: [] }; order.push(y); }
+                    var yg = years[y];
+                    if (!yg.months[mo]) { yg.months[mo] = []; yg.monthOrder.push(mo); }
+                    yg.months[mo].push(m);
+                });
+                order.sort(function (a, b) {
+                    if (a === 'Undated') { return 1; }
+                    if (b === 'Undated') { return -1; }
+                    return b.localeCompare(a);
+                });
+                return order.map(function (y) {
+                    var yg = years[y];
+                    yg.monthOrder.sort(function (a, b) { return b - a; });
+                    return {
+                        label: y,
+                        months: yg.monthOrder.map(function (mo) {
+                            return { label: mo ? MONTHS[mo - 1] : 'No date', items: yg.months[mo] };
+                        })
+                    };
+                });
             }
 
             function fill(name, movies, mode, emptyText) {
@@ -523,11 +496,19 @@
                     list.appendChild(el('div', 'empty', emptyText));
                     return;
                 }
-                movies.forEach(function (m) { list.appendChild(card(m, mode)); });
+                groupByYearMonth(movies, mode).forEach(function (yg) {
+                    list.appendChild(el('h3', 'year', yg.label));
+                    yg.months.forEach(function (mg) {
+                        list.appendChild(el('h4', 'month', mg.label));
+                        var grid = el('div', 'grid');
+                        mg.items.forEach(function (m) { grid.appendChild(card(m, mode)); });
+                        list.appendChild(grid);
+                    });
+                });
             }
 
             function byDateDesc(a, b) {
-                return (b.release_date || '').localeCompare(a.release_date || '');
+                return dateFor(b, 'theatres').localeCompare(dateFor(a, 'theatres'));
             }
 
             function render(data) {
@@ -540,16 +521,16 @@
                     .sort(function (a, b) { return (a.ott_date || '').localeCompare(b.ott_date || ''); });
 
                 fill('theatres', inTheatres.sort(byDateDesc), 'theatres', 'No movies in theatres this week.');
-                fill('ott', onOtt.sort(byDateDesc), 'ott', 'No OTT releases in this window yet.');
+                fill('ott', onOtt.sort(function (a, b) { return dateFor(b, 'ott').localeCompare(dateFor(a, 'ott')); }), 'ott', 'No OTT releases in this window yet.');
                 fill('recommended', recommended, 'recommended', 'No movies rated above 8 yet.');
                 fill('upcoming', upcoming, 'upcoming', 'No upcoming OTT releases listed yet.');
 
-                document.getElementById('s-theatres').textContent = inTheatres.length;
-                document.getElementById('s-ott').textContent = onOtt.length;
-                document.getElementById('s-recommended').textContent = recommended.length;
-
-                document.getElementById('intro').textContent =
-                    all.length + ' titles' + (data.generated ? ' · Updated ' + fmtDate(data.generated) : '');
+                var updated = '';
+                if (data.generated) {
+                    var g = new Date(data.generated + 'T00:00:00');
+                    updated = isNaN(g) ? '' : ' · Updated ' + g.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+                }
+                document.getElementById('intro').textContent = all.length + ' titles' + updated;
 
                 var hash = location.hash.replace('#', '');
                 showTab(names.indexOf(hash) >= 0 ? hash : 'theatres', false);
