@@ -159,6 +159,23 @@
             margin-bottom: 2.5rem;
         }
 
+        .group { margin-bottom: 3rem; }
+
+        .group-title {
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: var(--dark-gray);
+            letter-spacing: -0.02em;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-lime);
+            margin-bottom: 0.4rem;
+        }
+
+        .group-count {
+            color: var(--text-light);
+            margin-bottom: 1.25rem;
+        }
+
         .movie-list {
             display: grid;
             gap: 1.5rem;
@@ -315,7 +332,17 @@
         <h1>Telugu Movies This Week</h1>
         <p class="page-intro" id="window">Loading the latest releases...</p>
 
-        <div class="movie-list" id="movie-list"></div>
+        <section class="group" id="theatre-group" aria-labelledby="theatre-title">
+            <h2 class="group-title" id="theatre-title">In theatres</h2>
+            <p class="group-count" id="theatre-count"></p>
+            <div class="movie-list" id="theatre-list"></div>
+        </section>
+
+        <section class="group" id="ott-group" aria-labelledby="ott-title">
+            <h2 class="group-title" id="ott-title">On OTT</h2>
+            <p class="group-count" id="ott-count"></p>
+            <div class="movie-list" id="ott-list"></div>
+        </section>
 
         <p class="page-note">Source: TMDB (themoviedb.org). OTT platform listings can lag behind the platforms themselves. Refreshed every Friday.</p>
     </main>
@@ -334,7 +361,6 @@
                 hamburger.setAttribute('aria-expanded', String(open));
             });
 
-            var list = document.getElementById('movie-list');
             var intro = document.getElementById('window');
 
             function para(label, value) {
@@ -414,17 +440,32 @@
                 return s;
             }
 
-            function render(data) {
-                var movies = data.movies || [];
-                var w = data.window || [];
-                intro.textContent = w.length === 2
-                    ? 'Telugu releases from ' + w[0] + ' to ' + w[1] + ': ' + movies.length + ' titles in theatres and on OTT in India.'
-                    : movies.length + ' Telugu titles.';
+            function fill(movies, listId, countId, emptyText) {
+                var list = document.getElementById(listId);
+                var count = document.getElementById(countId);
+                count.textContent = movies.length + (movies.length === 1 ? ' movie' : ' movies');
                 if (!movies.length) {
-                    intro.textContent = 'No Telugu releases found for this window.';
+                    var p = document.createElement('p');
+                    p.className = 'group-count';
+                    p.textContent = emptyText;
+                    list.appendChild(p);
                     return;
                 }
                 movies.forEach(function (m) { list.appendChild(card(m)); });
+            }
+
+            function render(data) {
+                var movies = data.movies || [];
+                var w = data.window || [];
+                var theatres = movies.filter(function (m) { return m.in_theatres; });
+                var ott = movies.filter(function (m) { return m.on_ott; });
+
+                intro.textContent = w.length === 2
+                    ? 'Telugu releases from ' + w[0] + ' to ' + w[1] + ' in India. A movie released in both places appears in both sections.'
+                    : 'Telugu releases in India.';
+
+                fill(theatres, 'theatre-list', 'theatre-count', 'No theatre releases this week.');
+                fill(ott, 'ott-list', 'ott-count', 'No OTT releases this week.');
             }
 
             fetch('/data/telugu-movies.json', { cache: 'no-cache' })
