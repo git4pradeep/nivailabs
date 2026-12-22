@@ -21,9 +21,9 @@ Contact: hello@nivailabs.online
 - [Dedicated Team](https://nivailabs.online/#services): A long-term team of AI specialists who integrate with your organization.
 - [Augmented Staff](https://nivailabs.online/#services): Expert AI engineers and data scientists to extend your existing team.
 
-## Weekend Fun
+## Fun
 
-- [Weekend Fun: Telugu movies this week](https://nivailabs.online/weekend-fun.html): Telugu theatre and OTT releases in India for the current Friday-to-Friday window, with posters, cast, director, genre, rating and story.
+- [Telugu Movies](https://nivailabs.online/weekend-fun.html): Telugu movies of 2026 in India, with theatre and OTT releases, upcoming OTT releases, recommended picks rated above 8/10, posters, cast, director, rating and story.
 
 ## Leadership
 

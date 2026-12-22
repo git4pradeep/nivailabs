@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weekend Picks: Telugu Movies 2026 | Niv AI Labs</title>
+    <title>Telugu Movies 2026 | Niv AI Labs</title>
     <meta name="description" content="Telugu movies of 2026: what's in theatres, what's on OTT, recommended picks rated above 8/10, and upcoming OTT releases.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nivailabs.online/weekend-fun.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Niv AI Labs">
-    <meta property="og:title" content="Weekend Picks: Telugu Movies 2026 | Niv AI Labs">
+    <meta property="og:title" content="Telugu Movies 2026 | Niv AI Labs">
     <meta property="og:description" content="Telugu movies in theatres, on OTT, recommended picks and upcoming OTT releases.">
     <meta property="og:url" content="https://nivailabs.online/weekend-fun.html">
     <link rel="icon" type="image/png" href="/images/fevicon.png">
@@ -87,10 +87,19 @@
                         radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.22), transparent 50%),
                         var(--ink);
             color: var(--white);
-            border-radius: 24px;
-            padding: 2rem 2rem 1.75rem;
-            margin-bottom: 1.5rem;
+            border-radius: 20px;
+            padding: 1.1rem 1.5rem;
+            margin-bottom: 1.25rem;
         }
+
+        .hero-line {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 { font-size: 1.8rem; margin: 0; }
 
         .kicker {
             color: var(--lime);
@@ -315,7 +324,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="/#solutions">Solutions</a></li>
                 <li><a href="/#services">Services</a></li>
-                <li><a href="/weekend-fun.html" aria-current="page">Weekend Fun</a></li>
+                <li><a href="/weekend-fun.html" aria-current="page">Fun</a></li>
                 <li><a href="/#team">Team</a></li>
             </ul>
         </nav>
@@ -323,9 +332,10 @@
 
     <main>
         <section class="hero">
-            <p class="kicker">Weekend Fun · Telugu Movies 2026</p>
-            <h1>Weekend Picks</h1>
-            <p class="intro" id="intro">Loading the latest list...</p>
+            <div class="hero-line">
+                <h1>Telugu Movies</h1>
+                <span class="intro" id="intro">Loading...</span>
+            </div>
         </section>
 
         <div class="tabs" role="tablist" aria-label="Movie lists">
@@ -480,9 +490,8 @@
                 fill('recommended', recommended, 'recommended', 'No movies rated above 8 yet.');
                 fill('upcoming', upcoming, 'upcoming', 'No upcoming OTT releases listed yet.');
 
-                var updated = data.generated ? ' Updated ' + fmtDate(data.generated) + '.' : '';
                 document.getElementById('intro').textContent =
-                    (all.length) + ' Telugu titles from ' + (w[0] || '2026') + ' onward.' + updated;
+                    all.length + ' titles' + (data.generated ? ' · Updated ' + fmtDate(data.generated) : '');
 
                 var hash = location.hash.replace('#', '');
                 showTab(names.indexOf(hash) >= 0 ? hash : 'theatres', false);
