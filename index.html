@@ -1042,6 +1042,7 @@
             align-items: center !important;
             justify-content: space-between !important;
         }
+        header { padding: 0 !important; border-bottom: 1px solid rgba(198, 244, 50, 0.35) !important; }
         header .logo-title { font-size: 1.5rem !important; letter-spacing: -0.3px; }
         header .logo img { height: 38px !important; }
         header .nav-links { gap: 1.6rem !important; align-items: stretch; height: 64px; }
@@ -1137,7 +1138,6 @@
                         <span class="logo-niv">Niv</span><span class="logo-ai">AI</span>
                         <span class="logo-labs">Labs</span>
                     </div>
-                    <div class="logo-tagline">Build • Innovate • Transform</div>
                 </div>
             </a>
             <button class="hamburger" id="hamburger">
@@ -1150,13 +1150,6 @@
                 <li><a href="#services">Services</a></li>
                 <li><a href="/fun.html">Fun</a></li>
                 <li><a href="#team">Team</a></li>
-                <li>
-                    <!-- View switcher: Human (default) or Agent (plain Markdown for AI agents) -->
-                    <div class="view-tabs" role="tablist" aria-label="View mode">
-                        <button type="button" role="tab" id="tab-human" class="view-tab active" aria-selected="true" aria-controls="human-view">Human</button>
-                        <button type="button" role="tab" id="tab-agent" class="view-tab" aria-selected="false" aria-controls="agent-view" tabindex="-1">Agent</button>
-                    </div>
-                </li>
             </ul>
         </nav>
     </header>
@@ -1316,7 +1309,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Niv AI. All rights reserved. | <a href="#privacy" style="color: rgba(255, 255, 255, 0.7);">Privacy Policy</a> | <a href="#terms" style="color: rgba(255, 255, 255, 0.7);">Terms of Service</a></p>
+            <p>&copy; 2026 Niv AI. All rights reserved. | <a href="/?view=agent" style="color: rgba(255, 255, 255, 0.7);">For AI agents (Markdown)</a> | <a href="#privacy" style="color: rgba(255, 255, 255, 0.7);">Privacy Policy</a> | <a href="#terms" style="color: rgba(255, 255, 255, 0.7);">Terms of Service</a></p>
         </div>
     </footer>
     </main>
@@ -1460,8 +1453,6 @@ Social: LinkedIn, Twitter, GitHub (listed in the footer of the Human view)
         (function () {
             var humanView = document.getElementById('human-view');
             var agentView = document.getElementById('agent-view');
-            var tabHuman = document.getElementById('tab-human');
-            var tabAgent = document.getElementById('tab-agent');
             var hamburger = document.getElementById('hamburger');
 
             // Keep aria-expanded in sync with the mobile menu
@@ -1472,43 +1463,14 @@ Social: LinkedIn, Twitter, GitHub (listed in the footer of the Human view)
                 });
             }
 
-            function setView(mode, updateUrl) {
+            // Agent view (plain Markdown) opens with /?view=agent; the human page is the default
+            function setView(mode) {
                 var isAgent = mode === 'agent';
                 humanView.hidden = isAgent;
                 agentView.hidden = !isAgent;
                 document.body.classList.toggle('view-agent', isAgent);
-
-                // Close the mobile menu after switching views
-                if (hamburger) { hamburger.classList.remove('active'); }
-                var navLinks = document.getElementById('navLinks');
-                if (navLinks) { navLinks.classList.remove('active'); }
-
-                tabHuman.setAttribute('aria-selected', String(!isAgent));
-                tabAgent.setAttribute('aria-selected', String(isAgent));
-                tabHuman.classList.toggle('active', !isAgent);
-                tabAgent.classList.toggle('active', isAgent);
-                tabHuman.tabIndex = isAgent ? -1 : 0;
-                tabAgent.tabIndex = isAgent ? 0 : -1;
-
-                if (updateUrl) {
-                    var url = new URL(window.location.href);
-                    if (isAgent) { url.searchParams.set('view', 'agent'); }
-                    else { url.searchParams.delete('view'); }
-                    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-                }
                 window.scrollTo(0, 0);
             }
-
-            tabHuman.addEventListener('click', function () { setView('human', true); });
-            tabAgent.addEventListener('click', function () { setView('agent', true); });
-
-            // Arrow keys move between the two tabs (WAI-ARIA tabs pattern)
-            document.querySelector('.view-tabs').addEventListener('keydown', function (e) {
-                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') { return; }
-                var next = document.activeElement === tabHuman ? tabAgent : tabHuman;
-                next.focus();
-                setView(next === tabAgent ? 'agent' : 'human', true);
-            });
 
             // Copy the Markdown view to the clipboard
             var copyBtn = document.getElementById('agentCopy');
@@ -1528,9 +1490,7 @@ Social: LinkedIn, Twitter, GitHub (listed in the footer of the Human view)
                 }
             });
 
-            // ?view=agent opens the Agent tab directly
-            var initial = new URLSearchParams(window.location.search).get('view') === 'agent' ? 'agent' : 'human';
-            setView(initial, false);
+            setView(new URLSearchParams(window.location.search).get('view') === 'agent' ? 'agent' : 'human');
         })();
     </script>
 </body>
