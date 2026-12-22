@@ -241,33 +241,55 @@ def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
     return out
 
 
-def combine_rating(info: dict, google: dict) -> tuple[float | None, str]:
-    """Priority: a Google rating from google_ratings.json is used on its own.
-    Otherwise average TMDB (if it has enough votes) with IMDb (from OMDb)."""
-    g = google.get(info["title"]) or google.get(info["original_title"] or "")
-    if g and g.get("rating") and not str(g.get("source", "")).startswith("IMDb"):
-        return round(float(g["rating"]), 1), g.get("source", "Google")
+REVIEW_SITES = ["GreatAndhra", "Tupaki", "IdleBrain", "M9", "123Telugu"]
 
-    parts, sources = [], []
+
+def load_json_file(path: str) -> dict:
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def combine_rating(info: dict, sources: dict) -> tuple[float | None, str]:
+    """Rating on a 10-point scale, using the first source that has a score:
+      1. Average of review-site scores (out of 5, doubled): GreatAndhra, Tupaki, IdleBrain, M9, 123Telugu.
+      2. Average of TMDB (if 10+ votes) and IMDb (from OMDb).
+      3. Manual Google rating from google_ratings.json, if you add one."""
+    title, orig = info["title"], info["original_title"] or ""
+
+    reviews = sources.get("review", {}).get(title) or sources.get("review", {}).get(orig)
+    if reviews:
+        scores = [v for site, v in reviews.items() if site in REVIEW_SITES and v is not None]
+        if scores:
+            names = [s for s in REVIEW_SITES if s in reviews]
+            return round(sum(scores) / len(scores) * 2, 1), "Reviews: " + ", ".join(names)
+
+    parts, names = [], []
     if (info["votes"] or 0) >= MIN_TMDB_VOTES and info["rating_tmdb"]:
         parts.append(info["rating_tmdb"])
-        sources.append("TMDB")
+        names.append("TMDB")
+    imdb = sources.get("imdb", {}).get(title) or sources.get("imdb", {}).get(orig)
+    if imdb and imdb.get("rating"):
+        parts.append(float(imdb["rating"]))
+        names.append("IMDb")
+    if parts:
+        return round(sum(parts) / len(parts), 1), " + ".join(names)
+
+    g = sources.get("google", {}).get(title) or sources.get("google", {}).get(orig)
     if g and g.get("rating"):
-        parts.append(float(g["rating"]))
-        sources.append(g.get("source", "IMDb"))
-    if not parts:
-        return None, ""
-    return round(sum(parts) / len(parts), 1), " + ".join(sources)
+        return round(float(g["rating"]), 1), g.get("source", "Google")
+    return None, ""
 
 
-def tag(info: dict, today: date, google: dict) -> dict:
+def tag(info: dict, today: date, sources: dict) -> dict:
     """Set the page categories for one movie."""
     t = today.isoformat()
     theatre = info["theatre_date"] or info["release_date"] or ""
     ott = info["ott_date"] or ""
     released = (theatre and theatre <= t) or (ott and ott <= t)
 
-    info["rating"], info["rating_source"] = combine_rating(info, google)
+    info["rating"], info["rating_source"] = combine_rating(info, sources)
     info["now_in_theatres"] = bool(theatre and theatre <= t and (not ott or ott > t)
                                    and (today - date.fromisoformat(theatre)).days <= 56)
     info["now_on_ott"] = bool((ott and ott <= t) or (not ott and info["ott_platforms_in"]))
@@ -332,7 +354,9 @@ def main():
 
     api = TMDB(key)
     today = date.today()
-    google = load_google_ratings(os.path.join(os.path.dirname(os.path.abspath(__file__)), "google_ratings.json"))
+    here = os.path.dirname(os.path.abspath(__file__))
+    review = load_json_file(os.path.join(here, "review_ratings.json"))
+    manual_google = load_json_file(os.path.join(here, "google_ratings.json"))
 
     # The website list covers the whole year by default, so a Friday run never drops older titles.
     if args.start or args.end:
@@ -357,18 +381,19 @@ def main():
         movies.append(info)
         known.add(mid)
 
-    # IMDb ratings via OMDb (free key), used alongside TMDB; a hand-made google_ratings.json entry wins
+    # IMDb ratings via OMDb (free key). Used only when no review-site score exists.
     omdb_key = os.environ.get("OMDB_API_KEY")
+    imdb = {}
     if omdb_key:
         print("Fetching IMDb ratings from OMDb...")
         imdb = fetch_imdb_ratings(movies, omdb_key)
         print(f"IMDb ratings found for {len(imdb)} titles.")
-        google = {**imdb, **google}
     else:
         print("OMDB_API_KEY not set: skipping IMDb ratings.")
 
+    sources = {"review": review, "imdb": imdb, "google": manual_google}
     for m in movies:
-        tag(m, today, google)
+        tag(m, today, sources)
     print(f"Found {len(movies)} movies.")
 
     os.makedirs(args.out, exist_ok=True)
