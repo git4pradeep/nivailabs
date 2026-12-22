@@ -117,6 +117,21 @@ def certification_in(release_dates: dict) -> str:
     return ""
 
 
+def india_dates(release_dates: dict) -> tuple[str, str]:
+    """Earliest India theatrical (type 3) and digital/OTT (type 4) dates, as YYYY-MM-DD."""
+    theatre, digital = [], []
+    for block in release_dates.get("results", []):
+        if block.get("iso_3166_1") != REGION:
+            continue
+        for rd in block.get("release_dates", []):
+            d = (rd.get("release_date") or "")[:10]
+            if rd.get("type") == 3 and d:
+                theatre.append(d)
+            elif rd.get("type") == 4 and d:
+                digital.append(d)
+    return (min(theatre) if theatre else ""), (min(digital) if digital else "")
+
+
 def enrich(api: TMDB, mid: int) -> dict:
     details = api.get(
         f"/movie/{mid}",
@@ -129,12 +144,16 @@ def enrich(api: TMDB, mid: int) -> dict:
     director = [c["name"] for c in credits.get("crew", []) if c.get("job") == "Director"]
     cast = [c["name"] for c in sorted(credits.get("cast", []), key=lambda c: c.get("order", 999))][:5]
 
+    theatre_date, ott_date = india_dates(details.get("release_dates", {}))
+
     return {
         "tmdb_id": mid,
-        "title": details.get("title") or movie.get("title"),
+        "title": details.get("title") or "",
         "original_title": details.get("original_title"),
         "original_language": details.get("original_language"),
         "release_date": details.get("release_date"),
+        "theatre_date": theatre_date,
+        "ott_date": ott_date,
         "genres": [g["name"] for g in details.get("genres", [])],
         "director": director,
         "main_cast": cast,
@@ -180,6 +199,55 @@ def collect(api: TMDB, start: date, end: date) -> list[dict]:
 
     movies.sort(key=lambda x: (x["release_date"] or "", x["title"] or ""), reverse=True)
     return movies
+
+
+def discover_upcoming(api: TMDB, today: date, days: int = 180) -> list[dict]:
+    """Movies with an India digital (OTT) release date after today, including direct-to-OTT titles."""
+    seen, out = set(), []
+    for m in api.discover(today + timedelta(days=1), today + timedelta(days=days), 4):
+        if m["id"] not in seen:
+            seen.add(m["id"])
+            out.append(m["id"])
+    return out
+
+
+def load_google_ratings(path: str) -> dict:
+    """Optional file: {"<movie title>": {"rating": 7.4, "source": "Google (IMDb)"}} on a 10-point scale."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def combine_rating(info: dict, google: dict) -> tuple[float | None, str]:
+    """TMDB has few votes for new films, so average it with Google's rating when both exist."""
+    parts, sources = [], []
+    if info["votes"] and info["rating_tmdb"]:
+        parts.append(info["rating_tmdb"])
+        sources.append("TMDB")
+    g = google.get(info["title"]) or google.get(info["original_title"] or "")
+    if g and g.get("rating"):
+        parts.append(float(g["rating"]))
+        sources.append(g.get("source", "Google"))
+    if not parts:
+        return None, ""
+    return round(sum(parts) / len(parts), 1), " + ".join(sources)
+
+
+def tag(info: dict, today: date, google: dict) -> dict:
+    """Set the page categories for one movie."""
+    t = today.isoformat()
+    theatre = info["theatre_date"] or info["release_date"] or ""
+    ott = info["ott_date"] or ""
+    released = (theatre and theatre <= t) or (ott and ott <= t)
+
+    info["rating"], info["rating_source"] = combine_rating(info, google)
+    info["now_in_theatres"] = bool(theatre and theatre <= t and (not ott or ott > t)
+                                   and (today - date.fromisoformat(theatre)).days <= 56)
+    info["now_on_ott"] = bool((ott and ott <= t) or (not ott and info["ott_platforms_in"]))
+    info["upcoming_ott"] = bool(ott and ott > t)
+    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] > 8)
+    return info
 
 
 # ---------- output ----------
@@ -237,23 +305,53 @@ def main():
     start, end = friday_window(date.today(), s, e)
 
     api = TMDB(key)
-    print(f"Collecting Telugu releases {start} -> {end} (region {REGION})...")
-    movies = collect(api, start, end)
+    today = date.today()
+    google = load_google_ratings(os.path.join(os.path.dirname(os.path.abspath(__file__)), "google_ratings.json"))
+
+    # The website list covers the whole year by default, so a Friday run never drops older titles.
+    if args.start or args.end:
+        coll_start, coll_end = start, end
+    else:
+        coll_start, coll_end = date(today.year, 1, 1), date(today.year, 12, 31)
+
+    print(f"Collecting Telugu releases {coll_start} -> {coll_end} (region {REGION})...")
+    movies = collect(api, coll_start, coll_end)
+
+    # Upcoming OTT releases (dated after today), kept separate from the window
+    known = {m["tmdb_id"] for m in movies}
+    print("Collecting upcoming OTT releases...")
+    for mid in discover_upcoming(api, today):
+        if mid in known:
+            continue
+        info = enrich(api, mid)
+        if info["original_language"] != LANG:
+            continue
+        info["in_theatres"] = False
+        info["on_ott"] = False
+        movies.append(info)
+        known.add(mid)
+
+    for m in movies:
+        tag(m, today, google)
     print(f"Found {len(movies)} movies.")
 
     os.makedirs(args.out, exist_ok=True)
     base = os.path.join(args.out, f"telugu_movies_{start}_{end}")
     with open(base + ".json", "w", encoding="utf-8") as f:
         json.dump({"window": [str(start), str(end)], "movies": movies}, f, ensure_ascii=False, indent=2)
+    in_window = [m for m in movies if start.isoformat() <= (m["release_date"] or "") <= end.isoformat()]
     with open(base + ".md", "w", encoding="utf-8") as f:
-        f.write(to_markdown(movies, start, end))
+        f.write(to_markdown(in_window, start, end))
     print(f"Wrote {base}.json and {base}.md")
 
     # Latest result for the website (served from /data/telugu-movies.json)
     site_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "telugu-movies.json")
     os.makedirs(os.path.dirname(site_file), exist_ok=True)
     with open(site_file, "w", encoding="utf-8") as f:
-        json.dump({"window": [str(start), str(end)], "movies": movies}, f, ensure_ascii=False, indent=2)
+        json.dump(
+            {"generated": today.isoformat(), "window": [str(coll_start), str(coll_end)], "movies": movies},
+            f, ensure_ascii=False, indent=2,
+        )
     print(f"Updated website data: {os.path.normpath(site_file)}")
 
 

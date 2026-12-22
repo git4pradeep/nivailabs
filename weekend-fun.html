@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weekend Fun: Telugu Movies This Week | Niv AI Labs</title>
-    <meta name="description" content="This week's Telugu movie releases in theatres and on OTT in India, with posters, cast, director, genre and a short story.">
+    <title>Weekend Picks: Telugu Movies 2026 | Niv AI Labs</title>
+    <meta name="description" content="Telugu movies of 2026: what's in theatres, what's on OTT, recommended picks rated above 8/10, and upcoming OTT releases.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nivailabs.online/weekend-fun.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Niv AI Labs">
-    <meta property="og:title" content="Weekend Fun: Telugu Movies This Week | Niv AI Labs">
-    <meta property="og:description" content="This week's Telugu movie releases in theatres and on OTT in India.">
+    <meta property="og:title" content="Weekend Picks: Telugu Movies 2026 | Niv AI Labs">
+    <meta property="og:description" content="Telugu movies in theatres, on OTT, recommended picks and upcoming OTT releases.">
     <meta property="og:url" content="https://nivailabs.online/weekend-fun.html">
     <link rel="icon" type="image/png" href="/images/fevicon.png">
     <link rel="shortcut icon" href="/images/fevicon.png">
@@ -21,22 +21,23 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --primary-blue: #0b7fa8;
-            --accent-lime: #c6f432;
+            --blue: #0b7fa8;
+            --lime: #c6f432;
+            --cyan: #00e5ff;
             --ink: #0d0f1f;
-            --dark-gray: #1a1a1a;
-            --light-gray: #f5f5f5;
-            --border-gray: #e0e0e0;
-            --text-dark: #333;
-            --text-light: #666;
+            --ink-2: #1a1d33;
+            --paper: #f5f7fa;
+            --line: #e3e7ee;
+            --text: #1f2330;
+            --muted: #6b7280;
             --white: #ffffff;
         }
 
         body {
             font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            color: var(--text-dark);
-            line-height: 1.6;
-            background: var(--white);
+            color: var(--text);
+            line-height: 1.5;
+            background: var(--paper);
         }
 
         a { color: inherit; }
@@ -46,7 +47,7 @@
             position: sticky;
             top: 0;
             background: var(--ink);
-            border-bottom: 2px solid var(--accent-lime);
+            border-bottom: 2px solid var(--lime);
             z-index: 100;
             padding: 0.75rem 2rem;
         }
@@ -64,252 +65,215 @@
             position: relative;
         }
 
-        .logo {
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            flex-shrink: 0;
-        }
-
+        .logo { text-decoration: none; display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
         .logo img { height: 45px; width: auto; }
+        .logo-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; line-height: 1; color: var(--white); }
+        .logo-tagline { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.5px; color: #bff3ff; margin-top: 0.2rem; }
+        .logo-ai { color: var(--lime); font-weight: 800; }
+        .logo-labs { color: var(--cyan); font-weight: 700; margin-left: 0.3rem; }
 
-        .logo-title {
-            font-size: 1.9rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            line-height: 1;
-        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--white); font-weight: 500; font-size: 0.95rem; padding-bottom: 0.3rem; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--cyan); }
 
-        .logo-tagline {
-            font-size: 0.65rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            color: #bff3ff;
-            margin-top: 0.2rem;
-        }
-
-        .logo-niv { color: #ffffff; }
-        .logo-ai { color: #c6f432; font-weight: 800; }
-        .logo-labs { color: #00e5ff; font-weight: 700; margin-left: 0.3rem; }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--white);
-            font-weight: 500;
-            font-size: 0.95rem;
-            padding-bottom: 0.3rem;
-        }
-
-        .nav-links a:hover,
-        .nav-links a[aria-current="page"] { color: #00d4ff; }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 5px;
-            background: none;
-            border: none;
-            padding: 0.5rem;
-        }
-
-        .hamburger span {
-            width: 24px;
-            height: 2px;
-            background: var(--white);
-            border-radius: 2px;
-            display: block;
-        }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; background: none; border: none; padding: 0.5rem; }
+        .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; display: block; }
 
         /* Page */
-        main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 3rem 1.25rem 4rem;
+        main { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+
+        .hero {
+            background: radial-gradient(circle at 15% 20%, rgba(198, 244, 50, 0.22), transparent 45%),
+                        radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.22), transparent 50%),
+                        var(--ink);
+            color: var(--white);
+            border-radius: 24px;
+            padding: 2rem 2rem 1.75rem;
+            margin-bottom: 1.5rem;
         }
 
-        .page-kicker {
-            color: var(--primary-blue);
+        .kicker {
+            color: var(--lime);
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            font-size: 0.75rem;
         }
 
-        h1 {
-            font-size: 2.8rem;
-            font-weight: 900;
-            letter-spacing: -0.02em;
-            color: var(--dark-gray);
-            margin: 0.25rem 0 0.5rem;
-            line-height: 1.15;
-        }
+        h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; margin: 0.35rem 0 0.4rem; }
+        .intro { color: #cfd6e4; font-size: 0.95rem; }
 
-        .page-intro {
-            color: var(--text-light);
-            font-size: 1.05rem;
-            margin-bottom: 2.5rem;
-        }
-
-        /* Tabs: In theatres / On OTT */
+        /* Tabs */
         .tabs {
             display: flex;
-            gap: 0.5rem;
-            background: var(--light-gray);
-            border: 1px solid var(--border-gray);
-            border-radius: 999px;
-            padding: 0.35rem;
-            margin-bottom: 2rem;
-            width: fit-content;
-            max-width: 100%;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 0.4rem;
+            margin-bottom: 1.25rem;
         }
 
         .tab {
+            flex: 1 1 auto;
             border: none;
             background: transparent;
-            color: var(--text-dark);
+            color: var(--text);
             font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 700;
-            padding: 0.6rem 1.4rem;
-            border-radius: 999px;
+            padding: 0.55rem 1rem;
+            border-radius: 12px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: center;
+            gap: 0.45rem;
+            white-space: nowrap;
         }
 
-        .tab:hover { color: var(--primary-blue); }
+        .tab:hover { color: var(--blue); }
+        .tab[aria-selected="true"] { background: var(--ink); color: var(--white); }
+        .tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-        .tab[aria-selected="true"] {
-            background: var(--ink);
-            color: var(--white);
-        }
-
-        .tab:focus-visible {
-            outline: 2px solid var(--primary-blue);
-            outline-offset: 2px;
-        }
-
-        .badge {
-            background: var(--accent-lime);
+        .count {
+            background: var(--lime);
             color: var(--ink);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 800;
             border-radius: 999px;
-            padding: 0.05rem 0.55rem;
-            min-width: 1.6rem;
+            padding: 0.05rem 0.5rem;
+            min-width: 1.5rem;
             text-align: center;
         }
 
         [hidden] { display: none !important; }
 
-        .group-count {
-            color: var(--text-light);
-            margin-bottom: 1.25rem;
-        }
+        .panel-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 1rem 0.25rem; }
 
-        .movie-list {
+        /* Compact cards */
+        .grid {
             display: grid;
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 0.85rem;
         }
 
-        .movie {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 1.5rem;
-            background: var(--light-gray);
-            border: 1px solid var(--border-gray);
-            border-radius: 20px;
-            padding: 1.25rem;
+        .card {
+            display: flex;
+            gap: 0.9rem;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 0.75rem;
         }
 
-        .poster {
-            width: 150px;
-            aspect-ratio: 2 / 3;
-            border-radius: 12px;
+        .thumb {
+            width: 72px;
+            height: 106px;
+            flex-shrink: 0;
+            border-radius: 10px;
             object-fit: cover;
-            background: var(--ink);
+            background: var(--ink-2);
             color: var(--white);
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 0.75rem;
+            padding: 0.35rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            font-size: 0.95rem;
+            line-height: 1.2;
         }
 
-        .movie h2 {
-            font-size: 1.45rem;
+        .info { min-width: 0; flex: 1; }
+
+        .title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .title {
+            font-size: 1.05rem;
             font-weight: 800;
-            color: var(--dark-gray);
-            line-height: 1.25;
-            margin-bottom: 0.35rem;
-        }
-
-        .movie h2 span {
-            font-weight: 500;
-            color: var(--text-light);
-            font-size: 1rem;
-        }
-
-        .movie p {
-            margin-bottom: 0.45rem;
-            color: var(--text-dark);
-        }
-
-        .movie p strong { color: var(--dark-gray); }
-
-        .movie .story {
-            color: var(--text-light);
-            margin-top: 0.6rem;
-        }
-
-        .tag {
-            display: inline-block;
-            background: var(--accent-lime);
             color: var(--ink);
-            font-weight: 700;
-            font-size: 0.8rem;
-            padding: 0.15rem 0.6rem;
-            border-radius: 999px;
-            margin-right: 0.35rem;
+            line-height: 1.2;
         }
 
-        .page-note {
-            margin-top: 2.5rem;
-            color: var(--text-light);
-            font-size: 0.85rem;
-            text-align: center;
+        .rating {
+            flex-shrink: 0;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--ink);
+            white-space: nowrap;
         }
+
+        .rating.pick { background: var(--lime); border-color: var(--lime); }
+
+        .meta {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.2rem;
+        }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; }
+
+        .chip {
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 0.05rem 0.5rem;
+            color: var(--text);
+        }
+
+        .chip.ott { background: var(--ink); color: var(--white); border-color: var(--ink); }
+        .chip.date { background: #e6f9ff; border-color: #b9ecf9; color: #075e7d; }
+
+        .summary {
+            font-size: 0.8rem;
+            color: var(--text);
+            margin-top: 0.4rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            color: var(--muted);
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border: 1px dashed var(--line);
+            border-radius: 16px;
+        }
+
+        .page-note { margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; }
 
         footer {
-            background: var(--dark-gray);
+            background: var(--ink);
             color: rgba(255, 255, 255, 0.6);
             text-align: center;
-            padding: 1.5rem 1rem;
-            font-size: 0.9rem;
+            padding: 1.25rem 1rem;
+            font-size: 0.85rem;
         }
 
-        footer a { color: rgba(255, 255, 255, 0.8); }
+        footer a { color: rgba(255, 255, 255, 0.85); }
 
         /* Mobile */
         @media (max-width: 768px) {
             header { padding: 0.75rem 1rem; }
-
             nav { flex-wrap: wrap; }
-
             .hamburger { display: flex; margin-left: auto; }
-
             .nav-links {
                 position: absolute;
                 top: 100%;
@@ -325,22 +289,13 @@
                 overflow: hidden;
                 transition: max-height 0.3s ease;
             }
-
             .nav-links.active { max-height: 400px; }
-
-            .nav-links li {
-                padding: 0.9rem 1.25rem;
-                border-bottom: 1px solid rgba(100, 200, 255, 0.1);
-                width: 100%;
-            }
-
+            .nav-links li { padding: 0.9rem 1.25rem; border-bottom: 1px solid rgba(100, 200, 255, 0.1); width: 100%; }
             .nav-links li:last-child { border-bottom: none; }
-
-            h1 { font-size: 2.1rem; }
-
-            .movie { grid-template-columns: 1fr; }
-
-            .poster { width: 100%; max-width: 220px; margin: 0 auto; }
+            h1 { font-size: 1.9rem; }
+            .hero { padding: 1.5rem 1.25rem; }
+            .grid { grid-template-columns: 1fr; }
+            .tab { font-size: 0.85rem; padding: 0.5rem 0.6rem; }
         }
     </style>
 </head>
@@ -350,9 +305,7 @@
             <a href="/" class="logo">
                 <img src="/images/logo.png" alt="Niv AI">
                 <div>
-                    <div class="logo-title">
-                        <span class="logo-niv">Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span>
-                    </div>
+                    <div class="logo-title"><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></div>
                     <div class="logo-tagline">Build • Innovate • Transform</div>
                 </div>
             </a>
@@ -369,30 +322,45 @@
     </header>
 
     <main>
-        <p class="page-kicker">Weekend Fun</p>
-        <h1>Telugu Movies This Week</h1>
-        <p class="page-intro" id="window">Loading the latest releases...</p>
+        <section class="hero">
+            <p class="kicker">Weekend Fun · Telugu Movies 2026</p>
+            <h1>Weekend Picks</h1>
+            <p class="intro" id="intro">Loading the latest list...</p>
+        </section>
 
-        <div class="tabs" role="tablist" aria-label="Release type">
-            <button type="button" role="tab" id="tab-theatre" class="tab" aria-selected="true" aria-controls="panel-theatre">
-                In theatres <span class="badge" id="theatre-badge">0</span>
+        <div class="tabs" role="tablist" aria-label="Movie lists">
+            <button type="button" role="tab" id="tab-theatres" class="tab" aria-selected="true" aria-controls="panel-theatres">
+                Weekend in Theatres <span class="count" id="n-theatres">0</span>
             </button>
             <button type="button" role="tab" id="tab-ott" class="tab" aria-selected="false" aria-controls="panel-ott" tabindex="-1">
-                On OTT <span class="badge" id="ott-badge">0</span>
+                Weekend in OTT <span class="count" id="n-ott">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-recommended" class="tab" aria-selected="false" aria-controls="panel-recommended" tabindex="-1">
+                Recommended (8+) <span class="count" id="n-recommended">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-upcoming" class="tab" aria-selected="false" aria-controls="panel-upcoming" tabindex="-1">
+                Upcoming OTT <span class="count" id="n-upcoming">0</span>
             </button>
         </div>
 
-        <div class="tab-panel" role="tabpanel" id="panel-theatre" aria-labelledby="tab-theatre">
-            <p class="group-count" id="theatre-count"></p>
-            <div class="movie-list" id="theatre-list"></div>
+        <div role="tabpanel" id="panel-theatres" aria-labelledby="tab-theatres">
+            <p class="panel-note">Released in the last 8 weeks and not yet on OTT.</p>
+            <div class="grid" id="list-theatres"></div>
+        </div>
+        <div role="tabpanel" id="panel-ott" aria-labelledby="tab-ott" hidden>
+            <p class="panel-note">Streaming in India now. Movies that opened in theatres first are listed here once they reach OTT.</p>
+            <div class="grid" id="list-ott"></div>
+        </div>
+        <div role="tabpanel" id="panel-recommended" aria-labelledby="tab-recommended" hidden>
+            <p class="panel-note">Rated above 8/10. The rating averages TMDB and Google where both exist.</p>
+            <div class="grid" id="list-recommended"></div>
+        </div>
+        <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming" hidden>
+            <p class="panel-note">Telugu films with a streaming date still to come in India.</p>
+            <div class="grid" id="list-upcoming"></div>
         </div>
 
-        <div class="tab-panel" role="tabpanel" id="panel-ott" aria-labelledby="tab-ott" hidden>
-            <p class="group-count" id="ott-count"></p>
-            <div class="movie-list" id="ott-list"></div>
-        </div>
-
-        <p class="page-note">Source: TMDB (themoviedb.org). OTT platform listings can lag behind the platforms themselves. Refreshed every Friday.</p>
+        <p class="page-note">Source: TMDB and Google. OTT platform listings can lag behind the platforms themselves. Refreshed every Friday.</p>
     </main>
 
     <footer>
@@ -401,156 +369,147 @@
 
     <script>
         (function () {
+            // Mobile menu
             var hamburger = document.getElementById('hamburger');
             var navLinks = document.getElementById('navLinks');
             hamburger.addEventListener('click', function () {
                 var open = navLinks.classList.toggle('active');
-                hamburger.classList.toggle('active', open);
                 hamburger.setAttribute('aria-expanded', String(open));
             });
 
-            var intro = document.getElementById('window');
+            var names = ['theatres', 'ott', 'recommended', 'upcoming'];
+            var tabs = {}, panels = {}, lists = {}, counts = {};
+            names.forEach(function (n) {
+                tabs[n] = document.getElementById('tab-' + n);
+                panels[n] = document.getElementById('panel-' + n);
+                lists[n] = document.getElementById('list-' + n);
+                counts[n] = document.getElementById('n-' + n);
+            });
 
-            function para(label, value) {
-                var p = document.createElement('p');
-                var strong = document.createElement('strong');
-                strong.textContent = label + ': ';
-                p.appendChild(strong);
-                p.appendChild(document.createTextNode(value));
-                return p;
+            function el(tag, cls, text) {
+                var node = document.createElement(tag);
+                if (cls) { node.className = cls; }
+                if (text !== undefined && text !== null && text !== '') { node.textContent = text; }
+                return node;
             }
 
-            function list2(arr, fallback) {
-                return arr && arr.length ? arr.join(', ') : fallback;
+            function fmtDate(iso) {
+                if (!iso) { return ''; }
+                var d = new Date(iso + 'T00:00:00');
+                return isNaN(d) ? iso : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
             }
 
-            function card(m) {
-                var article = document.createElement('article');
-                article.className = 'movie';
+            function card(m, mode) {
+                var article = el('article', 'card');
 
-                var poster;
                 if (m.poster) {
-                    poster = document.createElement('img');
-                    poster.className = 'poster';
-                    poster.src = m.poster;
-                    poster.alt = (m.title || 'Movie') + ' poster';
-                    poster.loading = 'lazy';
+                    var img = el('img', 'thumb');
+                    img.src = m.poster;
+                    img.alt = (m.title || 'Movie') + ' poster';
+                    img.loading = 'lazy';
+                    article.appendChild(img);
                 } else {
-                    poster = document.createElement('div');
-                    poster.className = 'poster';
-                    poster.textContent = m.title || 'No poster';
-                }
-                article.appendChild(poster);
-
-                var body = document.createElement('div');
-
-                var h2 = document.createElement('h2');
-                h2.textContent = m.title || 'Untitled';
-                if (m.original_title && m.original_title !== m.title) {
-                    var span = document.createElement('span');
-                    span.textContent = ' (' + m.original_title + ')';
-                    h2.appendChild(span);
-                }
-                body.appendChild(h2);
-
-                var tags = document.createElement('p');
-                if (m.in_theatres) { tags.appendChild(tagEl('In theatres')); }
-                if (m.on_ott) { tags.appendChild(tagEl('On OTT')); }
-                if (m.genres && m.genres.length) { tags.appendChild(tagEl(m.genres.join(' · '))); }
-                body.appendChild(tags);
-
-                body.appendChild(para('Release', m.release_date || 'n/a'));
-                body.appendChild(para('OTT platforms (India)', list2(m.ott_platforms_in, 'Not listed yet')));
-                body.appendChild(para('Director', list2(m.director, 'n/a')));
-                body.appendChild(para('Main cast', list2(m.main_cast, 'n/a')));
-
-                var rating = m.rating_tmdb ? m.rating_tmdb + '/10 (' + (m.votes || 0) + ' votes)' : 'Not rated yet';
-                var runtime = m.runtime_min ? m.runtime_min + ' min' : 'n/a';
-                var cert = m.certification_in || 'n/a';
-                body.appendChild(para('Rating (TMDB)', rating));
-                body.appendChild(para('Runtime / certificate', runtime + ' / ' + cert));
-
-                if (m.story) {
-                    var story = document.createElement('p');
-                    story.className = 'story';
-                    story.textContent = m.story;
-                    body.appendChild(story);
+                    article.appendChild(el('div', 'thumb', m.title || 'No poster'));
                 }
 
-                article.appendChild(body);
+                var info = el('div', 'info');
+                var row = el('div', 'title-row');
+                row.appendChild(el('h2', 'title', m.title || 'Untitled'));
+                if (m.rating) {
+                    var r = el('span', 'rating' + (mode === 'recommended' || m.recommended ? ' pick' : ''), m.rating.toFixed(1) + '/10');
+                    r.title = m.rating_source ? 'Source: ' + m.rating_source : '';
+                    row.appendChild(r);
+                }
+                info.appendChild(row);
+
+                var metaBits = [];
+                if (m.director && m.director.length) { metaBits.push(m.director.join(', ')); }
+                if (m.genres && m.genres.length) { metaBits.push(m.genres.slice(0, 2).join(' · ')); }
+                if (metaBits.length) { info.appendChild(el('div', 'meta', metaBits.join('  |  '))); }
+
+                if (m.main_cast && m.main_cast.length) {
+                    info.appendChild(el('div', 'meta', m.main_cast.slice(0, 3).join(', ')));
+                }
+
+                var chips = el('div', 'chips');
+                if (mode === 'upcoming') {
+                    chips.appendChild(el('span', 'chip date', 'OTT ' + fmtDate(m.ott_date)));
+                } else if (mode === 'ott' || m.on_ott || m.now_on_ott) {
+                    chips.appendChild(el('span', 'chip date', fmtDate(m.ott_date || m.release_date)));
+                } else {
+                    chips.appendChild(el('span', 'chip date', fmtDate(m.theatre_date || m.release_date)));
+                }
+                if (m.ott_platforms_in && m.ott_platforms_in.length) {
+                    m.ott_platforms_in.slice(0, 2).forEach(function (p) { chips.appendChild(el('span', 'chip ott', p)); });
+                }
+                info.appendChild(chips);
+
+                if (m.story) { info.appendChild(el('p', 'summary', m.story)); }
+
+                article.appendChild(info);
                 return article;
             }
 
-            function tagEl(text) {
-                var s = document.createElement('span');
-                s.className = 'tag';
-                s.textContent = text;
-                return s;
-            }
-
-            function fill(movies, listId, countId, emptyText) {
-                var list = document.getElementById(listId);
-                var count = document.getElementById(countId);
-                count.textContent = movies.length + (movies.length === 1 ? ' movie' : ' movies');
+            function fill(name, movies, mode, emptyText) {
+                var list = lists[name];
+                list.innerHTML = '';
+                counts[name].textContent = movies.length;
                 if (!movies.length) {
-                    var p = document.createElement('p');
-                    p.className = 'group-count';
-                    p.textContent = emptyText;
-                    list.appendChild(p);
+                    list.appendChild(el('div', 'empty', emptyText));
                     return;
                 }
-                movies.forEach(function (m) { list.appendChild(card(m)); });
+                movies.forEach(function (m) { list.appendChild(card(m, mode)); });
+            }
+
+            function byDateDesc(a, b) {
+                return (b.release_date || '').localeCompare(a.release_date || '');
             }
 
             function render(data) {
-                var movies = data.movies || [];
+                var all = data.movies || [];
                 var w = data.window || [];
-                var theatres = movies.filter(function (m) { return m.in_theatres; });
-                var ott = movies.filter(function (m) { return m.on_ott; });
+                var inTheatres = all.filter(function (m) { return m.now_in_theatres !== undefined ? m.now_in_theatres : m.in_theatres; });
+                var onOtt = all.filter(function (m) { return m.now_on_ott !== undefined ? m.now_on_ott : m.on_ott; });
+                var recommended = all.filter(function (m) { return m.recommended; })
+                    .sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
+                var upcoming = all.filter(function (m) { return m.upcoming_ott; })
+                    .sort(function (a, b) { return (a.ott_date || '').localeCompare(b.ott_date || ''); });
 
-                intro.textContent = w.length === 2
-                    ? 'Telugu releases from ' + w[0] + ' to ' + w[1] + ' in India. A movie released in both places appears in both sections.'
-                    : 'Telugu releases in India.';
+                fill('theatres', inTheatres.sort(byDateDesc), 'theatres', 'No movies in theatres this week.');
+                fill('ott', onOtt.sort(byDateDesc), 'ott', 'No OTT releases in this window yet.');
+                fill('recommended', recommended, 'recommended', 'No movies rated above 8 yet.');
+                fill('upcoming', upcoming, 'upcoming', 'No upcoming OTT releases listed yet.');
 
-                fill(theatres, 'theatre-list', 'theatre-count', 'No theatre releases this week.');
-                fill(ott, 'ott-list', 'ott-count', 'No OTT releases this week.');
-                document.getElementById('theatre-badge').textContent = theatres.length;
-                document.getElementById('ott-badge').textContent = ott.length;
+                var updated = data.generated ? ' Updated ' + fmtDate(data.generated) + '.' : '';
+                document.getElementById('intro').textContent =
+                    (all.length) + ' Telugu titles from ' + (w[0] || '2026') + ' onward.' + updated;
 
-                // Open the tab named in the URL (#ott or #theatres), e.g. /weekend-fun.html#ott
-                showTab(location.hash === '#ott' ? 'ott' : 'theatre', false);
+                var hash = location.hash.replace('#', '');
+                showTab(names.indexOf(hash) >= 0 ? hash : 'theatres', false);
             }
-
-            var tabs = {
-                theatre: document.getElementById('tab-theatre'),
-                ott: document.getElementById('tab-ott')
-            };
-            var panels = {
-                theatre: document.getElementById('panel-theatre'),
-                ott: document.getElementById('panel-ott')
-            };
 
             function showTab(name, updateHash) {
-                Object.keys(tabs).forEach(function (key) {
-                    var active = key === name;
-                    tabs[key].setAttribute('aria-selected', String(active));
-                    tabs[key].tabIndex = active ? 0 : -1;
-                    panels[key].hidden = !active;
+                names.forEach(function (n) {
+                    var active = n === name;
+                    tabs[n].setAttribute('aria-selected', String(active));
+                    tabs[n].tabIndex = active ? 0 : -1;
+                    panels[n].hidden = !active;
                 });
-                if (updateHash) {
-                    history.replaceState(null, '', name === 'ott' ? '#ott' : '#theatres');
-                }
+                if (updateHash) { history.replaceState(null, '', '#' + name); }
             }
 
-            tabs.theatre.addEventListener('click', function () { showTab('theatre', true); });
-            tabs.ott.addEventListener('click', function () { showTab('ott', true); });
+            names.forEach(function (n) {
+                tabs[n].addEventListener('click', function () { showTab(n, true); });
+            });
 
-            // Arrow keys switch tabs (WAI-ARIA tabs pattern)
+            // Arrow keys move between tabs (WAI-ARIA tabs pattern)
             document.querySelector('.tabs').addEventListener('keydown', function (e) {
                 if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') { return; }
-                var name = document.activeElement === tabs.ott ? 'theatre' : 'ott';
-                tabs[name].focus();
-                showTab(name, true);
+                var current = names.filter(function (n) { return tabs[n] === document.activeElement; })[0] || 'theatres';
+                var i = names.indexOf(current);
+                var next = names[(i + (e.key === 'ArrowRight' ? 1 : names.length - 1)) % names.length];
+                tabs[next].focus();
+                showTab(next, true);
             });
 
             fetch('/data/telugu-movies.json', { cache: 'no-cache' })
@@ -560,7 +519,7 @@
                 })
                 .then(render)
                 .catch(function () {
-                    intro.textContent = 'The movie list is unavailable right now. Please check back later.';
+                    document.getElementById('intro').textContent = 'The movie list is unavailable right now. Please check back later.';
                 });
         })();
     </script>
