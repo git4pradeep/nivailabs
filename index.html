@@ -921,6 +921,117 @@
             font-size: 0.9rem;
             line-height: 1.6;
         }
+
+        /* ===== Modern layer (Gen Z / Gen Alpha look) ===== */
+        @keyframes nv-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes nv-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0b0d1a;
+            color: #e8ecf5;
+        }
+
+        header {
+            background: rgba(11, 13, 26, 0.72) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(198, 244, 50, 0.35) !important;
+        }
+
+        .hero {
+            background:
+                radial-gradient(60% 60% at 15% 20%, rgba(198, 244, 50, 0.28), transparent 70%),
+                radial-gradient(55% 55% at 85% 30%, rgba(0, 229, 255, 0.28), transparent 70%),
+                radial-gradient(60% 60% at 60% 100%, rgba(255, 93, 115, 0.22), transparent 70%),
+                #0b0d1a !important;
+            color: #fff !important;
+            min-height: 78vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+            padding: 6rem 1.5rem 5rem !important;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 5.4rem) !important;
+            font-weight: 900 !important;
+            line-height: 0.98 !important;
+            letter-spacing: -0.035em !important;
+            max-width: 14ch;
+            background: linear-gradient(100deg, #c6f432, #00e5ff, #ff5d73, #c6f432);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
+            animation: nv-shift 8s ease infinite, nv-rise 0.8s ease both;
+        }
+
+        .hero p {
+            max-width: 52ch;
+            color: #b9c3d8 !important;
+            font-size: clamp(1rem, 1.6vw, 1.2rem) !important;
+            animation: nv-rise 0.9s 0.1s ease both;
+        }
+
+        .hero-buttons { justify-content: flex-start !important; animation: nv-rise 1s 0.2s ease both; }
+
+        .btn {
+            border-radius: 999px !important;
+            padding: 0.9rem 1.7rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.01em;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+        }
+        .btn-primary {
+            background: #c6f432 !important;
+            color: #0b0d1a !important;
+            box-shadow: 0 10px 30px rgba(198, 244, 50, 0.35) !important;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06) !important;
+            color: #fff !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            backdrop-filter: blur(8px);
+        }
+        .btn:hover { transform: translateY(-2px) scale(1.02); }
+
+        section h2 {
+            font-weight: 900 !important;
+            letter-spacing: -0.03em;
+        }
+
+        #solutions, #services, #team {
+            background: #0b0d1a !important;
+            color: #e8ecf5 !important;
+        }
+        #solutions h2, #services h2, #team h2 { color: #fff !important; }
+
+        .solution-card, .service-card, .team-member {
+            background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 24px !important;
+            backdrop-filter: blur(10px);
+            box-shadow: none !important;
+            color: #e8ecf5 !important;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+        }
+        .solution-card:hover, .service-card:hover, .team-member:hover {
+            transform: translateY(-6px) !important;
+            border-color: rgba(198, 244, 50, 0.6) !important;
+            box-shadow: 0 20px 50px rgba(0, 229, 255, 0.12) !important;
+        }
+        .solution-card h3, .service-card h3, .team-member h3 { color: #fff !important; }
+        .solution-card p, .service-card p, .team-member p, .team-bio, .team-role { color: #aab4cc !important; }
+
+        footer { background: #06070f !important; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
     </style>
     <script type="application/ld+json">
     {
