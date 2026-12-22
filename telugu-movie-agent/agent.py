@@ -242,15 +242,19 @@ def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
 
 
 def combine_rating(info: dict, google: dict) -> tuple[float | None, str]:
-    """Average TMDB (if it has enough votes) with Google's rating (if we have one)."""
+    """Priority: a Google rating from google_ratings.json is used on its own.
+    Otherwise average TMDB (if it has enough votes) with IMDb (from OMDb)."""
+    g = google.get(info["title"]) or google.get(info["original_title"] or "")
+    if g and g.get("rating") and str(g.get("source", "Google")).startswith("Google"):
+        return round(float(g["rating"]), 1), g.get("source", "Google")
+
     parts, sources = [], []
     if (info["votes"] or 0) >= MIN_TMDB_VOTES and info["rating_tmdb"]:
         parts.append(info["rating_tmdb"])
         sources.append("TMDB")
-    g = google.get(info["title"]) or google.get(info["original_title"] or "")
     if g and g.get("rating"):
         parts.append(float(g["rating"]))
-        sources.append(g.get("source", "Google"))
+        sources.append(g.get("source", "IMDb"))
     if not parts:
         return None, ""
     return round(sum(parts) / len(parts), 1), " + ".join(sources)
