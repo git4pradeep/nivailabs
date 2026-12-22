@@ -159,17 +159,58 @@
             margin-bottom: 2.5rem;
         }
 
-        .group { margin-bottom: 3rem; }
-
-        .group-title {
-            font-size: 1.9rem;
-            font-weight: 900;
-            color: var(--dark-gray);
-            letter-spacing: -0.02em;
-            padding-bottom: 0.5rem;
-            border-bottom: 3px solid var(--accent-lime);
-            margin-bottom: 0.4rem;
+        /* Tabs: In theatres / On OTT */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--light-gray);
+            border: 1px solid var(--border-gray);
+            border-radius: 999px;
+            padding: 0.35rem;
+            margin-bottom: 2rem;
+            width: fit-content;
+            max-width: 100%;
         }
+
+        .tab {
+            border: none;
+            background: transparent;
+            color: var(--text-dark);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0.6rem 1.4rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab:hover { color: var(--primary-blue); }
+
+        .tab[aria-selected="true"] {
+            background: var(--ink);
+            color: var(--white);
+        }
+
+        .tab:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        .badge {
+            background: var(--accent-lime);
+            color: var(--ink);
+            font-size: 0.8rem;
+            font-weight: 800;
+            border-radius: 999px;
+            padding: 0.05rem 0.55rem;
+            min-width: 1.6rem;
+            text-align: center;
+        }
+
+        [hidden] { display: none !important; }
 
         .group-count {
             color: var(--text-light);
@@ -332,17 +373,24 @@
         <h1>Telugu Movies This Week</h1>
         <p class="page-intro" id="window">Loading the latest releases...</p>
 
-        <section class="group" id="theatre-group" aria-labelledby="theatre-title">
-            <h2 class="group-title" id="theatre-title">In theatres</h2>
+        <div class="tabs" role="tablist" aria-label="Release type">
+            <button type="button" role="tab" id="tab-theatre" class="tab" aria-selected="true" aria-controls="panel-theatre">
+                In theatres <span class="badge" id="theatre-badge">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-ott" class="tab" aria-selected="false" aria-controls="panel-ott" tabindex="-1">
+                On OTT <span class="badge" id="ott-badge">0</span>
+            </button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-theatre" aria-labelledby="tab-theatre">
             <p class="group-count" id="theatre-count"></p>
             <div class="movie-list" id="theatre-list"></div>
-        </section>
+        </div>
 
-        <section class="group" id="ott-group" aria-labelledby="ott-title">
-            <h2 class="group-title" id="ott-title">On OTT</h2>
+        <div class="tab-panel" role="tabpanel" id="panel-ott" aria-labelledby="tab-ott" hidden>
             <p class="group-count" id="ott-count"></p>
             <div class="movie-list" id="ott-list"></div>
-        </section>
+        </div>
 
         <p class="page-note">Source: TMDB (themoviedb.org). OTT platform listings can lag behind the platforms themselves. Refreshed every Friday.</p>
     </main>
@@ -466,7 +514,44 @@
 
                 fill(theatres, 'theatre-list', 'theatre-count', 'No theatre releases this week.');
                 fill(ott, 'ott-list', 'ott-count', 'No OTT releases this week.');
+                document.getElementById('theatre-badge').textContent = theatres.length;
+                document.getElementById('ott-badge').textContent = ott.length;
+
+                // Open the tab named in the URL (#ott or #theatres), e.g. /weekend-fun.html#ott
+                showTab(location.hash === '#ott' ? 'ott' : 'theatre', false);
             }
+
+            var tabs = {
+                theatre: document.getElementById('tab-theatre'),
+                ott: document.getElementById('tab-ott')
+            };
+            var panels = {
+                theatre: document.getElementById('panel-theatre'),
+                ott: document.getElementById('panel-ott')
+            };
+
+            function showTab(name, updateHash) {
+                Object.keys(tabs).forEach(function (key) {
+                    var active = key === name;
+                    tabs[key].setAttribute('aria-selected', String(active));
+                    tabs[key].tabIndex = active ? 0 : -1;
+                    panels[key].hidden = !active;
+                });
+                if (updateHash) {
+                    history.replaceState(null, '', name === 'ott' ? '#ott' : '#theatres');
+                }
+            }
+
+            tabs.theatre.addEventListener('click', function () { showTab('theatre', true); });
+            tabs.ott.addEventListener('click', function () { showTab('ott', true); });
+
+            // Arrow keys switch tabs (WAI-ARIA tabs pattern)
+            document.querySelector('.tabs').addEventListener('keydown', function (e) {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') { return; }
+                var name = document.activeElement === tabs.ott ? 'theatre' : 'ott';
+                tabs[name].focus();
+                showTab(name, true);
+            });
 
             fetch('/data/telugu-movies.json', { cache: 'no-cache' })
                 .then(function (r) {
