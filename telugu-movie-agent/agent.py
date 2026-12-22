@@ -222,6 +222,25 @@ def load_google_ratings(path: str) -> dict:
 MIN_TMDB_VOTES = 10  # below this, TMDB's score is too noisy to use on its own
 
 
+def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
+    """IMDb ratings (out of 10) via OMDb, keyed by movie title. Needs OMDB_API_KEY."""
+    out = {}
+    for m in movies:
+        imdb_id = m.get("imdb_id")
+        if not imdb_id or not m.get("title"):
+            continue
+        url = "https://www.omdbapi.com/?" + urllib.parse.urlencode({"i": imdb_id, "apikey": omdb_key})
+        try:
+            with urllib.request.urlopen(url, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, json.JSONDecodeError):
+            continue
+        value = data.get("imdbRating")
+        if data.get("Response") == "True" and value and value != "N/A":
+            out[m["title"]] = {"rating": float(value), "source": "IMDb"}
+    return out
+
+
 def combine_rating(info: dict, google: dict) -> tuple[float | None, str]:
     """Average TMDB (if it has enough votes) with Google's rating (if we have one)."""
     parts, sources = [], []
@@ -333,6 +352,16 @@ def main():
         info["on_ott"] = False
         movies.append(info)
         known.add(mid)
+
+    # IMDb ratings via OMDb (free key), used alongside TMDB; a hand-made google_ratings.json entry wins
+    omdb_key = os.environ.get("OMDB_API_KEY")
+    if omdb_key:
+        print("Fetching IMDb ratings from OMDb...")
+        imdb = fetch_imdb_ratings(movies, omdb_key)
+        print(f"IMDb ratings found for {len(imdb)} titles.")
+        google = {**imdb, **google}
+    else:
+        print("OMDB_API_KEY not set: skipping IMDb ratings.")
 
     for m in movies:
         tag(m, today, google)
