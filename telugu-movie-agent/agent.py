@@ -74,13 +74,13 @@ class TMDB:
                 time.sleep(1 + attempt)
         raise RuntimeError(f"TMDB request failed for {path}: {last_err}")
 
-    def discover(self, start: date, end: date, release_type: int):
+    def discover(self, start: date, end: date, release_type: int, lang: str | None = LANG):
         """release_type: 3 = theatrical, 4 = digital (OTT)."""
         page, results = 1, []
         while True:
             data = self.get(
                 "/discover/movie",
-                with_original_language=LANG,
+                **({"with_original_language": lang} if lang else {}),
                 region=REGION,
                 with_release_type=f"{release_type}",
                 **{
@@ -151,6 +151,7 @@ def enrich(api: TMDB, mid: int) -> dict:
         "title": details.get("title") or "",
         "original_title": details.get("original_title"),
         "original_language": details.get("original_language"),
+        "spoken_languages": [l.get("iso_639_1") for l in details.get("spoken_languages", []) if l.get("iso_639_1")],
         "release_date": details.get("release_date"),
         "theatre_date": theatre_date,
         "ott_date": ott_date,
@@ -199,6 +200,25 @@ def collect(api: TMDB, start: date, end: date) -> list[dict]:
 
     movies.sort(key=lambda x: (x["release_date"] or "", x["title"] or ""), reverse=True)
     return movies
+
+
+def collect_dubbed(api: TMDB, start: date, end: date, known: set) -> list[dict]:
+    """OTT releases whose original language is another language but that have a Telugu audio track."""
+    out = []
+    seen = set(known)
+    for m in api.discover(start, end, 4, lang=None):
+        mid = m["id"]
+        if mid in seen:
+            continue
+        seen.add(mid)
+        info = enrich(api, mid)
+        if info["original_language"] == LANG or LANG not in info["spoken_languages"]:
+            continue
+        info["in_theatres"] = False
+        info["on_ott"] = True
+        info["dubbed_telugu"] = True
+        out.append(info)
+    return out
 
 
 def discover_upcoming(api: TMDB, today: date, days: int = 180) -> list[dict]:
@@ -366,6 +386,12 @@ def main():
 
     print(f"Collecting Telugu releases {coll_start} -> {coll_end} (region {REGION})...")
     movies = collect(api, coll_start, coll_end)
+
+    # OTT releases dubbed into Telugu (original language is another language)
+    print("Collecting Telugu-dubbed OTT releases...")
+    dubbed = collect_dubbed(api, coll_start, coll_end, {m["tmdb_id"] for m in movies})
+    print(f"Dubbed titles found: {len(dubbed)}")
+    movies.extend(dubbed)
 
     # Upcoming OTT releases (dated after today), kept separate from the window
     known = {m["tmdb_id"] for m in movies}

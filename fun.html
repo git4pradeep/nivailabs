@@ -455,6 +455,13 @@
                 }
                 info.appendChild(chips);
 
+                // Original language, shown when the film was not made in Telugu (e.g. a Tamil film dubbed into Telugu)
+                var langs = { te: 'Telugu', ta: 'Tamil', ml: 'Malayalam', kn: 'Kannada', hi: 'Hindi', en: 'English', mr: 'Marathi', bn: 'Bengali' };
+                if (m.original_language && m.original_language !== 'te') {
+                    var orig = langs[m.original_language] || m.original_language;
+                    info.appendChild(el('div', 'meta', 'Original: ' + orig + (m.dubbed_telugu ? ' · Telugu dub' : '')));
+                }
+
                 if (m.story) { info.appendChild(el('p', 'summary', m.story)); }
 
                 article.appendChild(info);
