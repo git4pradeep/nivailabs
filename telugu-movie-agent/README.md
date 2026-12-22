@@ -2,7 +2,7 @@
 
 Collects Telugu movies released in India between **last Friday and this Friday**, both in theatres and on OTT, and writes a JSON and Markdown report.
 
-For each movie: title (and original title), OTT platforms in India, director, main cast (top 5), genres, original language, TMDB rating, runtime, certification, a 2â€“3 line story, and links.
+For each movie: title (and original title), OTT platforms in India, director, main cast (top 5), genres, original language (dubbed Telugu films included), rating, runtime, certification, a 2â€“3 line story, and links.
 
 ## Setup
 
@@ -23,7 +23,10 @@ Reports are written to `reports/telugu_movies_<from>_<to>.json` and `.md`.
 
 - The window is computed from today: if today is a Friday, "this Friday" is today.
 - Data comes from TMDB. Its India OTT listings (`flatrate`) can lag behind the platforms, so a movie can show "not listed yet" on OTT even though it has streamed. Verify before publishing.
-- Ratings are TMDB user scores (out of 10), not IMDb or critic scores.
+- Ratings, in order of priority:
+  1. Review sites (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu): scores out of 5, averaged and doubled to out of 10. Stored per site in `review_ratings.json`.
+  2. TMDB (if 10+ votes) averaged with IMDb (via OMDb, needs `OMDB_API_KEY`).
+  3. A manual entry in `google_ratings.json`, only when nothing else exists.
 - Stories are TMDB overviews, trimmed to about 3 lines. Reviews are not generated, so there is no invented critique.
 ## Friday schedule
 
