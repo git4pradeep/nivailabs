@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekend Fun: Telugu Movies This Week | Niv AI Labs</title>
+    <meta name="description" content="This week's Telugu movie releases in theatres and on OTT in India, with posters, cast, director, genre and a short story.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/weekend-fun.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Weekend Fun: Telugu Movies This Week | Niv AI Labs">
+    <meta property="og:description" content="This week's Telugu movie releases in theatres and on OTT in India.">
+    <meta property="og:url" content="https://nivailabs.online/weekend-fun.html">
+    <link rel="icon" type="image/png" href="/images/fevicon.png">
+    <link rel="shortcut icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-blue: #0b7fa8;
+            --accent-lime: #c6f432;
+            --ink: #0d0f1f;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        a { color: inherit; }
+
+        /* Header (matches the home page) */
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--ink);
+            border-bottom: 2px solid var(--accent-lime);
+            z-index: 100;
+            padding: 0.75rem 2rem;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            padding: 0.6rem 1.5rem;
+            position: relative;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .logo img { height: 45px; width: auto; }
+
+        .logo-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .logo-tagline {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #bff3ff;
+            margin-top: 0.2rem;
+        }
+
+        .logo-niv { color: #ffffff; }
+        .logo-ai { color: #c6f432; font-weight: 800; }
+        .logo-labs { color: #00e5ff; font-weight: 700; margin-left: 0.3rem; }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding-bottom: 0.3rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] { color: #00d4ff; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            display: block;
+        }
+
+        /* Page */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.25rem 4rem;
+        }
+
+        .page-kicker {
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.8rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--dark-gray);
+            margin: 0.25rem 0 0.5rem;
+            line-height: 1.15;
+        }
+
+        .page-intro {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .movie-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .movie {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 1.5rem;
+            background: var(--light-gray);
+            border: 1px solid var(--border-gray);
+            border-radius: 20px;
+            padding: 1.25rem;
+        }
+
+        .poster {
+            width: 150px;
+            aspect-ratio: 2 / 3;
+            border-radius: 12px;
+            object-fit: cover;
+            background: var(--ink);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.75rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .movie h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+            line-height: 1.25;
+            margin-bottom: 0.35rem;
+        }
+
+        .movie h2 span {
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .movie p {
+            margin-bottom: 0.45rem;
+            color: var(--text-dark);
+        }
+
+        .movie p strong { color: var(--dark-gray); }
+
+        .movie .story {
+            color: var(--text-light);
+            margin-top: 0.6rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent-lime);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            margin-right: 0.35rem;
+        }
+
+        .page-note {
+            margin-top: 2.5rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        footer {
+            background: var(--dark-gray);
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        footer a { color: rgba(255, 255, 255, 0.8); }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            header { padding: 0.75rem 1rem; }
+
+            nav { flex-wrap: wrap; }
+
+            .hamburger { display: flex; margin-left: auto; }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                margin-top: 0.5rem;
+                background: var(--ink);
+                flex-direction: column;
+                gap: 0;
+                border-radius: 14px;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .nav-links.active { max-height: 400px; }
+
+            .nav-links li {
+                padding: 0.9rem 1.25rem;
+                border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+                width: 100%;
+            }
+
+            .nav-links li:last-child { border-bottom: none; }
+
+            h1 { font-size: 2.1rem; }
+
+            .movie { grid-template-columns: 1fr; }
+
+            .poster { width: 100%; max-width: 220px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav aria-label="Primary">
+            <a href="/" class="logo">
+                <img src="/images/logo.png" alt="Niv AI">
+                <div>
+                    <div class="logo-title">
+                        <span class="logo-niv">Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span>
+                    </div>
+                    <div class="logo-tagline">Build • Innovate • Transform</div>
+                </div>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/#solutions">Solutions</a></li>
+                <li><a href="/#services">Services</a></li>
+                <li><a href="/weekend-fun.html" aria-current="page">Weekend Fun</a></li>
+                <li><a href="/#team">Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <p class="page-kicker">Weekend Fun</p>
+        <h1>Telugu Movies This Week</h1>
+        <p class="page-intro" id="window">Loading the latest releases...</p>
+
+        <div class="movie-list" id="movie-list"></div>
+
+        <p class="page-note">Source: TMDB (themoviedb.org). OTT platform listings can lag behind the platforms themselves. Refreshed every Friday.</p>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            var hamburger = document.getElementById('hamburger');
+            var navLinks = document.getElementById('navLinks');
+            hamburger.addEventListener('click', function () {
+                var open = navLinks.classList.toggle('active');
+                hamburger.classList.toggle('active', open);
+                hamburger.setAttribute('aria-expanded', String(open));
+            });
+
+            var list = document.getElementById('movie-list');
+            var intro = document.getElementById('window');
+
+            function para(label, value) {
+                var p = document.createElement('p');
+                var strong = document.createElement('strong');
+                strong.textContent = label + ': ';
+                p.appendChild(strong);
+                p.appendChild(document.createTextNode(value));
+                return p;
+            }
+
+            function list2(arr, fallback) {
+                return arr && arr.length ? arr.join(', ') : fallback;
+            }
+
+            function card(m) {
+                var article = document.createElement('article');
+                article.className = 'movie';
+
+                var poster;
+                if (m.poster) {
+                    poster = document.createElement('img');
+                    poster.className = 'poster';
+                    poster.src = m.poster;
+                    poster.alt = (m.title || 'Movie') + ' poster';
+                    poster.loading = 'lazy';
+                } else {
+                    poster = document.createElement('div');
+                    poster.className = 'poster';
+                    poster.textContent = m.title || 'No poster';
+                }
+                article.appendChild(poster);
+
+                var body = document.createElement('div');
+
+                var h2 = document.createElement('h2');
+                h2.textContent = m.title || 'Untitled';
+                if (m.original_title && m.original_title !== m.title) {
+                    var span = document.createElement('span');
+                    span.textContent = ' (' + m.original_title + ')';
+                    h2.appendChild(span);
+                }
+                body.appendChild(h2);
+
+                var tags = document.createElement('p');
+                if (m.in_theatres) { tags.appendChild(tagEl('In theatres')); }
+                if (m.on_ott) { tags.appendChild(tagEl('On OTT')); }
+                if (m.genres && m.genres.length) { tags.appendChild(tagEl(m.genres.join(' · '))); }
+                body.appendChild(tags);
+
+                body.appendChild(para('Release', m.release_date || 'n/a'));
+                body.appendChild(para('OTT platforms (India)', list2(m.ott_platforms_in, 'Not listed yet')));
+                body.appendChild(para('Director', list2(m.director, 'n/a')));
+                body.appendChild(para('Main cast', list2(m.main_cast, 'n/a')));
+
+                var rating = m.rating_tmdb ? m.rating_tmdb + '/10 (' + (m.votes || 0) + ' votes)' : 'Not rated yet';
+                var runtime = m.runtime_min ? m.runtime_min + ' min' : 'n/a';
+                var cert = m.certification_in || 'n/a';
+                body.appendChild(para('Rating (TMDB)', rating));
+                body.appendChild(para('Runtime / certificate', runtime + ' / ' + cert));
+
+                if (m.story) {
+                    var story = document.createElement('p');
+                    story.className = 'story';
+                    story.textContent = m.story;
+                    body.appendChild(story);
+                }
+
+                article.appendChild(body);
+                return article;
+            }
+
+            function tagEl(text) {
+                var s = document.createElement('span');
+                s.className = 'tag';
+                s.textContent = text;
+                return s;
+            }
+
+            function render(data) {
+                var movies = data.movies || [];
+                var w = data.window || [];
+                intro.textContent = w.length === 2
+                    ? 'Telugu releases from ' + w[0] + ' to ' + w[1] + ': ' + movies.length + ' titles in theatres and on OTT in India.'
+                    : movies.length + ' Telugu titles.';
+                if (!movies.length) {
+                    intro.textContent = 'No Telugu releases found for this window.';
+                    return;
+                }
+                movies.forEach(function (m) { list.appendChild(card(m)); });
+            }
+
+            fetch('/data/telugu-movies.json', { cache: 'no-cache' })
+                .then(function (r) {
+                    if (!r.ok) { throw new Error('HTTP ' + r.status); }
+                    return r.json();
+                })
+                .then(render)
+                .catch(function () {
+                    intro.textContent = 'The movie list is unavailable right now. Please check back later.';
+                });
+        })();
+    </script>
+</body>
+</html>
