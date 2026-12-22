@@ -4,5 +4,8 @@
   "outputDirectory": ".",
   "env": {
     "NODE_ENV": "production"
-  }
+  },
+  "redirects": [
+    { "source": "/weekend-fun.html", "destination": "/fun.html", "permanent": true }
+  ]
 }
