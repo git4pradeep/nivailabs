@@ -219,10 +219,13 @@ def load_google_ratings(path: str) -> dict:
         return json.load(f)
 
 
+MIN_TMDB_VOTES = 10  # below this, TMDB's score is too noisy to use on its own
+
+
 def combine_rating(info: dict, google: dict) -> tuple[float | None, str]:
-    """TMDB has few votes for new films, so average it with Google's rating when both exist."""
+    """Average TMDB (if it has enough votes) with Google's rating (if we have one)."""
     parts, sources = [], []
-    if info["votes"] and info["rating_tmdb"]:
+    if (info["votes"] or 0) >= MIN_TMDB_VOTES and info["rating_tmdb"]:
         parts.append(info["rating_tmdb"])
         sources.append("TMDB")
     g = google.get(info["title"]) or google.get(info["original_title"] or "")
