@@ -21,14 +21,9 @@ Contact: hello@nivailabs.online
 - [Dedicated Team](https://nivailabs.online/#services): A long-term team of AI specialists who integrate with your organization.
 - [Augmented Staff](https://nivailabs.online/#services): Expert AI engineers and data scientists to extend your existing team.
 
-## Why Niv AI
+## Weekend Fun
 
-- [Proven Track Record](https://nivailabs.online/#why-us): Successful AI projects across Fortune 500 companies and startups with measurable business impact.
-- [Advanced Technology](https://nivailabs.online/#why-us): Latest AI frameworks, models, and tools.
-- [Expert Team](https://nivailabs.online/#why-us): Engineers, data scientists, and AI researchers in finance, healthcare, retail, and manufacturing.
-- [Fast Delivery](https://nivailabs.online/#why-us): Agile development for rapid prototyping and quick time-to-market.
-- [Security First](https://nivailabs.online/#why-us): Enterprise-grade security, compliance with regulations (GDPR, HIPAA), and data privacy protection.
-- [ROI Focused](https://nivailabs.online/#why-us): Projects aligned with clear business objectives and measured by your metrics.
+- [Weekend Fun](https://nivailabs.online/#weekend-fun): Coming soon.
 
 ## Leadership
 
