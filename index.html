@@ -813,6 +813,50 @@
             }
         }
         /* View tabs (Human / Agent) */
+        /* Telugu Movies table */
+        .movies-table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-gray);
+            background: var(--white);
+        }
+
+        .movies-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 960px;
+        }
+
+        .movies-table th,
+        .movies-table td {
+            padding: 0.7rem 0.8rem;
+            border-bottom: 1px solid var(--border-gray);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .movies-table th {
+            background: var(--ink);
+            color: var(--white);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .movies-table small {
+            display: block;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+            line-height: 1.4;
+        }
+
+        .movies-note {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
         .view-tabs {
             display: inline-flex;
             gap: 4px;
@@ -1007,6 +1051,7 @@
                 <li><a href="#solutions">Solutions</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#weekend-fun">Weekend Fun</a></li>
+                <li><a href="#telugu-movies">Telugu Movies</a></li>
                 <li><a href="#team">Team</a></li>
                 <li>
                     <!-- View switcher: Human (default) or Agent (plain Markdown for AI agents) -->
@@ -1102,6 +1147,34 @@
         <div class="container">
             <h2>Weekend Fun</h2>
             <p class="section-subtitle">Take a break from the code. Something fun is coming soon.</p>
+        </div>
+    </section>
+
+    <!-- Telugu Movies (data from telugu-movie-agent, refreshed every Friday) -->
+    <section id="telugu-movies">
+        <div class="container">
+            <h2>Telugu Movies This Week</h2>
+            <p class="section-subtitle" id="telugu-window">Loading the latest releases...</p>
+            <div class="movies-table-wrap">
+                <table class="movies-table">
+                    <thead>
+                        <tr>
+                            <th>Movie</th>
+                            <th>Release</th>
+                            <th>Where</th>
+                            <th>OTT platforms (India)</th>
+                            <th>Director</th>
+                            <th>Main cast</th>
+                            <th>Genre</th>
+                            <th>Rating</th>
+                            <th>Runtime</th>
+                            <th>Cert.</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movies-body"></tbody>
+                </table>
+            </div>
+            <p class="movies-note">Source: TMDB (themoviedb.org). OTT platform listings can lag behind the platforms themselves.</p>
         </div>
     </section>
 
@@ -1397,6 +1470,81 @@ Social: LinkedIn, Twitter, GitHub (listed in the footer of the Human view)
             // ?view=agent opens the Agent tab directly
             var initial = new URLSearchParams(window.location.search).get('view') === 'agent' ? 'agent' : 'human';
             setView(initial, false);
+        })();
+    </script>
+    <script>
+        // Load the latest Telugu movie list written by telugu-movie-agent
+        (function () {
+            var body = document.getElementById('movies-body');
+            var windowLabel = document.getElementById('telugu-window');
+
+            function cell(text, extra) {
+                var td = document.createElement('td');
+                td.textContent = text;
+                if (extra) { td.appendChild(extra); }
+                return td;
+            }
+
+            function list(arr, fallback) {
+                return arr && arr.length ? arr.join(', ') : fallback;
+            }
+
+            function render(data) {
+                var movies = data.movies || [];
+                var w = data.window || [];
+                windowLabel.textContent = w.length === 2
+                    ? 'Telugu releases from ' + w[0] + ' to ' + w[1] + ': ' + movies.length + ' titles in theatres and on OTT.'
+                    : 'Telugu releases: ' + movies.length + ' titles.';
+
+                if (!movies.length) {
+                    var empty = document.createElement('tr');
+                    var td = document.createElement('td');
+                    td.colSpan = 10;
+                    td.textContent = 'No Telugu releases found for this window.';
+                    empty.appendChild(td);
+                    body.appendChild(empty);
+                    return;
+                }
+
+                movies.forEach(function (m) {
+                    var tr = document.createElement('tr');
+
+                    var story = document.createElement('small');
+                    story.textContent = m.story || '';
+                    var titleText = m.title || '';
+                    if (m.original_title && m.original_title !== m.title) {
+                        titleText += ' (' + m.original_title + ')';
+                    }
+                    tr.appendChild(cell(titleText, story));
+
+                    tr.appendChild(cell(m.release_date || 'n/a'));
+
+                    var where = [];
+                    if (m.in_theatres) { where.push('Theatre'); }
+                    if (m.on_ott) { where.push('OTT'); }
+                    tr.appendChild(cell(where.join(' / ') || 'n/a'));
+
+                    tr.appendChild(cell(list(m.ott_platforms_in, 'Not listed yet')));
+                    tr.appendChild(cell(list(m.director, 'n/a')));
+                    tr.appendChild(cell(list(m.main_cast, 'n/a')));
+                    tr.appendChild(cell(list(m.genres, 'n/a')));
+                    tr.appendChild(cell(m.rating_tmdb ? m.rating_tmdb + '/10 (' + (m.votes || 0) + ' votes)' : 'Not rated yet'));
+                    tr.appendChild(cell(m.runtime_min ? m.runtime_min + ' min' : 'n/a'));
+                    tr.appendChild(cell(m.certification_in || 'n/a'));
+
+                    body.appendChild(tr);
+                });
+            }
+
+            fetch('/data/telugu-movies.json', { cache: 'no-cache' })
+                .then(function (r) {
+                    if (!r.ok) { throw new Error('HTTP ' + r.status); }
+                    return r.json();
+                })
+                .then(render)
+                .catch(function () {
+                    windowLabel.textContent = 'The movie list is unavailable right now. Please check back later.';
+                });
         })();
     </script>
 </body>

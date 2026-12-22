@@ -1,0 +1,251 @@
+{
+  "window": [
+    "2026-12-18",
+    "2026-12-25"
+  ],
+  "movies": [
+    {
+      "tmdb_id": 1887437,
+      "title": "Venkatalakshmi Tho Yadadhi Kindhata",
+      "original_title": "Venkatalakshmi Tho Yadadhi Kindhata",
+      "original_language": "te",
+      "release_date": "2026-12-25",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "director": [
+        "Ramamurthy Kottala"
+      ],
+      "main_cast": [
+        "Raghu Gadwal",
+        "Sri Priyanka",
+        "Siva Prasanna"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 0,
+      "certification_in": "A",
+      "story": "",
+      "status": "Post Production",
+      "imdb_id": "tt33309001",
+      "tmdb_url": "https://www.themoviedb.org/movie/1887437",
+      "poster": "",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false
+    },
+    {
+      "tmdb_id": 1443139,
+      "title": "Reality",
+      "original_title": "రియాలిటీ",
+      "original_language": "te",
+      "release_date": "2026-12-25",
+      "genres": [
+        "Family",
+        "Drama"
+      ],
+      "director": [
+        "Kiran Abbavaram"
+      ],
+      "main_cast": [
+        "Kiran Abbavaram",
+        "Devika Bhat",
+        "Sai Kumar",
+        "Ramesh Indira",
+        "Annapoorna"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 0,
+      "certification_in": "",
+      "story": "",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1443139",
+      "poster": "https://image.tmdb.org/t/p/w342/1VrFikUySGShzuUauSqn3Y2yNQK.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false
+    },
+    {
+      "tmdb_id": 1494621,
+      "title": "Dada",
+      "original_title": "దాదా",
+      "original_language": "te",
+      "release_date": "2026-12-24",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": [
+        "Gopichand Malineni"
+      ],
+      "main_cast": [
+        "Nandamuri Balakrishna",
+        "Manchu Manoj",
+        "Kajal Aggarwal",
+        "Samuthirakani",
+        "R. Sarathkumar"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 160,
+      "certification_in": "U/A 16+",
+      "story": "A stylish and uncompromising underworld don aggressively conquers the lawless Mumbai streets, weaponizing his fierce trademark justice to systematically dismantle a lethal corporate criminal syndicate.",
+      "status": "Released",
+      "imdb_id": "tt36578708",
+      "tmdb_url": "https://www.themoviedb.org/movie/1494621",
+      "poster": "https://image.tmdb.org/t/p/w342/uE3exzMcZxMW4ExaeQH4sdUCLnO.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false
+    },
+    {
+      "tmdb_id": 1881195,
+      "title": "Yadhbhavam Thadbhavathi",
+      "original_title": "యద్భావం తద్భవతి",
+      "original_language": "te",
+      "release_date": "2026-12-18",
+      "genres": [
+        "Thriller",
+        "Comedy",
+        "Action"
+      ],
+      "director": [
+        "Ramesh Jakkala Yadav"
+      ],
+      "main_cast": [
+        "Suman",
+        "Varun Sandesh",
+        "Inaya Sultana",
+        "Renu Sri"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 0,
+      "certification_in": "",
+      "story": "",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1881195",
+      "poster": "",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false
+    },
+    {
+      "tmdb_id": 1881182,
+      "title": "Tholi Prema Katha",
+      "original_title": "తొలి ప్రేమ కథ",
+      "original_language": "te",
+      "release_date": "2026-12-18",
+      "genres": [
+        "Drama",
+        "Family",
+        "Romance",
+        "Music"
+      ],
+      "director": [
+        "Sai Laxman Allu"
+      ],
+      "main_cast": [
+        "Sathvik Varma",
+        "Annie Zaidi",
+        "Pramodini Pammi",
+        "Tanikella Bharani",
+        "Guru Charan"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 0,
+      "certification_in": "U/A 13+",
+      "story": "A couple on the same bus are caught in a crash after a diary slips from one of their hands. When the man wakes from a coma nearly a month later, the woman from his village acts as if she has never met him. As family pressure mounts and old memories clash with new suspicions, the truth behind the mystery slowly comes...",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1881182",
+      "poster": "https://image.tmdb.org/t/p/w342/8VG1tTPCcUqxcXM0DdZ6hIQ0sFt.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false
+    },
+    {
+      "tmdb_id": 1882910,
+      "title": "Micro Xerox : a mockumentary film",
+      "original_title": "Micro Xerox : a mockumentary film",
+      "original_language": "te",
+      "release_date": "2026-12-18",
+      "genres": [
+        "Documentary"
+      ],
+      "director": [
+        "Abhilash J."
+      ],
+      "main_cast": [
+        "Benny Sudhakar",
+        "Tejash Veeramachaneni",
+        "Naveen puli",
+        "Sairaj"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 59,
+      "certification_in": "",
+      "story": "An investigative journalist explores the dark and absurd realities of India's education system, uncovering stories and mass copying, academic pressure, and student suicides. His investigation leads him to Akbar, an engineering student with 38 backlogs, fighting to clear his remaining exams before his final chances...",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1882910",
+      "poster": "https://image.tmdb.org/t/p/w342/y5Qk4OxAOR6GNenOXskHomWcMJ4.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true
+    },
+    {
+      "tmdb_id": 1322273,
+      "title": "Aakasamlo Oka Tara",
+      "original_title": "ఆకాశం లో ఒక తార",
+      "original_language": "te",
+      "release_date": "2026-11-20",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "director": [
+        "Pavan Sadineni"
+      ],
+      "main_cast": [
+        "Dulquer Salmaan",
+        "Satvika Veeravalli",
+        "Shruti Haasan",
+        "Ruhani Sharma",
+        "Swasika"
+      ],
+      "rating_tmdb": 9.3,
+      "votes": 3,
+      "runtime_min": 159,
+      "certification_in": "U/A 13+",
+      "story": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
+      "status": "Released",
+      "imdb_id": "tt33044571",
+      "tmdb_url": "https://www.themoviedb.org/movie/1322273",
+      "poster": "https://image.tmdb.org/t/p/w342/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true
+    }
+  ]
+}

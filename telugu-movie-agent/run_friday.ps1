@@ -19,5 +19,23 @@ $env:TMDB_API_KEY = $key
 Set-Location $here
 Add-Content -Path $log -Value "$(Get-Date -Format s) START"
 & $python -I agent.py --out reports *>> $log
-Add-Content -Path $log -Value "$(Get-Date -Format s) END exit=$LASTEXITCODE"
-exit $LASTEXITCODE
+$agentExit = $LASTEXITCODE
+Add-Content -Path $log -Value "$(Get-Date -Format s) END exit=$agentExit"
+
+# Publish the refreshed list to the website (repo root = parent of this folder)
+if ($agentExit -eq 0) {
+    $ErrorActionPreference = "Continue"
+    $repo = Split-Path -Parent $here
+    Set-Location $repo
+    git add data/telugu-movies.json *>> $log
+    git diff --cached --quiet
+    if ($LASTEXITCODE -ne 0) {
+        $msg = "Update Telugu movie list $(Get-Date -Format yyyy-MM-dd)`n`nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>"
+        git commit -q -m $msg *>> $log
+        git push origin main *>> $log
+        Add-Content -Path $log -Value "$(Get-Date -Format s) PUBLISHED exit=$LASTEXITCODE"
+    } else {
+        Add-Content -Path $log -Value "$(Get-Date -Format s) No changes to publish"
+    }
+}
+exit $agentExit

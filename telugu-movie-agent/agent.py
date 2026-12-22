@@ -249,6 +249,13 @@ def main():
         f.write(to_markdown(movies, start, end))
     print(f"Wrote {base}.json and {base}.md")
 
+    # Latest result for the website (served from /data/telugu-movies.json)
+    site_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "telugu-movies.json")
+    os.makedirs(os.path.dirname(site_file), exist_ok=True)
+    with open(site_file, "w", encoding="utf-8") as f:
+        json.dump({"window": [str(start), str(end)], "movies": movies}, f, ensure_ascii=False, indent=2)
+    print(f"Updated website data: {os.path.normpath(site_file)}")
+
 
 if __name__ == "__main__":
     main()
