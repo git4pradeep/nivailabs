@@ -245,7 +245,7 @@ def combine_rating(info: dict, google: dict) -> tuple[float | None, str]:
     """Priority: a Google rating from google_ratings.json is used on its own.
     Otherwise average TMDB (if it has enough votes) with IMDb (from OMDb)."""
     g = google.get(info["title"]) or google.get(info["original_title"] or "")
-    if g and g.get("rating") and str(g.get("source", "Google")).startswith("Google"):
+    if g and g.get("rating") and not str(g.get("source", "")).startswith("IMDb"):
         return round(float(g["rating"]), 1), g.get("source", "Google")
 
     parts, sources = [], []
