@@ -288,7 +288,12 @@
                 #0b0d1a;
             padding: 3.25rem 1.5rem 2.75rem;
         }
-        .eyebrow { color: #c6f432; letter-spacing: 0.18em; font-weight: 800; }
+        .hero { padding: 1.1rem 1.5rem 1rem; }
+        .hero-inner { max-width: 1280px; }
+        .hero-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.9rem; }
+        .eyebrow { color: #c6f432; letter-spacing: 0.18em; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; }
+        .hero h1 { font-size: clamp(1.5rem, 3.5vw, 2.1rem) !important; margin: 0 !important; line-height: 1.1 !important; }
+        .hero-line .intro { font-size: 0.88rem; margin: 0; }
         .hero h1 {
             font-size: clamp(2.6rem, 7vw, 5rem);
             background: linear-gradient(100deg, #c6f432, #00e5ff, #ff5d73, #c6f432);
@@ -366,9 +371,11 @@
 
     <section class="hero">
         <div class="hero-inner">
-            <div class="eyebrow">[ Fun ]</div>
-            <h1>Telugu Movies</h1>
-            <p class="intro" id="intro">Loading...</p>
+            <div class="hero-line">
+                <span class="eyebrow">[ Fun ]</span>
+                <h1>Telugu Movies</h1>
+                <span class="intro" id="intro">Loading...</span>
+            </div>
         </div>
     </section>
 

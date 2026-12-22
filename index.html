@@ -1029,6 +1029,37 @@
 
         footer { background: #06070f !important; }
 
+        /* Banner matches the Fun page: flat bar, text tabs with a lime underline */
+        header nav {
+            max-width: 1280px !important;
+            margin: 0 auto !important;
+            padding: 0 1.5rem !important;
+            min-height: 64px;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+        header .logo-title { font-size: 1.5rem !important; letter-spacing: -0.3px; }
+        header .logo img { height: 38px !important; }
+        header .nav-links { gap: 1.6rem !important; align-items: stretch; height: 64px; }
+        header .nav-links > li { display: flex; align-items: stretch; }
+        header .nav-links a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            color: rgba(255, 255, 255, 0.72) !important;
+            font-size: 0.85rem !important;
+            font-weight: 600 !important;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0 !important;
+        }
+        header .nav-links a:hover { color: #fff !important; border-bottom-color: #c6f432; }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
