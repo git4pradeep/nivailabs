@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Machine-readable summary for AI agents: https://nivailabs.online/llms.txt
+Sitemap: https://nivailabs.online/sitemap.xml

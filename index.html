@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Niv AI - Enterprise AI Solutions & Products</title>
     <meta name="description" content="Niv AI provides cutting-edge AI services and products for enterprises. Transform your business with custom AI solutions.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Niv AI Labs">
+    <meta name="keywords" content="enterprise AI, custom AI development, machine learning, NLP, computer vision, data analytics, AI integration, Niv AI Labs">
+    <link rel="canonical" href="https://nivailabs.online/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Niv AI - Enterprise AI Solutions & Products">
+    <meta property="og:description" content="Niv AI provides cutting-edge AI services and products for enterprises. Transform your business with custom AI solutions.">
+    <meta property="og:url" content="https://nivailabs.online/">
+    <meta property="og:image" content="https://nivailabs.online/images/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Niv AI - Enterprise AI Solutions & Products">
+    <meta name="twitter:description" content="Enterprise-grade AI solutions and products designed to solve real-world challenges and drive measurable results.">
     <link rel="icon" type="image/png" href="/images/fevicon.png">
     <link rel="shortcut icon" href="/images/fevicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -799,12 +812,197 @@
                 grid-template-columns: 1fr;
             }
         }
+        /* View tabs (Human / Agent) */
+        .view-tabs-bar {
+            display: flex;
+            justify-content: center;
+            background: var(--ink);
+            padding: 0.75rem 1rem;
+        }
+
+        .view-tabs {
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+        }
+
+        .view-tab {
+            border: none;
+            background: transparent;
+            color: #bff3ff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.5rem 1.75rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .view-tab:hover {
+            color: var(--white);
+        }
+
+        .view-tab.active {
+            background: var(--accent-lime);
+            color: var(--ink);
+        }
+
+        .view-tab:focus-visible {
+            outline: 2px solid #00d4ff;
+            outline-offset: 2px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Agent view */
+        #agent-view {
+            background: var(--white);
+            padding: 3rem 1.25rem;
+        }
+
+        .agent-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .agent-kicker {
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.8rem;
+        }
+
+        .agent-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--dark-gray);
+            margin: 0.25rem 0 0.75rem;
+        }
+
+        .agent-intro {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .agent-intro a,
+        .agent-toolbar a {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .agent-toolbar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .agent-copy {
+            background: var(--accent-lime);
+            color: var(--ink);
+            border: none;
+            border-radius: 999px;
+            padding: 0.6rem 1.25rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        #agentMarkdown {
+            background: var(--ink);
+            color: #e6f4f3;
+            padding: 1.5rem;
+            border-radius: 16px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://nivailabs.online/#organization",
+          "name": "Niv AI Labs",
+          "alternateName": "Niv AI",
+          "url": "https://nivailabs.online/",
+          "logo": "https://nivailabs.online/images/logo.png",
+          "description": "Niv AI provides cutting-edge AI services and products for enterprises.",
+          "email": "hello@nivailabs.online",
+          "founder": [
+            { "@type": "Person", "name": "Srikanth Gadadau", "jobTitle": "CEO & Founder" },
+            { "@type": "Person", "name": "Praveen Bhavirisetti", "jobTitle": "Co-Founder" }
+          ],
+          "employee": { "@type": "Person", "name": "Pradeep Kothakota", "jobTitle": "Solution Architect" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nivailabs.online/#website",
+          "url": "https://nivailabs.online/",
+          "name": "Niv AI Labs",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://nivailabs.online/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nivailabs.online/#webpage",
+          "url": "https://nivailabs.online/",
+          "name": "Niv AI - Enterprise AI Solutions & Products",
+          "description": "Niv AI provides cutting-edge AI services and products for enterprises. Transform your business with custom AI solutions.",
+          "isPartOf": { "@id": "https://nivailabs.online/#website" },
+          "about": { "@id": "https://nivailabs.online/#organization" }
+        },
+        {
+          "@type": "ItemList",
+          "name": "Niv AI Solutions",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "item": { "@type": "Service", "name": "Custom AI Development", "description": "Build bespoke AI models and systems tailored to your specific business challenges and objectives.", "provider": { "@id": "https://nivailabs.online/#organization" } } },
+            { "@type": "ListItem", "position": 2, "item": { "@type": "Service", "name": "Machine Learning Solutions", "description": "Deploy advanced ML algorithms for predictive analytics, classification, and optimization.", "provider": { "@id": "https://nivailabs.online/#organization" } } },
+            { "@type": "ListItem", "position": 3, "item": { "@type": "Service", "name": "NLP & Language Models", "description": "Leverage natural language processing for chatbots, text analysis, and content understanding.", "provider": { "@id": "https://nivailabs.online/#organization" } } },
+            { "@type": "ListItem", "position": 4, "item": { "@type": "Service", "name": "Computer Vision", "description": "Image recognition, object detection, and visual analytics for diverse industry applications.", "provider": { "@id": "https://nivailabs.online/#organization" } } },
+            { "@type": "ListItem", "position": 5, "item": { "@type": "Service", "name": "Data Analytics", "description": "Transform raw data into actionable insights with advanced analytics and visualization.", "provider": { "@id": "https://nivailabs.online/#organization" } } },
+            { "@type": "ListItem", "position": 6, "item": { "@type": "Service", "name": "AI Integration", "description": "Seamlessly integrate AI capabilities into your existing systems and workflows.", "provider": { "@id": "https://nivailabs.online/#organization" } } }
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "name": "Engagement models",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "item": { "@type": "Service", "name": "Fully Managed", "description": "We handle your entire AI project from discovery to deployment.", "provider": { "@id": "https://nivailabs.online/#organization" } } },
+            { "@type": "ListItem", "position": 2, "item": { "@type": "Service", "name": "Dedicated Team", "description": "A long-term dedicated team of AI specialists who integrate with your organization.", "provider": { "@id": "https://nivailabs.online/#organization" } } },
+            { "@type": "ListItem", "position": 3, "item": { "@type": "Service", "name": "Augmented Staff", "description": "Extend your existing team with expert AI engineers and data scientists.", "provider": { "@id": "https://nivailabs.online/#organization" } } }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
+    <!-- View switcher: Human (default) or Agent (plain Markdown for AI agents) -->
+    <div class="view-tabs-bar">
+        <div class="view-tabs" role="tablist" aria-label="View mode">
+            <button type="button" role="tab" id="tab-human" class="view-tab active" aria-selected="true" aria-controls="human-view">Human</button>
+            <button type="button" role="tab" id="tab-agent" class="view-tab" aria-selected="false" aria-controls="agent-view" tabindex="-1">Agent</button>
+        </div>
+    </div>
+
+    <main id="human-view">
     <!-- Header -->
     <header>
-        <nav>
+        <nav aria-label="Primary">
             <a href="#" class="logo">
                 <img src="/images/logo.png" alt="Niv AI" style="height: 45px; width: auto;">
                 <div class="logo-content">
@@ -1021,6 +1219,131 @@
             <p>&copy; 2026 Niv AI. All rights reserved. | <a href="#privacy" style="color: rgba(255, 255, 255, 0.7);">Privacy Policy</a> | <a href="#terms" style="color: rgba(255, 255, 255, 0.7);">Terms of Service</a></p>
         </div>
     </footer>
+    </main>
+
+    <!-- Agent view: the same content as plain Markdown for AI agents, crawlers and copy/paste -->
+    <div id="agent-view" hidden>
+        <div class="agent-wrap">
+            <p class="agent-kicker">Agent view</p>
+            <h2 class="agent-title">Niv AI Labs: machine-readable summary</h2>
+            <p class="agent-intro">The same content as the Human view, as plain Markdown. Structured data (JSON-LD) is embedded in this page, and a concise version for LLMs is at <a href="/llms.txt">/llms.txt</a>.</p>
+            <div class="agent-toolbar">
+                <button type="button" class="agent-copy" id="agentCopy">Copy Markdown</button>
+                <a href="/llms.txt">llms.txt</a>
+                <a href="/sitemap.xml">sitemap.xml</a>
+                <a href="/robots.txt">robots.txt</a>
+            </div>
+<pre id="agentMarkdown"># Niv AI Labs
+
+> Niv AI provides cutting-edge AI services and products for enterprises. Transform your business with custom AI solutions.
+
+Website: https://nivailabs.online/
+Tagline: Build • Innovate • Transform
+Contact: hello@nivailabs.online
+
+## Hero: Transform Your Business with AI
+
+Enterprise-grade AI solutions and products designed to solve real-world challenges and drive measurable results.
+
+## Our AI Solutions
+
+Comprehensive AI services tailored to your business needs.
+
+### Custom AI Development
+
+Build bespoke AI models and systems tailored to your specific business challenges and objectives.
+
+### Machine Learning Solutions
+
+Deploy advanced ML algorithms for predictive analytics, classification, and optimization.
+
+### NLP & Language Models
+
+Leverage natural language processing for chatbots, text analysis, and content understanding.
+
+### Computer Vision
+
+Image recognition, object detection, and visual analytics for diverse industry applications.
+
+### Data Analytics
+
+Transform raw data into actionable insights with advanced analytics and visualization.
+
+### AI Integration
+
+Seamlessly integrate AI capabilities into your existing systems and workflows.
+
+## How We Work
+
+Three flexible engagement models to suit your needs.
+
+### Fully Managed
+
+We handle your entire AI project from discovery to deployment. Our team manages all aspects of development, testing, and deployment while you focus on your core business.
+
+### Dedicated Team
+
+Work with a dedicated team of AI specialists who integrate seamlessly with your organization. Long-term partnership with consistent team members and deep product knowledge.
+
+### Augmented Staff
+
+Extend your existing team with expert AI engineers and data scientists. Flexible hiring model for specific projects or ongoing support with minimal overhead.
+
+## Why Choose Niv AI
+
+Industry expertise meets cutting-edge technology.
+
+### Proven Track Record
+
+Delivered successful AI projects across Fortune 500 companies and innovative startups with measurable business impact.
+
+### Advanced Technology
+
+Access to latest AI frameworks, models, and tools. Stay ahead with cutting-edge research and implementations.
+
+### Expert Team
+
+Engineers, data scientists, and AI researchers with deep domain expertise in finance, healthcare, retail, and manufacturing.
+
+### Fast Delivery
+
+Agile development methodology ensures rapid prototyping and quick time-to-market for your AI solutions.
+
+### Security First
+
+Enterprise-grade security, compliance with regulations (GDPR, HIPAA), and data privacy protection.
+
+### ROI Focused
+
+Every project is aligned with clear business objectives. We measure success by your metrics and deliver real value.
+
+## Meet Our Leadership
+
+Visionary leaders driving innovation at Niv AI.
+
+### Srikanth Gadadau (CEO &amp; Founder)
+
+Visionary leader with decades of experience in enterprise AI and digital transformation. Passionate about building world-class AI solutions that drive real business impact.
+
+### Praveen Bhavirisetti (Co-Founder)
+
+Bio coming soon.
+
+### Pradeep Kothakota (Solution Architect)
+
+Bio coming soon.
+
+## Call to Action: Ready to Transform Your Business?
+
+Let's discuss how AI can drive growth and efficiency for your organization.
+
+## Contact
+
+Email: hello@nivailabs.online
+Social: LinkedIn, Twitter, GitHub (listed in the footer of the Human view)
+</pre>
+        </div>
+    </div>
 
     <script>
         // Hamburger menu toggle
@@ -1056,6 +1379,78 @@
             });
         });
 
+    </script>
+    <script>
+        (function () {
+            var humanView = document.getElementById('human-view');
+            var agentView = document.getElementById('agent-view');
+            var tabHuman = document.getElementById('tab-human');
+            var tabAgent = document.getElementById('tab-agent');
+            var hamburger = document.getElementById('hamburger');
+
+            // Keep aria-expanded in sync with the mobile menu
+            if (hamburger) {
+                hamburger.setAttribute('aria-expanded', 'false');
+                hamburger.addEventListener('click', function () {
+                    hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active') ? 'true' : 'false');
+                });
+            }
+
+            function setView(mode, updateUrl) {
+                var isAgent = mode === 'agent';
+                humanView.hidden = isAgent;
+                agentView.hidden = !isAgent;
+                document.body.classList.toggle('view-agent', isAgent);
+
+                tabHuman.setAttribute('aria-selected', String(!isAgent));
+                tabAgent.setAttribute('aria-selected', String(isAgent));
+                tabHuman.classList.toggle('active', !isAgent);
+                tabAgent.classList.toggle('active', isAgent);
+                tabHuman.tabIndex = isAgent ? -1 : 0;
+                tabAgent.tabIndex = isAgent ? 0 : -1;
+
+                if (updateUrl) {
+                    var url = new URL(window.location.href);
+                    if (isAgent) { url.searchParams.set('view', 'agent'); }
+                    else { url.searchParams.delete('view'); }
+                    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+                }
+                window.scrollTo(0, 0);
+            }
+
+            tabHuman.addEventListener('click', function () { setView('human', true); });
+            tabAgent.addEventListener('click', function () { setView('agent', true); });
+
+            // Arrow keys move between the two tabs (WAI-ARIA tabs pattern)
+            document.querySelector('.view-tabs').addEventListener('keydown', function (e) {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') { return; }
+                var next = document.activeElement === tabHuman ? tabAgent : tabHuman;
+                next.focus();
+                setView(next === tabAgent ? 'agent' : 'human', true);
+            });
+
+            // Copy the Markdown view to the clipboard
+            var copyBtn = document.getElementById('agentCopy');
+            copyBtn.addEventListener('click', function () {
+                var text = document.getElementById('agentMarkdown').textContent;
+                function flash(label) {
+                    copyBtn.textContent = label;
+                    setTimeout(function () { copyBtn.textContent = 'Copy Markdown'; }, 1500);
+                }
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(
+                        function () { flash('Copied!'); },
+                        function () { flash('Copy failed'); }
+                    );
+                } else {
+                    flash('Copy unavailable');
+                }
+            });
+
+            // ?view=agent opens the Agent tab directly
+            var initial = new URLSearchParams(window.location.search).get('view') === 'agent' ? 'agent' : 'human';
+            setView(initial, false);
+        })();
     </script>
 </body>
 </html>
