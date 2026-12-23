@@ -383,6 +383,59 @@
         .search button.clear { background: rgba(255, 255, 255, 0.1); color: #dfe6f5; }
         .search button:focus-visible { outline: 2px solid #c6f432; outline-offset: 2px; }
 
+        /* Filter and view controls */
+        .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1.25rem; }
+        .toolbar select {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            padding: 0.5rem 1rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .toolbar select option { color: #0b0d1a; }
+        .toolbar select:focus-visible, .view-toggle button:focus-visible { outline: 2px solid #c6f432; outline-offset: 2px; }
+        .view-toggle {
+            display: flex;
+            gap: 0.3rem;
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            padding: 0.25rem;
+        }
+        .view-toggle button {
+            border: none;
+            background: none;
+            color: #aab4cc;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .view-toggle button[aria-pressed="true"] { background: #c6f432; color: #0b0d1a; }
+
+        /* List view */
+        .list { display: flex; flex-direction: column; gap: 0.6rem; }
+        .row {
+            display: flex;
+            gap: 0.9rem;
+            align-items: stretch;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 0.6rem;
+        }
+        .row:hover { border-color: rgba(198, 244, 50, 0.55); }
+        .row .poster { width: 64px; flex-shrink: 0; border-radius: 10px; }
+        .row .body { flex: 1; min-width: 0; padding: 0.1rem 0; }
+        .row .summary { -webkit-line-clamp: 2; }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
@@ -440,6 +493,31 @@
             <button type="button" role="tab" id="tab-recommended" class="tab" aria-selected="false" aria-controls="panel-recommended" tabindex="-1">
                 Recommended (above 7) <span class="count" id="n-recommended">0</span>
             </button>
+        </div>
+
+        <div class="toolbar" id="toolbar">
+            <select id="filter-year" aria-label="Filter by year">
+                <option value="">All years</option>
+            </select>
+            <select id="filter-month" aria-label="Filter by month">
+                <option value="">All months</option>
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+            </select>
+            <div class="view-toggle" role="group" aria-label="View">
+                <button type="button" id="view-tiles" aria-pressed="true">Tiles</button>
+                <button type="button" id="view-list" aria-pressed="false">List</button>
+            </div>
         </div>
 
         <div role="tabpanel" id="panel-ott" aria-labelledby="tab-ott">
@@ -615,21 +693,110 @@
                 });
             }
 
+            // Each tab keeps its full movie list; the filters and view are applied when it is drawn
+            var view = 'tiles', yearSel = '', monthSel = '', tabData = {};
+            var toolbar = document.getElementById('toolbar');
+            var yearSelect = document.getElementById('filter-year');
+            var monthSelect = document.getElementById('filter-month');
+            var viewTiles = document.getElementById('view-tiles');
+            var viewList = document.getElementById('view-list');
+
             function fill(name, movies, mode, emptyText) {
-                var list = lists[name];
-                list.innerHTML = '';
+                tabData[name] = { movies: movies, mode: mode, emptyText: emptyText };
                 counts[name].textContent = movies.length;
-                if (!movies.length) {
-                    list.appendChild(el('div', 'empty', emptyText));
+                renderTab(name);
+            }
+
+            // Year and month filter use the same date as the headings on that tab
+            function matchesFilter(m, mode) {
+                var d = dateFor(m, mode);
+                if (yearSel && (!d || d.slice(0, 4) !== yearSel)) { return false; }
+                if (monthSel && (!d || parseInt(d.slice(5, 7), 10) !== parseInt(monthSel, 10))) { return false; }
+                return true;
+            }
+
+            // Year choices come from the movies on the current tab, newest first
+            function refreshYearOptions() {
+                var data = tabData[activeTab];
+                var years = {};
+                if (data) {
+                    data.movies.forEach(function (m) {
+                        var d = dateFor(m, data.mode);
+                        if (d) { years[d.slice(0, 4)] = true; }
+                    });
+                }
+                var ys = Object.keys(years).sort().reverse();
+                yearSelect.innerHTML = '';
+                yearSelect.appendChild(new Option('All years', ''));
+                ys.forEach(function (y) { yearSelect.appendChild(new Option(y, y)); });
+                if (ys.indexOf(yearSel) < 0) { yearSel = ''; }
+                yearSelect.value = yearSel;
+            }
+
+            function row(m, mode) {
+                var article = el('article', 'row');
+                article.appendChild(poster(m));
+
+                var body = el('div', 'body');
+                var top = el('div', 'title-row');
+                top.appendChild(el('h2', 'title', m.title || 'Untitled'));
+                if (m.rating) {
+                    var r = el('span', 'rating' + (m.recommended ? ' pick' : ''));
+                    r.appendChild(document.createTextNode(m.rating.toFixed(1)));
+                    r.appendChild(el('small', null, '/10'));
+                    r.title = m.rating_source ? 'Source: ' + m.rating_source : '';
+                    top.appendChild(r);
+                }
+                body.appendChild(top);
+
+                var bits = [];
+                if (m.director && m.director.length) { bits.push(m.director.slice(0, 2).join(', ')); }
+                if (m.genres && m.genres.length) { bits.push(m.genres.slice(0, 2).join(' · ')); }
+                if (bits.length) { body.appendChild(el('div', 'meta', bits.join(' · '))); }
+
+                var when;
+                if (mode === 'upcoming') { when = 'OTT ' + fmtDay(m.ott_date); }
+                else if (mode === 'ott' || m.now_on_ott) { when = fmtDay(m.ott_date || m.release_date); }
+                else { when = fmtDay(m.theatre_date || m.release_date); }
+                var chips = el('div', 'chips');
+                chips.appendChild(el('span', 'chip date', when));
+                var seen = {};
+                (m.ott_platforms_in || []).forEach(function (p) {
+                    var name = platformName(p);
+                    if (seen[name] || chips.childElementCount >= 4) { return; }
+                    seen[name] = true;
+                    chips.appendChild(el('span', 'chip', name));
+                });
+                body.appendChild(chips);
+
+                if (m.story) { body.appendChild(el('p', 'summary', m.story)); }
+                article.appendChild(body);
+                return article;
+            }
+
+            function renderTab(name) {
+                var data = tabData[name];
+                var list = lists[name];
+                if (!data) { return; }
+                list.innerHTML = '';
+                if (!data.movies.length) {
+                    list.appendChild(el('div', 'empty', data.emptyText));
                     return;
                 }
-                groupByYearMonth(movies, mode).forEach(function (yg) {
+                var shown = data.movies.filter(function (m) { return matchesFilter(m, data.mode); });
+                if (!shown.length) {
+                    list.appendChild(el('div', 'empty', 'No movies for this year and month.'));
+                    return;
+                }
+                groupByYearMonth(shown, data.mode).forEach(function (yg) {
                     list.appendChild(el('h3', 'year', yg.label));
                     yg.months.forEach(function (mg) {
                         list.appendChild(el('h4', 'month', mg.label));
-                        var grid = el('div', 'grid');
-                        mg.items.forEach(function (m) { grid.appendChild(card(m, mode)); });
-                        list.appendChild(grid);
+                        var box = el('div', view === 'list' ? 'list' : 'grid');
+                        mg.items.forEach(function (m) {
+                            box.appendChild(view === 'list' ? row(m, data.mode) : card(m, data.mode));
+                        });
+                        list.appendChild(box);
                     });
                 });
             }
@@ -688,6 +855,8 @@
 
             function showTab(name, updateHash) {
                 activeTab = name;
+                refreshYearOptions();
+                renderTab(name);
                 names.forEach(function (n) {
                     var active = n === name;
                     tabs[n].setAttribute('aria-selected', String(active));
@@ -728,6 +897,7 @@
                 if (!q) {
                     searchPanel.hidden = true;
                     tabBar.hidden = false;
+                    toolbar.hidden = false;
                     showTab(activeTab, false);
                     return;
                 }
@@ -738,6 +908,7 @@
                 }).sort(byDateDesc);
 
                 tabBar.hidden = true;
+                toolbar.hidden = true;
                 names.forEach(function (n) { panels[n].hidden = true; });
                 searchPanel.hidden = false;
 
@@ -765,6 +936,23 @@
                 runSearch('');
                 searchInput.focus();
             });
+
+            yearSelect.addEventListener('change', function () {
+                yearSel = yearSelect.value;
+                renderTab(activeTab);
+            });
+            monthSelect.addEventListener('change', function () {
+                monthSel = monthSelect.value;
+                renderTab(activeTab);
+            });
+            function setView(v) {
+                view = v;
+                viewTiles.setAttribute('aria-pressed', String(v === 'tiles'));
+                viewList.setAttribute('aria-pressed', String(v === 'list'));
+                renderTab(activeTab);
+            }
+            viewTiles.addEventListener('click', function () { setView('tiles'); });
+            viewList.addEventListener('click', function () { setView('list'); });
 
             fetch('/data/telugu-movies.json', { cache: 'no-cache' })
                 .then(function (r) {
