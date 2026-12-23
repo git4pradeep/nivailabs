@@ -202,8 +202,9 @@ def collect(api: TMDB, start: date, end: date) -> list[dict]:
     return movies
 
 
-def collect_dubbed(api: TMDB, start: date, end: date, known: set) -> list[dict]:
-    """OTT releases whose original language is another language but that have a Telugu audio track."""
+def collect_dubbed(api: TMDB, start: date, end: date, known: set, candidates: list | None = None) -> list[dict]:
+    """OTT releases whose original language is another language but that have a Telugu audio track.
+    Non-Telugu OTT films without Telugu in TMDB's spoken languages are added to `candidates` for manual checking."""
     out = []
     seen = set(known)
     for m in api.discover(start, end, 4, lang=None):
@@ -212,8 +213,51 @@ def collect_dubbed(api: TMDB, start: date, end: date, known: set) -> list[dict]:
             continue
         seen.add(mid)
         info = enrich(api, mid)
-        if info["original_language"] == LANG or LANG not in info["spoken_languages"]:
+        if info["original_language"] == LANG:
             continue
+        if LANG not in info["spoken_languages"]:
+            if candidates is not None:
+                candidates.append({
+                    "tmdb_id": mid,
+                    "title": info["title"],
+                    "original_title": info["original_title"],
+                    "original_language": info["original_language"],
+                    "spoken_languages": info["spoken_languages"],
+                    "ott_date": info["ott_date"],
+                    "ott_platforms_in": info["ott_platforms_in"],
+                    "tmdb_url": info["tmdb_url"],
+                })
+            continue
+        info["in_theatres"] = False
+        info["on_ott"] = True
+        info["dubbed_telugu"] = True
+        out.append(info)
+    return out
+
+
+def load_manual_dubs(folder: str) -> list[dict]:
+    """Entries from telugu_dubs/movies.json and telugu_dubs/series.json: non-Telugu films and web series with a Telugu dub.
+    Each has tmdb_id; series have media_type "tv" (set in series.json)."""
+    out = []
+    for name in ("movies.json", "series.json"):
+        for d in load_json_file(os.path.join(folder, name)).get("dubs", []):
+            if d.get("tmdb_id"):
+                out.append({"media_type": "tv", **d} if name == "series.json" else d)
+    return out
+
+
+def collect_manual_dubs(api: TMDB, entries: list[dict], known: set) -> list[dict]:
+    """Add the titles listed in telugu_dubs.json, whatever TMDB's spoken-language data says."""
+    out = []
+    for entry in entries:
+        mid = int(entry["tmdb_id"])
+        if mid in known:
+            continue
+        known.add(mid)
+        if entry.get("media_type") == "tv":
+            info = enrich_tv(api, mid)
+        else:
+            info = enrich(api, mid)
         info["in_theatres"] = False
         info["on_ott"] = True
         info["dubbed_telugu"] = True
@@ -250,6 +294,26 @@ def discover_tv(api: TMDB, since: date) -> list[int]:
             break
         page += 1
     return list(dict.fromkeys(ids))
+
+
+def discover_tv_any(api: TMDB, since: date) -> list[dict]:
+    """Non-Telugu series on a subscription service in India, first aired on or after `since` (for dub checks)."""
+    out, page = [], 1
+    while True:
+        data = api.get(
+            "/discover/tv",
+            watch_region=REGION,
+            with_watch_monetization_types="flatrate",
+            **{"first_air_date.gte": since.isoformat()},
+            sort_by="first_air_date.desc",
+            include_adult="false",
+            page=page,
+        )
+        out.extend(data.get("results", []))
+        if page >= data.get("total_pages", 1) or page >= 10:
+            break
+        page += 1
+    return [r for r in out if r.get("original_language") != LANG]
 
 
 def enrich_tv(api: TMDB, tid: int) -> dict:
@@ -312,7 +376,8 @@ def load_google_ratings(path: str) -> dict:
         return json.load(f)
 
 
-MIN_TMDB_VOTES = 10  # below this, TMDB's score is too noisy to use on its own
+MIN_TMDB_VOTES = 50  # below this, TMDB's score is too noisy to use on its own
+MIN_IMDB_VOTES = 100  # IMDb scores with few votes are often 9+ and meaningless (e.g. 9.5 from 0 votes)
 
 
 def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
@@ -329,8 +394,10 @@ def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
         except (urllib.error.URLError, json.JSONDecodeError):
             continue
         value = data.get("imdbRating")
-        if data.get("Response") == "True" and value and value != "N/A":
-            out[m["title"]] = {"rating": float(value), "source": "IMDb"}
+        raw_votes = data.get("imdbVotes") or ""
+        votes = int(raw_votes.replace(",", "")) if raw_votes and raw_votes != "N/A" else 0
+        if data.get("Response") == "True" and value and value != "N/A" and votes >= MIN_IMDB_VOTES:
+            out[m["title"]] = {"rating": float(value), "source": "IMDb", "votes": votes}
     return out
 
 
@@ -435,6 +502,9 @@ def main():
     ap.add_argument("--from", dest="start", help="Start date YYYY-MM-DD (default: last Friday)")
     ap.add_argument("--to", dest="end", help="End date YYYY-MM-DD (default: this Friday)")
     ap.add_argument("--out", default="reports", help="Output folder")
+    ap.add_argument("--dub-days", type=int, default=None,
+                    help="Only check OTT releases from the last N days for Telugu dubs (the scheduled run uses 14). "
+                         "Dubs found in earlier runs are kept. Default: the whole year.")
     args = ap.parse_args()
 
     key = os.environ.get("TMDB_API_KEY")
@@ -462,9 +532,30 @@ def main():
 
     # OTT releases dubbed into Telugu (original language is another language)
     print("Collecting Telugu-dubbed OTT releases...")
-    dubbed = collect_dubbed(api, coll_start, coll_end, {m["tmdb_id"] for m in movies})
-    print(f"Dubbed titles found: {len(dubbed)}")
+    known = {m["tmdb_id"] for m in movies}
+    manual = collect_manual_dubs(api, load_manual_dubs(os.path.join(here, "telugu_dubs")), known)
+    movies.extend(manual)
+    # With --dub-days, only the recent OTT releases are checked for dubs
+    dub_start = today - timedelta(days=args.dub_days) if args.dub_days else coll_start
+    print(f"Checking OTT releases {dub_start} -> {coll_end} for Telugu dubs...")
+    candidates = []
+    dubbed = collect_dubbed(api, dub_start, coll_end, known, candidates)
+    print(f"Dubbed titles found: {len(manual)} listed manually, {len(dubbed)} from TMDB")
     movies.extend(dubbed)
+    if args.dub_days:
+        # Keep dubs found by earlier runs (outside the recent window) from the current website data
+        site_file = os.path.join(here, "..", "data", "telugu-movies.json")
+        ids = {m["tmdb_id"] for m in movies}
+        carried = [m for m in load_json_file(site_file).get("movies", [])
+                   if m.get("dubbed_telugu") and m["tmdb_id"] not in ids]
+        movies.extend(carried)
+        print(f"Kept {len(carried)} dubs from earlier runs")
+    # Non-Telugu OTT films with no Telugu in TMDB's data: check these by hand for a Telugu dub
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "dub_candidates.json"), "w", encoding="utf-8") as f:
+        json.dump({"generated": today.isoformat(), "window": [str(coll_start), str(coll_end)], "candidates": candidates},
+                  f, ensure_ascii=False, indent=2)
+    print(f"Dub candidates to check by hand: {len(candidates)} (written to {os.path.join(args.out, 'dub_candidates.json')})")
 
     # Upcoming OTT releases (dated after today), kept separate from the window
     known = {m["tmdb_id"] for m in movies}
@@ -485,6 +576,24 @@ def main():
     series = collect_tv(api, coll_start)
     print(f"Web series found: {len(series)}")
     movies.extend(series)
+
+    # Non-Telugu series on OTT in India: TMDB has no spoken-language data for series, so all go to the manual check list
+    series_candidates = [
+        {
+            "tmdb_id": r["id"],
+            "title": r.get("name") or "",
+            "original_title": r.get("original_name"),
+            "original_language": r.get("original_language"),
+            "first_air_date": r.get("first_air_date") or "",
+            "tmdb_url": f"https://www.themoviedb.org/tv/{r['id']}",
+        }
+        for r in discover_tv_any(api, dub_start)
+    ]
+    print(f"Non-Telugu series on OTT to check for Telugu dubs: {len(series_candidates)}")
+    with open(os.path.join(args.out, "dub_candidates.json"), "w", encoding="utf-8") as f:
+        json.dump({"generated": today.isoformat(), "window": [str(coll_start), str(coll_end)],
+                   "candidates": candidates, "series": series_candidates},
+                  f, ensure_ascii=False, indent=2)
 
     # IMDb ratings via OMDb (free key). Used only when no review-site score exists.
     omdb_key = os.environ.get("OMDB_API_KEY")

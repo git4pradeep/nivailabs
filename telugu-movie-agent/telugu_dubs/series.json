@@ -1,0 +1,7 @@
+{
+  "_about": "Web series not made in Telugu that have a Telugu dub, added by hand. Each entry needs media_type \"tv\" and a TMDB tv id (themoviedb.org/tv/<id>). Keep the note to the source and date.",
+  "dubs": [
+    {"tmdb_id": 339004, "media_type": "tv", "title": "Notebook 90s - Kadhal Flashback", "original_language": "ta", "note": "Telugu audio on SonyLIV (reported by one outlet, Nov 2026; not checked on the platform)."},
+    {"tmdb_id": 339001, "media_type": "tv", "title": "Madam Police", "original_language": "ta", "note": "SonyLIV with a Telugu version (reported by one roundup; the roundups disagree on the original language)."}
+  ]
+}

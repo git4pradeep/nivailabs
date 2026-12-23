@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "window": [
     "2026-01-01",
     "2026-12-31"
@@ -80,7 +80,7 @@
       "certification_in": "",
       "story": "",
       "status": "Released",
-      "imdb_id": null,
+      "imdb_id": "tt52803199",
       "tmdb_url": "https://www.themoviedb.org/movie/1443139",
       "poster": "https://image.tmdb.org/t/p/w342/1VrFikUySGShzuUauSqn3Y2yNQK.jpg",
       "ott_platforms_in": [],
@@ -850,12 +850,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 9.5,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1450342,
@@ -1123,12 +1123,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 8.6,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1808841,
@@ -1504,12 +1504,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 9.1,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1496785,
@@ -1837,8 +1837,8 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 4.0,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -2307,8 +2307,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1811964-si-yugandhar/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 5.2,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -3345,12 +3345,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 9.7,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1473091,
@@ -3392,12 +3392,12 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1473091-sanjeev/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 9.0,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1751736,
@@ -3966,12 +3966,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 9.0,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1577326,
@@ -4256,8 +4256,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1734011-raja-the-raja/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 2.0,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -4403,8 +4403,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1744681-m-r-p-neekentha-naakentha/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 4.3,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -4819,8 +4819,8 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 6.7,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -5364,12 +5364,12 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 7.3,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1227241,
@@ -5545,8 +5545,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 6.2,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -5631,12 +5631,12 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1712850-kotha-malupu/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 8.7,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1805372,
@@ -5674,12 +5674,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 7.5,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1626170,
@@ -5760,12 +5760,12 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 8.8,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1663311,
@@ -5890,12 +5890,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 8.3,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1696236,
@@ -6070,8 +6070,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1439584-agli-stori/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 6.8,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -6303,12 +6303,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 7.9,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1721204,
@@ -6865,8 +6865,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1685629-sodhara/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 5.5,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -6912,12 +6912,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 8.9,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1685630,
@@ -6961,8 +6961,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1685630-gedel-raju/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 4.5,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -6999,12 +6999,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 8.6,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1541705,
@@ -7095,12 +7095,12 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1695285-therachaapa/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 7.3,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1555860,
@@ -7181,12 +7181,12 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 7.5,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1220522,
@@ -7474,8 +7474,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1658163-suyodhn/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 5.2,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -7524,12 +7524,12 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1678386-lechindi-mahila-lokam/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 7.3,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1649866,
@@ -7570,7 +7570,7 @@
       "rent_buy_in": [],
       "watch_link_in": "",
       "in_theatres": true,
-      "on_ott": false,
+      "on_ott": true,
       "rating": null,
       "rating_source": "",
       "now_in_theatres": false,
@@ -7756,8 +7756,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1658804-repu-udym-10-gmtlku/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 5.8,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -7796,8 +7796,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 4.8,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
@@ -7881,8 +7881,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 6.8,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -8251,8 +8251,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 6.4,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
@@ -8297,8 +8297,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 6.7,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -8487,12 +8487,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 7.8,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1403737,
@@ -8634,8 +8634,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 5.6,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
@@ -8803,12 +8803,12 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 9.6,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1607762,
@@ -8945,12 +8945,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 8.3,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1690504,
@@ -8988,8 +8988,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 5.5,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -9172,8 +9172,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 1.8,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
@@ -9217,12 +9217,12 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 8.6,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1622318,
@@ -9354,12 +9354,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 8.3,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1263037,
@@ -10022,12 +10022,12 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1621247-mario/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 7.8,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1704088,
@@ -10066,12 +10066,12 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 8.7,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1593247,
@@ -10195,12 +10195,12 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 7.4,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1548737,
@@ -10284,12 +10284,12 @@
       "watch_link_in": "",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 8.4,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1097586,
@@ -10420,12 +10420,12 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 9.0,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1864519,
@@ -10470,6 +10470,508 @@
       "recommended": false
     },
     {
+      "tmdb_id": 1469458,
+      "title": "Sambhavam Adhyayam Onnu",
+      "original_title": "സംഭവം അദ്ധ്യായം ഒന്ന്",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml",
+        "ta"
+      ],
+      "release_date": "2026-03-06",
+      "theatre_date": "2026-03-06",
+      "ott_date": "2026-04-15",
+      "genres": [
+        "Fantasy",
+        "Thriller",
+        "Drama"
+      ],
+      "director": [
+        "Jithu Satheesan Mangalathu"
+      ],
+      "main_cast": [
+        "Askar Ali",
+        "Vineeth Kumar",
+        "Sidharth Bharathan",
+        "Assim Jamal",
+        "Senthil Krishna Rajamani"
+      ],
+      "rating_tmdb": 7.2,
+      "votes": 26,
+      "runtime_min": 127,
+      "certification_in": "U/A 13+",
+      "story": "Three Kerala Police officers venture into a mysterious forest on the Kerala-Tamil Nadu border to find a missing officer. They encounter strange time-related phenomena, uncovering the hidden secrets of Velloorkkatt forest.",
+      "status": "Released",
+      "imdb_id": "tt36628923",
+      "tmdb_url": "https://www.themoviedb.org/movie/1469458",
+      "poster": "https://image.tmdb.org/t/p/w342/4ASKGsPMbzChx0YX5Pqc9HFXQm3.jpg",
+      "ott_platforms_in": [
+        "JioHotstar"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1469458-smbhvm-addhyaym-onn/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false
+    },
+    {
+      "tmdb_id": 1234139,
+      "title": "Jailer 2",
+      "original_title": "ஜெயிலர் 2",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-10-14",
+      "theatre_date": "2026-10-15",
+      "ott_date": "2026-11-12",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Nelson Dilipkumar"
+      ],
+      "main_cast": [
+        "Rajinikanth",
+        "S. J. Suryah",
+        "Suraj Venjaramoodu",
+        "Ramya Krishnan",
+        "Vidya Balan"
+      ],
+      "rating_tmdb": 7.4,
+      "votes": 53,
+      "runtime_min": 165,
+      "certification_in": "U/A 16+",
+      "story": "When a dangerous syndicate threatens his family, retired jailer Tiger Muthuvel Pandian goes undercover as a driver to battle enemies from the shadows.",
+      "status": "Released",
+      "imdb_id": "tt33318732",
+      "tmdb_url": "https://www.themoviedb.org/movie/1234139",
+      "poster": "https://image.tmdb.org/t/p/w342/upwdEyhhYZ7pT2hD535fr2MGfpx.jpg",
+      "ott_platforms_in": [
+        "Amazon Prime Video",
+        "Amazon Prime Video with Ads"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1234139-jeyilr-2/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 7.4,
+      "rating_source": "TMDB",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true
+    },
+    {
+      "tmdb_id": 656908,
+      "title": "Ramayana: Rise of a Legend",
+      "original_title": "रामायणम्",
+      "original_language": "hi",
+      "spoken_languages": [
+        "hi",
+        "sa"
+      ],
+      "release_date": "2026-11-05",
+      "theatre_date": "2026-11-05",
+      "ott_date": "2026-12-17",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "director": [
+        "Nitesh Tiwari"
+      ],
+      "main_cast": [
+        "Ranbir Kapoor",
+        "Yash",
+        "Sai Pallavi",
+        "Ravi Dubey",
+        "Arun Govil"
+      ],
+      "rating_tmdb": 7.3,
+      "votes": 116,
+      "runtime_min": 195,
+      "certification_in": "U",
+      "story": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
+      "status": "Released",
+      "imdb_id": "tt27988879",
+      "tmdb_url": "https://www.themoviedb.org/movie/656908",
+      "poster": "https://image.tmdb.org/t/p/w342/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/656908-ramaynm/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 7.3,
+      "rating_source": "TMDB",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true
+    },
+    {
+      "tmdb_id": 1327835,
+      "title": "Mookuthi Amman 2",
+      "original_title": "மூக்குத்தி அம்மன் 2",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-11-06",
+      "theatre_date": "2026-11-06",
+      "ott_date": "2026-12-04",
+      "genres": [
+        "Fantasy",
+        "Drama",
+        "Comedy"
+      ],
+      "director": [
+        "Sundar C"
+      ],
+      "main_cast": [
+        "Nayanthara",
+        "Urvashi",
+        "Regena Cassandrra",
+        "Yogi Babu",
+        "Duniya Vijay"
+      ],
+      "rating_tmdb": 4.0,
+      "votes": 3,
+      "runtime_min": 144,
+      "certification_in": "U/A 16+",
+      "story": "A queen sacrifices herself to protect her son, the prince, from invading enemies.Mookuthi Amman returns to protect the child and confronts a mysterious woman who embodies a new and dangerous evil.",
+      "status": "Released",
+      "imdb_id": "tt32909364",
+      "tmdb_url": "https://www.themoviedb.org/movie/1327835",
+      "poster": "https://image.tmdb.org/t/p/w342/48gNsyQg8CCTdcGEcqIdXiZWqIu.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1327835-mukkutti-ammn-2/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false
+    },
+    {
+      "tmdb_id": 1538457,
+      "title": "Meesaya Murukku 2",
+      "original_title": "மீசைய முருக்கு 2",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-09-25",
+      "theatre_date": "2026-09-25",
+      "ott_date": "2026-11-06",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Drama"
+      ],
+      "director": [
+        "HipHop Tamizha Adhi"
+      ],
+      "main_cast": [
+        "HipHop Tamizha Adhi",
+        "Ketika Sharma",
+        "Chaithra J Achar",
+        "Ramya Ranganathan",
+        "Harshath Khan"
+      ],
+      "rating_tmdb": 6.1,
+      "votes": 7,
+      "runtime_min": 138,
+      "certification_in": "U/A 13+",
+      "story": "After heartbreak and turmoil, Jeeva uncovers his father's quiet sacrifices, inspiring him to chase his musical dreams and make his family proud.",
+      "status": "Released",
+      "imdb_id": "tt38097205",
+      "tmdb_url": "https://www.themoviedb.org/movie/1538457",
+      "poster": "https://image.tmdb.org/t/p/w342/r86ozGJdc85H0rWLnqhEBOqajsq.jpg",
+      "ott_platforms_in": [
+        "Sony Liv",
+        "Sonyliv Amazon Channel"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1538457-micaiy-murukku-2/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false
+    },
+    {
+      "tmdb_id": 1709391,
+      "title": "Hanuman Ansh",
+      "original_title": "हनुमान अंश",
+      "original_language": "hi",
+      "spoken_languages": [
+        "hi"
+      ],
+      "release_date": "2026-08-07",
+      "theatre_date": "2026-08-07",
+      "ott_date": "2026-11-27",
+      "genres": [
+        "Family",
+        "Drama"
+      ],
+      "director": [
+        "Vishal Chaturvedi"
+      ],
+      "main_cast": [
+        "Shobhinaw Satyaa",
+        "Vihaan Shedge",
+        "Chandan Anand",
+        "Purnima Tiwari",
+        "Anil Rastogi"
+      ],
+      "rating_tmdb": 7.8,
+      "votes": 27,
+      "runtime_min": 150,
+      "certification_in": "U",
+      "story": "A grieving boy seeks God to meet his departed mother, and in finding the divine, learns to serve humanity with miracles of love, food and silent blessings, becoming Hanuman Ansh, Neem Karoli Baba.",
+      "status": "Released",
+      "imdb_id": "tt39390582",
+      "tmdb_url": "https://www.themoviedb.org/movie/1709391",
+      "poster": "https://image.tmdb.org/t/p/w342/as2Y3zGUa2IUS3uAx2sh6Ano3es.jpg",
+      "ott_platforms_in": [
+        "Netflix",
+        "Netflix Kids",
+        "Sony Liv",
+        "Sonyliv Amazon Channel"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1709391-hnuman-ams/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false
+    },
+    {
+      "tmdb_id": 1593350,
+      "title": "Haiku",
+      "original_title": "ஹைக்கூ",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-10-23",
+      "theatre_date": "2026-10-23",
+      "ott_date": "2026-11-20",
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Yuvaraj Chinnasamy"
+      ],
+      "main_cast": [
+        "Aegan",
+        "Sridevi Apalla",
+        "Femina George",
+        "Adhirchi Arun",
+        "Kalaivani Bhaskar"
+      ],
+      "rating_tmdb": 7.5,
+      "votes": 2,
+      "runtime_min": 143,
+      "certification_in": "U/A 13+",
+      "story": "A charismatic young man uses poetry to navigate the complex maze of modern romance to protect his fragile relationship. Later, he must overcome deep generational divides to keep his love alive.",
+      "status": "Released",
+      "imdb_id": "tt39239818",
+      "tmdb_url": "https://www.themoviedb.org/movie/1593350",
+      "poster": "https://image.tmdb.org/t/p/w342/7kdhwEauV07gbHXdlBtVp6AhqZk.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1593350-haikku/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false
+    },
+    {
+      "tmdb_id": 1540824,
+      "title": "Sathyavan Savithiri",
+      "original_title": "சத்தியவான் சாவித்திரி",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-11-20",
+      "theatre_date": "2026-11-20",
+      "ott_date": "2026-12-18",
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "director": [
+        "Praveen S Vijaay"
+      ],
+      "main_cast": [
+        "Keerthy Suresh",
+        "Mysskin",
+        "Charukesh",
+        "Balasaravanan",
+        "Shilpa Manjunath"
+      ],
+      "rating_tmdb": 8.0,
+      "votes": 1,
+      "runtime_min": 136,
+      "certification_in": "U/A 16+",
+      "story": "A young lawyer fights to clear her husband's murder conviction — only to face her undefeated mentor in a high-stakes courtroom showdown.",
+      "status": "Released",
+      "imdb_id": "tt38123579",
+      "tmdb_url": "https://www.themoviedb.org/movie/1540824",
+      "poster": "https://image.tmdb.org/t/p/w342/yOTduYXZmLaeUJbXNAaovnuMtyM.jpg",
+      "ott_platforms_in": [
+        "Zee5"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1540824-cttiyvan-cavittiri/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false
+    },
+    {
+      "tmdb_id": 339004,
+      "media_type": "tv",
+      "title": "Notebook 90s – Kadhal Flashback",
+      "original_title": "நோட்புக் 90ஸ் - காதல் பிளாஷ்பேக்",
+      "original_language": "ta",
+      "spoken_languages": [],
+      "release_date": "2026-11-23",
+      "theatre_date": "",
+      "ott_date": "",
+      "genres": [
+        "Drama",
+        "Family"
+      ],
+      "director": [
+        "Mithran Jawahar"
+      ],
+      "main_cast": [
+        "Muzzammil Elias",
+        "Yuva Latchumi",
+        "Gajaraj",
+        "Kowshik Kabilan",
+        "Shibazz"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": null,
+      "seasons": 1,
+      "episodes": 11,
+      "certification_in": "",
+      "story": "",
+      "status": "Returning Series",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/tv/339004",
+      "poster": "https://image.tmdb.org/t/p/w342/a7c1LwcYrRMPe5MF6JY1jP6PC5J.jpg",
+      "ott_platforms_in": [
+        "Sonyliv Amazon Channel"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/tv/339004-notpuk-90s-katl-pilaspek/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false
+    },
+    {
+      "tmdb_id": 339001,
+      "media_type": "tv",
+      "title": "Madam Police",
+      "original_title": "மேடம் போலீஸ்",
+      "original_language": "ta",
+      "spoken_languages": [],
+      "release_date": "2026-12-14",
+      "theatre_date": "",
+      "ott_date": "",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Comedy"
+      ],
+      "director": [
+        "A. L. Vijay"
+      ],
+      "main_cast": [
+        "Divya Ganesh",
+        "Sreethu Krishnan",
+        "Premika sekar",
+        "Deepan Selvam",
+        "Tamizh Arasan"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": null,
+      "seasons": 1,
+      "episodes": 1,
+      "certification_in": "",
+      "story": "Meet the silly and strict cops of Maddam Police as they crack cases their own way.",
+      "status": "Returning Series",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/tv/339001",
+      "poster": "https://image.tmdb.org/t/p/w342/dP8af4b7nCb1TK7utlp7MvhYl8q.jpg",
+      "ott_platforms_in": [
+        "Sonyliv Amazon Channel"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/tv/339001-metm-polis/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false
+    },
+    {
       "tmdb_id": 1384528,
       "title": "O.M: Operation Mole",
       "original_title": "ஓ.ம்: ஆபரேஷன் மோல்",
@@ -10496,8 +10998,8 @@
         "Sreeleela",
         "Indrans"
       ],
-      "rating_tmdb": 7.5,
-      "votes": 16,
+      "rating_tmdb": 7.6,
+      "votes": 17,
       "runtime_min": 178,
       "certification_in": "U/A 16+",
       "story": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
@@ -10656,12 +11158,12 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating": 8.9,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1856337,
@@ -10877,8 +11379,8 @@
       "watch_link_in": "https://www.themoviedb.org/tv/344186-melbourne-mates/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 6.0,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -10924,8 +11426,8 @@
       "watch_link_in": "https://www.themoviedb.org/tv/340453-rudravanam-ps/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 7.0,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -11020,8 +11522,8 @@
       "watch_link_in": "https://www.themoviedb.org/tv/337806-least-eligible-bachelor/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 6.5,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -11067,8 +11569,8 @@
       "watch_link_in": "https://www.themoviedb.org/tv/334788-pmcnam/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 6.1,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -11163,12 +11665,12 @@
       "watch_link_in": "https://www.themoviedb.org/tv/332925-azadi-501/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 8.5,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 327594,
@@ -11211,12 +11713,12 @@
       "watch_link_in": "https://www.themoviedb.org/tv/327594-gurthukosthunnayi/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 8.1,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 316968,
@@ -11355,12 +11857,12 @@
       "watch_link_in": "https://www.themoviedb.org/tv/326122-bahubli-di-tarc-berr/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 8.2,
-      "rating_source": "IMDb",
+      "rating": null,
+      "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 315212,

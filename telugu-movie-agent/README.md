@@ -22,6 +22,7 @@ Reports are written to `reports/telugu_movies_<from>_<to>.json` and `.md`.
 ## Notes
 
 - The window is computed from today: if today is a Friday, "this Friday" is today.
+- Dubbed films: the agent finds Telugu dubs of other-language films from TMDB's spoken-language data. TMDB often misses a dub, so films that have one but are not detected go in `telugu_dubs/movies.json`, and web series go in `telugu_dubs/series.json` (add the TMDB id, plus the source in the note). They are always included.
 - Data comes from TMDB. Its India OTT listings (`flatrate`) can lag behind the platforms, so a movie can show "not listed yet" on OTT even though it has streamed. Verify before publishing.
 - Ratings, in order of priority:
   1. Review sites (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu, Gulte, The Hans India): scores out of 5, averaged and doubled to out of 10. Stored per site in `review_ratings.json`.

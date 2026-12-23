@@ -18,7 +18,7 @@ $env:TMDB_API_KEY = $key
 
 Set-Location $here
 Add-Content -Path $log -Value "$(Get-Date -Format s) START"
-& $python -I agent.py --out reports *>> $log
+& $python -I agent.py --out reports --dub-days 14 *>> $log
 $agentExit = $LASTEXITCODE
 Add-Content -Path $log -Value "$(Get-Date -Format s) END exit=$agentExit"
 
