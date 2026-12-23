@@ -342,6 +342,47 @@
         .page-note { color: #6f7b96; }
         footer { background: #06070f; }
 
+        /* Search bar */
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            padding: 0.3rem 0.3rem 0.3rem 1rem;
+            margin-bottom: 1.25rem;
+            transition: border-color 0.2s ease;
+        }
+        .search:focus-within { border-color: rgba(198, 244, 50, 0.55); }
+        .search input {
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+        }
+        .search input::placeholder { color: #6f7b96; }
+        .search input::-webkit-search-cancel-button { display: none; }
+        .search button {
+            border: none;
+            border-radius: 999px;
+            background: #c6f432;
+            color: #0b0d1a;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.55rem 1.1rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .search button.clear { background: rgba(255, 255, 255, 0.1); color: #dfe6f5; }
+        .search button:focus-visible { outline: 2px solid #c6f432; outline-offset: 2px; }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
@@ -380,36 +421,46 @@
     </section>
 
     <main>
+        <form class="search" id="search-form" role="search">
+            <input type="search" id="search-input" placeholder="Search movies, actors, directors, genres..." aria-label="Search movies" autocomplete="off">
+            <button type="button" class="clear" id="search-clear" hidden>Clear</button>
+            <button type="submit">Search</button>
+        </form>
+
         <div class="tabs" role="tablist" aria-label="Movie lists">
-            <button type="button" role="tab" id="tab-theatres" class="tab" aria-selected="true" aria-controls="panel-theatres">
-                In Theatres <span class="count" id="n-theatres">0</span>
-            </button>
-            <button type="button" role="tab" id="tab-ott" class="tab" aria-selected="false" aria-controls="panel-ott" tabindex="-1">
+            <button type="button" role="tab" id="tab-ott" class="tab" aria-selected="true" aria-controls="panel-ott">
                 On OTT <span class="count" id="n-ott">0</span>
-            </button>
-            <button type="button" role="tab" id="tab-recommended" class="tab" aria-selected="false" aria-controls="panel-recommended" tabindex="-1">
-                Recommended (above 8) <span class="count" id="n-recommended">0</span>
             </button>
             <button type="button" role="tab" id="tab-upcoming" class="tab" aria-selected="false" aria-controls="panel-upcoming" tabindex="-1">
                 Upcoming OTT <span class="count" id="n-upcoming">0</span>
             </button>
+            <button type="button" role="tab" id="tab-theatres" class="tab" aria-selected="false" aria-controls="panel-theatres" tabindex="-1">
+                In Theatres <span class="count" id="n-theatres">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-recommended" class="tab" aria-selected="false" aria-controls="panel-recommended" tabindex="-1">
+                Recommended (above 8) <span class="count" id="n-recommended">0</span>
+            </button>
         </div>
 
-        <div role="tabpanel" id="panel-theatres" aria-labelledby="tab-theatres">
-            <p class="panel-note">Released in the last 8 weeks and not yet on OTT.</p>
-            <div id="list-theatres"></div>
-        </div>
-        <div role="tabpanel" id="panel-ott" aria-labelledby="tab-ott" hidden>
+        <div role="tabpanel" id="panel-ott" aria-labelledby="tab-ott">
             <p class="panel-note">Streaming in India now. Movies that opened in theatres first are listed here once they reach OTT.</p>
             <div id="list-ott"></div>
+        </div>
+        <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming" hidden>
+            <p class="panel-note">Telugu films with a streaming date still to come in India.</p>
+            <div id="list-upcoming"></div>
+        </div>
+        <div role="tabpanel" id="panel-theatres" aria-labelledby="tab-theatres" hidden>
+            <p class="panel-note">Released in the last 8 weeks and not yet on OTT.</p>
+            <div id="list-theatres"></div>
         </div>
         <div role="tabpanel" id="panel-recommended" aria-labelledby="tab-recommended" hidden>
             <p class="panel-note">Rated above 8/10. Ratings come from review sites first (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu), then IMDb and TMDB.</p>
             <div id="list-recommended"></div>
         </div>
-        <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming" hidden>
-            <p class="panel-note">Telugu films with a streaming date still to come in India.</p>
-            <div id="list-upcoming"></div>
+        <div role="tabpanel" id="panel-search" aria-label="Search results" hidden>
+            <p class="panel-note" id="search-note"></p>
+            <div id="list-search"></div>
         </div>
 
         <p class="page-note">Ratings: review sites (out of 5, shown out of 10), then IMDb and TMDB. Dubbed films show their original language. OTT listings can lag behind the platforms. Refreshed every Friday.</p>
@@ -429,7 +480,8 @@
                 hamburger.setAttribute('aria-expanded', String(open));
             });
 
-            var names = ['theatres', 'ott', 'recommended', 'upcoming'];
+            var names = ['ott', 'upcoming', 'theatres', 'recommended'];
+            var activeTab = 'ott', allMovies = [];
             var tabs = {}, panels = {}, lists = {}, counts = {};
             names.forEach(function (n) {
                 tabs[n] = document.getElementById('tab-' + n);
@@ -586,8 +638,30 @@
                 return dateFor(b, 'theatres').localeCompare(dateFor(a, 'theatres'));
             }
 
+            // Lower-case, with punctuation turned into spaces, so "spider-man" matches "Spider Man"
+            function normalize(s) {
+                return String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+            }
+
+            // Everything a visitor might search for: title, cast, director, genre, story, platform, language
+            function searchText(m) {
+                var lang = m.original_language === 'te' ? 'telugu' : (LANGS[m.original_language] || m.original_language || '');
+                return normalize([
+                    m.title,
+                    m.original_title,
+                    (m.director || []).join(' '),
+                    (m.main_cast || []).join(' '),
+                    (m.genres || []).join(' '),
+                    m.story,
+                    (m.ott_platforms_in || []).map(platformName).join(' '),
+                    lang
+                ].join(' '));
+            }
+
             function render(data) {
                 var all = data.movies || [];
+                allMovies = all;
+                all.forEach(function (m) { m._text = searchText(m); });
                 var inTheatres = all.filter(function (m) { return m.now_in_theatres; });
                 var onOtt = all.filter(function (m) { return m.now_on_ott; });
                 var recommended = all.filter(function (m) { return m.recommended; })
@@ -608,10 +682,12 @@
                 document.getElementById('intro').textContent = all.length + ' titles' + updated;
 
                 var hash = location.hash.replace('#', '');
-                showTab(names.indexOf(hash) >= 0 ? hash : 'theatres', false);
+                showTab(names.indexOf(hash) >= 0 ? hash : 'ott', false);
+                runSearch(searchInput.value);
             }
 
             function showTab(name, updateHash) {
+                activeTab = name;
                 names.forEach(function (n) {
                     var active = n === name;
                     tabs[n].setAttribute('aria-selected', String(active));
@@ -628,11 +704,66 @@
             // Arrow keys move between tabs (WAI-ARIA tabs pattern)
             document.querySelector('.tabs').addEventListener('keydown', function (e) {
                 if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') { return; }
-                var current = names.filter(function (n) { return tabs[n] === document.activeElement; })[0] || 'theatres';
+                var current = names.filter(function (n) { return tabs[n] === document.activeElement; })[0] || 'ott';
                 var i = names.indexOf(current);
                 var next = names[(i + (e.key === 'ArrowRight' ? 1 : names.length - 1)) % names.length];
                 tabs[next].focus();
                 showTab(next, true);
+            });
+
+            // ----- Search: matches part of any word, across all four lists -----
+            var searchForm = document.getElementById('search-form');
+            var searchInput = document.getElementById('search-input');
+            var searchClear = document.getElementById('search-clear');
+            var searchPanel = document.getElementById('panel-search');
+            var searchList = document.getElementById('list-search');
+            var searchNote = document.getElementById('search-note');
+            var tabBar = document.querySelector('.tabs');
+
+            // Every word typed must appear somewhere in the movie's text, so "breaking" finds "The Breaking News Movie"
+            function runSearch(raw) {
+                var q = normalize(raw);
+                searchClear.hidden = !raw;
+
+                if (!q) {
+                    searchPanel.hidden = true;
+                    tabBar.hidden = false;
+                    showTab(activeTab, false);
+                    return;
+                }
+
+                var tokens = q.split(' ');
+                var hits = allMovies.filter(function (m) {
+                    return tokens.every(function (t) { return (m._text || '').indexOf(t) !== -1; });
+                }).sort(byDateDesc);
+
+                tabBar.hidden = true;
+                names.forEach(function (n) { panels[n].hidden = true; });
+                searchPanel.hidden = false;
+
+                searchList.innerHTML = '';
+                searchNote.textContent = hits.length + (hits.length === 1 ? ' match' : ' matches') + ' for "' + raw.trim() + '"';
+                if (!hits.length) {
+                    searchList.appendChild(el('div', 'empty', 'No movies match this search. Try a shorter word or a different spelling.'));
+                    return;
+                }
+                var grid = el('div', 'grid');
+                hits.forEach(function (m) { grid.appendChild(card(m, 'search')); });
+                searchList.appendChild(grid);
+            }
+
+            searchForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                runSearch(searchInput.value);
+            });
+            searchInput.addEventListener('input', function () { runSearch(searchInput.value); });
+            searchInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); }
+            });
+            searchClear.addEventListener('click', function () {
+                searchInput.value = '';
+                runSearch('');
+                searchInput.focus();
             });
 
             fetch('/data/telugu-movies.json', { cache: 'no-cache' })
