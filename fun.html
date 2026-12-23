@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Telugu Movies | Niv AI Labs</title>
-    <meta name="description" content="Telugu movies: what's in theatres, what's on OTT, recommended picks rated above 8/10, and upcoming OTT releases.">
+    <meta name="description" content="Telugu movies: what's in theatres, what's on OTT, recommended picks rated above 7/10, and upcoming OTT releases.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nivailabs.online/fun.html">
     <meta property="og:type" content="website">
@@ -438,7 +438,7 @@
                 In Theatres <span class="count" id="n-theatres">0</span>
             </button>
             <button type="button" role="tab" id="tab-recommended" class="tab" aria-selected="false" aria-controls="panel-recommended" tabindex="-1">
-                Recommended (above 8) <span class="count" id="n-recommended">0</span>
+                Recommended (above 7) <span class="count" id="n-recommended">0</span>
             </button>
         </div>
 
@@ -455,7 +455,7 @@
             <div id="list-theatres"></div>
         </div>
         <div role="tabpanel" id="panel-recommended" aria-labelledby="tab-recommended" hidden>
-            <p class="panel-note">Rated above 8/10. Ratings come from review sites first (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu), then IMDb and TMDB.</p>
+            <p class="panel-note">Rated above 7/10. Ratings come from review sites first (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu), then IMDb and TMDB.</p>
             <div id="list-recommended"></div>
         </div>
         <div role="tabpanel" id="panel-search" aria-label="Search results" hidden>
@@ -671,7 +671,7 @@
 
                 fill('theatres', inTheatres.sort(byDateDesc), 'theatres', 'No movies in theatres this week.');
                 fill('ott', onOtt.sort(function (a, b) { return dateFor(b, 'ott').localeCompare(dateFor(a, 'ott')); }), 'ott', 'No OTT releases in this window yet.');
-                fill('recommended', recommended, 'recommended', 'No movies rated above 8 yet.');
+                fill('recommended', recommended, 'recommended', 'No movies rated above 7 yet.');
                 fill('upcoming', upcoming, 'upcoming', 'No upcoming OTT releases listed yet.');
 
                 var updated = '';

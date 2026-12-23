@@ -24,7 +24,7 @@ Reports are written to `reports/telugu_movies_<from>_<to>.json` and `.md`.
 - The window is computed from today: if today is a Friday, "this Friday" is today.
 - Data comes from TMDB. Its India OTT listings (`flatrate`) can lag behind the platforms, so a movie can show "not listed yet" on OTT even though it has streamed. Verify before publishing.
 - Ratings, in order of priority:
-  1. Review sites (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu): scores out of 5, averaged and doubled to out of 10. Stored per site in `review_ratings.json`.
+  1. Review sites (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu, Gulte, The Hans India): scores out of 5, averaged and doubled to out of 10. Stored per site in `review_ratings.json`.
   2. TMDB (if 10+ votes) averaged with IMDb (via OMDb, needs `OMDB_API_KEY`).
   3. A manual entry in `google_ratings.json`, only when nothing else exists.
 - Stories are TMDB overviews, trimmed to about 3 lines. Reviews are not generated, so there is no invented critique.

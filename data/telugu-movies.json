@@ -313,8 +313,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 6,
-      "rating_source": "Review: The Hans India (3/5)",
+      "rating": 6.0,
+      "rating_source": "Reviews: TheHansIndia",
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
@@ -360,8 +360,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/303313-rayvls/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 6,
-      "rating_source": "Review: The Hans India (3/5)",
+      "rating": 6.0,
+      "rating_source": "Reviews: TheHansIndia",
       "now_in_theatres": true,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -404,8 +404,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 6,
-      "rating_source": "Review: The Hans India (3/5)",
+      "rating": 6.0,
+      "rating_source": "Reviews: TheHansIndia",
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
@@ -944,8 +944,8 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": 6,
-      "rating_source": "Review: The Hans India (3/5)",
+      "rating": 6.0,
+      "rating_source": "Reviews: TheHansIndia",
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
@@ -1173,7 +1173,7 @@
       "in_theatres": true,
       "on_ott": true,
       "rating": 5.0,
-      "rating_source": "Review: 123Telugu (2.5/5)",
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": true,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -2025,7 +2025,7 @@
       "in_theatres": true,
       "on_ott": true,
       "rating": 5.0,
-      "rating_source": "Review: 123Telugu (2.5/5)",
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -2453,12 +2453,12 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1456196-tellkagitm/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 8.1,
-      "rating_source": "IMDb",
+      "rating": 4.0,
+      "rating_source": "Reviews: M9, Gulte",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1542674,
@@ -2837,12 +2837,12 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1049064-mhemdrgiri-varahi/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 9.5,
-      "rating_source": "IMDb",
+      "rating": 3.5,
+      "rating_source": "Reviews: M9, Gulte",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true
+      "recommended": false
     },
     {
       "tmdb_id": 1768289,
@@ -5371,7 +5371,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1227241,
@@ -5681,7 +5681,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1626170,
@@ -5985,7 +5985,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1705450,
@@ -6310,7 +6310,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1721204,
@@ -7102,7 +7102,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1555860,
@@ -7188,7 +7188,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1220522,
@@ -7531,7 +7531,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1649866,
@@ -7847,7 +7847,7 @@
       "in_theatres": false,
       "on_ott": true,
       "rating": 4.5,
-      "rating_source": "Review: 123Telugu (2.25/5)",
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -8352,7 +8352,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1566740,
@@ -8397,7 +8397,7 @@
       "in_theatres": true,
       "on_ott": true,
       "rating": 5.0,
-      "rating_source": "Review: 123Telugu (2.5/5)",
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -8494,7 +8494,7 @@
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1403737,
@@ -8685,7 +8685,7 @@
       "in_theatres": true,
       "on_ott": true,
       "rating": 4.5,
-      "rating_source": "Review: 123Telugu (2.25/5)",
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -8906,7 +8906,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1629729,
@@ -9494,7 +9494,7 @@
       "in_theatres": true,
       "on_ott": true,
       "rating": 6.2,
-      "rating_source": "TMDB + IMDb",
+      "rating_source": "Reviews: 123Telugu, Gulte",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -9927,8 +9927,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1603844-ptmg/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 6,
-      "rating_source": "Review: 123Telugu (3/5)",
+      "rating": 6.0,
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -9975,8 +9975,8 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1448170-champiyn/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating": 6,
-      "rating_source": "Review: 123Telugu (3/5)",
+      "rating": 6.0,
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -10029,7 +10029,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1704088,
@@ -10202,7 +10202,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1548737,
@@ -10244,7 +10244,7 @@
       "in_theatres": false,
       "on_ott": true,
       "rating": 4.5,
-      "rating_source": "Review: 123Telugu (2.25/5)",
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -10333,7 +10333,7 @@
       "in_theatres": false,
       "on_ott": true,
       "rating": 5.0,
-      "rating_source": "Review: 123Telugu (2.5/5)",
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -10520,7 +10520,7 @@
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false
+      "recommended": true
     },
     {
       "tmdb_id": 1878115,

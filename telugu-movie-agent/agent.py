@@ -261,7 +261,7 @@ def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
     return out
 
 
-REVIEW_SITES = ["GreatAndhra", "Tupaki", "IdleBrain", "M9", "123Telugu"]
+REVIEW_SITES = ["GreatAndhra", "Tupaki", "IdleBrain", "M9", "123Telugu", "Gulte", "TheHansIndia"]
 
 
 def load_json_file(path: str) -> dict:
@@ -314,7 +314,7 @@ def tag(info: dict, today: date, sources: dict) -> dict:
                                    and (today - date.fromisoformat(theatre)).days <= 56)
     info["now_on_ott"] = bool((ott and ott <= t) or (not ott and info["ott_platforms_in"]))
     info["upcoming_ott"] = bool(ott and ott > t)
-    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] > 8)
+    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] > 7)
     return info
 
 
