@@ -456,6 +456,10 @@
         .sheet tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
         .sheet tbody tr:last-child td { border-bottom: none; }
 
+        .meta-line { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.9rem; }
+        .meta-line .eyebrow { font-size: 0.72rem; }
+        .meta-line .intro { font-size: 0.82rem; font-weight: 600; color: #8e9ab5; }
+
         /* Compact top block: search, filters and tabs share rows, so the movies start sooner */
         .sticky-nav {
             display: flex;
@@ -541,14 +545,6 @@
         </div>
     </header>
 
-    <section class="hero">
-        <div class="hero-inner">
-            <div class="hero-line">
-                <span class="eyebrow">[ Fun ]</span>
-                <span class="intro" id="intro">Loading...</span>
-            </div>
-        </div>
-    </section>
 
     <main>
         <div class="sticky-nav">
@@ -610,6 +606,11 @@
                 Web Series <span class="count" id="n-series">0</span>
             </button>
         </div>
+        </div>
+
+        <div class="meta-line">
+            <span class="eyebrow">[ Fun ]</span>
+            <span class="intro" id="intro">Loading...</span>
         </div>
 
         <div role="tabpanel" id="panel-ott" aria-labelledby="tab-ott">
