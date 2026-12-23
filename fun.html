@@ -473,7 +473,8 @@
         .sticky-nav .toolbar { margin: 0; flex-wrap: nowrap; }
         .sticky-nav .toolbar select { padding: 0.45rem 0.85rem; }
         .sticky-nav .view-toggle { margin-left: 0; }
-        .sticky-nav .tabs { flex: 1 0 100%; margin: 0; }
+        .sticky-nav .tabs { flex: 1 1 auto; min-width: 0; margin: 0; }
+        .sticky-nav .meta-line { flex: 0 0 auto; margin: 0 0 0 0.4rem; white-space: nowrap; }
 
         /* Laptops and desktops: the top block stays visible while scrolling through movies */
         @media (min-width: 861px) {
@@ -500,6 +501,8 @@
             .sticky-nav .view-toggle button { flex: 1; }
             #sort-by { flex: 1 1 100%; }
             .sticky-nav .tabs {
+                flex: 1 0 100%;
+                border-radius: 18px;
                 display: grid;
                 grid-template-columns: 1fr 1fr;
                 gap: 0.35rem;
@@ -606,11 +609,10 @@
                 Web Series <span class="count" id="n-series">0</span>
             </button>
         </div>
-        </div>
-
         <div class="meta-line">
             <span class="eyebrow">[ Fun ]</span>
             <span class="intro" id="intro">Loading...</span>
+        </div>
         </div>
 
         <div role="tabpanel" id="panel-ott" aria-labelledby="tab-ott">
