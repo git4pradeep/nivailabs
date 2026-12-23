@@ -231,6 +231,79 @@ def discover_upcoming(api: TMDB, today: date, days: int = 180) -> list[dict]:
     return out
 
 
+def discover_tv(api: TMDB, since: date) -> list[int]:
+    """Telugu TV series on a subscription (flatrate) service in India, first aired on or after `since`."""
+    ids, page = [], 1
+    while True:
+        data = api.get(
+            "/discover/tv",
+            with_original_language=LANG,
+            watch_region=REGION,
+            with_watch_monetization_types="flatrate",
+            **{"first_air_date.gte": since.isoformat()},
+            sort_by="first_air_date.desc",
+            include_adult="false",
+            page=page,
+        )
+        ids.extend(r["id"] for r in data.get("results", []))
+        if page >= data.get("total_pages", 1) or page >= 10:
+            break
+        page += 1
+    return list(dict.fromkeys(ids))
+
+
+def enrich_tv(api: TMDB, tid: int) -> dict:
+    """Same fields as a movie, with media_type "tv". TMDB gives no India OTT date for series, so ott_date stays empty."""
+    details = api.get(f"/tv/{tid}", append_to_response="credits,external_ids")
+    providers = api.get(f"/tv/{tid}/watch/providers")
+    in_providers = providers.get("results", {}).get(REGION, {})
+
+    credits = details.get("credits", {})
+    cast = [c["name"] for c in sorted(credits.get("cast", []), key=lambda c: c.get("order", 999))][:5]
+    runtimes = details.get("episode_run_time") or []
+
+    return {
+        "tmdb_id": tid,
+        "media_type": "tv",
+        "title": details.get("name") or "",
+        "original_title": details.get("original_name"),
+        "original_language": details.get("original_language"),
+        "spoken_languages": [],
+        "release_date": details.get("first_air_date") or "",
+        "theatre_date": "",
+        "ott_date": "",
+        "genres": [g["name"] for g in details.get("genres", [])],
+        "director": [c["name"] for c in details.get("created_by", [])],
+        "main_cast": cast,
+        "rating_tmdb": round(details.get("vote_average") or 0, 1),
+        "votes": details.get("vote_count"),
+        "runtime_min": runtimes[0] if runtimes else None,
+        "seasons": details.get("number_of_seasons"),
+        "episodes": details.get("number_of_episodes"),
+        "certification_in": "",
+        "story": trim_story(details.get("overview")),
+        "status": details.get("status"),
+        "imdb_id": (details.get("external_ids") or {}).get("imdb_id"),
+        "tmdb_url": f"https://www.themoviedb.org/tv/{tid}",
+        "poster": f"https://image.tmdb.org/t/p/w342{details['poster_path']}" if details.get("poster_path") else "",
+        "ott_platforms_in": sorted({p["provider_name"] for p in in_providers.get("flatrate", [])}),
+        "rent_buy_in": sorted({p["provider_name"] for p in in_providers.get("rent", []) + in_providers.get("buy", [])}),
+        "watch_link_in": in_providers.get("link", ""),
+    }
+
+
+def collect_tv(api: TMDB, since: date) -> list[dict]:
+    """Telugu web series streaming in India now (only series with at least one subscription platform)."""
+    out = []
+    for tid in discover_tv(api, since):
+        info = enrich_tv(api, tid)
+        if info["ott_platforms_in"]:
+            info["in_theatres"] = False
+            info["on_ott"] = True
+            out.append(info)
+    return out
+
+
 def load_google_ratings(path: str) -> dict:
     """Optional file: {"<movie title>": {"rating": 7.4, "source": "Google (IMDb)"}} on a 10-point scale."""
     if not os.path.exists(path):
@@ -407,6 +480,12 @@ def main():
         movies.append(info)
         known.add(mid)
 
+    # Telugu web series streaming on OTT in India (shown in their own tab on the website)
+    print("Collecting Telugu web series on OTT...")
+    series = collect_tv(api, coll_start)
+    print(f"Web series found: {len(series)}")
+    movies.extend(series)
+
     # IMDb ratings via OMDb (free key). Used only when no review-site score exists.
     omdb_key = os.environ.get("OMDB_API_KEY")
     imdb = {}
@@ -420,6 +499,11 @@ def main():
     sources = {"review": review, "imdb": imdb, "google": manual_google}
     for m in movies:
         tag(m, today, sources)
+        if m.get("media_type") == "tv":
+            # Series have no theatre run, so they are only ever "on OTT" (never in theatres or upcoming)
+            m["now_in_theatres"] = False
+            m["now_on_ott"] = bool(m["ott_platforms_in"])
+            m["upcoming_ott"] = False
     print(f"Found {len(movies)} movies.")
 
     os.makedirs(args.out, exist_ok=True)

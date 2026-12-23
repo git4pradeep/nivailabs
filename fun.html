@@ -269,7 +269,8 @@
             main { padding: 1rem 1rem 2.5rem; }
             .tabs { gap: 1.1rem; }
             .tab { font-size: 0.88rem; }
-            .grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+            .card { min-width: 0; }
             .title { font-size: 0.86rem; }
         }
 
@@ -419,22 +420,96 @@
             cursor: pointer;
         }
         .view-toggle button[aria-pressed="true"] { background: #c6f432; color: #0b0d1a; }
+        .sheet th.sortable { cursor: pointer; }
+        .sheet th.sortable:hover { color: #fff; }
+        .sheet th[aria-sort="ascending"], .sheet th[aria-sort="descending"] { color: #fff; }
 
-        /* List view */
-        .list { display: flex; flex-direction: column; gap: 0.6rem; }
-        .row {
-            display: flex;
-            gap: 0.9rem;
-            align-items: stretch;
-            background: rgba(255, 255, 255, 0.05);
+        /* List view: spreadsheet-style table, no posters */
+        .sheet-wrap {
+            overflow-x: auto;
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
-            padding: 0.6rem;
         }
-        .row:hover { border-color: rgba(198, 244, 50, 0.55); }
-        .row .poster { width: 64px; flex-shrink: 0; border-radius: 10px; }
-        .row .body { flex: 1; min-width: 0; padding: 0.1rem 0; }
-        .row .summary { -webkit-line-clamp: 2; }
+        table.sheet { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .sheet th, .sheet td {
+            padding: 0.55rem 0.8rem;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            white-space: nowrap;
+        }
+        .sheet th {
+            background: rgba(255, 255, 255, 0.06);
+            color: #c6f432;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .sheet td { color: #dfe6f5; }
+        .sheet td.name { color: #fff; font-weight: 700; white-space: normal; min-width: 180px; }
+        .sheet td.pick { color: #c6f432; font-weight: 800; }
+        .sheet tbody tr:hover td { background: rgba(255, 255, 255, 0.04); }
+        .sheet tbody tr:last-child td { border-bottom: none; }
+
+        /* Compact top block: search, filters and tabs share rows, so the movies start sooner */
+        .sticky-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .sticky-nav .search { flex: 1 1 280px; margin: 0; padding: 0.2rem 0.2rem 0.2rem 0.9rem; }
+        .sticky-nav .search input { padding: 0.4rem 0; }
+        .sticky-nav .toolbar { margin: 0; flex-wrap: nowrap; }
+        .sticky-nav .toolbar select { padding: 0.45rem 0.85rem; }
+        .sticky-nav .view-toggle { margin-left: 0; }
+        .sticky-nav .tabs { flex: 1 0 100%; margin: 0; }
+
+        /* Laptops and desktops: the top block stays visible while scrolling through movies */
+        @media (min-width: 861px) {
+            .sticky-nav {
+                position: sticky;
+                top: 64px;
+                z-index: 90;
+                background: rgba(11, 13, 26, 0.94);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                margin: 0 -1.5rem 1rem;
+                padding: 0.7rem 1.5rem 0.4rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+        }
+
+        /* Phones: stack the controls and let the page scroll normally */
+        @media (max-width: 600px) {
+            .sticky-nav { gap: 0.5rem; }
+            .sticky-nav .search { flex-basis: 100%; }
+            .sticky-nav .toolbar { width: 100%; flex-wrap: wrap; }
+            .sticky-nav .toolbar select { flex: 1 1 0; min-width: 0; }
+            .sticky-nav .view-toggle { width: 100%; margin-left: 0; }
+            .sticky-nav .view-toggle button { flex: 1; }
+            #sort-by { flex: 1 1 100%; }
+            .sticky-nav .tabs {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.35rem;
+                overflow: visible;
+                padding: 0.3rem;
+                margin-bottom: 0.25rem;
+            }
+            .sticky-nav .tab {
+                justify-content: center;
+                white-space: normal;
+                text-align: center;
+                line-height: 1.2;
+                font-size: 0.82rem;
+                padding: 0.55rem 0.4rem;
+                border-radius: 14px;
+            }
+        }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -474,27 +549,12 @@
     </section>
 
     <main>
+        <div class="sticky-nav">
         <form class="search" id="search-form" role="search">
             <input type="search" id="search-input" placeholder="Search movies, actors, directors, genres..." aria-label="Search movies" autocomplete="off">
             <button type="button" class="clear" id="search-clear" hidden>Clear</button>
             <button type="submit">Search</button>
         </form>
-
-        <div class="tabs" role="tablist" aria-label="Movie lists">
-            <button type="button" role="tab" id="tab-ott" class="tab" aria-selected="true" aria-controls="panel-ott">
-                On OTT <span class="count" id="n-ott">0</span>
-            </button>
-            <button type="button" role="tab" id="tab-upcoming" class="tab" aria-selected="false" aria-controls="panel-upcoming" tabindex="-1">
-                Upcoming OTT <span class="count" id="n-upcoming">0</span>
-            </button>
-            <button type="button" role="tab" id="tab-theatres" class="tab" aria-selected="false" aria-controls="panel-theatres" tabindex="-1">
-                In Theatres <span class="count" id="n-theatres">0</span>
-            </button>
-            <button type="button" role="tab" id="tab-recommended" class="tab" aria-selected="false" aria-controls="panel-recommended" tabindex="-1">
-                Recommended (above 7) <span class="count" id="n-recommended">0</span>
-            </button>
-        </div>
-
         <div class="toolbar" id="toolbar">
             <select id="filter-year" aria-label="Filter by year">
                 <option value="">All years</option>
@@ -514,10 +574,40 @@
                 <option value="11">November</option>
                 <option value="12">December</option>
             </select>
+            <select id="sort-by" aria-label="Sort by">
+                <option value="date-desc">Date: newest first</option>
+                <option value="date-asc">Date: oldest first</option>
+                <option value="rating-desc">Rating: high to low</option>
+                <option value="rating-asc">Rating: low to high</option>
+                <option value="title-asc">Title: A to Z</option>
+                <option value="title-desc">Title: Z to A</option>
+                <option value="director-asc">Director: A to Z</option>
+                <option value="director-desc">Director: Z to A</option>
+                <option value="genre-asc">Genre: A to Z</option>
+                <option value="genre-desc">Genre: Z to A</option>
+            </select>
             <div class="view-toggle" role="group" aria-label="View">
                 <button type="button" id="view-tiles" aria-pressed="true">Tiles</button>
                 <button type="button" id="view-list" aria-pressed="false">List</button>
             </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Movie lists">
+            <button type="button" role="tab" id="tab-ott" class="tab" aria-selected="true" aria-controls="panel-ott">
+                On OTT <span class="count" id="n-ott">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-upcoming" class="tab" aria-selected="false" aria-controls="panel-upcoming" tabindex="-1">
+                Upcoming OTT <span class="count" id="n-upcoming">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-theatres" class="tab" aria-selected="false" aria-controls="panel-theatres" tabindex="-1">
+                In Theatres <span class="count" id="n-theatres">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-recommended" class="tab" aria-selected="false" aria-controls="panel-recommended" tabindex="-1">
+                Recommended (above 7) <span class="count" id="n-recommended">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-series" class="tab" aria-selected="false" aria-controls="panel-series" tabindex="-1">
+                Web Series <span class="count" id="n-series">0</span>
+            </button>
+        </div>
         </div>
 
         <div role="tabpanel" id="panel-ott" aria-labelledby="tab-ott">
@@ -535,6 +625,10 @@
         <div role="tabpanel" id="panel-recommended" aria-labelledby="tab-recommended" hidden>
             <p class="panel-note">Rated above 7/10. Ratings come from review sites first (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu), then IMDb and TMDB.</p>
             <div id="list-recommended"></div>
+        </div>
+        <div role="tabpanel" id="panel-series" aria-labelledby="tab-series" hidden>
+            <p class="panel-note">Telugu web series streaming in India now, from the subscription platforms listed on each card.</p>
+            <div id="list-series"></div>
         </div>
         <div role="tabpanel" id="panel-search" aria-label="Search results" hidden>
             <p class="panel-note" id="search-note"></p>
@@ -558,7 +652,7 @@
                 hamburger.setAttribute('aria-expanded', String(open));
             });
 
-            var names = ['ott', 'upcoming', 'theatres', 'recommended'];
+            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'series'];
             var activeTab = 'ott', allMovies = [];
             var tabs = {}, panels = {}, lists = {}, counts = {};
             names.forEach(function (n) {
@@ -626,6 +720,7 @@
                 var metaBits = [];
                 if (m.director && m.director.length) { metaBits.push(m.director.slice(0, 2).join(', ')); }
                 if (m.genres && m.genres.length) { metaBits.push(m.genres.slice(0, 2).join(' · ')); }
+                if (m.media_type === 'tv' && m.seasons) { metaBits.unshift(m.seasons + (m.seasons === 1 ? ' season' : ' seasons')); }
                 if (metaBits.length) { body.appendChild(el('div', 'meta', metaBits.join(' · '))); }
 
                 var chips = el('div', 'chips');
@@ -695,6 +790,8 @@
 
             // Each tab keeps its full movie list; the filters and view are applied when it is drawn
             var view = 'tiles', yearSel = '', monthSel = '', tabData = {};
+            var sortKey = 'date', sortDir = 'desc';
+            var sortSelect = document.getElementById('sort-by');
             var toolbar = document.getElementById('toolbar');
             var yearSelect = document.getElementById('filter-year');
             var monthSelect = document.getElementById('filter-month');
@@ -733,45 +830,68 @@
                 yearSelect.value = yearSel;
             }
 
+            // List view: one spreadsheet row per movie
+            function cell(text, cls) {
+                var td = document.createElement('td');
+                if (cls) { td.className = cls; }
+                td.textContent = text || '';
+                return td;
+            }
+
+            function sheetHeader(mode) {
+                var thead = document.createElement('thead');
+                var tr = document.createElement('tr');
+                var cols = [
+                    ['Title', 'title', 'asc'],
+                    ['Rating', 'rating', 'desc'],
+                    [mode === 'theatres' ? 'Theatre date' : 'OTT date', 'date', 'desc'],
+                    ['Director', 'director', 'asc'],
+                    ['Genre', 'genre', 'asc'],
+                    ['OTT platforms', null, null]
+                ];
+                cols.forEach(function (c) {
+                    var th = document.createElement('th');
+                    var active = c[1] !== null && c[1] === sortKey;
+                    th.textContent = c[0] + (active ? (sortDir === 'asc' ? ' \u25B2' : ' \u25BC') : '');
+                    if (c[1] !== null) {
+                        th.className = 'sortable';
+                        th.title = 'Sort by ' + c[0];
+                        th.setAttribute('aria-sort', active ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+                        th.addEventListener('click', function () {
+                            setSort(c[1], active ? (sortDir === 'asc' ? 'desc' : 'asc') : c[2]);
+                        });
+                    }
+                    tr.appendChild(th);
+                });
+                thead.appendChild(tr);
+                return thead;
+            }
+
             function row(m, mode) {
-                var article = el('article', 'row');
-                article.appendChild(poster(m));
+                var tr = document.createElement('tr');
+                tr.appendChild(cell(m.title || 'Untitled', 'name'));
 
-                var body = el('div', 'body');
-                var top = el('div', 'title-row');
-                top.appendChild(el('h2', 'title', m.title || 'Untitled'));
-                if (m.rating) {
-                    var r = el('span', 'rating' + (m.recommended ? ' pick' : ''));
-                    r.appendChild(document.createTextNode(m.rating.toFixed(1)));
-                    r.appendChild(el('small', null, '/10'));
-                    r.title = m.rating_source ? 'Source: ' + m.rating_source : '';
-                    top.appendChild(r);
-                }
-                body.appendChild(top);
-
-                var bits = [];
-                if (m.director && m.director.length) { bits.push(m.director.slice(0, 2).join(', ')); }
-                if (m.genres && m.genres.length) { bits.push(m.genres.slice(0, 2).join(' · ')); }
-                if (bits.length) { body.appendChild(el('div', 'meta', bits.join(' · '))); }
+                var rating = m.rating ? m.rating.toFixed(1) + '/10' : '–';
+                var rc = cell(rating, m.recommended ? 'pick' : '');
+                if (m.rating_source) { rc.title = 'Source: ' + m.rating_source; }
+                tr.appendChild(rc);
 
                 var when;
                 if (mode === 'upcoming') { when = 'OTT ' + fmtDay(m.ott_date); }
                 else if (mode === 'ott' || m.now_on_ott) { when = fmtDay(m.ott_date || m.release_date); }
                 else { when = fmtDay(m.theatre_date || m.release_date); }
-                var chips = el('div', 'chips');
-                chips.appendChild(el('span', 'chip date', when));
-                var seen = {};
+                tr.appendChild(cell(when));
+
+                tr.appendChild(cell((m.director || []).slice(0, 2).join(', ')));
+                tr.appendChild(cell((m.genres || []).slice(0, 2).join(', ')));
+
+                var seen = {}, names = [];
                 (m.ott_platforms_in || []).forEach(function (p) {
                     var name = platformName(p);
-                    if (seen[name] || chips.childElementCount >= 4) { return; }
-                    seen[name] = true;
-                    chips.appendChild(el('span', 'chip', name));
+                    if (!seen[name]) { seen[name] = true; names.push(name); }
                 });
-                body.appendChild(chips);
-
-                if (m.story) { body.appendChild(el('p', 'summary', m.story)); }
-                article.appendChild(body);
-                return article;
+                tr.appendChild(cell(names.join(', ')));
+                return tr;
             }
 
             function renderTab(name) {
@@ -783,22 +903,83 @@
                     list.appendChild(el('div', 'empty', data.emptyText));
                     return;
                 }
-                var shown = data.movies.filter(function (m) { return matchesFilter(m, data.mode); });
+                var shown = sortMovies(data.movies.filter(function (m) { return matchesFilter(m, data.mode); }), data.mode);
                 if (!shown.length) {
                     list.appendChild(el('div', 'empty', 'No movies for this year and month.'));
                     return;
                 }
-                groupByYearMonth(shown, data.mode).forEach(function (yg) {
+                // Sorting by anything except date gives one flat list; date sorting keeps the year and month headings
+                if (sortKey !== 'date') {
+                    list.appendChild(buildBox(shown, data.mode));
+                    return;
+                }
+                var groups = groupByYearMonth(shown, data.mode);
+                if (sortDir === 'asc') { groups = orderAsc(groups); }
+                groups.forEach(function (yg) {
                     list.appendChild(el('h3', 'year', yg.label));
                     yg.months.forEach(function (mg) {
                         list.appendChild(el('h4', 'month', mg.label));
-                        var box = el('div', view === 'list' ? 'list' : 'grid');
-                        mg.items.forEach(function (m) {
-                            box.appendChild(view === 'list' ? row(m, data.mode) : card(m, data.mode));
-                        });
-                        list.appendChild(box);
+                        list.appendChild(buildBox(mg.items, data.mode));
                     });
                 });
+            }
+
+            // Tiles or table, depending on the view
+            function buildBox(items, mode) {
+                if (view === 'list') {
+                    var wrap = el('div', 'sheet-wrap');
+                    var table = el('table', 'sheet');
+                    table.appendChild(sheetHeader(mode));
+                    var tbody = document.createElement('tbody');
+                    items.forEach(function (m) { tbody.appendChild(row(m, mode)); });
+                    table.appendChild(tbody);
+                    wrap.appendChild(table);
+                    return wrap;
+                }
+                var grid = el('div', 'grid');
+                items.forEach(function (m) { grid.appendChild(card(m, mode)); });
+                return grid;
+            }
+
+            // Sorts by the chosen column; movies with no value for that column go last
+            function sortMovies(movies, mode) {
+                var mul = sortDir === 'asc' ? 1 : -1;
+                function keyOf(m) {
+                    if (sortKey === 'date') { return dateFor(m, mode) || null; }
+                    if (sortKey === 'rating') { return typeof m.rating === 'number' ? m.rating : null; }
+                    if (sortKey === 'title') { return (m.title || '').toLowerCase() || null; }
+                    if (sortKey === 'director') { return (m.director && m.director[0]) || null; }
+                    if (sortKey === 'genre') { return (m.genres && m.genres[0]) || null; }
+                    return null;
+                }
+                return movies.slice().sort(function (a, b) {
+                    var ka = keyOf(a), kb = keyOf(b);
+                    if (ka === null && kb === null) { return 0; }
+                    if (ka === null) { return 1; }
+                    if (kb === null) { return -1; }
+                    var c = typeof ka === 'number' ? ka - kb : String(ka).localeCompare(String(kb));
+                    return c * mul;
+                });
+            }
+
+            // Oldest first: reverse the year and month order, keeping undated items last
+            function orderAsc(groups) {
+                var dated = groups.filter(function (g) { return g.label !== 'Undated'; }).reverse();
+                dated.forEach(function (g) {
+                    var nd = g.months.filter(function (mg) { return mg.label === 'No date'; });
+                    var rest = g.months.filter(function (mg) { return mg.label !== 'No date'; }).reverse();
+                    g.months = rest.concat(nd);
+                });
+                return dated.concat(groups.filter(function (g) { return g.label === 'Undated'; }));
+            }
+
+            function setSort(key, dir) {
+                sortKey = key;
+                sortDir = dir;
+                var v = key + '-' + dir;
+                var known = Array.prototype.some.call(sortSelect.options, function (o) { return o.value === v; });
+                if (known) { sortSelect.value = v; }
+                renderTab(activeTab);
             }
 
             function byDateDesc(a, b) {
@@ -829,17 +1010,21 @@
                 var all = data.movies || [];
                 allMovies = all;
                 all.forEach(function (m) { m._text = searchText(m); });
-                var inTheatres = all.filter(function (m) { return m.now_in_theatres; });
-                var onOtt = all.filter(function (m) { return m.now_on_ott; });
-                var recommended = all.filter(function (m) { return m.recommended; })
+                // Web series have their own tab and stay out of the movie tabs
+                var movies = all.filter(function (m) { return m.media_type !== 'tv'; });
+                var inTheatres = movies.filter(function (m) { return m.now_in_theatres; });
+                var onOtt = movies.filter(function (m) { return m.now_on_ott; });
+                var recommended = movies.filter(function (m) { return m.recommended; })
                     .sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
-                var upcoming = all.filter(function (m) { return m.upcoming_ott; })
+                var upcoming = movies.filter(function (m) { return m.upcoming_ott; })
                     .sort(function (a, b) { return (a.ott_date || '').localeCompare(b.ott_date || ''); });
+                var series = all.filter(function (m) { return m.media_type === 'tv' && m.now_on_ott; });
 
                 fill('theatres', inTheatres.sort(byDateDesc), 'theatres', 'No movies in theatres this week.');
                 fill('ott', onOtt.sort(function (a, b) { return dateFor(b, 'ott').localeCompare(dateFor(a, 'ott')); }), 'ott', 'No OTT releases in this window yet.');
                 fill('recommended', recommended, 'recommended', 'No movies rated above 7 yet.');
                 fill('upcoming', upcoming, 'upcoming', 'No upcoming OTT releases listed yet.');
+                fill('series', series.sort(function (a, b) { return dateFor(b, 'series').localeCompare(dateFor(a, 'series')); }), 'series', 'No Telugu web series on OTT yet.');
 
                 var updated = '';
                 if (data.generated) {
@@ -944,6 +1129,10 @@
             monthSelect.addEventListener('change', function () {
                 monthSel = monthSelect.value;
                 renderTab(activeTab);
+            });
+            sortSelect.addEventListener('change', function () {
+                var p = sortSelect.value.split('-');
+                setSort(p[0], p[1]);
             });
             function setView(v) {
                 view = v;
