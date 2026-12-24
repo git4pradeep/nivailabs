@@ -573,7 +573,8 @@ def tag(info: dict, today: date, sources: dict) -> dict:
     info["now_on_ott"] = bool((ott and ott <= t) or (not ott and info["ott_platforms_in"]))
     info["upcoming_ott"] = bool(ott and ott > t)
     # Recommended: rated 6 or more, and not waiting for a recheck (the recheck runs first).
-    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] >= 6 and not info["recheck"])
+    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] >= 6 and not info["recheck"]
+                               and info["title"] not in sources.get("not_recommended", set()))
     # One Time Watch: rated 5 to under 6 (not recommended)
     info["one_time_watch"] = bool(released and info["rating"] is not None and 5 <= info["rating"] < 6)
     return info
@@ -781,6 +782,7 @@ def main():
 
     manual_override = load_json_file(os.path.join(here, "rating_overrides.json"))
     sources = {"review": review, "imdb": imdb, "google": manual_google, "override": manual_override}
+    sources["not_recommended"] = set(load_json_file(os.path.join(here, "not_recommended.json")).get("titles", []))
     for m in movies:
         if m.get("auto_score") is not None:
             sources["review"].setdefault(m["title"], {}).setdefault("GreatAndhra", m["auto_score"])

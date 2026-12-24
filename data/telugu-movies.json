@@ -494,7 +494,7 @@
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
-      "recommended": true,
+      "recommended": false,
       "one_time_watch": false
     },
     {
