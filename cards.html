@@ -277,6 +277,7 @@
                     <button class="btn" id="btnStock">Draw from stock</button>
                     <button class="btn cyan" id="btnTake">Take discard</button>
                     <button class="btn pink" id="btnDiscard" disabled>Discard selected</button>
+                    <button class="btn ghost" id="btnQuit">Leave game</button>
                     <button class="btn ghost" id="btnDrop">Drop (30)</button>
                     <button class="btn danger" id="btnShow" style="background:var(--amber)">Show</button>
                 </div>
@@ -390,10 +391,14 @@
                 var n = game.players.length;
                 game.round += 1;
                 var deck = newDeck();
-                game.players.forEach(function (p) { p.hand = deck.splice(0, HAND_SIZE); p.dropped = false; });
+                game.players.forEach(function (p) {
+                    p.hand = p.quit ? [] : deck.splice(0, HAND_SIZE);
+                    p.dropped = !!p.quit; // a player who left the game scores 30 every round
+                });
                 game.discard = [deck.pop()];
                 game.stock = deck;
                 game.turn = (game.round - 1) % n; // the starting seat rotates each round
+                for (var g = 0; g < n && game.players[game.turn].dropped; g++) game.turn = (game.turn + 1) % n;
                 game.phase = 'draw';
                 game.selected = [];
                 game.result = null;
@@ -490,6 +495,19 @@
                 }
                 render();
             }
+            function humanQuit() {
+                if (game.phase !== 'draw' || game.turn !== 0 || game.over) return;
+                if (game.players.filter(function (p) { return !p.quit; }).length <= 2) return;
+                if (!window.confirm('Leave the whole game? You score 30 in this round and every round after it.')) return;
+                var me = game.players[0];
+                me.quit = true;
+                me.dropped = true;
+                me.hand.forEach(function (c) { game.discard.push(c); });
+                me.hand = [];
+                setLast('You left the game. You score ' + DROP_POINTS + ' each round.');
+                endTurn();
+            }
+
             function humanDrop() {
                 if (game.phase !== 'draw' || game.turn !== 0 || game.over) return;
                 if (game.players.filter(function (p) { return !p.dropped; }).length <= 2) return;
@@ -633,7 +651,7 @@
                         st.textContent = 'Round ' + (pts >= 0 ? '+' : '') + pts;
                         st.classList.add(pts === 0 ? 'pos' : 'neg');
                     } else if (p.dropped) {
-                        st.textContent = 'Dropped';
+                        st.textContent = p.quit ? 'Left game' : 'Dropped';
                     } else if (game.turn === i && !game.over) {
                         st.textContent = i === 0 ? 'Your move' : 'Thinking…';
                     }
@@ -700,6 +718,7 @@
                 $('btnDiscard').disabled = !(game.turn === 0 && game.selected.length > 0 && !game.over && (game.phase === 'discard' || game.phase === 'draw'));
                 $('btnShow').disabled = !canMove;
                 $('btnDrop').disabled = !(canMove && game.phase === 'draw' && !game.players[0].dropped);
+                $('btnQuit').disabled = $('btnDrop').disabled;
                 $('btnShow').textContent = 'Show · my total ' + total(me.hand);
                 $('sortBtn').disabled = game.phase === 'roundover' || game.over;
 
@@ -775,6 +794,7 @@
             $('btnDiscard').addEventListener('click', humanDiscard);
             $('btnShow').addEventListener('click', humanShow);
             $('btnDrop').addEventListener('click', humanDrop);
+            $('btnQuit').addEventListener('click', humanQuit);
             $('sortBtn').addEventListener('click', sortHand);
 
             $('hamburger').addEventListener('click', function () {
