@@ -46,12 +46,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1443139,
@@ -96,12 +96,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1787235,
@@ -146,12 +146,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1494621,
@@ -196,12 +196,12 @@
       "on_ott": false,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1881195,
@@ -246,12 +246,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1881182,
@@ -298,12 +298,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1882910,
@@ -344,12 +344,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1848093,
@@ -391,12 +391,12 @@
       "on_ott": false,
       "rating": 6.0,
       "rating_source": "Reviews: TheHansIndia",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 303313,
@@ -442,12 +442,12 @@
       "on_ott": true,
       "rating": 6.0,
       "rating_source": "Reviews: TheHansIndia",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1847816,
@@ -490,12 +490,12 @@
       "on_ott": false,
       "rating": 6.0,
       "rating_source": "Reviews: TheHansIndia",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1619638,
@@ -542,12 +542,12 @@
       "on_ott": false,
       "rating": 5.5,
       "rating_source": "Reviews: GreatAndhra, Tupaki",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1878154,
@@ -588,12 +588,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1737773,
@@ -640,12 +640,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1754328,
@@ -687,12 +687,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1856300,
@@ -735,12 +735,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1713050,
@@ -785,12 +785,12 @@
       "on_ott": false,
       "rating": 5.2,
       "rating_source": "Reviews: GreatAndhra, Tupaki",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1631306,
@@ -831,12 +831,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1849432,
@@ -878,12 +878,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1417808,
@@ -929,12 +929,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1847783,
@@ -976,12 +976,12 @@
       "on_ott": false,
       "rating": 9.5,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1450342,
@@ -1029,12 +1029,12 @@
       "on_ott": true,
       "rating": 3.0,
       "rating_source": "Reviews: GreatAndhra, Tupaki",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1842641,
@@ -1078,12 +1078,12 @@
       "on_ott": false,
       "rating": 6.0,
       "rating_source": "Reviews: TheHansIndia",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1859873,
@@ -1129,12 +1129,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1322273,
@@ -1179,12 +1179,12 @@
       "on_ott": true,
       "rating": 6.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": true,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1505644,
@@ -1231,12 +1231,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1826465,
@@ -1273,12 +1273,12 @@
       "on_ott": false,
       "rating": 8.6,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1808841,
@@ -1324,12 +1324,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1445172,
@@ -1378,12 +1378,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1774541,
@@ -1428,12 +1428,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1440539,
@@ -1479,12 +1479,12 @@
       "on_ott": true,
       "rating": 5.3,
       "rating_source": "Reviews: IdleBrain, M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1641520,
@@ -1531,12 +1531,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1750042,
@@ -1581,12 +1581,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1803837,
@@ -1635,12 +1635,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1688459,
@@ -1686,12 +1686,12 @@
       "on_ott": false,
       "rating": 9.1,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1496785,
@@ -1739,12 +1739,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: IdleBrain, M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1637705,
@@ -1793,12 +1793,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1793054,
@@ -1843,12 +1843,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1606527,
@@ -1895,12 +1895,12 @@
       "on_ott": true,
       "rating": 4.8,
       "rating_source": "Reviews: GreatAndhra, M9, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1555847,
@@ -1948,12 +1948,12 @@
       "on_ott": true,
       "rating": 5.3,
       "rating_source": "Reviews: IdleBrain, M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1610188,
@@ -1998,12 +1998,12 @@
       "on_ott": true,
       "rating": 4.7,
       "rating_source": "Reviews: GreatAndhra, Tupaki, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1799453,
@@ -2047,12 +2047,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1389379,
@@ -2101,12 +2101,12 @@
       "on_ott": true,
       "rating": 4.8,
       "rating_source": "Reviews: GreatAndhra, Tupaki, M9, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1785244,
@@ -2150,12 +2150,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1791805,
@@ -2199,12 +2199,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1620668,
@@ -2248,12 +2248,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1794441,
@@ -2298,12 +2298,12 @@
       "on_ott": false,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1428295,
@@ -2352,12 +2352,12 @@
       "on_ott": true,
       "rating": 4.8,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1555215,
@@ -2406,12 +2406,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1778375,
@@ -2454,12 +2454,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1628882,
@@ -2504,12 +2504,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1811964,
@@ -2557,12 +2557,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1261763,
@@ -2610,12 +2610,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1690876,
@@ -2661,12 +2661,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1456196,
@@ -2713,12 +2713,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: M9, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1542674,
@@ -2763,12 +2763,12 @@
       "on_ott": true,
       "rating": 3.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1376856,
@@ -2815,12 +2815,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1772558,
@@ -2865,12 +2865,12 @@
       "on_ott": true,
       "rating": 3.8,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1875878,
@@ -2916,12 +2916,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1799441,
@@ -2968,12 +2968,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1772904,
@@ -3024,12 +3024,12 @@
       "on_ott": true,
       "rating": 3.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1766734,
@@ -3075,12 +3075,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1049064,
@@ -3129,12 +3129,12 @@
       "on_ott": true,
       "rating": 4.2,
       "rating_source": "Reviews: GreatAndhra, M9, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1768289,
@@ -3177,12 +3177,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1604274,
@@ -3230,12 +3230,12 @@
       "on_ott": true,
       "rating": 3.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1408158,
@@ -3282,12 +3282,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1516092,
@@ -3333,12 +3333,12 @@
       "on_ott": false,
       "rating": 4.5,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1560208,
@@ -3386,12 +3386,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1766322,
@@ -3435,12 +3435,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1762744,
@@ -3482,12 +3482,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1669281,
@@ -3535,12 +3535,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1730391,
@@ -3583,12 +3583,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1748499,
@@ -3633,12 +3633,12 @@
       "on_ott": true,
       "rating": 4.7,
       "rating_source": "IMDb page (4.7 out of 10, checked manually)",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1754873,
@@ -3683,12 +3683,12 @@
       "on_ott": false,
       "rating": 9.7,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1473091,
@@ -3734,12 +3734,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1751736,
@@ -3787,12 +3787,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: Tupaki",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1441228,
@@ -3840,12 +3840,12 @@
       "on_ott": true,
       "rating": 6.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1751358,
@@ -3887,12 +3887,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1742434,
@@ -3936,12 +3936,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1750516,
@@ -3988,12 +3988,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1747034,
@@ -4042,12 +4042,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1745884,
@@ -4092,12 +4092,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1437143,
@@ -4146,12 +4146,12 @@
       "on_ott": true,
       "rating": 3.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1423253,
@@ -4200,12 +4200,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1740614,
@@ -4250,12 +4250,12 @@
       "on_ott": true,
       "rating": 4.8,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1741770,
@@ -4305,12 +4305,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1814023,
@@ -4354,14 +4354,14 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 5.6,
-      "rating_source": "Filmibeat user rating (2.8 out of 5)",
+      "rating": 9.0,
+      "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true,
-      "one_time_watch": false,
-      "recheck": false
+      "recommended": false,
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1577326,
@@ -4412,12 +4412,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1737567,
@@ -4463,12 +4463,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1443136,
@@ -4516,12 +4516,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1803195,
@@ -4561,12 +4561,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1733512,
@@ -4614,12 +4614,12 @@
       "on_ott": true,
       "rating": 3.2,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1734011,
@@ -4670,12 +4670,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1592679,
@@ -4726,12 +4726,12 @@
       "on_ott": true,
       "rating": 3.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1732324,
@@ -4777,12 +4777,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1744681,
@@ -4829,12 +4829,12 @@
       "on_ott": true,
       "rating": 4.3,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1723579,
@@ -4882,12 +4882,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1799104,
@@ -4930,12 +4930,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1729155,
@@ -4981,12 +4981,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1408170,
@@ -5036,12 +5036,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1705196,
@@ -5086,12 +5086,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1725471,
@@ -5136,12 +5136,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1727755,
@@ -5189,12 +5189,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1725292,
@@ -5231,12 +5231,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1727484,
@@ -5281,12 +5281,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1443961,
@@ -5334,12 +5334,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra, M9, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1442396,
@@ -5390,12 +5390,12 @@
       "on_ott": true,
       "rating": 4.2,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1722322,
@@ -5439,12 +5439,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1719646,
@@ -5486,12 +5486,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1722502,
@@ -5536,12 +5536,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1724166,
@@ -5585,12 +5585,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1720319,
@@ -5628,12 +5628,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1718416,
@@ -5675,12 +5675,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1666240,
@@ -5724,12 +5724,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1528499,
@@ -5776,12 +5776,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1649874,
@@ -5828,12 +5828,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1716652,
@@ -5874,12 +5874,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1227241,
@@ -5929,12 +5929,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1725479,
@@ -5970,12 +5970,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1689877,
@@ -6020,12 +6020,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1741006,
@@ -6071,12 +6071,12 @@
       "on_ott": true,
       "rating": 6.2,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1774843,
@@ -6116,12 +6116,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1712850,
@@ -6165,12 +6165,12 @@
       "on_ott": true,
       "rating": 8.7,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1805372,
@@ -6212,12 +6212,12 @@
       "on_ott": true,
       "rating": 7.5,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1626170,
@@ -6265,12 +6265,12 @@
       "on_ott": true,
       "rating": 5.8,
       "rating_source": "Reviews: GreatAndhra, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1710966,
@@ -6306,12 +6306,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1663311,
@@ -6353,12 +6353,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1057265,
@@ -6405,12 +6405,12 @@
       "on_ott": true,
       "rating": 6.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1705585,
@@ -6448,12 +6448,12 @@
       "on_ott": false,
       "rating": 8.3,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1696236,
@@ -6503,12 +6503,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1707620,
@@ -6544,12 +6544,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1705450,
@@ -6589,12 +6589,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1439584,
@@ -6644,12 +6644,12 @@
       "on_ott": true,
       "rating": 6.8,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1703675,
@@ -6698,12 +6698,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1691219,
@@ -6753,12 +6753,12 @@
       "on_ott": true,
       "rating": 3.8,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1705563,
@@ -6796,12 +6796,12 @@
       "on_ott": false,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1749087,
@@ -6847,12 +6847,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1757305,
@@ -6897,12 +6897,12 @@
       "on_ott": true,
       "rating": 7.9,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1721204,
@@ -6939,12 +6939,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1698476,
@@ -6990,12 +6990,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1799790,
@@ -7043,12 +7043,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1522079,
@@ -7098,12 +7098,12 @@
       "on_ott": true,
       "rating": 2.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1688062,
@@ -7153,12 +7153,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1610840,
@@ -7204,12 +7204,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1679791,
@@ -7259,12 +7259,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1798433,
@@ -7311,12 +7311,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1576377,
@@ -7362,12 +7362,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1630661,
@@ -7417,12 +7417,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1718099,
@@ -7466,12 +7466,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1685629,
@@ -7507,12 +7507,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1799570,
@@ -7558,12 +7558,12 @@
       "on_ott": true,
       "rating": 8.9,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1685630,
@@ -7611,12 +7611,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1786215,
@@ -7653,12 +7653,12 @@
       "on_ott": false,
       "rating": 8.6,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1541705,
@@ -7708,12 +7708,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: M9, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1695285,
@@ -7757,12 +7757,12 @@
       "on_ott": true,
       "rating": 7.3,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1555860,
@@ -7810,12 +7810,12 @@
       "on_ott": true,
       "rating": 2.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1675255,
@@ -7851,12 +7851,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1220522,
@@ -7907,12 +7907,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1654915,
@@ -7955,12 +7955,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1451078,
@@ -8008,12 +8008,12 @@
       "on_ott": true,
       "rating": 5.3,
       "rating_source": "Reviews: GreatAndhra, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1423251,
@@ -8061,12 +8061,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1664656,
@@ -8114,12 +8114,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1658163,
@@ -8168,12 +8168,12 @@
       "on_ott": true,
       "rating": 5.2,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1678386,
@@ -8222,12 +8222,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1649866,
@@ -8273,12 +8273,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1547712,
@@ -8323,12 +8323,12 @@
       "on_ott": true,
       "rating": 3.8,
       "rating_source": "Reviews: M9, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 868668,
@@ -8376,12 +8376,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1651779,
@@ -8422,12 +8422,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1658804,
@@ -8474,12 +8474,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1666400,
@@ -8518,12 +8518,12 @@
       "on_ott": false,
       "rating": 4.8,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1533735,
@@ -8570,12 +8570,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1665942,
@@ -8611,12 +8611,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1659787,
@@ -8658,12 +8658,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1552958,
@@ -8713,12 +8713,12 @@
       "on_ott": true,
       "rating": 4.8,
       "rating_source": "Reviews: 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1428294,
@@ -8766,12 +8766,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: M9",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1647142,
@@ -8820,12 +8820,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1646407,
@@ -8871,12 +8871,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1645407,
@@ -8916,12 +8916,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1441149,
@@ -8971,12 +8971,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: M9",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1730816,
@@ -9013,12 +9013,12 @@
       "on_ott": false,
       "rating": 6.4,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1669290,
@@ -9063,12 +9063,12 @@
       "on_ott": true,
       "rating": 6.7,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1531852,
@@ -9115,12 +9115,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: M9, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1566740,
@@ -9168,12 +9168,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1634301,
@@ -9217,12 +9217,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1637020,
@@ -9269,12 +9269,12 @@
       "on_ott": false,
       "rating": 7.8,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1403737,
@@ -9322,12 +9322,12 @@
       "on_ott": true,
       "rating": 3.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1440735,
@@ -9378,12 +9378,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: M9",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1637127,
@@ -9428,12 +9428,12 @@
       "on_ott": false,
       "rating": 5.6,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1335092,
@@ -9480,12 +9480,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1632336,
@@ -9525,12 +9525,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1623437,
@@ -9574,12 +9574,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1680568,
@@ -9613,12 +9613,12 @@
       "on_ott": true,
       "rating": 9.6,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1607762,
@@ -9666,12 +9666,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1438392,
@@ -9717,12 +9717,12 @@
       "on_ott": true,
       "rating": 4.8,
       "rating_source": "Reviews: M9, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1629729,
@@ -9767,12 +9767,12 @@
       "on_ott": false,
       "rating": 8.3,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1690504,
@@ -9814,12 +9814,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1627593,
@@ -9864,12 +9864,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1603184,
@@ -9913,12 +9913,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1508577,
@@ -9964,12 +9964,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: M9",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1626530,
@@ -10014,12 +10014,12 @@
       "on_ott": false,
       "rating": 1.8,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1544829,
@@ -10063,12 +10063,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1622318,
@@ -10113,12 +10113,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1605276,
@@ -10163,12 +10163,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1647932,
@@ -10212,12 +10212,12 @@
       "on_ott": false,
       "rating": 8.3,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1263037,
@@ -10266,12 +10266,12 @@
       "on_ott": true,
       "rating": 4.8,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1621185,
@@ -10308,12 +10308,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1417849,
@@ -10361,12 +10361,12 @@
       "on_ott": true,
       "rating": 6.0,
       "rating_source": "Reviews: Tupaki, M9, 123Telugu, Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1407432,
@@ -10413,12 +10413,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1442975,
@@ -10466,12 +10466,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1439713,
@@ -10519,12 +10519,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1022453,
@@ -10570,12 +10570,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1107009,
@@ -10621,12 +10621,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1608965,
@@ -10671,12 +10671,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1594670,
@@ -10725,12 +10725,12 @@
       "on_ott": true,
       "rating": 4.2,
       "rating_source": "Reviews: M9, 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1603844,
@@ -10781,12 +10781,12 @@
       "on_ott": true,
       "rating": 6.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1448170,
@@ -10833,12 +10833,12 @@
       "on_ott": true,
       "rating": 6.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1621247,
@@ -10886,12 +10886,12 @@
       "on_ott": true,
       "rating": 7.8,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1704088,
@@ -10934,12 +10934,12 @@
       "on_ott": true,
       "rating": 8.7,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1593247,
@@ -10984,12 +10984,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1372588,
@@ -11036,12 +11036,12 @@
       "on_ott": true,
       "rating": 4.0,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1616484,
@@ -11075,12 +11075,12 @@
       "on_ott": true,
       "rating": 7.4,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1548737,
@@ -11125,12 +11125,12 @@
       "on_ott": true,
       "rating": 4.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1528181,
@@ -11172,12 +11172,12 @@
       "on_ott": true,
       "rating": 8.4,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1097586,
@@ -11222,12 +11222,12 @@
       "on_ott": true,
       "rating": 5.0,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1024989,
@@ -11273,12 +11273,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1790535,
@@ -11320,12 +11320,12 @@
       "on_ott": false,
       "rating": 9.0,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1864519,
@@ -11366,12 +11366,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1469458,
@@ -11421,12 +11421,12 @@
       "dubbed_telugu": true,
       "rating": 6.5,
       "rating_source": "Reviews: 123Telugu",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1234139,
@@ -11476,12 +11476,12 @@
       "dubbed_telugu": true,
       "rating": 7.4,
       "rating_source": "TMDB",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 656908,
@@ -11529,12 +11529,12 @@
       "dubbed_telugu": true,
       "rating": 7.4,
       "rating_source": "TMDB",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1327835,
@@ -11581,12 +11581,12 @@
       "dubbed_telugu": true,
       "rating": 2.0,
       "rating_source": "Reviews: Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1538457,
@@ -11636,12 +11636,12 @@
       "dubbed_telugu": true,
       "rating": 4.0,
       "rating_source": "Flickonclick (2/5)",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1709391,
@@ -11692,12 +11692,12 @@
       "dubbed_telugu": true,
       "rating": 5.5,
       "rating_source": "Reviews: Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1593350,
@@ -11746,12 +11746,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1540824,
@@ -11799,12 +11799,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1655020,
@@ -11853,12 +11853,12 @@
       "dubbed_telugu": true,
       "rating": 9.0,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1513475,
@@ -11906,12 +11906,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1291608,
@@ -11963,12 +11963,12 @@
       "dubbed_telugu": true,
       "rating": 7.8,
       "rating_source": "TMDB + IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": true,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1465943,
@@ -12016,12 +12016,12 @@
       "dubbed_telugu": true,
       "rating": 4.0,
       "rating_source": "Reviews: M9",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1250502,
@@ -12069,12 +12069,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1473354,
@@ -12122,12 +12122,12 @@
       "dubbed_telugu": true,
       "rating": 7.7,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1508168,
@@ -12176,12 +12176,12 @@
       "dubbed_telugu": true,
       "rating": 8.3,
       "rating_source": "TMDB",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1408162,
@@ -12230,12 +12230,12 @@
       "dubbed_telugu": true,
       "rating": 6.0,
       "rating_source": "Reviews: Gulte",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1704200,
@@ -12266,8 +12266,8 @@
         "Hakkim Shajahan",
         "Suhasini Maniratnam"
       ],
-      "rating_tmdb": 7.0,
-      "votes": 2,
+      "rating_tmdb": 8.0,
+      "votes": 3,
       "runtime_min": 149,
       "certification_in": "U/A 16+",
       "story": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
@@ -12283,12 +12283,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1402181,
@@ -12336,12 +12336,12 @@
       "dubbed_telugu": true,
       "rating": 7.8,
       "rating_source": "TMDB",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1395215,
@@ -12390,12 +12390,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1317872,
@@ -12444,12 +12444,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1479832,
@@ -12501,12 +12501,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1235877,
@@ -12554,12 +12554,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 339004,
@@ -12606,12 +12606,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 339001,
@@ -12659,12 +12659,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1624274,
@@ -12714,12 +12714,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1561687,
@@ -12768,12 +12768,12 @@
       "dubbed_telugu": true,
       "rating": 4.7,
       "rating_source": "Outlook 1.5/5, 123Telugu 3/5, Moviecrow 2.5/5 (average)",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1660940,
@@ -12821,12 +12821,12 @@
       "dubbed_telugu": true,
       "rating": 5.4,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1518247,
@@ -12878,12 +12878,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1504848,
@@ -12931,12 +12931,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1433117,
@@ -12986,12 +12986,12 @@
       "dubbed_telugu": true,
       "rating": 4.0,
       "rating_source": "Reviews: Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1375987,
@@ -13037,12 +13037,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 847742,
@@ -13094,12 +13094,12 @@
       "dubbed_telugu": true,
       "rating": 4.5,
       "rating_source": "Reviews: Gulte",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1300501,
@@ -13148,12 +13148,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1147800,
@@ -13201,12 +13201,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1509599,
@@ -13254,12 +13254,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1607634,
@@ -13308,12 +13308,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1738292,
@@ -13362,12 +13362,12 @@
       "dubbed_telugu": true,
       "rating": 5.0,
       "rating_source": "IMDb",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": true,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1065834,
@@ -13418,12 +13418,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1432631,
@@ -13472,12 +13472,12 @@
       "dubbed_telugu": true,
       "rating": 6.0,
       "rating_source": "Flickonclick, Times of India, NDTV (3/5 each)",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1506736,
@@ -13526,12 +13526,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1545486,
@@ -13580,12 +13580,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1505305,
@@ -13636,12 +13636,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1378537,
@@ -13691,12 +13691,12 @@
       "dubbed_telugu": true,
       "rating": 6.2,
       "rating_source": "Bollywood Hungama 4, Deccan Herald 3.5, Outlook 3, Pinkvilla 3, FilmiBeat 3, Open 2 (average of critics, out of 5)",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1290035,
@@ -13744,12 +13744,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1515692,
@@ -13797,12 +13797,12 @@
       "dubbed_telugu": true,
       "rating": 9.2,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1395627,
@@ -13850,67 +13850,12 @@
       "on_ott": true,
       "rating": 5.5,
       "rating_source": "Reviews: GreatAndhra",
+      "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
-    },
-    {
-      "tmdb_id": 1384528,
-      "title": "O.M: Operation Mole",
-      "ott_date_abroad": "2026-12-18",
-      "ott_region_abroad": "GB",
-      "original_title": "ஓ.ம்: ஆபரேஷன் மோல்",
-      "original_language": "ta",
-      "spoken_languages": [
-        "ta",
-        "te"
-      ],
-      "release_date": "2026-11-19",
-      "theatre_date": "2026-11-20",
-      "ott_date": "2026-12-18",
-      "genres": [
-        "Crime",
-        "Action",
-        "Thriller"
-      ],
-      "director": [
-        "Rajkumar Periasamy"
-      ],
-      "main_cast": [
-        "Dhanush",
-        "Mammootty",
-        "Sai Pallavi",
-        "Sreeleela",
-        "Indrans"
-      ],
-      "rating_tmdb": 7.6,
-      "votes": 17,
-      "runtime_min": 178,
-      "certification_in": "U/A 16+",
-      "story": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
-      "status": "Released",
-      "imdb_id": "tt34515768",
-      "tmdb_url": "https://www.themoviedb.org/movie/1384528",
-      "poster": "https://image.tmdb.org/t/p/w342/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg",
-      "ott_platforms_in": [
-        "Netflix"
-      ],
-      "rent_buy_in": [],
-      "watch_link_in": "https://www.themoviedb.org/movie/1384528-o-m-apresn-mol/watch?locale=IN",
-      "in_theatres": false,
-      "on_ott": true,
-      "dubbed_telugu": true,
-      "rating": 4.5,
-      "rating_source": "Reviews: GreatAndhra, 123Telugu, Gulte",
-      "now_in_theatres": false,
-      "now_on_ott": true,
-      "upcoming_ott": false,
-      "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1142921,
@@ -13961,12 +13906,12 @@
       "dubbed_telugu": true,
       "rating": 6.1,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1619281,
@@ -14009,12 +13954,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1611989,
@@ -14051,12 +13996,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1611475,
@@ -14096,12 +14041,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1636925,
@@ -14145,12 +14090,12 @@
       "dubbed_telugu": true,
       "rating": 7.7,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1649617,
@@ -14190,12 +14135,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1669333,
@@ -14248,12 +14193,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1665213,
@@ -14299,12 +14244,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1415465,
@@ -14349,12 +14294,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1734432,
@@ -14400,12 +14345,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1752887,
@@ -14453,12 +14398,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1788657,
@@ -14502,12 +14447,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1791112,
@@ -14552,12 +14497,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1781690,
@@ -14603,12 +14548,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1826616,
@@ -14655,12 +14600,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1772309,
@@ -14705,12 +14650,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1808013,
@@ -14747,12 +14692,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1801426,
@@ -14795,12 +14740,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1879956,
@@ -14845,12 +14790,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1735270,
@@ -14900,12 +14845,12 @@
       "dubbed_telugu": true,
       "rating": 8.9,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1856337,
@@ -14946,12 +14891,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1845356,
@@ -14997,12 +14942,67 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1384528,
+      "title": "O.M: Operation Mole",
+      "ott_date_abroad": "2026-12-18",
+      "ott_region_abroad": "GB",
+      "original_title": "ஓ.ம்: ஆபரேஷன் மோல்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta",
+        "te"
+      ],
+      "release_date": "2026-11-19",
+      "theatre_date": "2026-11-20",
+      "ott_date": "2026-12-18",
+      "genres": [
+        "Crime",
+        "Action",
+        "Thriller"
+      ],
+      "director": [
+        "Rajkumar Periasamy"
+      ],
+      "main_cast": [
+        "Dhanush",
+        "Mammootty",
+        "Sai Pallavi",
+        "Sreeleela",
+        "Indrans"
+      ],
+      "rating_tmdb": 7.6,
+      "votes": 17,
+      "runtime_min": 178,
+      "certification_in": "U/A 16+",
+      "story": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
+      "status": "Released",
+      "imdb_id": "tt34515768",
+      "tmdb_url": "https://www.themoviedb.org/movie/1384528",
+      "poster": "https://image.tmdb.org/t/p/w342/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1384528-o-m-apresn-mol/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 4.5,
+      "rating_source": "Reviews: GreatAndhra, 123Telugu, Gulte",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1878115,
@@ -15047,12 +15047,12 @@
       "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 1666667,
@@ -15097,12 +15097,12 @@
       "on_ott": false,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": true,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 340391,
@@ -15141,12 +15141,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 344186,
@@ -15187,12 +15187,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 340453,
@@ -15236,12 +15236,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 336831,
@@ -15285,12 +15285,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 337806,
@@ -15336,12 +15336,12 @@
       "on_ott": true,
       "rating": 6.5,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 334788,
@@ -15385,12 +15385,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 316970,
@@ -15436,12 +15436,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 332925,
@@ -15485,12 +15485,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 327594,
@@ -15535,12 +15535,12 @@
       "on_ott": true,
       "rating": 8.1,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 316968,
@@ -15584,12 +15584,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 283609,
@@ -15635,12 +15635,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     },
     {
       "tmdb_id": 326122,
@@ -15685,12 +15685,12 @@
       "on_ott": true,
       "rating": 8.2,
       "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": true
+      "one_time_watch": false
     },
     {
       "tmdb_id": 315212,
@@ -15733,12 +15733,12 @@
       "on_ott": true,
       "rating": null,
       "rating_source": "",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
-      "recheck": false
+      "one_time_watch": false
     }
   ]
 }
