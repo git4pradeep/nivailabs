@@ -45,3 +45,4 @@ Goal: every released film gets a rating from the most trustworthy source availab
 ## Open questions
 - Which original-language sites should be used for step 3 (Tamil, Hindi, others)?
 - Should step 4 search be allowed to run on every film, or only on films that reached step 4 (to limit how many searches we make)?
+
