@@ -107,7 +107,16 @@
         .home-nav a { color: rgba(245, 247, 255, 0.72); text-decoration: none; font-weight: 700; padding: 1.1rem 0; border-bottom: 2px solid transparent; display: inline-block; }
         .home-nav a:hover { color: var(--white); }
         .home-nav a[aria-current="page"] { color: var(--lime); border-bottom-color: var(--lime); }
-        @media (max-width: 640px) { .home-nav-in { padding: 0.4rem 1rem; } .home-nav ul { gap: 0.9rem; } .home-nav a { padding: 0.7rem 0; font-size: 0.9rem; } }
+        @media (max-width: 640px) {
+            .home-nav-in { flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 0.55rem 1rem 0; }
+            .home-logo { justify-content: center; font-size: 1rem; }
+            .home-logo img { display: none; }
+            .home-nav ul { justify-content: center; gap: 1.1rem; }
+            .home-nav a { padding: 0.6rem 0; font-size: 0.9rem; }
+            .cta-row { flex-direction: column; align-items: center; }
+            .wrap { min-width: 0; width: 100%; box-sizing: border-box; }
+            .cta { white-space: normal; text-align: center; width: 100%; max-width: 21rem; box-sizing: border-box; }
+        }
     </style>
 </head>
 <body>
@@ -131,7 +140,7 @@
     </header>
 
     <main class="wrap">
-        <span class="pill"><span class="dot" aria-hidden="true"></span> Explore</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> Niv AI Labs · Explore</span>
         <h1><span class="grad">Explore below</span> while we build something new.</h1>
         <p class="te">త్వరలో వస్తోంది</p>
         <p class="lede">Telugu movies, quizzes and card games, all in one place. Pick one and start.</p>
