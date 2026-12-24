@@ -1737,14 +1737,14 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1496785-aadarsha-kutumbam-house-no-47-ak47/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 6.0,
-      "rating_source": "Reviews: 123Telugu",
+      "rating": 5.3,
+      "rating_source": "Reviews: GreatAndhra, Tupaki, 123Telugu",
       "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true,
-      "one_time_watch": false
+      "recommended": false,
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1637705,
