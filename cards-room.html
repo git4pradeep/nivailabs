@@ -257,6 +257,7 @@
             <div class="felt">
                 <div class="seats" id="seats"></div>
                 <div class="status" id="status"></div>
+                <div class="lastmove" id="turnTimer"></div>
                 <div class="lastmove" id="lastMove"></div>
                 <div class="piles">
                     <div class="pile">
@@ -329,6 +330,7 @@
             var sortHand = false;
             var busy = false;
             var pollTimer = null;
+            var turnDeadline = null;
 
             function $(id) { return document.getElementById(id); }
             function isRed(c) { return c.s === 1 || c.s === 2; }
@@ -375,6 +377,7 @@
                 if (!v) return;
                 if (view && view.phase !== v.phase) selected = [];
                 view = v;
+                turnDeadline = v.turnLeftMs == null ? null : Date.now() + v.turnLeftMs;
                 render();
             }
 
@@ -841,6 +844,21 @@
                 var open = $('navLinks').classList.toggle('active');
                 $('hamburger').setAttribute('aria-expanded', String(open));
             });
+
+            function updateTimer() {
+                var el = $('turnTimer');
+                if (!el) return;
+                if (!view || turnDeadline == null || view.status !== 'playing' || view.phase === 'roundover') {
+                    el.textContent = '';
+                    return;
+                }
+                var left = Math.max(0, Math.ceil((turnDeadline - Date.now()) / 1000));
+                var who = view.yourTurn ? 'Your turn' : view.turnName + "'s turn";
+                el.textContent = who + ': ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + ' left' +
+                    (view.yourTurn ? ' (over time = you are dropped for this round)' : '');
+                el.style.color = left <= 30 ? 'var(--bad)' : '';
+            }
+            setInterval(updateTimer, 500);
 
             if (!validId && tableId) {
                 showError('This table link is not valid.');

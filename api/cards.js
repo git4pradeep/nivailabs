@@ -86,6 +86,7 @@ module.exports = async (req, res) => {
             if (!ID_RE.test(id)) return fail(res, 404, 'not_found', 'This table link is not valid.');
             const s = await loadSession(id);
             if (!s) return fail(res, 404, 'not_found', 'This table does not exist or has expired.');
+            if (engine.enforceTimer(s, Date.now())) await saveSession(s);
             return json(res, 200, engine.viewFor(s, PID_RE.test(pid) ? pid : null));
         }
 
@@ -108,6 +109,9 @@ module.exports = async (req, res) => {
         if (!ID_RE.test(id)) return fail(res, 404, 'not_found', 'This table link is not valid.');
         const s = await loadSession(id);
         if (!s) return fail(res, 404, 'not_found', 'This table does not exist or has expired.');
+
+        // a player who ran out of time is dropped before anything else is processed
+        if (engine.enforceTimer(s, Date.now())) await saveSession(s);
 
         if (action === 'join') {
             const existing = body.pid && PID_RE.test(body.pid) ? s.players.find(p => p.pid === body.pid) : null;
