@@ -1029,10 +1029,13 @@
 
         footer { background: #06070f !important; }
 
+        /* Logo on the left, tabs on the right, in one row (as on Fun) */
+        header .banner { display: flex; align-items: center; justify-content: space-between; max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; min-height: 64px; }
+
         /* Banner matches the Fun page: flat bar, text tabs with a lime underline */
         header nav {
             max-width: 1280px !important;
-            margin: 0 auto !important;
+            margin: 0 0 0 auto !important;
             padding: 0 1.5rem !important;
             min-height: 64px;
             background: transparent !important;
