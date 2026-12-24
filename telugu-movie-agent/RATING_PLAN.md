@@ -8,7 +8,7 @@ Goal: every released film gets a rating from the most trustworthy source availab
 
 ## Order of sources (stop at the first group that has any score)
 
-1. **Group 1, Telugu sites: GreatAndhra, Tupaki, 123Telugu.**
+1. **Group 1, Telugu sites: GreatAndhra, Tupaki, 123Telugu, Letterboxd.** Letterboxd scores are averages of user ratings (out of 5), not critic reviews. They are counted like the others.
    If any of them has a score, average those scores, double them to out of 10, and stop. A missing site is simply skipped.
    Example: only 123Telugu has a score, 3/5, so the rating is 6.0 and the search ends there.
     - Two or three sites have scores: average the ones present.
@@ -56,6 +56,7 @@ Goal: every released film gets a rating from the most trustworthy source availab
 ## Open questions
 - Decided: step 3 uses Bollywood Hungama (Hindi) and Behindwoods (Tamil). Behindwoods' 2026 coverage still needs confirming.
 - Decided: step 4 (web search) runs only for films that reach step 4.
+
 
 
 

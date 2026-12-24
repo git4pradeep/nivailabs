@@ -498,8 +498,8 @@ def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
     return out
 
 
-REVIEW_SITES = ["GreatAndhra", "Tupaki", "IdleBrain", "M9", "123Telugu", "Gulte", "TheHansIndia"]
-REVIEW_GROUP_1 = ["GreatAndhra", "Tupaki", "123Telugu"]
+REVIEW_SITES = ["GreatAndhra", "Tupaki", "IdleBrain", "M9", "123Telugu", "Gulte", "TheHansIndia", "Letterboxd"]
+REVIEW_GROUP_1 = ["GreatAndhra", "Tupaki", "123Telugu", "Letterboxd"]
 REVIEW_GROUP_2 = ["IdleBrain", "M9", "Gulte", "TheHansIndia"]
 
 
