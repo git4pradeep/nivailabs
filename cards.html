@@ -180,6 +180,12 @@
             .hint { display: none; }
             .count-pick { grid-template-columns: repeat(4, 1fr); }
         }
+        /* Laptop: hand on top, players listed down the right side */
+        @media (min-width: 900px) {
+            .felt { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
+            .felt .seats { grid-column: 2; grid-row: 1; grid-template-columns: 1fr; max-height: 64vh; overflow-y: auto; }
+            .felt .felt-main { grid-column: 1; grid-row: 1; display: grid; gap: 1rem; min-width: 0; }
+        }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
 </head>
@@ -252,25 +258,6 @@
                 </div>
             </div>
 
-            <div class="felt">
-                <div class="seats" id="seats"></div>
-                <div class="status" id="status"></div>
-                <div class="lastmove" id="turnTimer"></div>
-                <div class="lastmove" id="lastMove"></div>
-                <div class="piles">
-                    <div class="pile">
-                        <span class="label">Stock</span>
-                        <button class="pile-btn" id="stockPile" aria-label="Draw a card from the stock">
-                            <span class="pcard back" id="stockCard"><span id="stockCount" style="display:none"></span></span>
-                        </button>
-                    </div>
-                    <div class="pile">
-                        <span class="label">Discard</span>
-                        <button class="pile-btn" id="discardPile" aria-label="Take the top discard"></button>
-                    </div>
-                </div>
-            </div>
-
             <div class="panel" style="padding:1rem">
                 <div class="hand-head">
                     <h2>Your hand</h2>
@@ -290,7 +277,28 @@
                 <p class="hint" id="handHint" style="margin:0.4rem 0 0.8rem">Tap a card to select it. Same-rank cards can be selected together.</p>
                 
             </div>
-        <div class="round-panel" id="roundPanel" hidden>
+        <div class="felt">
+                <div class="seats" id="seats"></div>
+                <div class="felt-main">
+                                <div class="status" id="status"></div>
+                <div class="lastmove" id="turnTimer"></div>
+                <div class="lastmove" id="lastMove"></div>
+                <div class="piles">
+                    <div class="pile">
+                        <span class="label">Stock</span>
+                        <button class="pile-btn" id="stockPile" aria-label="Draw a card from the stock">
+                            <span class="pcard back" id="stockCard"><span id="stockCount" style="display:none"></span></span>
+                        </button>
+                    </div>
+                    <div class="pile">
+                        <span class="label">Discard</span>
+                        <button class="pile-btn" id="discardPile" aria-label="Take the top discard"></button>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div class="round-panel" id="roundPanel" hidden>
                 <h2 id="roundTitle"></h2>
                 <p class="lede" id="roundText" style="margin:0"></p>
                 <table class="res-table">

@@ -141,6 +141,12 @@
         .admin-menu .who small { color: var(--muted); font-weight: 600; }
         .admin-menu .acts { display: flex; gap: 0.4rem; flex-wrap: wrap; }
         .admin-menu .acts .btn { padding: 0.4rem 0.6rem; font-size: 0.8rem; border-radius: 10px; }
+        /* Laptop: hand on top, players listed down the right side */
+        @media (min-width: 900px) {
+            .felt { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
+            .felt .seats { grid-column: 2; grid-row: 1; grid-template-columns: 1fr; max-height: 64vh; overflow-y: auto; }
+            .felt .felt-main { grid-column: 1; grid-row: 1; display: grid; gap: 1rem; min-width: 0; }
+        }
         footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
         footer a { color: var(--lime); text-decoration: none; }
 
@@ -254,23 +260,6 @@
                     <button class="btn ghost" id="newTableBtn">＋ New table</button>
             </div>
 
-            <div class="felt">
-                <div class="seats" id="seats"></div>
-                <div class="status" id="status"></div>
-                <div class="lastmove" id="turnTimer"></div>
-                <div class="lastmove" id="lastMove"></div>
-                <div class="piles">
-                    <div class="pile">
-                        <span class="label">Stock · <span id="stockCount">0</span></span>
-                        <button class="pile-btn" id="stockPile" aria-label="Draw a card from the stock"><span class="pcard back"></span></button>
-                    </div>
-                    <div class="pile">
-                        <span class="label">Discard · <span id="discardCount">0</span></span>
-                        <button class="pile-btn" id="discardPile" aria-label="Take the top discard"></button>
-                    </div>
-                </div>
-            </div>
-
             <div class="panel" style="padding:1rem">
                 <div class="hand-head">
                     <h2>Your hand</h2>
@@ -288,7 +277,26 @@
                 <p class="hint" id="handHint"></p>
                 
             </div>
-        <div class="round-panel" id="roundPanel" hidden>
+        <div class="felt">
+                <div class="seats" id="seats"></div>
+                <div class="felt-main">
+                                <div class="status" id="status"></div>
+                <div class="lastmove" id="turnTimer"></div>
+                <div class="lastmove" id="lastMove"></div>
+                <div class="piles">
+                    <div class="pile">
+                        <span class="label">Stock · <span id="stockCount">0</span></span>
+                        <button class="pile-btn" id="stockPile" aria-label="Draw a card from the stock"><span class="pcard back"></span></button>
+                    </div>
+                    <div class="pile">
+                        <span class="label">Discard · <span id="discardCount">0</span></span>
+                        <button class="pile-btn" id="discardPile" aria-label="Take the top discard"></button>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div class="round-panel" id="roundPanel" hidden>
                 <h2 id="roundTitle"></h2>
                 <p class="lede" id="roundText" style="margin:0"></p>
                 <div class="tbl-wrap">
