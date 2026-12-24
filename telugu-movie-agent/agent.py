@@ -573,7 +573,13 @@ def tag(info: dict, today: date, sources: dict) -> dict:
     info["now_on_ott"] = bool((ott and ott <= t) or (not ott and info["ott_platforms_in"]))
     info["upcoming_ott"] = bool(ott and ott > t)
     # Recommended: rated 6 or more, and not waiting for a recheck (the recheck runs first).
-    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] >= 6 and not info["recheck"])
+    # Rule: for OTT films, group 1 (GreatAndhra, Tupaki, 123Telugu) must have all three scores.
+    # If one is missing, the film is flagged and is not Recommended until it is added.
+    g1 = sources.get("review", {}).get(info["title"]) or sources.get("review", {}).get(info["original_title"] or "") or {}
+    g1_count = sum(1 for site in REVIEW_GROUP_1 if g1.get(site) is not None)
+    info["group1_incomplete"] = bool(info["now_on_ott"] and g1_count < len(REVIEW_GROUP_1))
+    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] >= 6
+                               and not info["recheck"] and not info["group1_incomplete"])
     # One Time Watch: rated 5 to under 6 (not recommended)
     info["one_time_watch"] = bool(released and info["rating"] is not None and 5 <= info["rating"] < 6)
     return info
