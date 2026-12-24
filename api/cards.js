@@ -94,6 +94,17 @@ module.exports = async (req, res) => {
         const body = parseBody(req);
         if (body === null) return fail(res, 400, 'bad_json', 'Request body is not valid JSON.');
 
+        // Short join code: a friend types it on the one shared page instead of getting a long link.
+        const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+        const newCode = () => Array.from({ length: 6 }, () => CODE_CHARS[crypto.randomInt(CODE_CHARS.length)]).join('');
+
+        if (action === 'find') {
+            const code = String(body.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+            const id = code ? await redis(['GET', 'lc:code:' + code]) : null;
+            if (!id) return fail(res, 404, 'not_found', 'No table has that code. Check it with the host.');
+            return json(res, 200, { id });
+        }
+
         if (action === 'create') {
             const name = cleanName(body.name);
             if (!name) return fail(res, 400, 'name', 'Enter your name.');
@@ -101,6 +112,14 @@ module.exports = async (req, res) => {
             const pid = crypto.randomBytes(12).toString('hex');
             const s = engine.createSession(id, pid, name, Date.now());
             s.v = 0;
+            for (let i = 0; i < 5 && !s.code; i++) {
+                const c = newCode();
+                if (!(await redis(['GET', 'lc:code:' + c]))) {
+                    await redis(['SET', 'lc:code:' + c, id, 'EX', String(TTL_SECONDS)]);
+                    s.code = c;
+                }
+            }
+            if (!s.code) return fail(res, 503, 'busy', 'Could not make a table code. Try again.');
             await saveSession(s);
             return json(res, 200, { id, pid, view: engine.viewFor(s, pid) });
         }
