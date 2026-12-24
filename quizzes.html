@@ -144,7 +144,27 @@
         .opt.picked { border-color: var(--lime); background: rgba(198,255,61,0.12); }
         .opt.picked::before { background: var(--lime); color: var(--ink); }
         .opt:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
-        @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
+        /* phone: the whole question and its options fit one screen */
+        @media (max-width: 640px) {
+            body.playing header { display: none; }
+            body.playing main { padding-top: 0.6rem; }
+            .panel { padding: 0.9rem; border-radius: 20px; }
+            .hud { flex-wrap: nowrap; gap: 0.4rem; }
+            .progress { min-width: 40px; height: 8px; }
+            .timer { font-size: 1.05rem; min-width: 4.4rem; padding: 0.3rem 0.5rem; border-radius: 12px; }
+            .hud .btn { padding: 0.5rem 0.6rem; font-size: 0.8rem; border-radius: 12px; white-space: nowrap; }
+            .qbox { margin-top: 0.7rem; }
+            .qnum { font-size: 0.75rem; }
+            .question { font-size: 1.2rem; margin: 0.25rem 0 0.7rem; }
+            .flag { margin: 0 0 0.6rem; }
+            .flag img { max-height: 120px; width: auto; max-width: 70%; }
+            .options { gap: 0.5rem; }
+            .opt { font-size: 0.92rem; padding: 0.65rem 0.6rem 0.65rem 2.3rem; border-radius: 12px; line-height: 1.25; }
+            .opt::before { left: 0.5rem; width: 1.4rem; height: 1.4rem; font-size: 0.75rem; }
+            .actions { margin-top: 0.8rem; }
+            .actions .btn { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+            .hint { display: none; }
+        }
         .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: space-between; margin-top: 1.4rem; }
         .hint { color: var(--muted); font-size: 0.85rem; margin-top: 0.8rem; }
 
@@ -461,6 +481,7 @@
             function $(id) { return document.getElementById(id); }
             function show(id) {
                 ['hub', 'intro', 'countdown', 'play', 'result'].forEach(function (s) { $(s).hidden = (s !== id); });
+                document.body.classList.toggle('playing', id === 'play');
                 window.scrollTo(0, 0);
             }
             function shuffle(a) {
