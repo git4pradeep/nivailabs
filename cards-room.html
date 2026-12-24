@@ -132,6 +132,15 @@
         .round-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
         .history h2 { margin: 0 0 0.6rem; font-size: 1.1rem; font-weight: 900; }
 
+        .admin { position: relative; }
+        .admin summary { list-style: none; cursor: pointer; }
+        .admin summary::-webkit-details-marker { display: none; }
+        .admin[open] summary { border-color: var(--amber); color: var(--amber); }
+        .admin-menu { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 20; width: min(340px, 90vw); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0.8rem; box-shadow: 0 24px 40px -18px rgba(0,0,0,0.9); display: grid; gap: 0.55rem; }
+        .admin-menu .who { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-weight: 700; }
+        .admin-menu .who small { color: var(--muted); font-weight: 600; }
+        .admin-menu .acts { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .admin-menu .acts .btn { padding: 0.4rem 0.6rem; font-size: 0.8rem; border-radius: 10px; }
         footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
         footer a { color: var(--lime); text-decoration: none; }
 
@@ -238,7 +247,11 @@
         <section id="gameView" class="table-wrap" hidden>
             <div class="table-top">
                 <span class="pill" id="roundPill">Round 1</span>
-                <button class="btn ghost" id="newTableBtn">＋ New table</button>
+                <details class="admin" id="adminBox" hidden>
+                        <summary class="btn ghost">🛡 Admin</summary>
+                        <div class="admin-menu" id="adminList"></div>
+                    </details>
+                    <button class="btn ghost" id="newTableBtn">＋ New table</button>
             </div>
 
             <div class="felt">
@@ -563,8 +576,43 @@
                 return el;
             }
 
+            function renderAdmin() {
+                var box = $('adminBox');
+                var show = !!view.isHost && view.status === 'playing';
+                box.hidden = !show;
+                if (!show) return;
+                var list = $('adminList');
+                list.textContent = '';
+                view.players.forEach(function (p) {
+                    if (view.you && p.index === view.you.index) return;
+                    var row = document.createElement('div');
+                    var who = document.createElement('div'); who.className = 'who';
+                    var nm = document.createElement('span'); nm.textContent = p.name;
+                    var st = document.createElement('small');
+                    st.textContent = p.quit ? 'left game' : (p.dropped ? 'out of this round' : (p.handCount + ' cards'));
+                    who.appendChild(nm); who.appendChild(st);
+                    var acts = document.createElement('div'); acts.className = 'acts';
+                    var bRound = document.createElement('button'); bRound.className = 'btn ghost';
+                    bRound.textContent = 'Out of this round';
+                    bRound.disabled = !!p.dropped || view.phase === 'roundover';
+                    bRound.addEventListener('click', function () {
+                        if (window.confirm(p.name + ' will be out of this round and score 30. Continue?')) act('admin_drop', { target: p.index, scope: 'round' });
+                    });
+                    var bGame = document.createElement('button'); bGame.className = 'btn pink';
+                    bGame.textContent = 'Out of game';
+                    bGame.disabled = !!p.quit;
+                    bGame.addEventListener('click', function () {
+                        if (window.confirm(p.name + ' will be removed from the game and score 30 in every round from now on. Continue?')) act('admin_drop', { target: p.index, scope: 'game' });
+                    });
+                    acts.appendChild(bRound); acts.appendChild(bGame);
+                    row.appendChild(who); row.appendChild(acts);
+                    list.appendChild(row);
+                });
+            }
+
             function renderGame() {
                 sections('gameView');
+                renderAdmin();
                 var me = view.you;
                 var roundOver = view.phase === 'roundover';
                 var myTurn = !!view.yourTurn;

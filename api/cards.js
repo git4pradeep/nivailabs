@@ -147,7 +147,7 @@ module.exports = async (req, res) => {
         if (action === 'act') {
             const type = String(body.type || '');
             try {
-                engine.applyAction(s, pid, { type, from: body.from, idx: body.idx }, rng);
+                engine.applyAction(s, pid, { type, from: body.from, idx: body.idx, target: body.target, scope: body.scope }, rng);
             } catch (e) {
                 if (e instanceof engine.MoveError) return fail(res, 409, e.code, e.message);
                 throw e;
