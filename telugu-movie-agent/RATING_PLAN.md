@@ -6,30 +6,26 @@ Goal: every released film gets a rating from the most trustworthy source availab
 - Review sites give scores out of 5. Convert to out of 10 by doubling.
 - IMDb and TMDB are already out of 10.
 
-## Order of sources (stop at the first step that gives a rating)
+## Order of sources (stop at the first group that has any score)
 
-1. **Telugu review sites: GreatAndhra, Tupaki, 123Telugu.**
-   Take every score found and average them, then double to out of 10.
-   Stop here if at least 2 sites have a score.
+1. **Group 1, Telugu sites: GreatAndhra, Tupaki, 123Telugu.**
+   If any of them has a score, average those scores, double them to out of 10, and stop. A missing site is simply skipped.
+   Example: only 123Telugu has a score, 3/5, so the rating is 6.0 and the search ends there.
 
-2. **Other Telugu review sites: IdleBrain, Gulte, M9, The Hans India.**
-   Add their scores to step 1 and average again.
-   Stop here if at least 2 sites in total have a score.
+2. **Group 2, other Telugu sites: IdleBrain, M9, Gulte, The Hans India.** Only if group 1 has no score.
+   Same rule: average what is there, double, stop.
 
-3. **Original-language review sites** (only for dubbed films, e.g. Tamil or Hindi films with a Telugu dub).
-   Use sites in the original language (for example Tamil or Hindi review sites). Average with what we have.
+3. **Original-language sites,** for dubbed films only, and only if groups 1 and 2 are both empty.
+   - Hindi: Bollywood Hungama (score out of 5).
+   - Tamil: Behindwoods (score out of 5). 2026 coverage not yet confirmed.
 
-4. **Search for a review.**
-   Search the web for "<title> review rating", and use only pages that a search returns and that name the film. Record the page URL. Never take a number from a page that is not about this film.
+4. **Web search** for a review, only if steps 1 to 3 gave nothing. A result counts only if it names the film and is a review. Its URL is recorded.
 
-5. **IMDb (last resort).**
-   Use the IMDb score as it is, out of 10. Do not lower it.
-   Mark the film "IMDb only" so readers can see it has one source.
-
+5. **IMDb,** last resort. Shown as it is, not reduced, marked "IMDb only".
 ## Changes to the plan, and why
 
 - **Do not reduce the IMDb score.** A fixed cut (for example minus 0.5) is an invented number. It would look like a rating from a site when it is not. Show the real IMDb score, marked "IMDb only".
-- **One source is never enough for Recommended.** Any score of 6 or more needs 2 independent sources (the recheck rule already does this). IMDb-only films are shown but not Recommended.
+- **A review score is final.** Once group 1 or group 2 has a score, the rating is that average and no further step runs. A review-site score counts as confirmed, so the two-source recheck does not flag it.\n- **IMDb, TMDB and manual-only ratings need 2 sources for Recommended.** A rating of 6 or more from one of these is flagged for recheck and is not Recommended.
 - **Keep the source and the link for every score.** Each rating in the data says which sites it came from, with the URL. A reader can then check it.
 - **Manual checks override the automatic steps.** rating_overrides.json wins and is labelled "manually confirmed".
 - **Search results only count if they name the film.** Same title and year, and a review, not a list or news page.
@@ -50,6 +46,7 @@ Goal: every released film gets a rating from the most trustworthy source availab
 ## Open questions
 - Which original-language sites should be used for step 3 (Tamil, Hindi, others)?
 - Should step 4 search be allowed to run on every film, or only on films that reached step 4 (to limit how many searches we make)?
+
 
 
 

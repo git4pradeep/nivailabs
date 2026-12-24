@@ -499,6 +499,8 @@ def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
 
 
 REVIEW_SITES = ["GreatAndhra", "Tupaki", "IdleBrain", "M9", "123Telugu", "Gulte", "TheHansIndia"]
+REVIEW_GROUP_1 = ["GreatAndhra", "Tupaki", "123Telugu"]
+REVIEW_GROUP_2 = ["IdleBrain", "M9", "Gulte", "TheHansIndia"]
 
 
 def load_json_file(path: str) -> dict:
@@ -524,12 +526,16 @@ def combine_rating(info: dict, sources: dict) -> tuple[float | None, str, int]:
     if ov and ov.get("rating") is not None:
         return round(float(ov["rating"]), 1), ov.get("source", "Manual check"), MIN_CONFIRMATIONS
 
-    reviews = sources.get("review", {}).get(title) or sources.get("review", {}).get(orig)
-    if reviews:
-        scores = [v for site, v in reviews.items() if site in REVIEW_SITES and v is not None]
+    # Stop at the first group that has any score: the scores in that group are averaged and used as they are.
+    # Group 1: GreatAndhra, Tupaki, 123Telugu. Group 2 (only if group 1 is empty): IdleBrain, M9, Gulte, The Hans India.
+    reviews = sources.get("review", {}).get(title) or sources.get("review", {}).get(orig) or {}
+    for group in (REVIEW_GROUP_1, REVIEW_GROUP_2):
+        scores = [(site, reviews[site]) for site in group if reviews.get(site) is not None]
         if scores:
-            names = [s for s in REVIEW_SITES if s in reviews]
-            return round(sum(scores) / len(scores) * 2, 1), "Reviews: " + ", ".join(names), len(scores)
+            names = [site for site, _ in scores]
+            avg = sum(v for _, v in scores) / len(scores)
+            # A review score is final, so it is counted as confirmed (no 2-source recheck).
+            return round(avg * 2, 1), "Reviews: " + ", ".join(names), MIN_CONFIRMATIONS
 
     parts, names = [], []
     if (info["votes"] or 0) >= MIN_TMDB_VOTES and info["rating_tmdb"]:
