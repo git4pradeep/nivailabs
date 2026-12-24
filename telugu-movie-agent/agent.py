@@ -572,7 +572,8 @@ def tag(info: dict, today: date, sources: dict) -> dict:
                                    and (today - date.fromisoformat(theatre)).days <= 56)
     info["now_on_ott"] = bool((ott and ott <= t) or (not ott and info["ott_platforms_in"]))
     info["upcoming_ott"] = bool(ott and ott > t)
-    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] > 6 and not info["recheck"])
+    # Recommended: rated 6 or more, and not waiting for a recheck (the recheck runs first).
+    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] >= 6 and not info["recheck"])
     # One Time Watch: rated 5 to under 6 (not recommended)
     info["one_time_watch"] = bool(released and info["rating"] is not None and 5 <= info["rating"] < 6)
     return info
