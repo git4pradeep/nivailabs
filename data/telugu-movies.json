@@ -440,14 +440,14 @@
       "watch_link_in": "https://www.themoviedb.org/movie/303313-rayvls/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": 6.0,
-      "rating_source": "Reviews: TheHansIndia",
+      "rating": 5.0,
+      "rating_source": "Reviews: 123Telugu",
       "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": true,
-      "one_time_watch": false
+      "recommended": false,
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1847816,
