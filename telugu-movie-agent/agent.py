@@ -522,7 +522,7 @@ def combine_rating(info: dict, sources: dict) -> tuple[float | None, str, int]:
     # A checked value in rating_overrides.json wins over every automatic source.
     ov = sources.get("override", {}).get(title) or sources.get("override", {}).get(orig)
     if ov and ov.get("rating") is not None:
-        return round(float(ov["rating"]), 1), ov.get("source", "Manual check"), 1
+        return round(float(ov["rating"]), 1), ov.get("source", "Manual check"), MIN_CONFIRMATIONS
 
     reviews = sources.get("review", {}).get(title) or sources.get("review", {}).get(orig)
     if reviews:

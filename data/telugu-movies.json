@@ -13796,12 +13796,12 @@
       "on_ott": true,
       "dubbed_telugu": true,
       "rating": 9.2,
-      "rating_source": "IMDb",
-      "recheck": true,
+      "rating_source": "IMDb (9.2), manually confirmed",
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false,
+      "recommended": true,
       "one_time_watch": false
     },
     {
