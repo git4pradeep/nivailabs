@@ -669,11 +669,12 @@
                 // seats
                 var seats = $('seats');
                 seats.textContent = '';
-                view.players.forEach(function (p) {
+                rankRows(view.players).forEach(function (row) {
+                    var p = row.p;
                     var d = document.createElement('div');
                     d.className = 'seat' + (view.turnIndex === p.index && !roundOver && view.status === 'playing' ? ' turn' : '');
                     var nm = document.createElement('div'); nm.className = 'nm';
-                    nm.textContent = p.name + (me && p.index === me.index ? ' (you)' : '');
+                    nm.textContent = row.rank + '. ' + p.name + (me && p.index === me.index ? ' (you)' : '');
                     var sc = document.createElement('div'); sc.className = 'sc';
                     sc.textContent = 'Score ' + p.score;
                     var st = document.createElement('div'); st.className = 'st';
@@ -764,6 +765,17 @@
                 renderHistory();
             }
 
+            // Lowest score first. Tied players share a rank (1st, 1st, 3rd...). Seat numbers are unchanged.
+            function rankRows(list) {
+                var sorted = list.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
+                    return a.p.score - b.p.score || a.i - b.i;
+                });
+                sorted.forEach(function (row, k) {
+                    row.rank = k > 0 && sorted[k - 1].p.score === row.p.score ? sorted[k - 1].rank : k + 1;
+                });
+                return sorted;
+            }
+
             function renderRoundResult() {
                 var r = view.result;
                 var over = view.status === 'over';
@@ -778,11 +790,12 @@
 
                 var body = $('resBody');
                 body.textContent = '';
-                view.players.forEach(function (p) {
+                rankRows(view.players).forEach(function (row) {
+                    var p = row.p;
                     var tr = document.createElement('tr');
                     if (over && p.score === lowest) tr.className = 'win';
                     var tdName = document.createElement('td');
-                    tdName.textContent = p.name + (r.caller === p.index ? ' (Show)' : '');
+                    tdName.textContent = row.rank + '. ' + p.name + (r.caller === p.index ? ' (Show)' : '');
                     var tdCards = document.createElement('td');
                     var mc = document.createElement('span'); mc.className = 'mini-cards';
                     (p.hand || []).forEach(function (c, k) {
