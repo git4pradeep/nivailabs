@@ -255,6 +255,7 @@
             <div class="felt">
                 <div class="seats" id="seats"></div>
                 <div class="status" id="status"></div>
+                <div class="lastmove" id="turnTimer"></div>
                 <div class="lastmove" id="lastMove"></div>
                 <div class="piles">
                     <div class="pile">
@@ -312,6 +313,8 @@
             var SUITS = ['♠', '♥', '♦', '♣'];
             var TARGET = 101;
             var DROP_POINTS = 30;
+            var TURN_LIMIT_MS = 2 * 60 * 1000;   // your turn may take at most 2 minutes
+            var turnDeadline = null;
             var HAND_SIZE = 7;
             var BOT_NAMES = ['Asha', 'Ravi', 'Meena', 'Kiran'];
             var BOT_DELAY = 1100;
@@ -402,6 +405,7 @@
                 game.phase = 'draw';
                 game.selected = [];
                 game.result = null;
+                turnDeadline = null;
                 game.last = game.round === 1 ? '' : 'New round dealt.';
                 if (game.turn === 0) {
                     setStatus('Your turn: draw from the stock or take the top discard, or call Show.');
@@ -446,6 +450,7 @@
             }
             function endTurn() {
                 game.selected = [];
+                turnDeadline = null;
                 var guard = 0;
                 do {
                     game.turn = (game.turn + 1) % game.players.length;
@@ -623,6 +628,12 @@
             // ---------- render ----------
             function render() {
                 if (!game) return;
+                // the clock runs only while it is your turn (not during bot turns or the Show results)
+                if (!game.over && game.turn === 0 && game.phase !== 'roundover') {
+                    if (turnDeadline == null) turnDeadline = Date.now() + TURN_LIMIT_MS;
+                } else {
+                    turnDeadline = null;
+                }
                 var P = game.players;
                 var me = P[0];
                 var roundOver = game.phase === 'roundover';
@@ -785,6 +796,38 @@
                     actions.appendChild(next);
                 }
             }
+
+            // Out of time on your turn: drop you for this round (30 points).
+            function autoDrop() {
+                if (game.phase === 'roundover' || game.turn !== 0 || game.over) return;
+                var me = game.players[0];
+                me.dropped = true;
+                me.hand.forEach(function (c) { game.discard.push(c); });
+                me.hand = [];
+                game.selected = [];
+                setLast('You ran out of time and scored ' + DROP_POINTS + ' for this round.');
+                endTurn();
+            }
+
+            function updateTurnTimer() {
+                var el = $('turnTimer');
+                if (!el) return;
+                if (!game || game.over || game.phase === 'roundover' || game.turn !== 0 || turnDeadline == null) {
+                    el.textContent = '';
+                    return;
+                }
+                var left = Math.max(0, Math.ceil((turnDeadline - Date.now()) / 1000));
+                el.textContent = 'Your turn: ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') +
+                    ' left (over time = you are dropped for this round)';
+                el.style.color = left <= 30 ? 'var(--bad)' : '';
+                if (left <= 0) {
+                    // with only two players still in, keep the round going instead of dropping
+                    var active = game.players.filter(function (p) { return !p.dropped; }).length;
+                    if (active <= 2) { turnDeadline = Date.now() + TURN_LIMIT_MS; return; }
+                    autoDrop();
+                }
+            }
+            setInterval(updateTurnTimer, 500);
 
             // ---------- wiring ----------
             $('stockPile').addEventListener('click', function () { humanDraw(false); });
