@@ -11,6 +11,9 @@ Goal: every released film gets a rating from the most trustworthy source availab
 1. **Group 1, Telugu sites: GreatAndhra, Tupaki, 123Telugu.**
    If any of them has a score, average those scores, double them to out of 10, and stop. A missing site is simply skipped.
    Example: only 123Telugu has a score, 3/5, so the rating is 6.0 and the search ends there.
+    - Two or three sites have scores: average the ones present.
+
+   - No site has a score: go to step 2.
 
 2. **Group 2, other Telugu sites: IdleBrain, M9, Gulte, The Hans India.** Only if group 1 has no score.
    Same rule: average what is there, double, stop.
@@ -22,10 +25,12 @@ Goal: every released film gets a rating from the most trustworthy source availab
 4. **Web search** for a review, only if steps 1 to 3 gave nothing. A result counts only if it names the film and is a review. Its URL is recorded.
 
 5. **IMDb,** last resort. Shown as it is, not reduced, marked "IMDb only".
+
 ## Changes to the plan, and why
 
 - **Do not reduce the IMDb score.** A fixed cut (for example minus 0.5) is an invented number. It would look like a rating from a site when it is not. Show the real IMDb score, marked "IMDb only".
-- **A review score is final.** Once group 1 or group 2 has a score, the rating is that average and no further step runs. A review-site score counts as confirmed, so the two-source recheck does not flag it.\n- **IMDb, TMDB and manual-only ratings need 2 sources for Recommended.** A rating of 6 or more from one of these is flagged for recheck and is not Recommended.
+- **A review score is final.** Once group 1 or group 2 has a score, the rating is that average and no further step runs. A review-site score counts as confirmed, so the two-source recheck does not flag it.
+- **IMDb, TMDB and manual-only ratings need 2 sources for Recommended.** A rating of 6 or more from one of these is flagged for recheck and is not Recommended.
 - **Keep the source and the link for every score.** Each rating in the data says which sites it came from, with the URL. A reader can then check it.
 - **Manual checks override the automatic steps.** rating_overrides.json wins and is labelled "manually confirmed".
 - **Search results only count if they name the film.** Same title and year, and a review, not a list or news page.
@@ -44,8 +49,9 @@ Goal: every released film gets a rating from the most trustworthy source availab
 - Hindustan Times and Filmfare could not be read, so they are not used.
 
 ## Open questions
-- Which original-language sites should be used for step 3 (Tamil, Hindi, others)?
-- Should step 4 search be allowed to run on every film, or only on films that reached step 4 (to limit how many searches we make)?
+- Decided: step 3 uses Bollywood Hungama (Hindi) and Behindwoods (Tamil). Behindwoods' 2026 coverage still needs confirming.
+- Decided: step 4 (web search) runs only for films that reach step 4.
+
 
 
 
