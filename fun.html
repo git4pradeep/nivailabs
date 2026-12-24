@@ -552,6 +552,22 @@
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
+<style>
+        /* Logo: same look as the Quizzes and Cards pages */
+        header .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 900; text-decoration: none; flex-shrink: 0; }
+        header .logo img { height: 34px !important; width: auto; }
+        header .logo .logo-title { font-size: inherit !important; font-weight: 900; letter-spacing: normal; line-height: normal; color: var(--white); }
+        header .logo .logo-ai { color: var(--lime); margin-left: 0.2rem; }
+        header .logo .logo-labs { color: var(--muted) !important; font-weight: 900; margin-left: 0.2rem; }
+    </style>
+<style>
+        /* Tabs: same look as the Quizzes and Cards pages (desktop) */
+        @media (min-width: 900px) {
+            header .nav-links { gap: 1.2rem; height: auto; }
+            header .nav-links a { height: auto; color: var(--muted); text-transform: none; letter-spacing: normal; font-size: 1rem; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+            header .nav-links a:hover, header .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
+        }
+    </style>
 </head>
 <body>
     <header>
