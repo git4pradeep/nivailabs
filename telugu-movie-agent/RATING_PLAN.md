@@ -22,7 +22,7 @@ Goal: every released film gets a rating from the most trustworthy source availab
 4. **Web search** for a review, only if steps 1 to 3 gave nothing. A result counts only if it names the film and is a review. Its URL is recorded.
 
 5. **IMDb,** last resort. Shown as it is, not reduced, marked "IMDb only".
-## OTT films: all three group 1 sites\n- For a film on OTT, group 1 counts only when GreatAndhra, Tupaki and 123Telugu have all been checked. The scores are averaged over all three.\n- If one is missing, the film is flagged group1_incomplete and is not Recommended until the missing score is added (by hand, or by the collector once it exists).\n- Theatre-only films keep the stop-at-first-score rule.\n\n## Changes to the plan, and why
+## Changes to the plan, and why
 
 - **Do not reduce the IMDb score.** A fixed cut (for example minus 0.5) is an invented number. It would look like a rating from a site when it is not. Show the real IMDb score, marked "IMDb only".
 - **A review score is final.** Once group 1 or group 2 has a score, the rating is that average and no further step runs. A review-site score counts as confirmed, so the two-source recheck does not flag it.\n- **IMDb, TMDB and manual-only ratings need 2 sources for Recommended.** A rating of 6 or more from one of these is flagged for recheck and is not Recommended.
@@ -46,6 +46,7 @@ Goal: every released film gets a rating from the most trustworthy source availab
 ## Open questions
 - Which original-language sites should be used for step 3 (Tamil, Hindi, others)?
 - Should step 4 search be allowed to run on every film, or only on films that reached step 4 (to limit how many searches we make)?
+
 
 
 
