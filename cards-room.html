@@ -478,8 +478,15 @@
                 });
             }
 
-            function toggleSelect(i) {
-                if (!view || !view.yourTurn || view.phase !== 'discard') return;
+            function canSelectNow(i) {
+ if (!view || !view.yourTurn || view.status !== 'playing') return false;
+ if (view.phase === 'discard') return true;
+ // before drawing: only a card matching the top discard may go out
+ return view.phase === 'draw' && !!view.discardTop && view.you.hand[i].r === view.discardTop.r;
+ }
+
+ function toggleSelect(i) {
+                if (!canSelectNow(i)) return;
                 var hand = view.you.hand;
                 var pos = selected.indexOf(i);
                 if (pos > -1) selected.splice(pos, 1);
@@ -562,7 +569,7 @@
                 var status = '';
                 if (view.status === 'over') status = 'Game over.';
                 else if (roundOver) status = view.last;
-                else if (myTurn && view.phase === 'draw') status = 'Your turn: draw from the stock or take the top discard, or call Show.';
+                else if (myTurn && view.phase === 'draw') status = view.discardTop ? 'Your turn: draw, or discard a card matching the top discard (' + ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][view.discardTop.r] + ') without drawing, or call Show.' : 'Your turn: draw from the stock, or call Show.';
                 else if (myTurn && view.phase === 'discard') status = 'Select one card, or several of the same rank, and discard.';
                 else status = view.turnName + ' is playing…';
                 $('status').textContent = status;
@@ -622,14 +629,14 @@
                 var hand = me ? me.hand : [];
                 var order = hand.map(function (c, i) { return { c: c, i: i }; });
                 if (sortHand) order.sort(function (a, b) { return a.c.r - b.c.r || a.c.s - b.c.s; });
-                var canPick = myTurn && view.phase === 'discard' && view.status === 'playing';
+                var canPick = myTurn && view.status === 'playing';
                 order.forEach(function (o) {
                     var isSel = selected.indexOf(o.i) > -1;
                     var b = document.createElement('button');
                     b.className = 'pcard' + (isRed(o.c) ? ' red' : '') + (isSel ? ' sel' : '');
                     b.setAttribute('aria-label', label(o.c) + (isSel ? ', selected' : ''));
                     b.setAttribute('aria-pressed', String(isSel));
-                    b.disabled = !canPick;
+                    b.disabled = !canPick || !canSelectNow(o.i);
                     var tl = document.createElement('span'); tl.className = 'corner tl';
                     tl.textContent = RANKS[o.c.r]; tl.appendChild(document.createElement('br'));
                     var s = document.createElement('span'); s.textContent = SUITS[o.c.s]; tl.appendChild(s);
@@ -646,7 +653,7 @@
                 var running = view.status === 'playing';
                 $('btnStock').disabled = !canDraw;
                 $('btnTake').disabled = !(canDraw && view.discardTop);
-                $('btnDiscard').disabled = !(myTurn && view.phase === 'discard' && running && selected.length > 0);
+                $('btnDiscard').disabled = !(myTurn && running && selected.length > 0 && (view.phase === 'discard' || view.phase === 'draw'));
                 $('btnShow').disabled = !canDraw;
                 $('btnShow').textContent = 'Show · my total ' + (me ? me.total : 0);
                 $('sortBtn').textContent = sortHand ? 'Unsort' : 'Sort';

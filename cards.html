@@ -462,8 +462,16 @@
                 setLast(fromDiscard ? 'You took the top discard.' : 'You drew from the stock.');
                 render();
             }
+            // You may select a card when discarding, or before drawing when it matches the top discard.
+            function canSelectNow(i) {
+                if (!game || game.over || game.turn !== 0) return false;
+                if (game.phase === 'discard') return true;
+                var top = game.discard[game.discard.length - 1];
+                return game.phase === 'draw' && !!top && game.players[0].hand[i].r === top.r;
+            }
+
             function toggleSelect(i) {
-                if (game.phase !== 'discard' || game.turn !== 0) return;
+                if (!canSelectNow(i)) return;
                 var hand = game.players[0].hand;
                 var pos = game.selected.indexOf(i);
                 if (pos > -1) {
@@ -476,9 +484,11 @@
                 render();
             }
             function humanDiscard() {
-                if (game.phase !== 'discard' || game.turn !== 0 || game.selected.length === 0) return;
+                if (game.phase === 'roundover' || game.turn !== 0 || game.over || game.selected.length === 0) return;
                 var me = game.players[0];
+                var matching = game.phase === 'draw';
                 var gone = discardCards(me, game.selected);
+                if (matching) setLast('You discarded ' + gone.map(label).join(', ') + ' (matching, no draw).');
                 setLast('You discarded ' + gone.map(label).join(', ') + '.');
                 endTurn();
             }
@@ -506,6 +516,16 @@
                 // call Show when the hand is very low, or sometimes when it is fairly low
                 if (t <= 8 || (t <= 12 && Math.random() < 0.25)) {
                     showRound(idx);
+                    return;
+                }
+                // a card matching the top discard goes out first, with no draw
+                var matchTop = game.discard[game.discard.length - 1];
+                var matchIdx = [];
+                if (matchTop) p.hand.forEach(function (c, k) { if (c.r === matchTop.r) matchIdx.push(k); });
+                if (matchIdx.length) {
+                    var matched = discardCards(p, matchIdx);
+                    setLast(p.name + ' discarded ' + matched.length + ' matching ' + plural(matched.length) + ' without drawing.');
+                    endTurn();
                     return;
                 }
                 var best = maxValue(p.hand);
@@ -638,8 +658,7 @@
                     b.className = 'pcard' + (isRed(c) ? ' red' : '') + (isSel ? ' sel' : '');
                     b.setAttribute('aria-label', label(c) + (isSel ? ', selected' : ''));
                     b.setAttribute('aria-pressed', String(isSel));
-                    var canPick = game.phase === 'discard' && game.turn === 0 && !game.over;
-                    b.disabled = !canPick;
+                    b.disabled = !canSelectNow(i);
                     var tl = document.createElement('span'); tl.className = 'corner tl';
                     tl.textContent = RANKS[c.r]; tl.appendChild(document.createElement('br'));
                     var sTl = document.createElement('span'); sTl.textContent = SUITS[c.s]; tl.appendChild(sTl);
@@ -655,7 +674,7 @@
                 // action buttons
                 $('btnStock').disabled = !canMove;
                 $('btnTake').disabled = !(canMove && game.discard.length > 0);
-                $('btnDiscard').disabled = !(game.phase === 'discard' && game.turn === 0 && game.selected.length > 0 && !game.over);
+                $('btnDiscard').disabled = !(game.turn === 0 && game.selected.length > 0 && !game.over && (game.phase === 'discard' || game.phase === 'draw'));
                 $('btnShow').disabled = !canMove;
                 $('btnShow').textContent = 'Show · my total ' + total(me.hand);
                 $('sortBtn').disabled = game.phase === 'roundover' || game.over;
