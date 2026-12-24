@@ -270,7 +270,24 @@
                 </div>
             </div>
 
-            <div class="round-panel" id="roundPanel" hidden>
+            <div class="panel" style="padding:1rem">
+                <div class="hand-head">
+                    <h2>Your hand</h2>
+                    <div class="actions">
+                    <button class="btn" id="btnStock">Draw from stock</button>
+                    <button class="btn cyan" id="btnTake">Take discard</button>
+                    <button class="btn pink" id="btnDiscard" disabled>Discard selected</button>
+                    <button class="btn danger" id="btnShow" style="background:var(--amber)">Show</button>
+                </div>
+                    <div class="actions">
+                        <button class="btn ghost" id="sortBtn">Sort</button>
+                    </div>
+                </div>
+                <div class="hand" id="hand" style="margin-top:0.6rem"></div>
+                <p class="hint" id="handHint" style="margin:0.4rem 0 0.8rem">Tap a card to select it. Same-rank cards can be selected together.</p>
+                
+            </div>
+        <div class="round-panel" id="roundPanel" hidden>
                 <h2 id="roundTitle"></h2>
                 <p class="lede" id="roundText" style="margin:0"></p>
                 <table class="res-table">
@@ -280,23 +297,7 @@
                 <div class="round-actions" id="roundActions"></div>
             </div>
 
-            <div class="panel" style="padding:1rem">
-                <div class="hand-head">
-                    <h2>Your hand</h2>
-                    <div class="actions">
-                        <button class="btn ghost" id="sortBtn">Sort</button>
-                    </div>
-                </div>
-                <div class="hand" id="hand" style="margin-top:0.6rem"></div>
-                <p class="hint" id="handHint" style="margin:0.4rem 0 0.8rem">Tap a card to select it. Same-rank cards can be selected together.</p>
-                <div class="actions">
-                    <button class="btn" id="btnStock">Draw from stock</button>
-                    <button class="btn cyan" id="btnTake">Take discard</button>
-                    <button class="btn pink" id="btnDiscard" disabled>Discard selected</button>
-                    <button class="btn danger" id="btnShow" style="background:var(--amber)">Show</button>
-                </div>
-            </div>
-        </section>
+            </section>
     </main>
 
     <footer>
