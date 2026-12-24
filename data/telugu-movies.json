@@ -11659,7 +11659,7 @@
         "Sanjay Dutt"
       ],
       "rating_tmdb": 7.3,
-      "votes": 410,
+      "votes": 411,
       "runtime_min": 214,
       "certification_in": "A",
       "story": "In the early 2000s, an undercover operative infiltrates Karachi's underworld, breaking into its inner circle to dismantle a violent nexus from within.",
@@ -11995,6 +11995,272 @@
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": true,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1402181,
+      "title": "Scene",
+      "ott_date_abroad": "2026-12-03",
+      "ott_region_abroad": "TR",
+      "original_title": "சீன்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-11-05",
+      "theatre_date": "2026-11-06",
+      "ott_date": "2026-12-04",
+      "genres": [
+        "Comedy",
+        "Thriller"
+      ],
+      "director": [
+        "Jithu Madhavan"
+      ],
+      "main_cast": [
+        "Suriya",
+        "Nazriya Nazim",
+        "Naslen",
+        "Anandaraj",
+        "Suresh Mathiyalagan"
+      ],
+      "rating_tmdb": 7.8,
+      "votes": 50,
+      "runtime_min": 149,
+      "certification_in": "U/A 16+",
+      "story": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and...",
+      "status": "Released",
+      "imdb_id": "tt38192494",
+      "tmdb_url": "https://www.themoviedb.org/movie/1402181",
+      "poster": "https://image.tmdb.org/t/p/w342/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1402181-cin/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 7.8,
+      "rating_source": "TMDB",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1395215,
+      "title": "Sigma",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "சிக்மா",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-10-02",
+      "theatre_date": "2026-10-02",
+      "ott_date": "2026-10-30",
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "director": [
+        "Jason Sanjay"
+      ],
+      "main_cast": [
+        "Sundeep Kishan",
+        "Faria Abdullah",
+        "Raju Sundaram",
+        "Sampath Raj",
+        "Shiv Panditt"
+      ],
+      "rating_tmdb": 4.3,
+      "votes": 3,
+      "runtime_min": 145,
+      "certification_in": "U/A 16+",
+      "story": "A daring treasure hunter throws caution to the wind, outwitting deadly traps and treacherous allies with sheer nerve and cunning.",
+      "status": "Released",
+      "imdb_id": "tt39239754",
+      "tmdb_url": "https://www.themoviedb.org/movie/1395215",
+      "poster": "https://image.tmdb.org/t/p/w342/18Lhkc3nf92bY1cacQomXIqihhN.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1395215-cikma/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1317872,
+      "title": "Sardar 2",
+      "ott_date_abroad": "2026-10-01",
+      "ott_region_abroad": "US",
+      "original_title": "சர்தார் 2",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-09-10",
+      "theatre_date": "2026-09-10",
+      "ott_date": "2026-10-01",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "director": [
+        "P. S. Mithran"
+      ],
+      "main_cast": [
+        "Karthi",
+        "S. J. Suryah",
+        "Malavika Mohanan",
+        "Ashika Ranganath",
+        "Rajisha Vijayan"
+      ],
+      "rating_tmdb": 5.0,
+      "votes": 11,
+      "runtime_min": 179,
+      "certification_in": "U/A 16+",
+      "story": "When the mysterious Black Dagger threatens national security, Inspector Vijay embarks on his most dangerous mission yet. As the battle unfolds, the extraordinary origin of legendary spy Sardar is finally revealed, uncovering the sacrifices that forged a legend and the secrets that could shape the future.",
+      "status": "Released",
+      "imdb_id": "tt28541577",
+      "tmdb_url": "https://www.themoviedb.org/movie/1317872",
+      "poster": "https://image.tmdb.org/t/p/w342/muGsRtsNrG1gnlF2fPYrBa4TGlr.jpg",
+      "ott_platforms_in": [
+        "Amazon Prime Video",
+        "Amazon Prime Video with Ads"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1317872-crtar-2/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1479832,
+      "title": "DC",
+      "ott_date_abroad": "2026-09-04",
+      "ott_region_abroad": "AU",
+      "original_title": "டிசி",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta",
+        "hi"
+      ],
+      "release_date": "2026-08-06",
+      "theatre_date": "2026-08-07",
+      "ott_date": "2026-09-04",
+      "genres": [
+        "Romance",
+        "Action",
+        "Drama"
+      ],
+      "director": [
+        "Arun Matheswaran"
+      ],
+      "main_cast": [
+        "Lokesh Kanagaraj",
+        "Wamiqa Gabbi",
+        "Sanjana Krishnamoorthy",
+        "Avinash Raghudevan",
+        "Jawahar Sakthi"
+      ],
+      "rating_tmdb": 7.5,
+      "votes": 38,
+      "runtime_min": 142,
+      "certification_in": "A",
+      "story": "From avenging his mother’s murder to battling police corruption, Das becomes a fugitive after a deadly heist. Amid a trail of bloodshed and loss, he frees Chandra from a life of exploitation, and she gives him a reason to seek a life beyond violence.",
+      "status": "Released",
+      "imdb_id": "tt37501035",
+      "tmdb_url": "https://www.themoviedb.org/movie/1479832",
+      "poster": "https://image.tmdb.org/t/p/w342/8k71CD24GIAmEFgHYRhqFvwbXH8.jpg",
+      "ott_platforms_in": [
+        "Sony Liv",
+        "Sonyliv Amazon Channel",
+        "Sun Nxt"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1479832-tici/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1235877,
+      "title": "Jana Nayagan",
+      "ott_date_abroad": "2026-08-21",
+      "ott_region_abroad": "US",
+      "original_title": "ஜன நாயகன்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-07-22",
+      "theatre_date": "2026-07-23",
+      "ott_date": "2026-08-21",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": [
+        "H. Vinoth"
+      ],
+      "main_cast": [
+        "Vijay",
+        "Pooja Hegde",
+        "Bobby Deol",
+        "Mamitha Baiju",
+        "Priyamani"
+      ],
+      "rating_tmdb": 4.8,
+      "votes": 29,
+      "runtime_min": 183,
+      "certification_in": "A",
+      "story": "A clash of ideologies. One stands for the people, the other feeds on control. Their paths collided once before. Years later, a child’s silent fear ignites the past, drawing a former police officer into a battle far bigger than personal revenge.",
+      "status": "Released",
+      "imdb_id": "tt33379543",
+      "tmdb_url": "https://www.themoviedb.org/movie/1235877",
+      "poster": "https://image.tmdb.org/t/p/w342/jt8pfSIdi47YpFMMWVRr8w5u2S0.jpg",
+      "ott_platforms_in": [
+        "Zee5"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1235877-jn-naykn/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
       "recommended": false,
       "one_time_watch": false
     },
