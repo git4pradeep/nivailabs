@@ -6,8 +6,8 @@
 //   POST ?a=act     { id, pid, v, type, ... } -> draw / discard / show / next
 //   GET  ?a=state&id=...&pid=...              -> what this player can see
 //
-// Storage: Upstash Redis over its REST API. Needs UPSTASH_REDIS_REST_URL and
-// UPSTASH_REDIS_REST_TOKEN in the Vercel project settings.
+// Storage: Upstash Redis over its REST API. Needs a REST URL and token in the
+// Vercel project settings (UPSTASH_REDIS_REST_URL / _TOKEN, or the KV_REST_API_* names).
 
 const crypto = require('crypto');
 const engine = require('../lib/cards-engine');
@@ -27,9 +27,16 @@ function fail(res, status, code, message) {
     json(res, status, { error: code, message });
 }
 
+// Vercel's Upstash integration names these variables differently depending on
+// the store name, so accept any of the usual names.
+function envFirst(names) {
+    for (const n of names) if (process.env[n]) return process.env[n];
+    return '';
+}
+
 async function redis(command) {
-    const url = process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+    const url = envFirst(['UPSTASH_REDIS_REST_URL', 'KV_REST_API_URL', 'PRADEEP_KOTHAKOTA_VERCEL_UPSTASH_REDIS_KV_REST_API_URL']);
+    const token = envFirst(['UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_TOKEN', 'PRADEEP_KOTHAKOTA_VERCEL_UPSTASH_REDIS_KV_REST_API_TOKEN']);
     if (!url || !token) throw Object.assign(new Error('Storage is not configured.'), { status: 503 });
     const r = await fetch(url, {
         method: 'POST',
