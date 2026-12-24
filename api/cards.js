@@ -116,7 +116,18 @@ module.exports = async (req, res) => {
         if (action === 'join') {
             const existing = body.pid && PID_RE.test(body.pid) ? s.players.find(p => p.pid === body.pid) : null;
             if (existing) return json(res, 200, { pid: existing.pid, view: engine.viewFor(s, existing.pid) });
-            if (s.status !== 'lobby') return fail(res, 409, 'started', 'This game has already started.');
+            if (s.status !== 'lobby') {
+                // Game in progress: a player who lost their browser gets their seat back by typing the same name.
+                const back = cleanName(body.name);
+                const seat = s.players.find(p => p.name.toLowerCase() === back.toLowerCase());
+                if (seat && seat.quit) return fail(res, 409, 'left', 'You left this game, so you cannot rejoin it.');
+                if (seat) {
+                    s.last = seat.name + ' is back at the table.';
+                    await saveSession(s);
+                    return json(res, 200, { pid: seat.pid, view: engine.viewFor(s, seat.pid) });
+                }
+                return fail(res, 409, 'started', 'This game has already started. To get back in, enter the exact name you used.');
+            }
             if (s.players.length >= engine.MAX_PLAYERS) return fail(res, 409, 'full', 'This table is full (10 players).');
             const name = cleanName(body.name);
             if (!name) return fail(res, 400, 'name', 'Enter your name.');

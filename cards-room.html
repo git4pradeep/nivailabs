@@ -438,9 +438,9 @@
                     view = d;
                     if (d.status !== 'lobby') {
                         sections('joinView');
-                        $('joinLede').textContent = 'This game has already started, so new players cannot join. Ask the host for a new table link.';
-                        $('joinName').disabled = true;
-                        $('joinBtn').disabled = true;
+                        $('joinLede').textContent = 'This game is in progress. If you were playing, type the same name you used to get back in.';
+                        $('joinName').disabled = false;
+                        $('joinBtn').disabled = false;
                         return;
                     }
                     $('joinName').disabled = false;
