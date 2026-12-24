@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Least Count Table | Niv AI Labs</title>
+    <meta name="description" content="Play Least Count online with friends. Create a table, share the link, and play 4 to 10 players.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --line: rgba(255,255,255,0.09);
+            --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff; --amber: #ffc83d;
+            --white: #f5f7ff; --muted: #9aa3bd; --bad: #ff5470; --good: #38f5a0;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body { font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+        [hidden] { display: none !important; }
+        .glow { position: fixed; border-radius: 50%; filter: blur(100px); opacity: 0.4; pointer-events: none; z-index: 0; }
+        .glow.a { width: 460px; height: 460px; background: var(--cyan); top: -160px; left: -140px; opacity: 0.25; }
+        .glow.b { width: 520px; height: 520px; background: var(--pink); bottom: -200px; right: -160px; opacity: 0.3; }
+
+        header { position: relative; z-index: 5; }
+        .banner { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; }
+        .logo img { height: 34px; }
+        .logo-ai { color: var(--lime); margin-left: 0.2rem; }
+        .logo-labs { color: var(--muted); margin-left: 0.2rem; }
+        .nav-links { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
+        .hamburger { display: none; background: none; border: 0; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; }
+        @media (max-width: 640px) {
+            .hamburger { display: block; }
+            .nav-links { display: none; position: absolute; right: 1rem; top: 60px; flex-direction: column; background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--line); }
+            .nav-links.active { display: flex; }
+        }
+
+        main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; min-width: 0; }
+        h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); font-weight: 900; line-height: 1; margin: 0.5rem 0; letter-spacing: -0.02em; }
+        .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--violet), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .lede { color: var(--muted); font-size: 1.02rem; max-width: 40rem; line-height: 1.6; }
+        .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(61,227,255,0.1); border: 1px solid rgba(61,227,255,0.45); color: var(--cyan); font-weight: 700; font-size: 0.85rem; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(1.1rem, 3.5vw, 2rem); box-shadow: 0 30px 60px -40px rgba(0,0,0,0.8); min-width: 0; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; font: inherit; font-weight: 900; font-size: 0.96rem; border: 0; cursor: pointer; border-radius: 14px; padding: 0.72rem 1.15rem; color: var(--ink); background: var(--lime); text-decoration: none; transition: transform 0.12s ease, filter 0.2s; }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+        .btn:focus-visible, .pile-btn:focus-visible, button.pcard:focus-visible, input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+        .btn.cyan { background: var(--cyan); }
+        .btn.pink { background: var(--pink); color: #fff; }
+        .btn.amber { background: var(--amber); }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        input[type="text"] { font: inherit; font-size: 1rem; color: var(--white); background: rgba(255,255,255,0.05); border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0.9rem; width: 100%; }
+        input[type="text"]:focus { border-color: var(--cyan); outline: none; }
+        .field { display: grid; gap: 0.5rem; margin-top: 1.2rem; }
+        .field label { font-weight: 800; }
+        .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+        .row > input { flex: 1 1 220px; }
+
+        .msg { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border-radius: 14px; background: rgba(255,84,112,0.12); border: 1px solid rgba(255,84,112,0.5); color: #ffd1d9; font-weight: 600; }
+        .msg.info { background: rgba(61,227,255,0.1); border-color: rgba(61,227,255,0.45); color: #c9f5ff; }
+
+        /* lobby */
+        .share { display: grid; gap: 0.6rem; background: rgba(0,0,0,0.25); border: 1px solid var(--line); border-radius: 18px; padding: 1rem; margin-top: 1.2rem; }
+        .share code { font-family: ui-monospace, Consolas, monospace; font-size: 0.88rem; word-break: break-all; color: var(--lime); }
+        .player-list { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+        .player-list li { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.9rem; font-weight: 700; display: flex; justify-content: space-between; gap: 0.5rem; }
+        .player-list li small { color: var(--muted); font-weight: 600; }
+        .lobby-actions { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.4rem; }
+
+        /* table */
+        .table-wrap { display: grid; gap: 1rem; min-width: 0; }
+        .table-top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .felt { background: radial-gradient(ellipse at 50% 20%, #1a4a36 0%, #0d2a20 60%, #081813 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 26px; padding: 1rem; display: grid; gap: 1rem; min-width: 0; box-shadow: inset 0 0 60px rgba(0,0,0,0.45); }
+        .seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0.6rem; min-width: 0; }
+        .seat { background: rgba(0,0,0,0.25); border: 1px solid var(--line); border-radius: 16px; padding: 0.6rem 0.75rem; min-width: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+        .seat.turn { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 22px -6px var(--lime); }
+        .seat .nm { font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .seat .sc { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+        .seat .st { font-size: 0.8rem; font-weight: 700; color: var(--cyan); min-height: 1.1em; }
+        .seat .st.pos { color: var(--good); }
+        .seat .st.neg { color: var(--bad); }
+        .seat .backs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.35rem; }
+        .seat .cnt { color: var(--muted); font-size: 0.8rem; margin-top: 0.35rem; }
+        .status { text-align: center; font-weight: 900; font-size: 1.12rem; overflow-wrap: anywhere; }
+        .lastmove { text-align: center; color: var(--muted); font-size: 0.92rem; min-height: 1.2em; overflow-wrap: anywhere; }
+        .piles { display: flex; justify-content: center; gap: 2.2rem; flex-wrap: wrap; }
+        .pile { display: grid; justify-items: center; gap: 0.4rem; }
+        .pile .label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .pile-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; border-radius: 12px; }
+        .pile-btn:disabled { cursor: default; opacity: 0.55; }
+        .pile-btn:not(:disabled):hover { transform: translateY(-2px); }
+
+        .pcard { position: relative; width: 66px; height: 94px; border-radius: 10px; background: #fff; color: #15161c; border: 0; font: inherit; font-weight: 900; padding: 0; flex: 0 0 auto; display: grid; place-items: center; box-shadow: 0 10px 24px -10px rgba(0,0,0,0.75); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .pcard.red { color: #d61f4b; }
+        .pcard .corner { position: absolute; font-size: 0.82rem; line-height: 1.05; display: grid; justify-items: center; }
+        .pcard .tl { top: 6px; left: 7px; }
+        .pcard .br { bottom: 6px; right: 7px; transform: rotate(180deg); }
+        .pcard .mid { font-size: 1.9rem; line-height: 1; }
+        .pcard.back { background: repeating-linear-gradient(45deg, var(--violet) 0 8px, var(--pink) 8px 16px); border: 3px solid #fff; }
+        .pcard.empty { background: transparent; border: 2px dashed rgba(255,255,255,0.25); box-shadow: none; color: var(--muted); font-size: 0.8rem; }
+        .pcard.mini { width: 24px; height: 34px; border-width: 2px; border-radius: 5px; }
+        button.pcard { cursor: pointer; }
+        button.pcard:hover:not(:disabled) { transform: translateY(-4px); }
+        button.pcard.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px var(--lime), 0 16px 28px -10px rgba(0,0,0,0.85); }
+        button.pcard:disabled { cursor: default; }
+        .pcard .corner, .pcard .mid { pointer-events: none; }
+
+        .hand-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .hand-head h2 { margin: 0; font-size: 1.1rem; font-weight: 900; }
+        .hand { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.55rem; padding-top: 14px; min-height: 110px; min-width: 0; }
+        .hint { color: var(--muted); font-size: 0.85rem; text-align: center; margin: 0.4rem 0 0.8rem; }
+        .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+
+        .round-panel { background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 20px; padding: 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+        .round-panel h2 { margin: 0; font-size: 1.4rem; font-weight: 900; }
+        .tbl-wrap { overflow-x: auto; }
+        table.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        table.tbl th, table.tbl td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+        table.tbl th { color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+        table.tbl tr.total td { border-top: 2px solid var(--lime); font-weight: 900; }
+        table.tbl tr.win td:first-child { color: var(--good); }
+        .mini-cards { color: var(--muted); font-size: 0.88rem; }
+        .mini-cards .red { color: #ff7b9c; }
+        .round-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .history h2 { margin: 0 0 0.6rem; font-size: 1.1rem; font-weight: 900; }
+
+        footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
+        footer a { color: var(--lime); text-decoration: none; }
+
+        @media (max-width: 640px) {
+            .banner { padding: 0.7rem 1rem; }
+            main { padding: 0.9rem 0.7rem 3rem; }
+            .panel { padding: 0.9rem; border-radius: 20px; }
+            .felt { padding: 0.7rem; border-radius: 20px; gap: 0.7rem; }
+            .seats { grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 0.4rem; }
+            .seat { padding: 0.45rem 0.55rem; border-radius: 12px; }
+            .seat .nm { font-size: 0.9rem; }
+            .pcard { width: 46px; height: 66px; border-radius: 8px; }
+            .pcard .corner { font-size: 0.6rem; }
+            .pcard .tl { top: 4px; left: 4px; }
+            .pcard .br { bottom: 4px; right: 4px; }
+            .pcard .mid { font-size: 1.2rem; }
+            .pcard.mini { width: 18px; height: 26px; }
+            .hand { gap: 0.35rem; min-height: 84px; padding-top: 12px; }
+            .piles { gap: 1.2rem; }
+            .btn { padding: 0.6rem 0.85rem; font-size: 0.88rem; border-radius: 12px; }
+            .hint { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    </style>
+</head>
+<body>
+    <div class="glow a" aria-hidden="true"></div>
+    <div class="glow b" aria-hidden="true"></div>
+
+    <header>
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/fun.html">Fun</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/cards.html" aria-current="page">Cards</a></li>
+                    <li><a href="/team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="msg" id="err" role="alert" hidden></div>
+
+        <!-- CREATE (no table link) -->
+        <section id="createView" hidden>
+            <span class="pill">🃏 Online · 4 to 10 players</span>
+            <h1 class="grad" style="margin-top:0.9rem">Least Count</h1>
+            <p class="lede">Start a table, then share the link with your friends. Only people with the link can join. Scores are kept for every round.</p>
+            <div class="panel" style="margin-top:1.2rem">
+                <div class="field">
+                    <label for="createName">Your name</label>
+                    <div class="row">
+                        <input type="text" id="createName" maxlength="16" placeholder="e.g. Pradeep" autocomplete="nickname">
+                        <button class="btn" id="createBtn">Create table</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOIN (link opened, not joined yet) -->
+        <section id="joinView" hidden>
+            <span class="pill">🎟️ You're invited</span>
+            <h1 class="grad" style="margin-top:0.9rem">Join the table</h1>
+            <p class="lede" id="joinLede">Enter your name to join this Least Count table.</p>
+            <div class="panel" style="margin-top:1.2rem">
+                <div class="field">
+                    <label for="joinName">Your name</label>
+                    <div class="row">
+                        <input type="text" id="joinName" maxlength="16" placeholder="Your name" autocomplete="nickname">
+                        <button class="btn" id="joinBtn">Join</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOBBY -->
+        <section id="lobbyView" class="panel" hidden>
+            <span class="pill" id="lobbyPill">Waiting for players</span>
+            <h2 style="font-size:1.8rem;font-weight:900;margin:0.8rem 0 0.2rem">Table lobby</h2>
+            <p class="lede" style="margin:0" id="lobbyCount"></p>
+            <div class="share">
+                <span style="font-weight:800">Share this link with your friends</span>
+                <code id="shareLink"></code>
+                <div class="row"><button class="btn cyan" id="copyBtn">Copy link</button><span id="copyNote" style="color:var(--muted);font-size:0.9rem"></span></div>
+            </div>
+            <ul class="player-list" id="lobbyPlayers"></ul>
+            <div class="lobby-actions">
+                <p class="hint" id="lobbyHint" style="text-align:left;margin:0"></p>
+                <button class="btn" id="startBtn">Start game 🃏</button>
+            </div>
+        </section>
+
+        <!-- GAME -->
+        <section id="gameView" class="table-wrap" hidden>
+            <div class="table-top">
+                <span class="pill" id="roundPill">Round 1</span>
+                <button class="btn ghost" id="newTableBtn">＋ New table</button>
+            </div>
+
+            <div class="felt">
+                <div class="seats" id="seats"></div>
+                <div class="status" id="status"></div>
+                <div class="lastmove" id="lastMove"></div>
+                <div class="piles">
+                    <div class="pile">
+                        <span class="label">Stock · <span id="stockCount">0</span></span>
+                        <button class="pile-btn" id="stockPile" aria-label="Draw a card from the stock"><span class="pcard back"></span></button>
+                    </div>
+                    <div class="pile">
+                        <span class="label">Discard · <span id="discardCount">0</span></span>
+                        <button class="pile-btn" id="discardPile" aria-label="Take the top discard"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="round-panel" id="roundPanel" hidden>
+                <h2 id="roundTitle"></h2>
+                <p class="lede" id="roundText" style="margin:0"></p>
+                <div class="tbl-wrap">
+                    <table class="tbl">
+                        <thead><tr><th>Player</th><th>Cards</th><th class="num">Total</th><th class="num">Round</th><th class="num">Score</th></tr></thead>
+                        <tbody id="resBody"></tbody>
+                    </table>
+                </div>
+                <div class="round-actions" id="roundActions"></div>
+            </div>
+
+            <div class="panel history" id="historyPanel" style="padding:1rem">
+                <h2>Scores by round</h2>
+                <div class="tbl-wrap">
+                    <table class="tbl" id="historyTable"></table>
+                </div>
+            </div>
+
+            <div class="panel" style="padding:1rem">
+                <div class="hand-head">
+                    <h2>Your hand</h2>
+                    <button class="btn ghost" id="sortBtn">Sort</button>
+                </div>
+                <div class="hand" id="hand" style="margin-top:0.6rem"></div>
+                <p class="hint" id="handHint"></p>
+                <div class="actions">
+                    <button class="btn" id="btnStock">Draw from stock</button>
+                    <button class="btn cyan" id="btnTake">Take discard</button>
+                    <button class="btn pink" id="btnDiscard" disabled>Discard selected</button>
+                    <button class="btn amber" id="btnShow">Show</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+            var SUITS = ['♠', '♥', '♦', '♣'];
+            var ID_RE = /^[a-f0-9]{32}$/;
+            var POLL_MS = 1500;
+
+            var params = new URLSearchParams(location.search);
+            var tableId = (params.get('s') || '').toLowerCase();
+            var validId = ID_RE.test(tableId);
+            var pid = '';
+            var view = null;
+            var selected = [];
+            var sortHand = false;
+            var busy = false;
+            var pollTimer = null;
+
+            function $(id) { return document.getElementById(id); }
+            function isRed(c) { return c.s === 1 || c.s === 2; }
+            function label(c) { return RANKS[c.r] + SUITS[c.s]; }
+            function keyFor(id) { return 'lc:pid:' + id; }
+            function getStoredPid() {
+                try { return localStorage.getItem(keyFor(tableId)) || ''; } catch (e) { return ''; }
+            }
+            function storePid(p) {
+                try { localStorage.setItem(keyFor(tableId), p); } catch (e) { /* private mode: rejoin needs the link again */ }
+            }
+
+            function showError(t) {
+                var e = $('err');
+                e.textContent = t || '';
+                e.hidden = !t;
+            }
+
+            function sections(name) {
+                ['createView', 'joinView', 'lobbyView', 'gameView'].forEach(function (s) {
+                    $(s).hidden = s !== name;
+                });
+            }
+
+            // ---------- network ----------
+            function request(method, action, body, query) {
+                var url = '/api/cards?a=' + action + (query || '');
+                var opts = { method: method, headers: {}, cache: 'no-store' };
+                if (body) {
+                    opts.headers['Content-Type'] = 'application/json';
+                    opts.body = JSON.stringify(body);
+                }
+                return fetch(url, opts).then(function (r) {
+                    return r.json().catch(function () { return {}; }).then(function (data) {
+                        data.httpStatus = r.status;
+                        return data;
+                    });
+                }, function () {
+                    return { httpStatus: 0, error: 'network', message: 'No connection. Retrying…' };
+                });
+            }
+
+            function applyView(v) {
+                if (!v) return;
+                if (view && view.phase !== v.phase) selected = [];
+                view = v;
+                render();
+            }
+
+            function refresh() {
+                if (!validId || busy || !pid) return Promise.resolve();
+                return request('GET', 'state', null, '&id=' + tableId + '&pid=' + pid).then(function (d) {
+                    if (d.httpStatus === 0) return;
+                    if (d.error === 'not_found') { showError(d.message); stopPolling(); return; }
+                    if (!d.you) { pid = ''; storePid(''); stopPolling(); route(); return; }
+                    if (!view || d.v !== view.v) applyView(d);
+                });
+            }
+
+            function startPolling() {
+                stopPolling();
+                pollTimer = setInterval(function () {
+                    if (document.hidden) return;
+                    refresh();
+                }, POLL_MS);
+            }
+            function stopPolling() {
+                if (pollTimer) clearInterval(pollTimer);
+                pollTimer = null;
+            }
+
+            // ---------- routing ----------
+            function route() {
+                showError('');
+                if (!validId) {
+                    sections('createView');
+                    return;
+                }
+                pid = getStoredPid();
+                if (pid) {
+                    request('GET', 'state', null, '&id=' + tableId + '&pid=' + pid).then(function (d) {
+                        if (d.error === 'not_found') { showError(d.message); sections('joinView'); $('joinLede').textContent = d.message; return; }
+                        if (d.httpStatus === 0) { showError(d.message); return; }
+                        if (!d.you) { pid = ''; storePid(''); return routeJoin(); }
+                        applyView(d);
+                        startPolling();
+                    });
+                } else {
+                    routeJoin();
+                }
+            }
+
+            function routeJoin() {
+                request('GET', 'state', null, '&id=' + tableId).then(function (d) {
+                    if (d.error) { showError(d.message); sections('joinView'); $('joinLede').textContent = d.message; return; }
+                    view = d;
+                    if (d.status !== 'lobby') {
+                        sections('joinView');
+                        $('joinLede').textContent = 'This game has already started, so new players cannot join. Ask the host for a new table link.';
+                        $('joinName').disabled = true;
+                        $('joinBtn').disabled = true;
+                        return;
+                    }
+                    $('joinName').disabled = false;
+                    $('joinBtn').disabled = false;
+                    $('joinLede').textContent = (d.players.length) + ' player' + (d.players.length === 1 ? '' : 's') + ' at the table. Enter your name to join.';
+                    sections('joinView');
+                    startPolling();
+                });
+            }
+
+            // ---------- create / join / start ----------
+            $('createBtn').addEventListener('click', function () {
+                var name = $('createName').value.trim();
+                if (!name) { showError('Enter your name.'); return; }
+                busy = true;
+                request('POST', 'create', { name: name }).then(function (d) {
+                    busy = false;
+                    if (d.error) { showError(d.message); return; }
+                    try { localStorage.setItem(keyFor(d.id), d.pid); } catch (e) {}
+                    location.href = '/cards-room.html?s=' + encodeURIComponent(d.id);
+                });
+            });
+
+            $('joinBtn').addEventListener('click', function () {
+                var name = $('joinName').value.trim();
+                if (!name) { showError('Enter your name.'); return; }
+                busy = true;
+                request('POST', 'join', { id: tableId, name: name, pid: getStoredPid() || undefined }).then(function (d) {
+                    busy = false;
+                    if (d.error) { showError(d.message); return; }
+                    pid = d.pid;
+                    storePid(pid);
+                    applyView(d.view);
+                    startPolling();
+                });
+            });
+
+            $('startBtn').addEventListener('click', function () {
+                if (!view || !view.canStart) return;
+                act('start', {});
+            });
+
+            // ---------- moves ----------
+            function act(type, extra) {
+                if (busy) return;
+                busy = true;
+                var body = { id: tableId, pid: pid, v: view ? view.v : 0 };
+                if (type === 'start') {
+                    body.v = view.v;
+                } else {
+                    body.type = type;
+                    Object.keys(extra || {}).forEach(function (k) { body[k] = extra[k]; });
+                }
+                var action = type === 'start' ? 'start' : 'act';
+                request('POST', action, body).then(function (d) {
+                    busy = false;
+                    if (d.error === 'stale' && d.view) { applyView(d.view); showError('The table changed. Your move was not sent. Check the latest state.'); return; }
+                    if (d.error) { showError(d.message); if (d.view) applyView(d.view); return; }
+                    showError('');
+                    selected = [];
+                    applyView(d.view);
+                });
+            }
+
+            function toggleSelect(i) {
+                if (!view || !view.yourTurn || view.phase !== 'discard') return;
+                var hand = view.you.hand;
+                var pos = selected.indexOf(i);
+                if (pos > -1) selected.splice(pos, 1);
+                else if (selected.length === 0 || hand[selected[0]].r === hand[i].r) selected.push(i);
+                else selected = [i];
+                render();
+            }
+
+            $('stockPile').addEventListener('click', function () { act('draw', { from: 'stock' }); });
+            $('discardPile').addEventListener('click', function () { act('draw', { from: 'discard' }); });
+            $('btnStock').addEventListener('click', function () { act('draw', { from: 'stock' }); });
+            $('btnTake').addEventListener('click', function () { act('draw', { from: 'discard' }); });
+            $('btnDiscard').addEventListener('click', function () { act('discard', { idx: selected.slice() }); });
+            $('btnShow').addEventListener('click', function () { act('show', {}); });
+            $('sortBtn').addEventListener('click', function () { sortHand = !sortHand; render(); });
+
+            // ---------- lobby ----------
+            $('copyBtn').addEventListener('click', function () {
+                var link = $('shareLink').textContent;
+                var done = function () { $('copyNote').textContent = 'Copied!'; };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(link).then(done, function () { $('copyNote').textContent = 'Select the link and copy it.'; });
+                } else {
+                    $('copyNote').textContent = 'Select the link and copy it.';
+                }
+            });
+
+            function renderLobby() {
+                sections('lobbyView');
+                var link = location.origin + '/cards-room.html?s=' + tableId;
+                $('shareLink').textContent = link;
+                var n = view.players.length;
+                $('lobbyCount').textContent = n + ' of ' + view.maxPlayers + ' players joined. ' +
+                    (n < view.minPlayers ? 'Need at least ' + view.minPlayers + ' to start.' : 'Ready to start.');
+                var ul = $('lobbyPlayers');
+                ul.textContent = '';
+                view.players.forEach(function (p) {
+                    var li = document.createElement('li');
+                    var name = document.createElement('span');
+                    name.textContent = p.name;
+                    var tag = document.createElement('small');
+                    var tags = [];
+                    if (view.you && p.index === view.you.index) tags.push('you');
+                    if (p.host) tags.push('host');
+                    tag.textContent = tags.join(' · ');
+                    li.appendChild(name); li.appendChild(tag);
+                    ul.appendChild(li);
+                });
+                $('startBtn').hidden = !view.isHost;
+                $('startBtn').disabled = !view.canStart;
+                $('lobbyHint').textContent = view.isHost
+                    ? (view.canStart ? 'You are the host. Start when everyone is here.' : 'Waiting for more players to join.')
+                    : 'Waiting for the host to start the game.';
+            }
+
+            // ---------- game ----------
+            function makeCard(c, extra) {
+                var el = document.createElement('span');
+                el.className = 'pcard' + (isRed(c) ? ' red' : '') + (extra ? ' ' + extra : '');
+                var tl = document.createElement('span'); tl.className = 'corner tl';
+                tl.textContent = RANKS[c.r]; tl.appendChild(document.createElement('br'));
+                var s = document.createElement('span'); s.textContent = SUITS[c.s]; tl.appendChild(s);
+                var mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = SUITS[c.s];
+                el.appendChild(tl); el.appendChild(mid);
+                return el;
+            }
+
+            function renderGame() {
+                sections('gameView');
+                var me = view.you;
+                var roundOver = view.phase === 'roundover';
+                var myTurn = !!view.yourTurn;
+
+                $('roundPill').textContent = 'Round ' + view.round + ' · target ' + view.target;
+                $('stockCount').textContent = view.stockCount;
+                $('discardCount').textContent = view.discardCount;
+                $('lastMove').textContent = view.last || '';
+
+                // status line
+                var status = '';
+                if (view.status === 'over') status = 'Game over.';
+                else if (roundOver) status = view.last;
+                else if (myTurn && view.phase === 'draw') status = 'Your turn: draw from the stock or take the top discard, or call Show.';
+                else if (myTurn && view.phase === 'discard') status = 'Select one card, or several of the same rank, and discard.';
+                else status = view.turnName + ' is playing…';
+                $('status').textContent = status;
+
+                // seats
+                var seats = $('seats');
+                seats.textContent = '';
+                view.players.forEach(function (p) {
+                    var d = document.createElement('div');
+                    d.className = 'seat' + (view.turnIndex === p.index && !roundOver && view.status === 'playing' ? ' turn' : '');
+                    var nm = document.createElement('div'); nm.className = 'nm';
+                    nm.textContent = p.name + (me && p.index === me.index ? ' (you)' : '');
+                    var sc = document.createElement('div'); sc.className = 'sc';
+                    sc.textContent = 'Score ' + p.score;
+                    var st = document.createElement('div'); st.className = 'st';
+                    if (roundOver && view.result) {
+                        var pts = view.result.points[p.index];
+                        st.textContent = 'Round ' + (pts > 0 ? '+' : '') + pts + (view.result.caller === p.index ? ' · showed' : '');
+                        st.classList.add(pts === 0 ? 'pos' : 'neg');
+                    } else if (view.turnIndex === p.index && view.status === 'playing') {
+                        st.textContent = myTurn ? 'Your move' : 'Playing…';
+                    }
+                    d.appendChild(nm); d.appendChild(sc); d.appendChild(st);
+                    if (me && p.index === me.index) {
+                        // my own hand is shown below
+                    } else {
+                        var backs = document.createElement('div'); backs.className = 'backs';
+                        for (var k = 0; k < Math.min(p.handCount, 10); k++) {
+                            var b = document.createElement('span'); b.className = 'pcard back mini';
+                            backs.appendChild(b);
+                        }
+                        d.appendChild(backs);
+                        var cnt = document.createElement('div'); cnt.className = 'cnt';
+                        cnt.textContent = p.handCount + ' cards';
+                        d.appendChild(cnt);
+                    }
+                    seats.appendChild(d);
+                });
+
+                // piles
+                var canDraw = myTurn && view.phase === 'draw' && view.status === 'playing';
+                $('stockPile').disabled = !canDraw || (view.stockCount + view.discardCount <= 1);
+                var disc = $('discardPile');
+                disc.textContent = '';
+                if (view.discardTop) {
+                    disc.disabled = !canDraw;
+                    disc.appendChild(makeCard(view.discardTop));
+                } else {
+                    disc.disabled = true;
+                    var empty = document.createElement('span'); empty.className = 'pcard empty'; empty.textContent = 'empty';
+                    disc.appendChild(empty);
+                }
+
+                // hand
+                var handEl = $('hand');
+                handEl.textContent = '';
+                var hand = me ? me.hand : [];
+                var order = hand.map(function (c, i) { return { c: c, i: i }; });
+                if (sortHand) order.sort(function (a, b) { return a.c.r - b.c.r || a.c.s - b.c.s; });
+                var canPick = myTurn && view.phase === 'discard' && view.status === 'playing';
+                order.forEach(function (o) {
+                    var isSel = selected.indexOf(o.i) > -1;
+                    var b = document.createElement('button');
+                    b.className = 'pcard' + (isRed(o.c) ? ' red' : '') + (isSel ? ' sel' : '');
+                    b.setAttribute('aria-label', label(o.c) + (isSel ? ', selected' : ''));
+                    b.setAttribute('aria-pressed', String(isSel));
+                    b.disabled = !canPick;
+                    var tl = document.createElement('span'); tl.className = 'corner tl';
+                    tl.textContent = RANKS[o.c.r]; tl.appendChild(document.createElement('br'));
+                    var s = document.createElement('span'); s.textContent = SUITS[o.c.s]; tl.appendChild(s);
+                    var mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = SUITS[o.c.s];
+                    b.appendChild(tl); b.appendChild(mid);
+                    b.addEventListener('click', function () { toggleSelect(o.i); });
+                    handEl.appendChild(b);
+                });
+                $('handHint').textContent = view.phase === 'discard'
+                    ? 'Tap cards to select. Same-rank cards can go out together.'
+                    : 'Your hand total: ' + (me ? me.total : 0);
+
+                // buttons
+                var running = view.status === 'playing';
+                $('btnStock').disabled = !canDraw;
+                $('btnTake').disabled = !(canDraw && view.discardTop);
+                $('btnDiscard').disabled = !(myTurn && view.phase === 'discard' && running && selected.length > 0);
+                $('btnShow').disabled = !canDraw;
+                $('btnShow').textContent = 'Show · my total ' + (me ? me.total : 0);
+                $('sortBtn').textContent = sortHand ? 'Unsort' : 'Sort';
+
+                // round result panel
+                var panel = $('roundPanel');
+                panel.hidden = !roundOver;
+                if (roundOver && view.result) renderRoundResult();
+
+                renderHistory();
+            }
+
+            function renderRoundResult() {
+                var r = view.result;
+                var over = view.status === 'over';
+                var lowest = Math.min.apply(null, view.players.map(function (p) { return p.score; }));
+                var winners = view.players.filter(function (p) { return p.score === lowest; });
+                $('roundTitle').textContent = over
+                    ? 'Game over · ' + winners.map(function (p) { return p.name; }).join(' & ') + ' wins'
+                    : 'Round ' + view.round + ' result';
+                $('roundText').textContent = over
+                    ? 'Someone reached ' + view.target + ' points. The lowest score wins.'
+                    : 'Everyone is revealed. Anyone can start the next round.';
+
+                var body = $('resBody');
+                body.textContent = '';
+                view.players.forEach(function (p) {
+                    var tr = document.createElement('tr');
+                    if (over && p.score === lowest) tr.className = 'win';
+                    var tdName = document.createElement('td');
+                    tdName.textContent = p.name + (r.caller === p.index ? ' (Show)' : '');
+                    var tdCards = document.createElement('td');
+                    var mc = document.createElement('span'); mc.className = 'mini-cards';
+                    (p.hand || []).forEach(function (c, k) {
+                        if (k > 0) mc.appendChild(document.createTextNode(' '));
+                        var s = document.createElement('span');
+                        if (isRed(c)) s.className = 'red';
+                        s.textContent = label(c);
+                        mc.appendChild(s);
+                    });
+                    tdCards.appendChild(mc);
+                    var tdTotal = document.createElement('td'); tdTotal.className = 'num'; tdTotal.textContent = r.totals[p.index];
+                    var tdRound = document.createElement('td'); tdRound.className = 'num'; tdRound.textContent = r.points[p.index];
+                    var tdScore = document.createElement('td'); tdScore.className = 'num'; tdScore.textContent = p.score;
+                    tr.appendChild(tdName); tr.appendChild(tdCards); tr.appendChild(tdTotal); tr.appendChild(tdRound); tr.appendChild(tdScore);
+                    body.appendChild(tr);
+                });
+
+                var actions = $('roundActions');
+                actions.textContent = '';
+                if (over) {
+                    var again = document.createElement('a');
+                    again.className = 'btn';
+                    again.href = '/cards-room.html';
+                    again.textContent = 'Start a new table';
+                    actions.appendChild(again);
+                } else {
+                    var next = document.createElement('button');
+                    next.className = 'btn';
+                    next.textContent = 'Next round ▶';
+                    next.addEventListener('click', function () { act('next', {}); });
+                    actions.appendChild(next);
+                }
+            }
+
+            function renderHistory() {
+                var t = $('historyTable');
+                t.textContent = '';
+                if (!view.history || view.history.length === 0) {
+                    var none = document.createElement('tr');
+                    var td = document.createElement('td');
+                    td.textContent = 'No rounds finished yet.';
+                    td.style.color = 'var(--muted)';
+                    none.appendChild(td);
+                    t.appendChild(none);
+                    return;
+                }
+                var thead = document.createElement('thead');
+                var hr = document.createElement('tr');
+                var th0 = document.createElement('th'); th0.textContent = 'Round';
+                hr.appendChild(th0);
+                view.players.forEach(function (p) {
+                    var th = document.createElement('th'); th.className = 'num'; th.textContent = p.name;
+                    hr.appendChild(th);
+                });
+                thead.appendChild(hr);
+                t.appendChild(thead);
+                var tbody = document.createElement('tbody');
+                view.history.forEach(function (h) {
+                    var tr = document.createElement('tr');
+                    var td0 = document.createElement('td'); td0.textContent = h.round;
+                    tr.appendChild(td0);
+                    h.points.forEach(function (pts) {
+                        var td = document.createElement('td'); td.className = 'num'; td.textContent = pts;
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                });
+                var totalRow = document.createElement('tr');
+                totalRow.className = 'total';
+                var tt = document.createElement('td'); tt.textContent = 'Total';
+                totalRow.appendChild(tt);
+                view.players.forEach(function (p) {
+                    var td = document.createElement('td'); td.className = 'num'; td.textContent = p.score;
+                    totalRow.appendChild(td);
+                });
+                tbody.appendChild(totalRow);
+                t.appendChild(tbody);
+            }
+
+            $('newTableBtn').addEventListener('click', function () { location.href = '/cards-room.html'; });
+
+            function render() {
+                if (!view) return;
+                if (!view.you) { return; }
+                if (view.status === 'lobby') renderLobby();
+                else renderGame();
+            }
+
+            // ---------- start ----------
+            $('hamburger').addEventListener('click', function () {
+                var open = $('navLinks').classList.toggle('active');
+                $('hamburger').setAttribute('aria-expanded', String(open));
+            });
+
+            if (!validId && tableId) {
+                showError('This table link is not valid.');
+            }
+            route();
+        })();
+    </script>
+</body>
+</html>
