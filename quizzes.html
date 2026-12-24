@@ -100,6 +100,17 @@
         .btn.danger { background: var(--bad); color: #fff; }
         .btn.pink { background: var(--pink); color: #fff; }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .diff-pick { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; margin: 1.2rem 0 1.4rem; }
+        .diff-btn { font: inherit; text-align: left; cursor: pointer; color: var(--white); background: rgba(255,255,255,0.04); border: 2px solid var(--line); border-radius: 18px; padding: 0.9rem 1rem; display: grid; gap: 0.2rem; transition: transform 0.12s, border-color 0.15s, background 0.15s; }
+        .diff-btn span { font-weight: 900; font-size: 1.15rem; }
+        .diff-btn small { color: var(--muted); font-size: 0.85rem; }
+        .diff-btn:hover { transform: translateY(-2px); }
+        .diff-btn[aria-pressed="true"] { border-color: var(--lime); background: rgba(198,255,61,0.1); }
+        .diff-btn.hard[aria-pressed="true"] { border-color: var(--pink); background: rgba(255,61,154,0.12); }
+        .diff-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+        .diff-btn.medium[aria-pressed="true"] { border-color: var(--cyan); background: rgba(61,227,255,0.1); }
+        @media (max-width: 560px) { .diff-pick { grid-template-columns: 1fr; } }
+        .hard-tag { color: var(--pink); font-weight: 900; }
         .rules { margin: 1rem 0 1.5rem; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
         .rules li { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.9rem; color: var(--muted); }
         .rules li b { color: var(--white); }
@@ -227,9 +238,14 @@
             <span class="pill" id="introPill">Quiz</span>
             <h2 id="introTitle" style="font-size:2rem;font-weight:900;margin:0.8rem 0 0.2rem">Ready?</h2>
             <p class="lede" id="introLede"></p>
+            <div class="diff-pick" role="group" aria-label="Choose difficulty">
+                <button class="diff-btn" data-diff="easy" aria-pressed="true"><span>😊 Easy</span><small>Famous countries</small></button>
+                <button class="diff-btn medium" data-diff="medium" aria-pressed="false"><span>⚡ Medium</span><small>6 famous + 4 less-known</small></button>
+                <button class="diff-btn hard" data-diff="hard" aria-pressed="false"><span>🔥 Hard</span><small>7 less-known · 3 minutes</small></button>
+            </div>
             <ul class="rules">
                 <li><b>10 questions,</b> one tap each. Answers are revealed at the end.</li>
-                <li><b>5 minutes</b> on the clock. When it hits zero, the quiz ends.</li>
+                <li><b id="timeRule">5 minutes</b> on the clock. When it hits zero, the quiz ends.</li>
                 <li><b>Pause</b> any time (the clock stops). <b>Give up</b> any time (you still see every answer).</li>
                 <li>Keyboard: press <b>1–4</b> to answer, <b>P</b> to pause.</li>
             </ul>
@@ -348,7 +364,67 @@
                 { n: 'Philippines', c: 'PH', cap: 'Manila', cur: 'Philippine Peso' },
                 { n: 'Pakistan', c: 'PK', cap: 'Islamabad', cur: 'Pakistani Rupee' },
                 { n: 'Bangladesh', c: 'BD', cap: 'Dhaka', cur: 'Bangladeshi Taka' },
-                { n: 'Nepal', c: 'NP', cap: 'Kathmandu', cur: 'Nepalese Rupee' }
+                { n: 'Nepal', c: 'NP', cap: 'Kathmandu', cur: 'Nepalese Rupee' },
+                { n: 'Eswatini', c: 'SZ', cap: 'Mbabane', cur: 'Swazi Lilangeni', h: true },
+                { n: 'Burkina Faso', c: 'BF', cap: 'Ouagadougou', cur: 'West African CFA Franc', h: true },
+                { n: 'Kyrgyzstan', c: 'KG', cap: 'Bishkek', cur: 'Kyrgyzstani Som', h: true },
+                { n: 'Tajikistan', c: 'TJ', cap: 'Dushanbe', cur: 'Tajikistani Somoni', h: true },
+                { n: 'Turkmenistan', c: 'TM', cap: 'Ashgabat', cur: 'Turkmenistan Manat', h: true },
+                { n: 'Mongolia', c: 'MN', cap: 'Ulaanbaatar', cur: 'Mongolian Tögrög', h: true },
+                { n: 'Bhutan', c: 'BT', cap: 'Thimphu', cur: 'Bhutanese Ngultrum', h: true },
+                { n: 'Laos', c: 'LA', cap: 'Vientiane', cur: 'Lao Kip', h: true },
+                { n: 'Myanmar', c: 'MM', cap: 'Naypyidaw', cur: 'Myanmar Kyat', h: true },
+                { n: 'Brunei', c: 'BN', cap: 'Bandar Seri Begawan', cur: 'Brunei Dollar', h: true },
+                { n: 'Djibouti', c: 'DJ', cap: 'Djibouti', cur: 'Djiboutian Franc', h: true },
+                { n: 'Malawi', c: 'MW', cap: 'Lilongwe', cur: 'Malawian Kwacha', h: true },
+                { n: 'Zambia', c: 'ZM', cap: 'Lusaka', cur: 'Zambian Kwacha', h: true },
+                { n: 'Uzbekistan', c: 'UZ', cap: 'Tashkent', cur: 'Uzbekistani Som', h: true },
+                { n: 'Belize', c: 'BZ', cap: 'Belmopan', cur: 'Belize Dollar', h: true },
+                { n: 'Guyana', c: 'GY', cap: 'Georgetown', cur: 'Guyanese Dollar', h: true },
+                { n: 'Suriname', c: 'SR', cap: 'Paramaribo', cur: 'Surinamese Dollar', h: true },
+                { n: 'Paraguay', c: 'PY', cap: 'Asunción', cur: 'Paraguayan Guaraní', h: true },
+                { n: 'Uruguay', c: 'UY', cap: 'Montevideo', cur: 'Uruguayan Peso', h: true },
+                { n: 'Mauritius', c: 'MU', cap: 'Port Louis', cur: 'Mauritian Rupee', h: true },
+                { n: 'Madagascar', c: 'MG', cap: 'Antananarivo', cur: 'Malagasy Ariary', h: true },
+                { n: 'Mozambique', c: 'MZ', cap: 'Maputo', cur: 'Mozambican Metical', h: true },
+                { n: 'Tanzania', c: 'TZ', cap: 'Dodoma', cur: 'Tanzanian Shilling', h: true },
+                { n: 'Uganda', c: 'UG', cap: 'Kampala', cur: 'Ugandan Shilling', h: true },
+                { n: 'Namibia', c: 'NA', cap: 'Windhoek', cur: 'Namibian Dollar', h: true },
+                { n: 'Botswana', c: 'BW', cap: 'Gaborone', cur: 'Botswana Pula', h: true },
+                { n: 'Oman', c: 'OM', cap: 'Muscat', cur: 'Omani Rial', h: true },
+                { n: 'Qatar', c: 'QA', cap: 'Doha', cur: 'Qatari Riyal', h: true },
+                { n: 'Kuwait', c: 'KW', cap: 'Kuwait City', cur: 'Kuwaiti Dinar', h: true },
+                { n: 'Bahrain', c: 'BH', cap: 'Manama', cur: 'Bahraini Dinar', h: true },
+                { n: 'Jordan', c: 'JO', cap: 'Amman', cur: 'Jordanian Dinar', h: true },
+                { n: 'Lebanon', c: 'LB', cap: 'Beirut', cur: 'Lebanese Pound', h: true },
+                { n: 'Estonia', c: 'EE', cap: 'Tallinn', cur: 'Euro', h: true },
+                { n: 'Latvia', c: 'LV', cap: 'Riga', cur: 'Euro', h: true },
+                { n: 'Slovenia', c: 'SI', cap: 'Ljubljana', cur: 'Euro', h: true },
+                { n: 'Slovakia', c: 'SK', cap: 'Bratislava', cur: 'Euro', h: true },
+                { n: 'Croatia', c: 'HR', cap: 'Zagreb', cur: 'Euro', h: true },
+                { n: 'Serbia', c: 'RS', cap: 'Belgrade', cur: 'Serbian Dinar', h: true },
+                { n: 'Bulgaria', c: 'BG', cap: 'Sofia', cur: 'Bulgarian Lev', h: true },
+                { n: 'Albania', c: 'AL', cap: 'Tirana', cur: 'Albanian Lek', h: true },
+                { n: 'Georgia', c: 'GE', cap: 'Tbilisi', cur: 'Georgian Lari', h: true },
+                { n: 'Armenia', c: 'AM', cap: 'Yerevan', cur: 'Armenian Dram', h: true },
+                { n: 'Azerbaijan', c: 'AZ', cap: 'Baku', cur: 'Azerbaijani Manat', h: true },
+                { n: 'Iceland', c: 'IS', cap: 'Reykjavík', cur: 'Icelandic Króna', h: true },
+                { n: 'Cuba', c: 'CU', cap: 'Havana', cur: 'Cuban Peso', h: true },
+                { n: 'Jamaica', c: 'JM', cap: 'Kingston', cur: 'Jamaican Dollar', h: true },
+                { n: 'Fiji', c: 'FJ', cap: 'Suva', cur: 'Fijian Dollar', h: true },
+                { n: 'Papua New Guinea', c: 'PG', cap: 'Port Moresby', cur: 'Papua New Guinean Kina', h: true },
+                { n: 'Maldives', c: 'MV', cap: 'Malé', cur: 'Maldivian Rufiyaa', h: true },
+                { n: 'Kazakhstan', c: 'KZ', cap: 'Astana', cur: 'Kazakhstani Tenge', h: true },
+                { n: 'Afghanistan', c: 'AF', cap: 'Kabul', cur: 'Afghan Afghani', h: true },
+                { n: 'Iraq', c: 'IQ', cap: 'Baghdad', cur: 'Iraqi Dinar', h: true },
+                { n: 'Libya', c: 'LY', cap: 'Tripoli', cur: 'Libyan Dinar', h: true },
+                { n: 'Tunisia', c: 'TN', cap: 'Tunis', cur: 'Tunisian Dinar', h: true },
+                { n: 'Algeria', c: 'DZ', cap: 'Algiers', cur: 'Algerian Dinar', h: true },
+                { n: 'Sudan', c: 'SD', cap: 'Khartoum', cur: 'Sudanese Pound', h: true },
+                { n: 'Rwanda', c: 'RW', cap: 'Kigali', cur: 'Rwandan Franc', h: true },
+                { n: 'Angola', c: 'AO', cap: 'Luanda', cur: 'Angolan Kwanza', h: true },
+                { n: 'DR Congo', c: 'CD', cap: 'Kinshasa', cur: 'Congolese Franc', h: true },
+                { n: 'Senegal', c: 'SN', cap: 'Dakar', cur: 'West African CFA Franc', h: true }
             ];
 
             var QUIZZES = {
@@ -374,10 +450,12 @@
             };
 
             var TOTAL_MS = 5 * 60 * 1000;
+            function timeLimit() { return difficulty === 'hard' ? 3 * 60 * 1000 : TOTAL_MS; }
             var QUESTIONS = 10;
             var KEYS = ['A', 'B', 'C', 'D'];
 
             var state = null;
+            var difficulty = 'easy';
             var timer = { remaining: TOTAL_MS, last: 0, id: null, paused: false };
 
             function $(id) { return document.getElementById(id); }
@@ -396,7 +474,11 @@
 
             // Build 10 questions: a random country each, 4 options, one correct.
             function buildQuestions(quiz) {
-                var picks = shuffle(COUNTRIES).slice(0, QUESTIONS);
+                // easy: all well-known; medium: 4 less-known + 6 well-known; hard: 7 less-known + 3 well-known
+                var obscureCount = difficulty === 'hard' ? 7 : (difficulty === 'medium' ? 4 : 0);
+                var obscure = shuffle(COUNTRIES.filter(function (c) { return c.h; })).slice(0, obscureCount);
+                var usual = shuffle(COUNTRIES.filter(function (c) { return !c.h; })).slice(0, QUESTIONS - obscureCount);
+                var picks = shuffle(obscure.concat(usual));
                 return picks.map(function (c) {
                     var correct = quiz.answer(c);
                     var pool = shuffle(COUNTRIES.filter(function (o) {
@@ -412,12 +494,22 @@
                         flag: quiz.flag ? c.c.toLowerCase() : '',
                         options: shuffle([correct].concat(wrong)),
                         correct: correct,
+                        hard: !!c.h,
                         picked: null
                     };
                 });
             }
 
             // ---------- hub and intro ----------
+            document.querySelectorAll('.diff-btn').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    difficulty = b.getAttribute('data-diff');
+                    $('timeRule').textContent = (timeLimit() / 60000) + ' minutes';
+                    document.querySelectorAll('.diff-btn').forEach(function (x) {
+                        x.setAttribute('aria-pressed', String(x === b));
+                    });
+                });
+            });
             var currentKey = null;
             document.querySelectorAll('.quiz-card').forEach(function (btn) {
                 btn.addEventListener('click', function () {
@@ -456,7 +548,7 @@
             // ---------- play ----------
             function beginPlay() {
                 show('play');
-                timer.remaining = TOTAL_MS;
+                timer.remaining = timeLimit();
                 timer.paused = false;
                 $('pauseOverlay').hidden = true;
                 $('pauseBtn').textContent = '⏸ Pause';
@@ -500,7 +592,7 @@
             function renderQuestion() {
                 var q = state.questions[state.index];
                 var total = state.questions.length;
-                $('qnum').textContent = 'Question ' + (state.index + 1) + ' of ' + total;
+                $('qnum').textContent = 'Question ' + (state.index + 1) + ' of ' + total + (q.hard ? '  🔥 Hard' : '');
                 $('question').textContent = q.prompt;
                 var flag = $('flag');
                 flag.textContent = '';
@@ -614,7 +706,7 @@
                     var mark = q.picked === null ? '⏭ Skipped' : (ok ? '✅ Correct' : '❌ Missed');
                     var qline = document.createElement('div');
                     qline.className = 'q';
-                    qline.textContent = (i + 1) + '. ' + q.prompt;
+                    qline.textContent = (i + 1) + '. ' + (q.hard ? '🔥 ' : '') + q.prompt;
                     var aline = document.createElement('div');
                     aline.className = 'a';
                     aline.textContent = mark + ' · ';
