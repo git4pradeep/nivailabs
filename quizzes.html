@@ -196,13 +196,15 @@
         footer a { color: var(--lime); text-decoration: none; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
 </head>
 <body>
     <div class="glow a" aria-hidden="true"></div>
     <div class="glow b" aria-hidden="true"></div>
     <div class="glow c" aria-hidden="true"></div>
 
-    <header>
+    <header class="site-header">
         <div class="banner">
             <a href="/" class="logo" aria-label="Niv AI Labs home">
                 <img src="/images/logo.png" alt="">

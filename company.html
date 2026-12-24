@@ -1128,33 +1128,31 @@
       ]
     }
     </script>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
 </head>
 <body>
     <main id="human-view">
     <!-- Header -->
-    <header>
-        <nav aria-label="Primary">
-            <a href="#" class="logo">
-                <img src="/images/logo.png" alt="Niv AI" style="height: 45px; width: auto;">
-                <div class="logo-content">
-                    <div class="logo-title">
-                        <span class="logo-niv">Niv</span><span class="logo-ai">AI</span>
-                        <span class="logo-labs">Labs</span>
-                    </div>
-                </div>
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
             </a>
-            <button class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
             </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="/fun.html">Fun</a></li>
-                <li><a href="/quizzes.html">Quizzes</a></li>
-                <li><a href="/cards.html">Cards</a></li>
-                <li><a href="#team">Team</a></li>
-            </ul>
-        </nav>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/fun.html">Fun</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/cards.html">Cards</a></li>
+                    <li><a href="/team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <!-- Hero Section -->

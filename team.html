@@ -1084,13 +1084,15 @@
             header .nav-links a:hover, header .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
         }
     </style>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <div class="banner">
             <a href="/" class="logo" aria-label="Niv AI Labs home">
                 <img src="/images/logo.png" alt="">
-                <span class="logo-title"><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
             </a>
             <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
                 <span></span><span></span><span></span>

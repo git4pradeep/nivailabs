@@ -118,17 +118,25 @@
             .cta { white-space: normal; text-align: center; width: 100%; max-width: 21rem; box-sizing: border-box; }
         }
     </style>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
 </head>
 <body>
     <div class="glow a" aria-hidden="true"></div>
     <div class="glow b" aria-hidden="true"></div>
     <div class="glow c" aria-hidden="true"></div>
 
-    <header class="home-nav">
-        <div class="home-nav-in">
-            <a href="/" class="home-logo" aria-label="Niv AI Labs home"><img src="/images/logo.png" alt=""><span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span></a>
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
             <nav aria-label="Primary">
-                <ul>
+                <ul class="nav-links" id="navLinks">
                     <li><a href="/" aria-current="page">Home</a></li>
                     <li><a href="/fun.html">Fun</a></li>
                     <li><a href="/quizzes.html">Quizzes</a></li>

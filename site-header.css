@@ -1,0 +1,24 @@
+﻿/* Shared site header: the Quizzes design, used on every page. */
+header.site-header { position: relative; z-index: 5; background: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border: 0 !important; box-shadow: none !important; }
+header.site-header .banner { display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 0.9rem 1.25rem !important; max-width: 1100px !important; margin: 0 auto !important; min-height: 0 !important; height: auto !important; width: auto !important; box-sizing: border-box; }
+header.site-header .logo { display: flex !important; align-items: center !important; gap: 0.5rem !important; color: #f5f7ff !important; text-decoration: none !important; font-weight: 900 !important; flex-shrink: 0; }
+header.site-header .logo img { height: 34px !important; width: auto !important; }
+header.site-header .logo .logo-title, header.site-header .logo > span { font-size: inherit !important; font-weight: 900 !important; letter-spacing: normal !important; line-height: normal !important; color: #f5f7ff; }
+header.site-header .logo-ai { color: #c6ff3d !important; margin-left: 0.2rem !important; }
+header.site-header .logo-labs { color: #9aa3bd !important; margin-left: 0.2rem !important; font-weight: 900 !important; }
+header.site-header .nav-links { display: flex !important; gap: 1.2rem !important; list-style: none !important; margin: 0 !important; padding: 0 !important; height: auto !important; align-items: center !important; }
+header.site-header .nav-links a { color: #9aa3bd !important; text-decoration: none !important; font-weight: 600 !important; font-size: 1rem !important; text-transform: none !important; letter-spacing: normal !important; padding: 0.3rem 0 !important; height: auto !important; border: 0 !important; border-bottom: 2px solid transparent !important; background: none !important; }
+header.site-header .nav-links a:hover, header.site-header .nav-links a[aria-current="page"] { color: #f5f7ff !important; border-bottom-color: #c6ff3d !important; }
+header.site-header .hamburger { display: none; background: none !important; border: 0 !important; cursor: pointer; padding: 0; }
+header.site-header .hamburger span { display: block; width: 24px; height: 2px; background: #f5f7ff; margin: 5px 0; }
+@media (max-width: 640px) {
+    header.site-header .hamburger { display: block; }
+    header.site-header .nav-links { display: none !important; position: absolute; right: 1rem; top: 60px; flex-direction: column; align-items: stretch !important; background: #11131c; padding: 1rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12); }
+    header.site-header .nav-links.active { display: flex !important; }
+    header.site-header .nav-links a { padding: 0.5rem 0.25rem !important; }
+}
+header.site-header .logo-niv { color: #f5f7ff !important; }
+header.site-header .logo span span { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; filter: none !important; text-shadow: none !important; }
+header.site-header .logo img { filter: none !important; mix-blend-mode: normal !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+header.site-header .logo { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; color: #f5f7ff !important; text-shadow: none !important; filter: none !important; }
+
