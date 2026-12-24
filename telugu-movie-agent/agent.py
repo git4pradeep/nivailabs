@@ -508,7 +508,11 @@ def load_json_file(path: str) -> dict:
         return json.load(f)
 
 
-def combine_rating(info: dict, sources: dict) -> tuple[float | None, str]:
+RECHECK_AT = 6.0      # a rating at or above this must be confirmed by 2 independent sources
+MIN_CONFIRMATIONS = 2
+
+
+def combine_rating(info: dict, sources: dict) -> tuple[float | None, str, int]:
     """Rating on a 10-point scale, using the first source that has a score:
       1. Average of review-site scores (out of 5, doubled): GreatAndhra, Tupaki, IdleBrain, M9, 123Telugu.
       2. Average of TMDB (if 10+ votes) and IMDb (from OMDb).
@@ -520,7 +524,7 @@ def combine_rating(info: dict, sources: dict) -> tuple[float | None, str]:
         scores = [v for site, v in reviews.items() if site in REVIEW_SITES and v is not None]
         if scores:
             names = [s for s in REVIEW_SITES if s in reviews]
-            return round(sum(scores) / len(scores) * 2, 1), "Reviews: " + ", ".join(names)
+            return round(sum(scores) / len(scores) * 2, 1), "Reviews: " + ", ".join(names), len(scores)
 
     parts, names = [], []
     if (info["votes"] or 0) >= MIN_TMDB_VOTES and info["rating_tmdb"]:
@@ -531,12 +535,12 @@ def combine_rating(info: dict, sources: dict) -> tuple[float | None, str]:
         parts.append(float(imdb["rating"]))
         names.append("IMDb")
     if parts:
-        return round(sum(parts) / len(parts), 1), " + ".join(names)
+        return round(sum(parts) / len(parts), 1), " + ".join(names), len(parts)
 
     g = sources.get("google", {}).get(title) or sources.get("google", {}).get(orig)
     if g and g.get("rating"):
-        return round(float(g["rating"]), 1), g.get("source", "Google")
-    return None, ""
+        return round(float(g["rating"]), 1), g.get("source", "Google"), 1
+    return None, "", 0
 
 
 def tag(info: dict, today: date, sources: dict) -> dict:
@@ -546,12 +550,18 @@ def tag(info: dict, today: date, sources: dict) -> dict:
     ott = info["ott_date"] or ""
     released = (theatre and theatre <= t) or (ott and ott <= t)
 
-    info["rating"], info["rating_source"] = combine_rating(info, sources)
+    info["rating"], info["rating_source"], confirmations = combine_rating(info, sources)
+    # Rule: a rating of 6 or more needs at least 2 independent sources. Otherwise it is flagged
+    # for recheck, is not shown as Recommended, and is listed in the run log.
+    info["recheck"] = bool(info["rating"] is not None and info["rating"] >= RECHECK_AT
+                           and confirmations < MIN_CONFIRMATIONS)
+    if info["recheck"]:
+        print("RECHECK rating %s for %s: only %d source(s)" % (info["rating"], info["title"], confirmations))
     info["now_in_theatres"] = bool(theatre and theatre <= t and (not ott or ott > t)
                                    and (today - date.fromisoformat(theatre)).days <= 56)
     info["now_on_ott"] = bool((ott and ott <= t) or (not ott and info["ott_platforms_in"]))
     info["upcoming_ott"] = bool(ott and ott > t)
-    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] > 6)
+    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] > 6 and not info["recheck"])
     # One Time Watch: rated 5 to under 6 (not recommended)
     info["one_time_watch"] = bool(released and info["rating"] is not None and 5 <= info["rating"] < 6)
     return info
