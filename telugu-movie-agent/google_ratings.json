@@ -54,5 +54,37 @@
   "Geetasakshigaa": {
     "rating": 5.0,
     "source": "Review: 123Telugu (2.5/5) https://www.123telugu.com/reviews/geeta-sakshigaa-telugu-movie-review.html"
+  },
+  "Meesaya Murukku 2": {
+    "rating": 4.0,
+    "source": "Flickonclick (2/5)"
+  },
+  "John Doe": {
+    "rating": 6.5,
+    "source": "DT Next (3.5/5), Flickonclick (3/5)"
+  },
+  "Sarvam Maya": {
+    "rating": 7.0,
+    "source": "Moviecrow (3.5/5)"
+  },
+  "Baththa": {
+    "rating": 8.0,
+    "source": "Pinkvilla, DT Next, Flickonclick (4/5 each)"
+  },
+  "Mirzapur: The Movie": {
+    "rating": 6.2,
+    "source": "Bollywood Hungama 4, Deccan Herald 3.5, Outlook 3, Pinkvilla 3, FilmiBeat 3, Open 2 (average of critics, out of 5)"
+  },
+  "Tere Ishk Mein": {
+    "rating": 5.0,
+    "source": "Outlook 2/5, Bollywood Hungama 3/5"
+  },
+  "Made in Korea": {
+    "rating": 4.7,
+    "source": "Outlook 1.5/5, 123Telugu 3/5, Moviecrow 2.5/5 (average)"
+  },
+  "Idhayam Murali": {
+    "rating": 6.0,
+    "source": "Flickonclick, Times of India, NDTV (3/5 each)"
   }
 }

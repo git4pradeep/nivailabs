@@ -193,6 +193,7 @@ def main():
     ap.add_argument("--candidates", required=True, help="dub_candidates.json written by agent.py")
     ap.add_argument("--out", required=True, help="Folder for the report (dubs file is written to telugu_dubs/)")
     ap.add_argument("--listing", action="append", default=None, help="FilmiBeat listing URL (repeatable; default: this week's Telugu OTT list)")
+    ap.add_argument("--langs", default=None, help="Only check candidates in these original languages, e.g. ta,ml,kn,hi (default: all)")
     args = ap.parse_args()
 
     here = os.path.dirname(os.path.abspath(__file__))
@@ -206,6 +207,9 @@ def main():
         tmdb_titles.add(norm(m.get("title")))
         tmdb_titles.add(norm(m.get("original_title")))
 
+    if args.langs:
+        wanted = set(args.langs.split(","))
+        candidates = [c for c in candidates if c.get("original_language") in wanted]
     print(f"Step 1: checking {len(candidates)} TMDB OTT candidates on FilmiBeat...")
     matches, unmatched = check_candidates(candidates)
 

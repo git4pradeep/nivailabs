@@ -7965,6 +7965,56 @@
       "one_time_watch": false
     },
     {
+      "tmdb_id": 1649866,
+      "title": "बकरी।",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "G.O.A.T",
+      "original_language": "te",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-03-26",
+      "theatre_date": "2026-03-26",
+      "ott_date": "",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Naresh Kuppili"
+      ],
+      "main_cast": [
+        "Sudigali Sudheer",
+        "Divyabharathi",
+        "Rajendran",
+        "Ajay Ghosh",
+        "Chammak Chandra"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 152,
+      "certification_in": "",
+      "story": "A small-time goon and his friends agree to stage a fake kidnapping for a bride-to-be in exchange for ransom money, but their plan backfires when their hostage proves more dominant than expected.",
+      "status": "Released",
+      "imdb_id": "tt27730178",
+      "tmdb_url": "https://www.themoviedb.org/movie/1649866",
+      "poster": "https://image.tmdb.org/t/p/w342/egWyJwnff55sNXqKWciqs0z0hQI.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": false,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
       "tmdb_id": 1678386,
       "title": "Lechindi Mahila Lokam",
       "ott_date_abroad": "",
@@ -8013,56 +8063,6 @@
       "rating_source": "",
       "now_in_theatres": false,
       "now_on_ott": true,
-      "upcoming_ott": false,
-      "recommended": false,
-      "one_time_watch": false
-    },
-    {
-      "tmdb_id": 1649866,
-      "title": "G.O.A.T",
-      "ott_date_abroad": "",
-      "ott_region_abroad": "",
-      "original_title": "G.O.A.T",
-      "original_language": "te",
-      "spoken_languages": [
-        "te"
-      ],
-      "release_date": "2026-03-26",
-      "theatre_date": "2026-03-26",
-      "ott_date": "",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Drama"
-      ],
-      "director": [
-        "Naresh Kuppili"
-      ],
-      "main_cast": [
-        "Sudigali Sudheer",
-        "Divyabharathi",
-        "Rajendran",
-        "Ajay Ghosh",
-        "Chammak Chandra"
-      ],
-      "rating_tmdb": 0,
-      "votes": 0,
-      "runtime_min": 152,
-      "certification_in": "",
-      "story": "A small-time goon and his friends agree to stage a fake kidnapping for a bride-to-be in exchange for ransom money, but their plan backfires when their hostage proves more dominant than expected.",
-      "status": "Released",
-      "imdb_id": "tt27730178",
-      "tmdb_url": "https://www.themoviedb.org/movie/1649866",
-      "poster": "https://image.tmdb.org/t/p/w342/egWyJwnff55sNXqKWciqs0z0hQI.jpg",
-      "ott_platforms_in": [],
-      "rent_buy_in": [],
-      "watch_link_in": "",
-      "in_theatres": true,
-      "on_ott": true,
-      "rating": null,
-      "rating_source": "",
-      "now_in_theatres": false,
-      "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
       "one_time_watch": false
@@ -10319,55 +10319,6 @@
       "one_time_watch": false
     },
     {
-      "tmdb_id": 1588621,
-      "title": "Vanaveera",
-      "ott_date_abroad": "",
-      "ott_region_abroad": "",
-      "original_title": "వనవీర",
-      "original_language": "te",
-      "spoken_languages": [
-        "te"
-      ],
-      "release_date": "2026-01-02",
-      "theatre_date": "2026-01-02",
-      "ott_date": "2026-02-13",
-      "genres": [
-        "Drama",
-        "Action"
-      ],
-      "director": [
-        "Avinash Thiruveedhula"
-      ],
-      "main_cast": [
-        "Avinash Thiruveedhula",
-        "Simran Choudhary",
-        "Khadgam Prudvi",
-        "Shivaji Raja",
-        "Chammak Chandra"
-      ],
-      "rating_tmdb": 4.5,
-      "votes": 2,
-      "runtime_min": 127,
-      "certification_in": "U/A 16+",
-      "story": "A descendant of the Vanara clan is pushed into conflict when a modern-day Ravana seizes his only bike for an election rally. What starts as a petty injustice soon erupts into a fierce fight for self-respect and dignity",
-      "status": "Released",
-      "imdb_id": "tt39052694",
-      "tmdb_url": "https://www.themoviedb.org/movie/1588621",
-      "poster": "https://image.tmdb.org/t/p/w342/6Jrzt1cKYOzS37Kg4pgb3ey2ty8.jpg",
-      "ott_platforms_in": [],
-      "rent_buy_in": [],
-      "watch_link_in": "",
-      "in_theatres": true,
-      "on_ott": true,
-      "rating": 5.0,
-      "rating_source": "Reviews: 123Telugu",
-      "now_in_theatres": false,
-      "now_on_ott": true,
-      "upcoming_ott": false,
-      "recommended": false,
-      "one_time_watch": true
-    },
-    {
       "tmdb_id": 1107009,
       "title": "Nilakanta",
       "ott_date_abroad": "",
@@ -11193,12 +11144,12 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating": null,
-      "rating_source": "",
+      "rating": 6.5,
+      "rating_source": "Reviews: 123Telugu",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false,
+      "recommended": true,
       "one_time_watch": false
     },
     {
@@ -11350,8 +11301,8 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating": null,
-      "rating_source": "",
+      "rating": 2.0,
+      "rating_source": "Reviews: Gulte",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -11404,8 +11355,8 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating": null,
-      "rating_source": "",
+      "rating": 4.0,
+      "rating_source": "Flickonclick (2/5)",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -11459,13 +11410,13 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating": null,
-      "rating_source": "",
+      "rating": 5.5,
+      "rating_source": "Reviews: Gulte",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false
+      "one_time_watch": true
     },
     {
       "tmdb_id": 1593350,
@@ -11617,8 +11568,378 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
+      "rating": 6.5,
+      "rating_source": "DT Next (3.5/5), Flickonclick (3/5)",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1513475,
+      "title": "Aasha",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ആശ",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-09-11",
+      "theatre_date": "2026-09-11",
+      "ott_date": "2026-10-16",
+      "genres": [
+        "Thriller",
+        "Drama"
+      ],
+      "director": [
+        "Safar Sanal"
+      ],
+      "main_cast": [
+        "Urvashi",
+        "Joju George",
+        "Aishwarya Lekshmi",
+        "Vijayaraghavan",
+        "Ramesh Girija"
+      ],
+      "rating_tmdb": 7.3,
+      "votes": 6,
+      "runtime_min": 127,
+      "certification_in": "U/A 16+",
+      "story": "Follows a stubborn, short-tempered widow named Aasha who gets into a tense altercation with a volatile man named Jeemon following a minor road accident.",
+      "status": "Released",
+      "imdb_id": "tt37894980",
+      "tmdb_url": "https://www.themoviedb.org/movie/1513475",
+      "poster": "https://image.tmdb.org/t/p/w342/dZyMVwRhI0Y1ANDRM4sAk7P4hYC.jpg",
+      "ott_platforms_in": [
+        "Zee5"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1513475-as/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
       "rating": null,
       "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1291608,
+      "title": "Dhurandhar",
+      "ott_date_abroad": "2026-01-29",
+      "ott_region_abroad": "BR",
+      "original_title": "Dhurandhar",
+      "original_language": "hi",
+      "spoken_languages": [
+        "hi",
+        "pa",
+        "ur"
+      ],
+      "release_date": "2025-12-05",
+      "theatre_date": "2025-12-05",
+      "ott_date": "2026-01-30",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "director": [
+        "Aditya Dhar"
+      ],
+      "main_cast": [
+        "Ranveer Singh",
+        "Akshaye Khanna",
+        "R. Madhavan",
+        "Arjun Rampal",
+        "Sanjay Dutt"
+      ],
+      "rating_tmdb": 7.3,
+      "votes": 410,
+      "runtime_min": 214,
+      "certification_in": "A",
+      "story": "In the early 2000s, an undercover operative infiltrates Karachi's underworld, breaking into its inner circle to dismantle a violent nexus from within.",
+      "status": "Released",
+      "imdb_id": "tt33014583",
+      "tmdb_url": "https://www.themoviedb.org/movie/1291608",
+      "poster": "https://image.tmdb.org/t/p/w342/8FHOtUpNIk5ZPEay2N2EY5lrxkv.jpg",
+      "ott_platforms_in": [
+        "JioHotstar",
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1291608-dhurandhar/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 7.3,
+      "rating_source": "TMDB",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1465943,
+      "title": "Mandaadi",
+      "ott_date_abroad": "2026-10-08",
+      "ott_region_abroad": "US",
+      "original_title": "மண்டாடி",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-09-10",
+      "theatre_date": "2026-09-10",
+      "ott_date": "2026-10-08",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": [
+        "Mathimaran Pugazhendhi"
+      ],
+      "main_cast": [
+        "Soori",
+        "Suhas",
+        "Mahima Nambiar",
+        "Sathyaraj",
+        "Mithun Jai Sankar"
+      ],
+      "rating_tmdb": 7.2,
+      "votes": 16,
+      "runtime_min": 153,
+      "certification_in": "U/A 16+",
+      "story": "A fishing captain applies his maritime knowledge in a traditional boat race along Tamil Nadu's coast during a festival, leading a six-person team against other crews.",
+      "status": "Released",
+      "imdb_id": "tt36596965",
+      "tmdb_url": "https://www.themoviedb.org/movie/1465943",
+      "poster": "https://image.tmdb.org/t/p/w342/jLVMvJAmnVRo2lzbqtGiecLzPLy.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1465943-mntati/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 4.0,
+      "rating_source": "Reviews: M9",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1250502,
+      "title": "I'm Game",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ഐ ആം ഗെയിം",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-09-03",
+      "theatre_date": "2026-09-03",
+      "ott_date": "2026-11-06",
+      "genres": [
+        "Fantasy",
+        "Action",
+        "Thriller",
+        "Drama"
+      ],
+      "director": [
+        "Nahas Hidayath"
+      ],
+      "main_cast": [
+        "Dulquer Salmaan",
+        "Kayadu Lohar",
+        "Antony Varghese",
+        "Mysskin",
+        "Kathir"
+      ],
+      "rating_tmdb": 6.4,
+      "votes": 10,
+      "runtime_min": 173,
+      "certification_in": "U/A 16+",
+      "story": "A fearless gambler who trusts luck more than life gets caught in a series of crazy and unexpected events that turn his world upside down.",
+      "status": "Released",
+      "imdb_id": "tt34284946",
+      "tmdb_url": "https://www.themoviedb.org/movie/1250502",
+      "poster": "https://image.tmdb.org/t/p/w342/pHek88ShMFFkueZ6GsrfsN0sc2L.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1250502-ai-am-geyim/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1473354,
+      "title": "Sarvam Maya",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "സർവം മായ",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2025-12-25",
+      "theatre_date": "2025-12-25",
+      "ott_date": "2026-01-30",
+      "genres": [
+        "Comedy",
+        "Family"
+      ],
+      "director": [
+        "Akhil Sathyan"
+      ],
+      "main_cast": [
+        "Nivin Pauly",
+        "Riya Shibu",
+        "Preity Mukhundhan",
+        "Aju Varghese",
+        "Janardhanan"
+      ],
+      "rating_tmdb": 7.7,
+      "votes": 43,
+      "runtime_min": 147,
+      "certification_in": "U",
+      "story": "An atheist priest's life is upended after performing an exorcism, bonding with a charming spirit who helps him pursue music and heal his past.",
+      "status": "Released",
+      "imdb_id": "tt32362695",
+      "tmdb_url": "https://www.themoviedb.org/movie/1473354",
+      "poster": "https://image.tmdb.org/t/p/w342/ntyO3ngllfNxDMkZ2QxHytwFzxT.jpg",
+      "ott_platforms_in": [
+        "JioHotstar"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1473354-srvm-may/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 7.0,
+      "rating_source": "Moviecrow (3.5/5)",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1508168,
+      "title": "Bethlehem Kudumba Unit",
+      "ott_date_abroad": "2026-10-01",
+      "ott_region_abroad": "CA",
+      "original_title": "ബെത്‌ലഹേം കുടുംബ യൂണിറ്റ്",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-08-21",
+      "theatre_date": "2026-08-21",
+      "ott_date": "2026-10-02",
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Girish A. D."
+      ],
+      "main_cast": [
+        "Nivin Pauly",
+        "Mamitha Baiju",
+        "Sangeeth Prathap",
+        "Suresh Krishna",
+        "Bindu Panicker"
+      ],
+      "rating_tmdb": 8.3,
+      "votes": 52,
+      "runtime_min": 156,
+      "certification_in": "U/A 13+",
+      "story": "Ashley's homecoming from abroad takes an emotional turn when a wedding next door stirs memories of her first love, Justin.",
+      "status": "Released",
+      "imdb_id": "tt37535100",
+      "tmdb_url": "https://www.themoviedb.org/movie/1508168",
+      "poster": "https://image.tmdb.org/t/p/w342/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+      "ott_platforms_in": [
+        "JioHotstar"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1508168-bet-lhem-kutumb-yunirr/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 8.3,
+      "rating_source": "TMDB",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1408162,
+      "title": "Vishwanath & Sons",
+      "ott_date_abroad": "2026-09-11",
+      "ott_region_abroad": "US",
+      "original_title": "விஸ்வநாத் & சன்ஸ்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-08-14",
+      "theatre_date": "2026-08-14",
+      "ott_date": "2026-09-11",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Comedy"
+      ],
+      "director": [
+        "Venky Atluri"
+      ],
+      "main_cast": [
+        "Suriya",
+        "Mamitha Baiju",
+        "Radhika Sarathkumar",
+        "Raveena Tandon",
+        "Sunil"
+      ],
+      "rating_tmdb": 6.9,
+      "votes": 48,
+      "runtime_min": 161,
+      "certification_in": "U/A 16+",
+      "story": "A celebrated Olympian shooter travels to America looking for a donor to help his sick child — but unexpected romance complicates his search.",
+      "status": "Released",
+      "imdb_id": "tt35836025",
+      "tmdb_url": "https://www.themoviedb.org/movie/1408162",
+      "poster": "https://image.tmdb.org/t/p/w342/f5yXF2vBOxZcPxvw1P7kXXqOVFV.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1408162-visvnat-cns/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 6.0,
+      "rating_source": "Reviews: Gulte",
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
@@ -11783,6 +12104,1121 @@
       "one_time_watch": false
     },
     {
+      "tmdb_id": 1561687,
+      "title": "Made in Korea",
+      "ott_date_abroad": "2026-03-12",
+      "ott_region_abroad": "AR",
+      "original_title": "மேட் இன் கொரியா",
+      "original_language": "ta",
+      "spoken_languages": [
+        "en",
+        "ko",
+        "ta"
+      ],
+      "release_date": "2026-03-12",
+      "theatre_date": "",
+      "ott_date": "2026-03-12",
+      "genres": [
+        "Drama"
+      ],
+      "director": [
+        "Ra. Karthik"
+      ],
+      "main_cast": [
+        "Priyanka Arul Mohan",
+        "Rishikanth",
+        "Park Hye-jin",
+        "Baek Si-hun",
+        "Jang Jae-hyeon"
+      ],
+      "rating_tmdb": 7.2,
+      "votes": 46,
+      "runtime_min": 113,
+      "certification_in": "U/A 13+",
+      "story": "A woman from a small town in Tamil Nadu moves to South Korea — a place she always dreamed of — but struggles to find her footing in a foreign land.",
+      "status": "Released",
+      "imdb_id": "tt38674977",
+      "tmdb_url": "https://www.themoviedb.org/movie/1561687",
+      "poster": "https://image.tmdb.org/t/p/w342/n6gCKjagOFsU4arFngUq2QqR1jv.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1561687-met-in-koriya/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 4.7,
+      "rating_source": "Outlook 1.5/5, 123Telugu 3/5, Moviecrow 2.5/5 (average)",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1660940,
+      "title": "Nee Forever",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "நீ ஃபாரெவர்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-03-27",
+      "theatre_date": "2026-03-27",
+      "ott_date": "2026-04-24",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "director": [
+        "Ashok Kumar Kalaivani"
+      ],
+      "main_cast": [
+        "chella",
+        "Sudharshan Govind",
+        "Y. G. Mahendran",
+        "Archana Ravi",
+        "Nizhalgal Ravi"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 133,
+      "certification_in": "U/A 16+",
+      "story": "A Gen Z couple meets via dating app. Their relationship unfolds with unexpected consequences.",
+      "status": "Released",
+      "imdb_id": "tt40720168",
+      "tmdb_url": "https://www.themoviedb.org/movie/1660940",
+      "poster": "https://image.tmdb.org/t/p/w342/qEYp2LgileilGofZVVLL8Juuh2G.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1660940-ni-kparevr/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1518247,
+      "title": "Happy Raj",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ஹேப்பி ராஜ்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-03-27",
+      "theatre_date": "2026-03-27",
+      "ott_date": "2026-04-24",
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Maria Raja Elenchezhian"
+      ],
+      "main_cast": [
+        "G. V. Prakash Kumar",
+        "Sri Gouri Priya Reddy",
+        "Abbas",
+        "George Mariyan",
+        "Geetha Kailasam"
+      ],
+      "rating_tmdb": 5.7,
+      "votes": 7,
+      "runtime_min": 159,
+      "certification_in": "U/A 7+",
+      "story": "A city romance meets a rural family invasion. What follows is chaos, comedy, and heartfelt moments. The story unfolds as a joyful entertainer that explores love, cultural clashes, and the importance of family bonds.",
+      "status": "Released",
+      "imdb_id": "tt39122419",
+      "tmdb_url": "https://www.themoviedb.org/movie/1518247",
+      "poster": "https://image.tmdb.org/t/p/w342/8hmB6KNUFFzChYJxngIp063H2YR.jpg",
+      "ott_platforms_in": [
+        "Amazon Prime Video",
+        "Amazon Prime Video with Ads"
+      ],
+      "rent_buy_in": [
+        "Amazon Video"
+      ],
+      "watch_link_in": "https://www.themoviedb.org/movie/1518247-heppi-raj/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1504848,
+      "title": "Leader",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "லீடர்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-04-03",
+      "theatre_date": "2026-04-03",
+      "ott_date": "2026-05-29",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": [
+        "R. S. Durai Senthilkumar"
+      ],
+      "main_cast": [
+        "Arul Saravanan",
+        "Shaam",
+        "Andrea Jeremiah",
+        "Santhosh Prathap",
+        "Payal Rajput"
+      ],
+      "rating_tmdb": 5.6,
+      "votes": 7,
+      "runtime_min": 136,
+      "certification_in": "U/A 16+",
+      "story": "An ordinary man becomes trapped between warring criminal factions and law enforcement, forcing him to use his wits to survive while shielding his loved ones from the deadly crossfire that threatens to consume them all.",
+      "status": "Released",
+      "imdb_id": "tt32741341",
+      "tmdb_url": "https://www.themoviedb.org/movie/1504848",
+      "poster": "https://image.tmdb.org/t/p/w342/eitNeP5lMT67piVVA8h31lb5keN.jpg",
+      "ott_platforms_in": [
+        "Amazon Prime Video"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1504848-litr/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1433117,
+      "title": "Kara",
+      "ott_date_abroad": "2026-05-28",
+      "ott_region_abroad": "AR",
+      "original_title": "கர",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-04-30",
+      "theatre_date": "2026-04-30",
+      "ott_date": "2026-05-28",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller",
+        "Action"
+      ],
+      "director": [
+        "Vignesh Raja"
+      ],
+      "main_cast": [
+        "Dhanush",
+        "Karunas",
+        "Jayaram",
+        "K. S. Ravikumar",
+        "Suraj Venjaramoodu"
+      ],
+      "rating_tmdb": 6.0,
+      "votes": 41,
+      "runtime_min": 161,
+      "certification_in": "U/A 16+",
+      "story": "A thief tries to go straight, but when predatory banks trap his father in debt, he returns to crime — with a determined cop closing in on his trail.",
+      "status": "Released",
+      "imdb_id": "tt37458112",
+      "tmdb_url": "https://www.themoviedb.org/movie/1433117",
+      "poster": "https://image.tmdb.org/t/p/w342/uIrFdMWlJFdc1jPBP9bxeaISCDj.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1433117-kr/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 4.0,
+      "rating_source": "Reviews: Gulte",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1375987,
+      "title": "Faces",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ഫെയ്സസ്",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-03-06",
+      "theatre_date": "2026-03-06",
+      "ott_date": "2026-05-28",
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "director": [
+        "Neelesh E K"
+      ],
+      "main_cast": [
+        "Kalesh Ramanand",
+        "Hannah Reji Koshy",
+        "Jaya Kurup",
+        "Sarayu Mohan",
+        "Mareena Michael"
+      ],
+      "rating_tmdb": 2.0,
+      "votes": 1,
+      "runtime_min": 129,
+      "certification_in": "U/A 16+",
+      "story": "Nitya grapples with post-traumatic stress disorder after her partner, Michael, vanishes. Consequently, she identifies his features in strangers while investigating the mystery of his disappearance.",
+      "status": "Released",
+      "imdb_id": "tt34172063",
+      "tmdb_url": "https://www.themoviedb.org/movie/1375987",
+      "poster": "https://image.tmdb.org/t/p/w342/lRIv7XwlSeVb0W3YlTuv54trwZn.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 847742,
+      "title": "Drishyam 3",
+      "ott_date_abroad": "2026-06-18",
+      "ott_region_abroad": "US",
+      "original_title": "ദൃശ്യം 3",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-05-20",
+      "theatre_date": "2026-05-21",
+      "ott_date": "2026-06-18",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "director": [
+        "Jeethu Joseph"
+      ],
+      "main_cast": [
+        "Mohanlal",
+        "Meena",
+        "Siddique",
+        "Asha Sarath",
+        "Murali Gopy"
+      ],
+      "rating_tmdb": 6.2,
+      "votes": 32,
+      "runtime_min": 157,
+      "certification_in": "U/A 13+",
+      "story": "To protect his family and their dark secret, Georgekutty faces an organized new threat. As walls close in and cracks widen, how much more is he willing to sacrifice?",
+      "status": "Released",
+      "imdb_id": "tt14113634",
+      "tmdb_url": "https://www.themoviedb.org/movie/847742",
+      "poster": "https://image.tmdb.org/t/p/w342/456FlpiU1iOBnaOxSd783QhZKWw.jpg",
+      "ott_platforms_in": [
+        "Amazon Prime Video",
+        "Amazon Prime Video with Ads"
+      ],
+      "rent_buy_in": [
+        "Amazon Video"
+      ],
+      "watch_link_in": "https://www.themoviedb.org/movie/847742-drsym-3/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 4.5,
+      "rating_source": "Reviews: Gulte",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1300501,
+      "title": "Patriot",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "പേട്രിയറ്റ്",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-05-01",
+      "theatre_date": "2026-05-01",
+      "ott_date": "2026-06-05",
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "director": [
+        "Mahesh Narayanan"
+      ],
+      "main_cast": [
+        "Mammootty",
+        "Mohanlal",
+        "Fahadh Faasil",
+        "Kunchacko Boban",
+        "Nayanthara"
+      ],
+      "rating_tmdb": 6.6,
+      "votes": 20,
+      "runtime_min": 177,
+      "certification_in": "U/A 16+",
+      "story": "When a Malayali DRW analyst tries to expose a corrupt regional politician from Kerala and his malpractices regarding spyware, he goes on the run, becomes a vlogger, and must clear his name of the false allegations levelled against him.",
+      "status": "Released",
+      "imdb_id": "tt33412884",
+      "tmdb_url": "https://www.themoviedb.org/movie/1300501",
+      "poster": "https://image.tmdb.org/t/p/w342/5LHrtudEt6Mh6VlfGHoYqqjVOHV.jpg",
+      "ott_platforms_in": [
+        "Zee5"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1300501-petriyrr/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1147800,
+      "title": "The Rise of Ashoka",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ದ ರೈಸ್ ಆಫ್ ಅಶೋಕ",
+      "original_language": "kn",
+      "spoken_languages": [
+        "kn"
+      ],
+      "release_date": "2026-02-27",
+      "theatre_date": "2026-02-27",
+      "ott_date": "2026-06-05",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": [
+        "Vinodh V Doddale"
+      ],
+      "main_cast": [
+        "Sathish Ninasam",
+        "Sapthami Gowda",
+        "Sampath Maitreya",
+        "Gopalkrishna Deshpande",
+        "Yash Shetty"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 133,
+      "certification_in": "U/A 16+",
+      "story": "An educated young man abandons his dream of becoming a government officer to protect his village from a ruthless \"hair mafia.\" He takes up arms to fight deep-rooted caste exploitation and secure justice for his community.",
+      "status": "Released",
+      "imdb_id": "tt28351240",
+      "tmdb_url": "https://www.themoviedb.org/movie/1147800",
+      "poster": "https://image.tmdb.org/t/p/w342/ibNg0r4RlwIi8QmLNRlWunuBiQT.jpg",
+      "ott_platforms_in": [
+        "Sun Nxt"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1147800-d-rais-aph-asok/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1509599,
+      "title": "Gatta Kusthi 2",
+      "ott_date_abroad": "2026-07-31",
+      "ott_region_abroad": "AR",
+      "original_title": "கட்டா குஸ்தி 2",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-07-03",
+      "theatre_date": "2026-07-03",
+      "ott_date": "2026-07-31",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Chella Ayyavu"
+      ],
+      "main_cast": [
+        "Vishnu Vishal",
+        "Aishwarya Lekshmi",
+        "Zara Zyanna",
+        "Karunas",
+        "Munishkanth"
+      ],
+      "rating_tmdb": 5.4,
+      "votes": 12,
+      "runtime_min": 153,
+      "certification_in": "U",
+      "story": "Picks up after the first film, with Veera and Keerthi balancing parenthood and Keerthi's wrestling career, featuring a role reversal where Veera takes on more domestic responsibilities.",
+      "status": "Released",
+      "imdb_id": "tt37458495",
+      "tmdb_url": "https://www.themoviedb.org/movie/1509599",
+      "poster": "https://image.tmdb.org/t/p/w342/5U8MWIk9XZ60NALyOTpyX7vXIR7.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1509599-ktta-kusti-2/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1607634,
+      "title": "Anbe Diana",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "அன்பே டயானா",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-07-17",
+      "theatre_date": "2026-07-17",
+      "ott_date": "2026-08-14",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Pari Elavazhagan"
+      ],
+      "main_cast": [
+        "Pari Elavazhagan",
+        "Ramya Ranganathan",
+        "Chetan",
+        "Roja Selvamani",
+        "Gopi Aravindh"
+      ],
+      "rating_tmdb": 6.2,
+      "votes": 6,
+      "runtime_min": 150,
+      "certification_in": "U/A 16+",
+      "story": "Set in Perambur, a local Telugu youth falls for an Anglo-Indian girl, sparking a chaotic and humorous clash of cultures between their families.",
+      "status": "Released",
+      "imdb_id": "tt39300072",
+      "tmdb_url": "https://www.themoviedb.org/movie/1607634",
+      "poster": "https://image.tmdb.org/t/p/w342/201CEvG6ayNj71iSLxxEk7pUv0N.jpg",
+      "ott_platforms_in": [
+        "Sony Liv",
+        "Sonyliv Amazon Channel"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1607634-anpe-tyana/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1738292,
+      "title": "Achyuta Avataaram",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "അച്യുത അവതാരം",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-07-17",
+      "theatre_date": "2026-07-17",
+      "ott_date": "2026-08-13",
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "director": [
+        "Punith"
+      ],
+      "main_cast": [
+        "Malavika Nandan",
+        "Avinash",
+        "Seema G Nair",
+        "Majeed P Haneefa",
+        "Anantha Krishnan G S"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 130,
+      "certification_in": "U/A 13+",
+      "story": "A family's quiet life is upended by a devastating cyber scam that leaves them shattered. Determined to fight back, one woman takes on the digital underworld in a courageous battle for justice, hope and those she loves.",
+      "status": "Released",
+      "imdb_id": "tt39910244",
+      "tmdb_url": "https://www.themoviedb.org/movie/1738292",
+      "poster": "https://image.tmdb.org/t/p/w342/pH5QDBV55imyvC31MMdxTtHUT6t.jpg",
+      "ott_platforms_in": [
+        "Amazon Prime Video",
+        "Amazon Prime Video with Ads"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1738292-acyut-avtarm/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1065834,
+      "title": "Kattalan",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "കാട്ടാളൻ",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-05-14",
+      "theatre_date": "2026-05-28",
+      "ott_date": "2026-08-13",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "director": [
+        "Paul George"
+      ],
+      "main_cast": [
+        "Antony Varghese",
+        "Sunil Varma",
+        "Dushara Vijayan",
+        "Jagadish",
+        "Kabir Duhan Singh"
+      ],
+      "rating_tmdb": 5.5,
+      "votes": 10,
+      "runtime_min": 119,
+      "certification_in": "A",
+      "story": "Power-hungry forces clash in the Ivory cartel war-a fierce story of control, vengeance, and survival where compassion vanishes and only the ruthless endure.",
+      "status": "Released",
+      "imdb_id": "tt35668756",
+      "tmdb_url": "https://www.themoviedb.org/movie/1065834",
+      "poster": "https://image.tmdb.org/t/p/w342/53FATyQirV8BuBcrsQMGPvGKgCu.jpg",
+      "ott_platforms_in": [
+        "ManoramaMAX Amazon Channel",
+        "Sony Liv",
+        "Sonyliv Amazon Channel",
+        "aha"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1065834-kattaln/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1432631,
+      "title": "Idhayam Murali",
+      "ott_date_abroad": "2026-08-07",
+      "ott_region_abroad": "GB",
+      "original_title": "இதயம் முரளி",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-07-10",
+      "theatre_date": "2026-07-10",
+      "ott_date": "2026-08-07",
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Aakash Baskaran"
+      ],
+      "main_cast": [
+        "Atharvaa Murali",
+        "Preity Mukhundhan",
+        "Kayadu Lohar",
+        "Natarajan Subramaniam",
+        "Rakshan"
+      ],
+      "rating_tmdb": 5.9,
+      "votes": 17,
+      "runtime_min": 164,
+      "certification_in": "U/A 13+",
+      "story": "A young man navigates the complexities of unrequited love, finding that even as years pass and life takes unexpected turns, certain emotions remain deeply embedded in his heart.",
+      "status": "Released",
+      "imdb_id": "tt35723557",
+      "tmdb_url": "https://www.themoviedb.org/movie/1432631",
+      "poster": "https://image.tmdb.org/t/p/w342/iZzR7fYiJ3bGew8liRPxipPDEfj.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1432631-itym-murli/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 6.0,
+      "rating_source": "Flickonclick, Times of India, NDTV (3/5 each)",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1506736,
+      "title": "Thudakkam",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "തുടക്കം",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-08-07",
+      "theatre_date": "2026-08-07",
+      "ott_date": "2026-09-18",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "director": [
+        "Jude Anthany Joseph"
+      ],
+      "main_cast": [
+        "Vismaya Mohanlal",
+        "Saikumar",
+        "Mohanlal",
+        "Aashish Joe Antony",
+        "Gibin Gopinath"
+      ],
+      "rating_tmdb": 5.2,
+      "votes": 5,
+      "runtime_min": 137,
+      "certification_in": "U/A 16+",
+      "story": "When danger strikes, a young woman fights to survive through courage and determination.",
+      "status": "Released",
+      "imdb_id": "tt37510017",
+      "tmdb_url": "https://www.themoviedb.org/movie/1506736",
+      "poster": "https://image.tmdb.org/t/p/w342/A8Y0QLNqaFvsergQe80tC6Nfa2k.jpg",
+      "ott_platforms_in": [
+        "ManoramaMAX Amazon Channel",
+        "ManoramaMax"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1506736-tutkkm/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1545486,
+      "title": "Unmadham",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ഉന്മാദം",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-07-31",
+      "theatre_date": "2026-07-31",
+      "ott_date": "2026-09-04",
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "director": [
+        "Kiran Das"
+      ],
+      "main_cast": [
+        "Kunchacko Boban",
+        "Lijomol Jose",
+        "Raina Radhakrishnan",
+        "Kiran Peethambaran",
+        "Arun"
+      ],
+      "rating_tmdb": 6.2,
+      "votes": 9,
+      "runtime_min": 141,
+      "certification_in": "U/A 13+",
+      "story": "Haunted by his past, a police constable reopens an unsolved cold case. As hidden secrets surface, he must confront truths that challenge his beliefs forever.",
+      "status": "Released",
+      "imdb_id": "tt38286171",
+      "tmdb_url": "https://www.themoviedb.org/movie/1545486",
+      "poster": "https://image.tmdb.org/t/p/w342/6AIMHBUY6PCHVYASWZ0GcTA9Kph.jpg",
+      "ott_platforms_in": [
+        "Sony Liv",
+        "Sonyliv Amazon Channel"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1545486-unmadm/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1505305,
+      "title": "Immortal",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "இமார்டல்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-09-04",
+      "theatre_date": "2026-09-04",
+      "ott_date": "2026-10-30",
+      "genres": [
+        "Romance",
+        "Thriller",
+        "Horror",
+        "Fantasy"
+      ],
+      "director": [
+        "Mariyappan Chinna"
+      ],
+      "main_cast": [
+        "G. V. Prakash Kumar",
+        "Kayadu Lohar",
+        "T.M. Karthik",
+        "Kumar Natarajan",
+        "Lollu Sabha Maaran"
+      ],
+      "rating_tmdb": 4.5,
+      "votes": 5,
+      "runtime_min": 131,
+      "certification_in": "U/A 16+",
+      "story": "An unsuspecting man finds himself at the center of a series of mysterious deaths, forcing him to confront a truth that could cost him everything.",
+      "status": "Released",
+      "imdb_id": "tt36931126",
+      "tmdb_url": "https://www.themoviedb.org/movie/1505305",
+      "poster": "https://image.tmdb.org/t/p/w342/9wGj5f5AAOVZ8nHvEy5SaHlmogH.jpg",
+      "ott_platforms_in": [
+        "Sony Liv",
+        "Sonyliv Amazon Channel"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1505305-imartl/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1378537,
+      "title": "Mirzapur: The Movie",
+      "ott_date_abroad": "2026-10-30",
+      "ott_region_abroad": "US",
+      "original_title": "मिर्ज़ापुर: द मूवी",
+      "original_language": "hi",
+      "spoken_languages": [
+        "hi"
+      ],
+      "release_date": "2026-09-03",
+      "theatre_date": "2026-09-04",
+      "ott_date": "2026-10-30",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "director": [
+        "Gurmmeet Singh"
+      ],
+      "main_cast": [
+        "Pankaj Tripathi",
+        "Ali Fazal",
+        "Divyendu Sharma",
+        "Jitendra Kumar",
+        "Ravi Kishan"
+      ],
+      "rating_tmdb": 7.2,
+      "votes": 41,
+      "runtime_min": 197,
+      "certification_in": "A",
+      "story": "Akhandanand Tripathi sits on the throne of Mirzapur. Munna Tripathi is heir apparent. Rati Shankar Shukla is the rival from Jaunpur. And, Guddu and Bablu are the two brothers who came like a tornado and changed things irreversibly. And now comes a new claimant in town. Babban Babua, from the desert of Jaisalmer. A...",
+      "status": "Released",
+      "imdb_id": "tt34339725",
+      "tmdb_url": "https://www.themoviedb.org/movie/1378537",
+      "poster": "https://image.tmdb.org/t/p/w342/tCyTNhOv8NB1iK3U95spJdCaQED.jpg",
+      "ott_platforms_in": [
+        "Amazon Prime Video",
+        "Amazon Prime Video with Ads"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1378537-mirj-apur-d-muvi/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 6.2,
+      "rating_source": "Bollywood Hungama 4, Deccan Herald 3.5, Outlook 3, Pinkvilla 3, FilmiBeat 3, Open 2 (average of critics, out of 5)",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1290035,
+      "title": "Avaraachan & Sons",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "അവറാച്ചൻ & Sons",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-10-02",
+      "theatre_date": "2026-10-02",
+      "ott_date": "2026-10-30",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "director": [
+        "Thamby"
+      ],
+      "main_cast": [
+        "Biju Menon",
+        "Sreenath Bhasi",
+        "Vinay Forrt",
+        "Grace Antony",
+        "Ganapathi S. Poduval"
+      ],
+      "rating_tmdb": 5.6,
+      "votes": 5,
+      "runtime_min": 131,
+      "certification_in": "U/A 16+",
+      "story": "When outrage over his unorthodox lifestyle forces Avarachan to leave home, the widower sets out on a journey to redeem himself to his grown sons.",
+      "status": "Released",
+      "imdb_id": "tt34792531",
+      "tmdb_url": "https://www.themoviedb.org/movie/1290035",
+      "poster": "https://image.tmdb.org/t/p/w342/xFCMObAyeWE7iWFH30XNiOjcWsv.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1290035-sons/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1515692,
+      "title": "Baththa",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "பத்தா",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-10-01",
+      "theatre_date": "2026-10-01",
+      "ott_date": "2026-10-29",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "director": [
+        "Balaji Tharaneetharan"
+      ],
+      "main_cast": [
+        "Vijay Sethupathi",
+        "Sai Prithviraj",
+        "Lijomol Jose",
+        "Sahasra Sree",
+        "Santhy Balachandran"
+      ],
+      "rating_tmdb": 8.1,
+      "votes": 35,
+      "runtime_min": 159,
+      "certification_in": "U/A 13+",
+      "story": "In 1986 Madras, a timid eight-year-old boy accidentally traps a feared gangster inside a deserted school toilet. As the gangster is forced to confront hunger, loneliness and his own vulnerability, an unlikely bond begins to grow between the two.",
+      "status": "Released",
+      "imdb_id": "tt44090278",
+      "tmdb_url": "https://www.themoviedb.org/movie/1515692",
+      "poster": "https://image.tmdb.org/t/p/w342/7wHBYs8HHmTGe4nXLpMEAoDSK2o.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1515692-ptta/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 8.0,
+      "rating_source": "Pinkvilla, DT Next, Flickonclick (4/5 each)",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": true,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1395627,
+      "title": "Vrushakarma",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "వృషకర్మ",
+      "original_language": "te",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-12-03",
+      "theatre_date": "2026-12-04",
+      "ott_date": "",
+      "genres": [
+        "Mystery",
+        "Thriller",
+        "Adventure"
+      ],
+      "director": [
+        "Karthik Varma Dandu"
+      ],
+      "main_cast": [
+        "Naga Chaitanya Akkineni",
+        "Meenakshi Chaudhary",
+        "Sparsh Shrivastava",
+        "Jayaram",
+        "Satya"
+      ],
+      "rating_tmdb": 6.5,
+      "votes": 2,
+      "runtime_min": 174,
+      "certification_in": "UA",
+      "story": "In a desperate quest to decode ancient cave carvings, a treasure hunter hungry for untold riches, an obsessed archaeologist, and a devoted history student race against time to unravel a prophecy tied to royal lineage and the impending apocalypse, confronting the forces of destiny and evil along the way.",
+      "status": "Released",
+      "imdb_id": "tt28666886",
+      "tmdb_url": "https://www.themoviedb.org/movie/1395627",
+      "poster": "https://image.tmdb.org/t/p/w342/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg",
+      "ott_platforms_in": [
+        "Zee5"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1395627-vrskrm/watch?locale=IN",
+      "in_theatres": true,
+      "on_ott": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": true,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
       "tmdb_id": 1384528,
       "title": "O.M: Operation Mole",
       "ott_date_abroad": "2026-12-18",
@@ -11837,38 +13273,863 @@
       "one_time_watch": false
     },
     {
-      "tmdb_id": 1878115,
-      "title": "8 minutes",
-      "original_title": "8 minutes",
+      "tmdb_id": 1142921,
+      "title": "Tere Ishk Mein",
+      "ott_date_abroad": "2026-01-23",
+      "ott_region_abroad": "AR",
+      "original_title": "तेरे इश्क़ में",
+      "original_language": "hi",
+      "spoken_languages": [
+        "en",
+        "hi",
+        "ta",
+        "te"
+      ],
+      "release_date": "2025-11-28",
+      "theatre_date": "2025-11-28",
+      "ott_date": "2026-01-23",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "director": [
+        "Aanand L. Rai"
+      ],
+      "main_cast": [
+        "Dhanush",
+        "Kriti Sanon",
+        "Prakash Raj",
+        "Tota Roy Chowdhury",
+        "Priyanshu Painyuli"
+      ],
+      "rating_tmdb": 5.4,
+      "votes": 28,
+      "runtime_min": 169,
+      "certification_in": "U/A 16+",
+      "story": "A psychology student attempts to rehabilitate a volatile young man, before evolving into a doomed romance.",
+      "status": "Released",
+      "imdb_id": "tt28142095",
+      "tmdb_url": "https://www.themoviedb.org/movie/1142921",
+      "poster": "https://image.tmdb.org/t/p/w342/7FsHlW9z7gDhDE4EXAE2WcXUVQj.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1142921-tere-isq-mem/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 5.0,
+      "rating_source": "Outlook 2/5, Bollywood Hungama 3/5",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": true
+    },
+    {
+      "tmdb_id": 1619281,
+      "title": "GAASAM",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "GAASAM",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-01-13",
+      "theatre_date": "",
+      "ott_date": "2026-01-13",
+      "genres": [],
+      "director": [
+        "Hemanth Kumar Gaddala"
+      ],
+      "main_cast": [
+        "Karthikeya Chintakayala",
+        "K N Narasimha Raju",
+        "Madhan",
+        "Mahesh",
+        "Ganesh"
+      ],
+      "rating_tmdb": 10.0,
+      "votes": 1,
+      "runtime_min": 30,
+      "certification_in": "U/A 13+",
+      "story": "Srinu, a food obsessed guy, placed as a worker under landlord by his father, which changes his lifestyle and makes him despair",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1619281",
+      "poster": "https://image.tmdb.org/t/p/w342/qEDWQbMRBVoStS1QYJRCByArd9j.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1611989,
+      "title": "Silent Screams : The Lost Girls Of Telangana",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Silent Screams : The Lost Girls Of Telangana",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-01-08",
+      "theatre_date": "",
+      "ott_date": "2026-01-08",
+      "genres": [
+        "Documentary"
+      ],
+      "director": [],
+      "main_cast": [],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 58,
+      "certification_in": "",
+      "story": "Marking a first in Telugu true-crime storytelling, this powerful documentary unravels the disturbing reality of crimes against women through three missing-girl cases from Telangana, offering a sobering reflection on the violence faced by women.",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1611989",
+      "poster": "https://image.tmdb.org/t/p/w342/6EIEDxGssaf0ulxF7Z8YyzJHg72.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1611475,
+      "title": "Maitri Bpo: Interview Room",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Maitri Bpo: Interview Room",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-01-01",
+      "theatre_date": "",
+      "ott_date": "2026-01-01",
+      "genres": [
+        "Comedy"
+      ],
+      "director": [],
+      "main_cast": [
+        "Bhanu Prakash Reddy Dandu",
+        "NUPUR MUKHERJEE"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 24,
+      "certification_in": "U/A 7+",
+      "story": "MAITRI BPO - Interview Room is a satirical short film set inside a corporate interview space where power, pressure, and performance quietly collide. Through subtle humor and irony, the film explores the unspoken emotional dynamics between interviewers and candidates, revealing how authority and fear shape human...",
+      "status": "Released",
+      "imdb_id": "tt39298529",
+      "tmdb_url": "https://www.themoviedb.org/movie/1611475",
+      "poster": "https://image.tmdb.org/t/p/w342/t1TBaKqaHK2HPvtSmjWmqpqC50q.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1636925,
+      "title": "Maruva Tarama",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Maruva Tarama",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2025-11-28",
+      "theatre_date": "2025-11-28",
+      "ott_date": "2026-02-14",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "director": [
+        "Chaitanya Varma Nadimpalli"
+      ],
+      "main_cast": [
+        "Athulya Chandra",
+        "Avantika Hari Nalwa",
+        "Hariish Dhanunjaya"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 112,
+      "certification_in": "",
+      "story": "At a Goa restaurant, Anvi meets a naval officer for arranged marriage talks. Though beautiful and from a wealthy family, she hides a secret - her heart belongs to another. She declines his proposal.",
+      "status": "Released",
+      "imdb_id": "tt27671386",
+      "tmdb_url": "https://www.themoviedb.org/movie/1636925",
+      "poster": "https://image.tmdb.org/t/p/w342/u8bDUD6bK3hTfVPgftCBIobU4R2.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1649617,
+      "title": "Ravam - Sound of Soul",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Ravam - Sound of Soul",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-03-09",
+      "theatre_date": "",
+      "ott_date": "2026-03-09",
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "director": [],
+      "main_cast": [],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 125,
+      "certification_in": "A",
+      "story": "Mouli, an aspiring filmmaker, joins Pooja and Ravi to document eerie experiments on the sound of souls in a remote village. What starts as a creative project quickly turns into a terrifying encounter with supernatural forces and possession.",
+      "status": "Released",
+      "imdb_id": "tt40594274",
+      "tmdb_url": "https://www.themoviedb.org/movie/1649617",
+      "poster": "https://image.tmdb.org/t/p/w342/md9Q7xL2ofD3jyH1ZRYyOaoizcP.jpg",
+      "ott_platforms_in": [
+        "aha"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1649617-ravam-sound-of-soul/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1669333,
+      "title": "Motu Patlu Ka Goa Dhammal",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Motu Patlu Ka Goa Dhammal",
+      "original_language": "en",
+      "spoken_languages": [
+        "bn",
+        "hi",
+        "kn",
+        "ml",
+        "mr",
+        "ta",
+        "te"
+      ],
+      "release_date": "2026-03-03",
+      "theatre_date": "",
+      "ott_date": "2026-03-03",
+      "genres": [
+        "Comedy",
+        "Adventure",
+        "Animation"
+      ],
+      "director": [
+        "Dheeraj Berry"
+      ],
+      "main_cast": [
+        "Saurav Chakraborty",
+        "Saurav Chakraborty",
+        "Saurav Chakraborty",
+        "Saurav Chakraborty",
+        "Saurav Chakraborty"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 43,
+      "certification_in": "",
+      "story": "Okay, so this one’s got all the classic Motu Patlu chaos but with palm trees and beach vibes. Ghasitaram goes missing, turns out he’s been kidnapped by this goofy-looking don named Michael Pinto who looks exactly like him. Cue the identity swap, the fake vacation, and Motu losing his mind because he thinks his best...",
+      "status": "Released",
+      "imdb_id": "tt41690921",
+      "tmdb_url": "https://www.themoviedb.org/movie/1669333",
+      "poster": "https://image.tmdb.org/t/p/w342/8gsLgugWG74ofCOh5HZQXSEPUK.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1665213,
+      "title": "So called \"Short Film\"",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "So called \"Short Film\"",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-04-04",
+      "theatre_date": "",
+      "ott_date": "2026-04-04",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "director": [
+        "Ram Agnivesh Naidu"
+      ],
+      "main_cast": [
+        "Ram Agnivesh Naidu",
+        "Aditya Talari",
+        "Praveen Kunamalla",
+        "Shamitha kota",
+        "Pranathi Ganipineni"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 15,
+      "certification_in": "U/A 13+",
+      "story": "A conflicted writer and an ambitious director navigate ego, control, and creative compromise. Written, Directed & Edited by Ram Agnivesh Cinematography by Chandan CAST Adi Ram Shamitha Praveen Pranathi A Rififi boys short film",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1665213",
+      "poster": "",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1415465,
+      "title": "Dreamcatcher",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Dreamcatcher",
+      "original_language": "en",
+      "spoken_languages": [
+        "en",
+        "te"
+      ],
+      "release_date": "2025-01-03",
+      "theatre_date": "2025-01-03",
+      "ott_date": "2026-05-17",
+      "genres": [
+        "Thriller"
+      ],
+      "director": [
+        "Sandeep Kakula"
+      ],
+      "main_cast": [
+        "Prashanth Krishna",
+        "Aneesha Dama",
+        "Srinivas Ramireddy",
+        "Aishwarya Holakkal"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 94,
+      "certification_in": "UA",
+      "story": "Dev is struggling with lucid dreams that show him a strange reality where people that he knows in real life are haunting him. These dreams start predicting the future, and he starts losing a grip on reality. He must dive deeper to find out what the source of his dreams is as he uncovers the truth.",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1415465",
+      "poster": "https://image.tmdb.org/t/p/w342/pIuPBNp42yMOUe4vb7j1MXkTXTh.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1734432,
+      "title": "Anaganaga O Sukravaram",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "అనగనగా ఓ శుక్రవారం",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-07-19",
+      "theatre_date": "",
+      "ott_date": "2026-07-19",
+      "genres": [
+        "Family",
+        "Drama",
+        "Comedy"
+      ],
+      "director": [
+        "Avinash Manchiraju"
+      ],
+      "main_cast": [
+        "Indraja",
+        "Mohana Sree Suraaga",
+        "Sree Saran",
+        "Sunitha Manohar"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 34,
+      "certification_in": "",
+      "story": "After the loss of her father, Meghana buries herself in work while her overprotective mother, Lakshmi, tries to control every aspect of her life. But when a mysterious twist swaps their bodies for a day, the mother-daughter duo are forced to live each other's struggles, secrets, and emotions. As chaos turns into...",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1734432",
+      "poster": "https://image.tmdb.org/t/p/w342/jBU7czdumUn86vkfRJ9qy3aPm5g.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1752887,
+      "title": "A TOY GUN",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "A TOY GUN",
+      "original_language": "hi",
+      "spoken_languages": [
+        "hi",
+        "te"
+      ],
+      "release_date": "2026-08-21",
+      "theatre_date": "",
+      "ott_date": "2026-08-21",
+      "genres": [
+        "Crime",
+        "Comedy"
+      ],
+      "director": [
+        "Y. Nithin",
+        "Deepthi Surendar"
+      ],
+      "main_cast": [
+        "Siddharth Devaraju",
+        "Siri",
+        "Gopi Pulluru",
+        "Y. Nithin",
+        "Sri Harsha"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 15,
+      "certification_in": "",
+      "story": "A classist woman is stuck in a life or death situation and she brings along an innocent stationery shop worker.",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1752887",
+      "poster": "https://image.tmdb.org/t/p/w342/o9FxL38YzbQ9LdoZqts32P7eEGs.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1788657,
+      "title": "Sundari",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Sundari",
       "original_language": "en",
       "spoken_languages": [
         "te",
         "en"
       ],
-      "release_date": "2026-12-08",
+      "release_date": "2026-08-01",
       "theatre_date": "",
-      "ott_date": "2026-12-08",
+      "ott_date": "2026-08-01",
       "genres": [
+        "Romance",
         "Drama"
       ],
       "director": [
-        "AVSS Abhinav",
-        "Vuddandi Balaji"
+        "Harsha Kalagarla"
       ],
       "main_cast": [
-        "Evuri Vamsi",
-        "Vuddandi Balaji",
-        "AVSS Abhinav"
+        "Goutham Enishetti",
+        "Yogitaa thakurr"
       ],
       "rating_tmdb": 0,
       "votes": 0,
       "runtime_min": 12,
       "certification_in": "UA",
-      "story": "A story of two friends, their broken bond and how they got through their differences.",
+      "story": "Two strangers, Arjun and Maya, who meet unexpectedly in a café on a rainy evening. As their simple conversation deepens, they begin sharing the heartbreak, loneliness, and memories they have carried silently. Through their stories of love, loss, and missed chances, an unexpected human connection begins to heal old...",
       "status": "Released",
       "imdb_id": null,
-      "tmdb_url": "https://www.themoviedb.org/movie/1878115",
-      "poster": "https://image.tmdb.org/t/p/w342/6b0uUcDgazbyiJ1YLSGgDxhvK8f.jpg",
+      "tmdb_url": "https://www.themoviedb.org/movie/1788657",
+      "poster": "https://image.tmdb.org/t/p/w342/27x4SLgYAAeHgBhCWhbgoWpk7s2.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1791112,
+      "title": "Better call coke",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Better call coke",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-09-28",
+      "theatre_date": "",
+      "ott_date": "2026-09-28",
+      "genres": [
+        "Drama"
+      ],
+      "director": [
+        "Hariharan Gangadhar"
+      ],
+      "main_cast": [
+        "Mylaram Vishwas Reddy",
+        "Ruthika Konkata",
+        "Pusthakala varun kumar",
+        "Chennam Lakshmi supraja",
+        "Nitin Bobbili"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 6,
+      "certification_in": "U",
+      "story": "ARJUN, A YOUNG BOY PASSIONATE ABOUT FILMMAKING, CELEBRATES HIS ACCEPTANCE INTO A PRESTIGIOUS FILM SCHOOL BUT HIS DREAMS ARE CRUSHED BY HIS FATHER'S EXPECTATIONS. YEARS LATER, ARJUN DIRECTS A SHORT FILM BASED ON HIS OWN HEARTBREAK. NARRATED BY A COKE BOTTLE SYMBOLIZING SILENT DREAMS, THIS STORY CAPTURES THE EMOTIONAL...",
+      "status": "Released",
+      "imdb_id": "tt47598314",
+      "tmdb_url": "https://www.themoviedb.org/movie/1791112",
+      "poster": "https://image.tmdb.org/t/p/w342/A5IE4SgBAb2bkevyjHYUN0TabqK.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1781690,
+      "title": "India: As I Didn't Know Her",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "India: As I Didn't Know Her",
+      "original_language": "hi",
+      "spoken_languages": [
+        "hi",
+        "en",
+        "te"
+      ],
+      "release_date": "2026-09-27",
+      "theatre_date": "",
+      "ott_date": "2026-09-27",
+      "genres": [
+        "Documentary",
+        "Adventure",
+        "Drama",
+        "Comedy"
+      ],
+      "director": [
+        "Raghav Pillutla"
+      ],
+      "main_cast": [
+        "Raghav Pillutla"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 78,
+      "certification_in": "U/A 13+",
+      "story": "A young filmmaker backpacks solo across core India, guided by chance encounters that reveal the country beyond politics, nostalgia and a foreign gaze in a sharp and brisk fever dream-like manner, in a one man crew non-fiction feature.",
+      "status": "Released",
+      "imdb_id": "tt43622752",
+      "tmdb_url": "https://www.themoviedb.org/movie/1781690",
+      "poster": "https://image.tmdb.org/t/p/w342/a8uc8YJV2LQlzbkYLRLuyvKCM56.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1826616,
+      "title": "SUPREETH GARI ADHARSHA KATHA",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "SUPREETH GARI ADHARSHA KATHA",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-09-20",
+      "theatre_date": "",
+      "ott_date": "2026-09-20",
+      "genres": [
+        "Drama",
+        "Action",
+        "Crime"
+      ],
+      "director": [
+        "adrian.i"
+      ],
+      "main_cast": [
+        "AJAY DAVIDU /K",
+        "MANISHA RAJESHWARAN",
+        "AMBHIKA DEVOI",
+        "RAGHAVENDRA NATH",
+        "UPPLA VEERANNA"
+      ],
+      "rating_tmdb": 10.0,
+      "votes": 1,
+      "runtime_min": 30,
+      "certification_in": "A",
+      "story": "A SON TRIES TO FULLFILL UNFULLFILLEDDREAM OF HIS FATHER FACING THE SITUATIONS PREVAILING IN SOCIETY",
+      "status": "Released",
+      "imdb_id": "tt50024438",
+      "tmdb_url": "https://www.themoviedb.org/movie/1826616",
+      "poster": "https://image.tmdb.org/t/p/w342/ywd5IYmRElm8nIOwo37eAGl9XFw.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1772309,
+      "title": "Moods of Death",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Moods of Death",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-09-18",
+      "theatre_date": "",
+      "ott_date": "2026-09-18",
+      "genres": [
+        "Comedy"
+      ],
+      "director": [
+        "Tharun Pachipala"
+      ],
+      "main_cast": [
+        "Sandesh Mudigonda",
+        "RAHUL",
+        "Abhinav Vadrevu",
+        "Vashisht KA",
+        "Varun Karthikeya"
+      ],
+      "rating_tmdb": 10.0,
+      "votes": 1,
+      "runtime_min": 13,
+      "certification_in": "",
+      "story": "And so begins the unserious story of a man who awaits his end.",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1772309",
+      "poster": "https://image.tmdb.org/t/p/w342/a628AjOuddvL7qs6sCli6n8JZTe.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1808013,
+      "title": "Fight Maha",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ఫైట్ మహా",
+      "original_language": "en",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-08-21",
+      "theatre_date": "2026-08-21",
+      "ott_date": "2026-10-22",
+      "genres": [
+        "Thriller"
+      ],
+      "director": [],
+      "main_cast": [],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 117,
+      "certification_in": "A",
+      "story": "Maha, a gifted sketch artist who sleepwalks, experiences disturbing visions linked to his late father and a mysterious case. As dreams and reality blur, he must uncover the truth before losing himself completely.",
+      "status": "Released",
+      "imdb_id": "tt39281522",
+      "tmdb_url": "https://www.themoviedb.org/movie/1808013",
+      "poster": "https://image.tmdb.org/t/p/w342/8lWM1gHNGnAXPsGxkbMGBeqw5WB.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1801426,
+      "title": "when people leave you",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "when people leave you",
+      "original_language": "en",
+      "spoken_languages": [
+        "en",
+        "te"
+      ],
+      "release_date": "",
+      "theatre_date": "",
+      "ott_date": "2026-10-18",
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "director": [
+        "Jai Chukka"
+      ],
+      "main_cast": [
+        "Jai Chukka"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 10,
+      "certification_in": "U/A 13+",
+      "story": "after the events of ultra 2. in the summer of '25, we all moved to banglore, rented an apartment. it was the best time of my life. but shit had to go down.",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1801426",
+      "poster": "https://image.tmdb.org/t/p/w342/AmvzTOnaddKlRe59qtNUBpRmu2V.jpg",
       "ott_platforms_in": [],
       "rent_buy_in": [],
       "watch_link_in": "",
@@ -11886,6 +14147,8 @@
     {
       "tmdb_id": 1879956,
       "title": "Chocolate Latte",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
       "original_title": "Chocolate Latte",
       "original_language": "en",
       "spoken_languages": [
@@ -11933,6 +14196,8 @@
     {
       "tmdb_id": 1735270,
       "title": "Premada Oorali",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
       "original_title": "ಪ್ರೇಮದ ಊರಲಿ",
       "original_language": "kn",
       "spoken_languages": [
@@ -11985,6 +14250,8 @@
     {
       "tmdb_id": 1856337,
       "title": "A Love Letter to Sheffield",
+      "ott_date_abroad": "2026-11-11",
+      "ott_region_abroad": "GB",
       "original_title": "A Love Letter to Sheffield",
       "original_language": "en",
       "spoken_languages": [
@@ -12028,6 +14295,8 @@
     {
       "tmdb_id": 1845356,
       "title": "THE LOOP BY KANYARAASI",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
       "original_title": "THE LOOP BY KANYARAASI",
       "original_language": "en",
       "spoken_languages": [
@@ -12059,6 +14328,55 @@
       "imdb_id": null,
       "tmdb_url": "https://www.themoviedb.org/movie/1845356",
       "poster": "https://image.tmdb.org/t/p/w342/lvU9BnozJSLhBAr6l6bAbKj8kIr.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1878115,
+      "title": "8 minutes",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "8 minutes",
+      "original_language": "en",
+      "spoken_languages": [
+        "te",
+        "en"
+      ],
+      "release_date": "2026-12-08",
+      "theatre_date": "",
+      "ott_date": "2026-12-08",
+      "genres": [
+        "Drama"
+      ],
+      "director": [
+        "AVSS Abhinav",
+        "Vuddandi Balaji"
+      ],
+      "main_cast": [
+        "Evuri Vamsi",
+        "Vuddandi Balaji",
+        "AVSS Abhinav"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 12,
+      "certification_in": "UA",
+      "story": "A story of two friends, their broken bond and how they got through their differences.",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1878115",
+      "poster": "https://image.tmdb.org/t/p/w342/6b0uUcDgazbyiJ1YLSGgDxhvK8f.jpg",
       "ott_platforms_in": [],
       "rent_buy_in": [],
       "watch_link_in": "",

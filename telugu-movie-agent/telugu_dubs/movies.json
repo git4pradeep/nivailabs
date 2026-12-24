@@ -1,14 +1,101 @@
 {
   "_about": "Films not made in Telugu that have a Telugu dub, added by hand. TMDB does not always list the dub as a spoken language, so agent.py always includes these. Add a film by its TMDB movie id (themoviedb.org/movie/<id>). Keep the note to the source and date.",
   "dubs": [
-    {"tmdb_id": 1469458, "title": "Sambhavam Adhyayam Onnu", "original_language": "ml", "note": "Telugu dub on JioHotstar since 2026-04-15. TMDB lists only ml and ta as spoken languages."},
-    {"tmdb_id": 1234139, "title": "Jailer 2", "original_language": "ta", "note": "Telugu dub on Amazon Prime Video (reported Nov 2026; several outlets)."},
-    {"tmdb_id": 656908, "title": "Ramayana: Rise of a Legend", "original_language": "hi", "note": "Telugu dub on JioHotstar, rental (reported Dec 2026; start date Dec 17 per one source)."},
-    {"tmdb_id": 1327835, "title": "Mookuthi Amman 2", "original_language": "ta", "note": "Telugu version on JioHotstar from 2026-12-04 (reported by several outlets)."},
-    {"tmdb_id": 1538457, "title": "Meesaya Murukku 2", "original_language": "ta", "note": "Telugu dub on SonyLIV from 2026-11-06 (reported by several outlets)."},
-    {"tmdb_id": 1709391, "title": "Hanuman Ansh", "original_language": "hi", "note": "Telugu dub on Netflix from 2026-11-29 (reported; not checked on the platform)."},
-    {"tmdb_id": 1593350, "title": "Haiku", "original_language": "ta", "note": "Telugu dub listed for Netflix (reported; sources disagree on the date)."},
-    {"tmdb_id": 1540824, "title": "Sathyavan Savithiri", "original_language": "ta", "note": "Telugu audio on ZEE5 from 2026-12-18 (reported by two outlets, not checked on the platform)."},
-    {"tmdb_id": 1655020, "title": "John Doe", "original_language": "ta", "note": "Netflix from 2026-12-11. FilmiBeat lists Telugu among the five languages (not checked on the platform)."}
+    {
+      "tmdb_id": 1469458,
+      "title": "Sambhavam Adhyayam Onnu",
+      "original_language": "ml",
+      "note": "Telugu dub on JioHotstar since 2026-04-15. TMDB lists only ml and ta as spoken languages."
+    },
+    {
+      "tmdb_id": 1234139,
+      "title": "Jailer 2",
+      "original_language": "ta",
+      "note": "Telugu dub on Amazon Prime Video (reported Nov 2026; several outlets)."
+    },
+    {
+      "tmdb_id": 656908,
+      "title": "Ramayana: Rise of a Legend",
+      "original_language": "hi",
+      "note": "Telugu dub on JioHotstar, rental (reported Dec 2026; start date Dec 17 per one source)."
+    },
+    {
+      "tmdb_id": 1327835,
+      "title": "Mookuthi Amman 2",
+      "original_language": "ta",
+      "note": "Telugu version on JioHotstar from 2026-12-04 (reported by several outlets)."
+    },
+    {
+      "tmdb_id": 1538457,
+      "title": "Meesaya Murukku 2",
+      "original_language": "ta",
+      "note": "Telugu dub on SonyLIV from 2026-11-06 (reported by several outlets)."
+    },
+    {
+      "tmdb_id": 1709391,
+      "title": "Hanuman Ansh",
+      "original_language": "hi",
+      "note": "Telugu dub on Netflix from 2026-11-29 (reported; not checked on the platform)."
+    },
+    {
+      "tmdb_id": 1593350,
+      "title": "Haiku",
+      "original_language": "ta",
+      "note": "Telugu dub listed for Netflix (reported; sources disagree on the date)."
+    },
+    {
+      "tmdb_id": 1540824,
+      "title": "Sathyavan Savithiri",
+      "original_language": "ta",
+      "note": "Telugu audio on ZEE5 from 2026-12-18 (reported by two outlets, not checked on the platform)."
+    },
+    {
+      "tmdb_id": 1655020,
+      "title": "John Doe",
+      "original_language": "ta",
+      "note": "Netflix from 2026-12-11. FilmiBeat lists Telugu among the five languages (not checked on the platform)."
+    },
+    {
+      "tmdb_id": 1513475,
+      "title": "Aasha",
+      "original_language": "ml",
+      "note": "Malayalam film. Telugu dub on ZEE5 (reported by FilmiBeat and Pinkvilla-linked roundups, Oct 2026). Not returned by TMDB OTT discovery; TMDB lists only ml as spoken language."
+    },
+    {
+      "tmdb_id": 1291608,
+      "title": "Dhurandhar",
+      "original_language": "hi",
+      "note": "Hindi film. Telugu dub on Netflix from 2026-01-30 (reported by 123Telugu and India TV; the Telugu dub has no theatrical release)."
+    },
+    {
+      "tmdb_id": 1465943,
+      "title": "Mandaadi",
+      "original_language": "ta",
+      "note": "Tamil film. Telugu dub on Netflix from 2026-10-08 (reported by Netflix-launch roundups and Moviebuff; not checked on the platform)."
+    },
+    {
+      "tmdb_id": 1250502,
+      "title": "I'm Game",
+      "original_language": "ml",
+      "note": "Malayalam film. Telugu audio on JioHotstar from 2026-11-06 (reported by The Week and Esquire-linked roundups; not checked on the platform)."
+    },
+    {
+      "tmdb_id": 1473354,
+      "title": "Sarvam Maya",
+      "original_language": "ml",
+      "note": "Malayalam film. Telugu version on JioHotstar from 2026-01-30 (JioHotstar announcement lists Telugu; a 123Telugu report names it Annagaru Vostaru)."
+    },
+    {
+      "tmdb_id": 1508168,
+      "title": "Bethlehem Kudumba Unit",
+      "original_language": "ml",
+      "note": "Malayalam film. Telugu dub released in theatres 2026-09-04 and streaming on JioHotstar from 2026-10-02 (reported by The Week, Onmanorama and Outlook-linked roundups)."
+    },
+    {
+      "tmdb_id": 1408162,
+      "title": "Vishwanath & Sons",
+      "original_language": "ta",
+      "note": "Tamil film with a Telugu version on Netflix from 2026-09-11 (reported by The Week, Pinkvilla and Esquire-linked roundups; not checked on the platform)."
+    }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "_about": "Telugu films that TMDB labels with another original language (for example Hindi), so the Telugu collection skips them. Add by TMDB movie id. They are treated as Telugu films, not dubs.",
+  "films": [
+    {"tmdb_id": 1395627, "title": "Vrushakarma", "note": "TMDB original language is hi, but the film is Telugu (spoken te, Telugu title). India theatre date 2026-12-04; ZEE5 listed on TMDB."}
+  ]
+}

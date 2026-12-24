@@ -49,6 +49,34 @@ def friday_window(today: date, start: date | None = None, end: date | None = Non
     return last_friday, this_friday
 
 
+def dedupe_movies(movies: list[dict]) -> list[dict]:
+    """TMDB sometimes has the same film twice (same title and synopsis, different id).
+    Keep one record per film: the one with the most votes, then the one with an IMDb id, then the earliest release."""
+    best = {}
+    for m in movies:
+        story = (m.get("story") or "").strip()
+        title = (m.get("title") or "").strip().lower()
+        if not story:
+            key = ("id", m["tmdb_id"])  # no synopsis: cannot tell copies apart, keep it
+        else:
+            key = (title, story[:200])
+        cur = best.get(key)
+        rank = (m.get("votes") or 0, 1 if m.get("imdb_id") else 0)
+        if cur is None or rank > (cur.get("votes") or 0, 1 if cur.get("imdb_id") else 0):
+            best[key] = m
+    kept = set(id(m) for m in best.values())
+    return [m for m in movies if id(m) in kept]
+
+
+def month_windows(start: date, end: date):
+    """Split [start, end] into calendar months, as (first_day, last_day) pairs."""
+    cur = date(start.year, start.month, 1)
+    while cur <= end:
+        nxt = date(cur.year + (cur.month == 12), cur.month % 12 + 1, 1)
+        yield max(cur, start), min(nxt - timedelta(days=1), end)
+        cur = nxt
+
+
 # ---------- HTTP ----------
 
 class TMDB:
@@ -75,7 +103,14 @@ class TMDB:
         raise RuntimeError(f"TMDB request failed for {path}: {last_err}")
 
     def discover(self, start: date, end: date, release_type: int, lang: str | None = LANG):
-        """release_type: 3 = theatrical, 4 = digital (OTT)."""
+        """release_type: 3 = theatrical, 4 = digital (OTT). Runs month by month: TMDB returns at most
+        10 pages per query, and a whole year of OTT releases is more than that."""
+        results = []
+        for s, e in month_windows(start, end):
+            results.extend(self._discover_window(s, e, release_type, lang))
+        return results
+
+    def _discover_window(self, start: date, end: date, release_type: int, lang: str | None):
         page, results = 1, []
         while True:
             data = self.get(
@@ -231,6 +266,7 @@ def collect(api: TMDB, start: date, end: date) -> list[dict]:
         info["on_ott"] = flags["ott"] or bool(info["ott_platforms_in"])
         movies.append(info)
 
+    movies = dedupe_movies(movies)
     movies.sort(key=lambda x: (x["release_date"] or "", x["title"] or ""), reverse=True)
     return movies
 
@@ -276,11 +312,14 @@ def load_manual_dubs(folder: str) -> list[dict]:
         for d in load_json_file(os.path.join(folder, name)).get("dubs", []):
             if d.get("tmdb_id"):
                 out.append({"media_type": "tv", **d} if name == "series.json" else d)
+    for d in load_json_file(os.path.join(folder, "telugu_originals.json")).get("films", []):
+        if d.get("tmdb_id"):
+            out.append({**d, "telugu_original": True})
     return out
 
 
 def collect_manual_dubs(api: TMDB, entries: list[dict], known: set) -> list[dict]:
-    """Add the titles listed in telugu_dubs.json, whatever TMDB's spoken-language data says."""
+    """Add the titles listed in telugu_dubs/*.json, whatever TMDB's spoken-language data says."""
     out = []
     for entry in entries:
         mid = int(entry["tmdb_id"])
@@ -291,6 +330,13 @@ def collect_manual_dubs(api: TMDB, entries: list[dict], known: set) -> list[dict
             info = enrich_tv(api, mid)
         else:
             info = enrich(api, mid)
+        if entry.get("telugu_original"):
+            # A Telugu film that TMDB labels with another language: its dates decide the tabs, not a dub flag
+            info["original_language"] = LANG
+            info["in_theatres"] = bool(info["theatre_date"])
+            info["on_ott"] = bool(info["ott_platforms_in"] or info["ott_date"])
+            out.append(info)
+            continue
         info["in_theatres"] = False
         info["on_ott"] = True
         info["dubbed_telugu"] = True
@@ -640,6 +686,7 @@ def main():
     else:
         print("OMDB_API_KEY not set: skipping IMDb ratings.")
 
+    movies = dedupe_movies(movies)
     apply_abroad(movies, load_abroad_entries(os.path.join(here, "abroad_ott.json")))
 
     sources = {"review": review, "imdb": imdb, "google": manual_google}
