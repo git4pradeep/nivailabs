@@ -97,12 +97,38 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
+            /* Top tab bar, same tabs as the other pages */
+        .home-nav { position: sticky; top: 0; z-index: 20; background: rgba(7, 8, 13, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(198, 255, 61, 0.35); }
+        .home-nav-in { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .home-logo { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; font-size: 1.1rem; }
+        .home-logo img { width: 30px; height: 30px; }
+        .home-logo .ai { color: var(--lime); }
+        .home-nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+        .home-nav a { color: rgba(245, 247, 255, 0.72); text-decoration: none; font-weight: 700; padding: 1.1rem 0; border-bottom: 2px solid transparent; display: inline-block; }
+        .home-nav a:hover { color: var(--white); }
+        .home-nav a[aria-current="page"] { color: var(--lime); border-bottom-color: var(--lime); }
+        @media (max-width: 640px) { .home-nav-in { padding: 0.4rem 1rem; } .home-nav ul { gap: 0.9rem; } .home-nav a { padding: 0.7rem 0; font-size: 0.9rem; } }
     </style>
 </head>
 <body>
     <div class="glow a" aria-hidden="true"></div>
     <div class="glow b" aria-hidden="true"></div>
     <div class="glow c" aria-hidden="true"></div>
+
+    <header class="home-nav">
+        <div class="home-nav-in">
+            <a href="/" class="home-logo" aria-label="Niv AI Labs home"><img src="/images/logo.png" alt="">Niv <span class="ai">AI</span> Labs</a>
+            <nav aria-label="Primary">
+                <ul>
+                    <li><a href="/" aria-current="page">Home</a></li>
+                    <li><a href="/fun.html">Fun</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/cards.html">Cards</a></li>
+                    <li><a href="/team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
     <main class="wrap">
         <span class="pill"><span class="dot" aria-hidden="true"></span> Explore</span>
