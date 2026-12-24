@@ -2,7 +2,7 @@
 // Least Count sessions. Routes (all under /api/cards):
 //   POST ?a=create  { name }                  -> create a table, you are the host
 //   POST ?a=join    { id, name, pid? }        -> join a table (lobby only), or rejoin with pid
-//   POST ?a=start   { id, pid, v }            -> host starts the game (4 to 10 players)
+//   POST ?a=start   { id, pid, v }            -> host starts the game (3 to 10 players)
 //   POST ?a=act     { id, pid, v, type, ... } -> draw / discard / show / next
 //   GET  ?a=state&id=...&pid=...              -> what this player can see
 //
@@ -138,7 +138,7 @@ module.exports = async (req, res) => {
         if (action === 'start') {
             if (s.hostPid !== pid) return fail(res, 403, 'not_host', 'Only the host can start the game.');
             if (s.status !== 'lobby') return fail(res, 409, 'started', 'The game has already started.');
-            if (s.players.length < engine.MIN_PLAYERS) return fail(res, 409, 'few', 'Need at least 4 players to start.');
+            if (s.players.length < engine.MIN_PLAYERS) return fail(res, 409, 'few', 'Need at least ' + engine.MIN_PLAYERS + ' players to start.');
             engine.startGame(s, rng);
             await saveSession(s);
             return json(res, 200, { view: engine.viewFor(s, pid) });
