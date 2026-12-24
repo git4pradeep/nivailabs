@@ -318,6 +318,21 @@ def load_manual_dubs(folder: str) -> list[dict]:
     return out
 
 
+def collect_manual_upcoming(api: TMDB, entries: list[dict], known: set) -> list[dict]:
+    """Films from telugu_dubs/upcoming.json: shown on the Upcoming OTT tab (their India OTT date is in the future)."""
+    out = []
+    for e in entries:
+        mid = int(e["tmdb_id"])
+        if mid in known:
+            continue
+        known.add(mid)
+        info = enrich(api, mid)
+        info["in_theatres"] = False
+        info["on_ott"] = False
+        out.append(info)
+    return out
+
+
 def collect_manual_dubs(api: TMDB, entries: list[dict], known: set) -> list[dict]:
     """Add the titles listed in telugu_dubs/*.json, whatever TMDB's spoken-language data says."""
     out = []
@@ -687,6 +702,8 @@ def main():
         print("OMDB_API_KEY not set: skipping IMDb ratings.")
 
     movies = dedupe_movies(movies)
+    upcoming_extra = collect_manual_upcoming(api, load_json_file(os.path.join(here, "telugu_dubs", "upcoming.json")).get("films", []), {m["tmdb_id"] for m in movies})
+    movies.extend(upcoming_extra)
     apply_abroad(movies, load_abroad_entries(os.path.join(here, "abroad_ott.json")))
 
     sources = {"review": review, "imdb": imdb, "google": manual_google}

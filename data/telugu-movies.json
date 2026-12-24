@@ -11947,6 +11947,58 @@
       "one_time_watch": false
     },
     {
+      "tmdb_id": 1704200,
+      "title": "Hail Mary",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ഹെയ്ൽ മേരി",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml"
+      ],
+      "release_date": "2026-11-26",
+      "theatre_date": "2026-11-26",
+      "ott_date": "2026-12-24",
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Mystery",
+        "Action"
+      ],
+      "director": [
+        "Vishnu Revikumar"
+      ],
+      "main_cast": [
+        "Kunchacko Boban",
+        "Suraj Venjaramoodu",
+        "Jagadish",
+        "Hakkim Shajahan",
+        "Suhasini Maniratnam"
+      ],
+      "rating_tmdb": 7.0,
+      "votes": 2,
+      "runtime_min": 149,
+      "certification_in": "U/A 16+",
+      "story": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
+      "status": "Released",
+      "imdb_id": "tt44090225",
+      "tmdb_url": "https://www.themoviedb.org/movie/1704200",
+      "poster": "https://image.tmdb.org/t/p/w342/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "now_in_theatres": true,
+      "now_on_ott": false,
+      "upcoming_ott": true,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
       "tmdb_id": 339004,
       "media_type": "tv",
       "title": "Notebook 90s – Kadhal Flashback",
