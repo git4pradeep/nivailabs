@@ -2,7 +2,7 @@
 // Least Count sessions. Routes (all under /api/cards):
 //   POST ?a=create  { name }                  -> create a table, you are the host
 //   POST ?a=join    { id, name, pid? }        -> join a table (lobby only), or rejoin with pid
-//   POST ?a=start   { id, pid, v }            -> host starts the game (3 to 10 players)
+//   POST ?a=start   { id, pid, v }            -> host starts the game (2 to 10 players)
 //   POST ?a=act     { id, pid, v, type, ... } -> draw / discard / show / next
 //   GET  ?a=state&id=...&pid=...              -> what this player can see
 //
@@ -145,7 +145,8 @@ module.exports = async (req, res) => {
                     await saveSession(s);
                     return json(res, 200, { pid: seat.pid, view: engine.viewFor(s, seat.pid) });
                 }
-                return fail(res, 409, 'started', 'This game has already started. To get back in, enter the exact name you used.');
+                if (s.status === 'over') return fail(res, 409, 'over', 'This game is over.');
+                // otherwise a new player joins late, below
             }
             if (s.players.length >= engine.MAX_PLAYERS) return fail(res, 409, 'full', 'This table is full (10 players).');
             const name = cleanName(body.name);
@@ -154,8 +155,8 @@ module.exports = async (req, res) => {
                 return fail(res, 409, 'name_taken', 'Someone at this table already uses that name. Pick another.');
             }
             const pid = crypto.randomBytes(12).toString('hex');
-            engine.addPlayer(s, pid, name);
-            s.last = name + ' joined the table.';
+            if (s.status === 'playing') engine.addLatePlayer(s, pid, name);
+            else { engine.addPlayer(s, pid, name); s.last = name + ' joined the table.'; }
             await saveSession(s);
             return json(res, 200, { pid, view: engine.viewFor(s, pid) });
         }
