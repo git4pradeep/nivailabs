@@ -519,6 +519,11 @@ def combine_rating(info: dict, sources: dict) -> tuple[float | None, str, int]:
       3. Manual Google rating from google_ratings.json, if you add one."""
     title, orig = info["title"], info["original_title"] or ""
 
+    # A checked value in rating_overrides.json wins over every automatic source.
+    ov = sources.get("override", {}).get(title) or sources.get("override", {}).get(orig)
+    if ov and ov.get("rating") is not None:
+        return round(float(ov["rating"]), 1), ov.get("source", "Manual check"), 1
+
     reviews = sources.get("review", {}).get(title) or sources.get("review", {}).get(orig)
     if reviews:
         scores = [v for site, v in reviews.items() if site in REVIEW_SITES and v is not None]
@@ -767,7 +772,8 @@ def main():
     movies.extend(upcoming_extra)
     apply_abroad(movies, load_abroad_entries(os.path.join(here, "abroad_ott.json")))
 
-    sources = {"review": review, "imdb": imdb, "google": manual_google}
+    manual_override = load_json_file(os.path.join(here, "rating_overrides.json"))
+    sources = {"review": review, "imdb": imdb, "google": manual_google, "override": manual_override}
     for m in movies:
         if m.get("auto_score") is not None:
             sources["review"].setdefault(m["title"], {}).setdefault("GreatAndhra", m["auto_score"])
