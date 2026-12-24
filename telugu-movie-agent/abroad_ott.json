@@ -1,0 +1,4 @@
+{
+  "_about": "Digital (OTT) release dates outside India that are confirmed by a source. Used when TMDB has no date for the country, or to correct it. Shown on the site as a chip when the date comes before the India date. Add: tmdb_id, country (ISO code, e.g. US), date (YYYY-MM-DD), source.",
+  "dates": []
+}

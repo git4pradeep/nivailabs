@@ -132,6 +132,36 @@ def india_dates(release_dates: dict) -> tuple[str, str]:
     return (min(theatre) if theatre else ""), (min(digital) if digital else "")
 
 
+def abroad_ott(release_dates: dict) -> tuple[str, str]:
+    """Earliest digital (OTT) release outside India, as (YYYY-MM-DD, country code). ("", "") if none."""
+    best = ("", "")
+    for block in release_dates.get("results", []):
+        code = block.get("iso_3166_1")
+        if not code or code == REGION:
+            continue
+        for rd in block.get("release_dates", []):
+            d = (rd.get("release_date") or "")[:10]
+            if rd.get("type") == 4 and d and (not best[0] or d < best[0]):
+                best = (d, code)
+    return best
+
+
+def load_abroad_entries(path: str) -> list[dict]:
+    """Verified outside-India OTT dates from abroad_ott.json: {tmdb_id, country, date, source}."""
+    return [e for e in load_json_file(path).get("dates", []) if e.get("tmdb_id")]
+
+
+def apply_abroad(movies: list[dict], entries: list[dict]) -> None:
+    """Set the outside-India OTT date from verified entries. These override TMDB's value."""
+    by_id = {int(e["tmdb_id"]): e for e in entries}
+    for m in movies:
+        e = by_id.get(m.get("tmdb_id"))
+        if e:
+            m["ott_date_abroad"] = e["date"]
+            m["ott_region_abroad"] = e["country"]
+            m["ott_abroad_source"] = e.get("source", "")
+
+
 def enrich(api: TMDB, mid: int) -> dict:
     details = api.get(
         f"/movie/{mid}",
@@ -145,10 +175,13 @@ def enrich(api: TMDB, mid: int) -> dict:
     cast = [c["name"] for c in sorted(credits.get("cast", []), key=lambda c: c.get("order", 999))][:5]
 
     theatre_date, ott_date = india_dates(details.get("release_dates", {}))
+    ott_abroad, ott_region_abroad = abroad_ott(details.get("release_dates", {}))
 
     return {
         "tmdb_id": mid,
         "title": details.get("title") or "",
+        "ott_date_abroad": ott_abroad,
+        "ott_region_abroad": ott_region_abroad,
         "original_title": details.get("original_title"),
         "original_language": details.get("original_language"),
         "spoken_languages": [l.get("iso_639_1") for l in details.get("spoken_languages", []) if l.get("iso_639_1")],
@@ -606,6 +639,8 @@ def main():
         print(f"IMDb ratings found for {len(imdb)} titles.")
     else:
         print("OMDB_API_KEY not set: skipping IMDb ratings.")
+
+    apply_abroad(movies, load_abroad_entries(os.path.join(here, "abroad_ott.json")))
 
     sources = {"review": review, "imdb": imdb, "google": manual_google}
     for m in movies:

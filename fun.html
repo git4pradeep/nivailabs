@@ -538,6 +538,9 @@
         .sticky-nav .tab[aria-selected="true"] { box-shadow: 0 4px 14px rgba(198, 244, 50, 0.35); }
         .count { font-size: 0.64rem; padding: 0 0.35rem; }
 
+        /* Outside-India release chip */
+        .chip.abroad { background: rgba(198, 244, 50, 0.16); color: #d9ff6b; }
+
         /* Smaller posters: more titles fit on screen */
         .grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 0.8rem; }
         .title { font-size: 0.8rem; }
@@ -698,6 +701,7 @@
                 counts[n] = document.getElementById('n-' + n);
             });
 
+            var COUNTRIES = { US: 'USA', GB: 'UK', CA: 'Canada', AU: 'Australia', AE: 'UAE', SG: 'Singapore', MY: 'Malaysia', PH: 'Philippines', AR: 'Argentina' };
             var LANGS = { te: 'Telugu', ta: 'Tamil', ml: 'Malayalam', kn: 'Kannada', hi: 'Hindi', en: 'English', mr: 'Marathi', bn: 'Bengali' };
             var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -766,6 +770,12 @@
                     chips.appendChild(el('span', 'chip date', fmtDay(m.ott_date || m.release_date)));
                 } else {
                     chips.appendChild(el('span', 'chip date', fmtDay(m.theatre_date || m.release_date)));
+                }
+                // Digital release outside India that came first: shows the film is already out abroad
+                var indiaDate = m.ott_date || m.release_date || '';
+                if (m.ott_date_abroad && (!indiaDate || m.ott_date_abroad < indiaDate)) {
+                    var country = COUNTRIES[m.ott_region_abroad] || m.ott_region_abroad || 'Abroad';
+                    chips.appendChild(el('span', 'chip abroad', country + ' ' + fmtDay(m.ott_date_abroad)));
                 }
                 var seen = {};
                 (m.ott_platforms_in || []).forEach(function (p) {
