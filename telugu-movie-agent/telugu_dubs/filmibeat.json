@@ -1,0 +1,18 @@
+{
+  "_about": "Telugu dubs found on FilmiBeat by filmibeat_agent.py. Matches from earlier runs are kept.",
+  "generated": "2026-12-23",
+  "dubs": [
+    {
+      "tmdb_id": 1655020,
+      "title": "John Doe",
+      "original_language": "ta",
+      "note": "FilmiBeat (/tamil/movies/john-doe/ott.html): \"The film will be available for streaming in five languages: Tamil, Telugu, Kannada, Malayalam and Hindi, making it accessible to audiences across India.\""
+    },
+    {
+      "tmdb_id": 1624274,
+      "title": "Aaram",
+      "original_language": "ml",
+      "note": "FilmiBeat (/malayalam/movies/aaram/ott.html): \"OTT Release Date: Aaram started streaming on SonyLIV on December 11, 2026, in five languages – Malayalam, Tamil, Telugu, Kannada, and Hindi, making this gripping investigative thriller accessible to audiences across India.\""
+    }
+  ]
+}

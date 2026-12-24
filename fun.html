@@ -521,6 +521,30 @@
             }
         }
 
+        /* Compact, modern controls: narrower search, smaller pill tabs and selects */
+        .sticky-nav { gap: 0.45rem; }
+        .sticky-nav .search {
+            flex: 0 1 230px;
+            max-width: 230px;
+            padding: 0.15rem 0.15rem 0.15rem 0.75rem;
+            margin-bottom: 0;
+        }
+        .search input { font-size: 0.82rem; padding: 0.3rem 0; }
+        .search button { font-size: 0.72rem; padding: 0.35rem 0.7rem; }
+        .sticky-nav .toolbar select { padding: 0.32rem 0.6rem; font-size: 0.78rem; border-radius: 999px; }
+        .sticky-nav .view-toggle button { padding: 0.32rem 0.6rem; font-size: 0.75rem; }
+        .sticky-nav .tabs { gap: 0.25rem; padding: 0.2rem; }
+        .sticky-nav .tab { font-size: 0.74rem; padding: 0.38rem 0.75rem; gap: 0.3rem; }
+        .sticky-nav .tab[aria-selected="true"] { box-shadow: 0 4px 14px rgba(198, 244, 50, 0.35); }
+        .count { font-size: 0.64rem; padding: 0 0.35rem; }
+
+        /* Smaller posters: more titles fit on screen */
+        .grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 0.8rem; }
+        .title { font-size: 0.8rem; }
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
@@ -603,7 +627,10 @@
                 In Theatres <span class="count" id="n-theatres">0</span>
             </button>
             <button type="button" role="tab" id="tab-recommended" class="tab" aria-selected="false" aria-controls="panel-recommended" tabindex="-1">
-                Recommended (above 7) <span class="count" id="n-recommended">0</span>
+                Recommended (above 6) <span class="count" id="n-recommended">0</span>
+            </button>
+            <button type="button" role="tab" id="tab-onetime" class="tab" aria-selected="false" aria-controls="panel-onetime" tabindex="-1">
+                One Time Watch (5 to 6) <span class="count" id="n-onetime">0</span>
             </button>
             <button type="button" role="tab" id="tab-series" class="tab" aria-selected="false" aria-controls="panel-series" tabindex="-1">
                 Web Series <span class="count" id="n-series">0</span>
@@ -628,8 +655,12 @@
             <div id="list-theatres"></div>
         </div>
         <div role="tabpanel" id="panel-recommended" aria-labelledby="tab-recommended" hidden>
-            <p class="panel-note">Rated above 7/10. Ratings come from review sites first (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu), then IMDb and TMDB.</p>
+            <p class="panel-note">Rated above 6/10. Ratings come from review sites first (Great Andhra, Tupaki, IdleBrain, M9, 123Telugu), then IMDb and TMDB.</p>
             <div id="list-recommended"></div>
+        </div>
+        <div role="tabpanel" id="panel-onetime" aria-labelledby="tab-onetime" hidden>
+            <p class="panel-note">Rated 5 to under 6 out of 10, with the same sources as Recommended. Watch once if the topic interests you.</p>
+            <div id="list-onetime"></div>
         </div>
         <div role="tabpanel" id="panel-series" aria-labelledby="tab-series" hidden>
             <p class="panel-note">Telugu web series streaming in India now, from the subscription platforms listed on each card.</p>
@@ -657,7 +688,7 @@
                 hamburger.setAttribute('aria-expanded', String(open));
             });
 
-            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'series'];
+            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'onetime', 'series'];
             var activeTab = 'ott', allMovies = [];
             var tabs = {}, panels = {}, lists = {}, counts = {};
             names.forEach(function (n) {
@@ -1027,7 +1058,10 @@
 
                 fill('theatres', inTheatres.sort(byDateDesc), 'theatres', 'No movies in theatres this week.');
                 fill('ott', onOtt.sort(function (a, b) { return dateFor(b, 'ott').localeCompare(dateFor(a, 'ott')); }), 'ott', 'No OTT releases in this window yet.');
-                fill('recommended', recommended, 'recommended', 'No movies rated above 7 yet.');
+                var oneTime = movies.filter(function (m) { return m.one_time_watch; })
+                    .sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
+                fill('recommended', recommended, 'recommended', 'No movies rated above 6 yet.');
+                fill('onetime', oneTime, 'onetime', 'No One Time Watch movies yet.');
                 fill('upcoming', upcoming, 'upcoming', 'No upcoming OTT releases listed yet.');
                 fill('series', series.sort(function (a, b) { return dateFor(b, 'series').localeCompare(dateFor(a, 'series')); }), 'series', 'No Telugu web series on OTT yet.');
 

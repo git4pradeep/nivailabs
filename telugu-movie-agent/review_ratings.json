@@ -75,7 +75,9 @@
     "GreatAndhra": 2.5
   },
   "Rao Bahadur": {
-    "GreatAndhra": 2.5
+    "GreatAndhra": 2.5,
+    "Gulte": 2.5,
+    "M9": 2.5
   },
   "Deewana": {
     "GreatAndhra": 2.75
@@ -87,7 +89,8 @@
     "GreatAndhra": 2.5
   },
   "Sing Geetham": {
-    "GreatAndhra": 2.75
+    "GreatAndhra": 2.75,
+    "Gulte": 3.0
   },
   "Peddi": {
     "GreatAndhra": 3.0

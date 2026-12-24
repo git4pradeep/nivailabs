@@ -20,6 +20,13 @@ Set-Location $here
 Add-Content -Path $log -Value "$(Get-Date -Format s) START"
 & $python -I agent.py --out reports --dub-days 14 *>> $log
 $agentExit = $LASTEXITCODE
+
+# Second source: check the new OTT candidates on FilmiBeat, then merge its finds into the list
+if ($agentExit -eq 0) {
+    & $python -I filmibeat_agent.py --candidates reports\dub_candidates.json --out reports *>> $log
+    & $python -I agent.py --out reports --dub-days 14 *>> $log
+    $agentExit = $LASTEXITCODE
+}
 Add-Content -Path $log -Value "$(Get-Date -Format s) END exit=$agentExit"
 
 # Publish the refreshed list to the website (repo root = parent of this folder)

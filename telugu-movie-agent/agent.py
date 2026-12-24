@@ -239,7 +239,7 @@ def load_manual_dubs(folder: str) -> list[dict]:
     """Entries from telugu_dubs/movies.json and telugu_dubs/series.json: non-Telugu films and web series with a Telugu dub.
     Each has tmdb_id; series have media_type "tv" (set in series.json)."""
     out = []
-    for name in ("movies.json", "series.json"):
+    for name in ("movies.json", "series.json", "filmibeat.json"):  # filmibeat.json is written by filmibeat_agent.py
         for d in load_json_file(os.path.join(folder, name)).get("dubs", []):
             if d.get("tmdb_id"):
                 out.append({"media_type": "tv", **d} if name == "series.json" else d)
@@ -454,7 +454,9 @@ def tag(info: dict, today: date, sources: dict) -> dict:
                                    and (today - date.fromisoformat(theatre)).days <= 56)
     info["now_on_ott"] = bool((ott and ott <= t) or (not ott and info["ott_platforms_in"]))
     info["upcoming_ott"] = bool(ott and ott > t)
-    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] > 7)
+    info["recommended"] = bool(released and info["rating"] is not None and info["rating"] > 6)
+    # One Time Watch: rated 5 to under 6 (not recommended)
+    info["one_time_watch"] = bool(released and info["rating"] is not None and 5 <= info["rating"] < 6)
     return info
 
 
