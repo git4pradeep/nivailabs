@@ -42,7 +42,13 @@ Goal: every released film gets a rating from the most trustworthy source availab
 - sources with URLs
 - recheck flag (true when a score of 6 or more has fewer than 2 sources)
 
+## Step 3 sites (checked 2026-12-24)
+- Hindi: Bollywood Hungama. Review pages show a score out of 5 (e.g. 3.5/5). Use it.
+- Tamil: none confirmed yet. Behindwoods returned 404; Cinema Express and Times of India could not be read. Step 3 is skipped for Tamil films until a site is confirmed.
+- Hindustan Times and Filmfare could not be read, so they are not used.
+
 ## Open questions
 - Which original-language sites should be used for step 3 (Tamil, Hindi, others)?
 - Should step 4 search be allowed to run on every film, or only on films that reached step 4 (to limit how many searches we make)?
+
 
