@@ -1,4 +1,4 @@
-# Runs the Telugu Movie Agent for the current Friday-to-Friday window.
+﻿# Runs the Telugu Movie Agent for the current Friday-to-Friday window.
 # Scheduled by Windows Task Scheduler (Friday 09:00 and 14:00).
 # Needs the TMDB_API_KEY user environment variable (set once with setx, see README).
 
@@ -24,6 +24,8 @@ $agentExit = $LASTEXITCODE
 # Second source: check the new OTT candidates on FilmiBeat, then merge its finds into the list
 if ($agentExit -eq 0) {
     & $python -I filmibeat_agent.py --candidates reports\dub_candidates.json --out reports *>> $log
+    # Films TMDB does not have yet, found from GreatAndhra reviews (telugu_dubs/auto_films.json)
+    & $python -I greatandhra_agent.py --out reports *>> $log
     & $python -I agent.py --out reports --dub-days 14 *>> $log
     $agentExit = $LASTEXITCODE
 }

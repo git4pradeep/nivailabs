@@ -22,7 +22,10 @@ Outputs: <out>/telugu_movies_<from>_<to>.json and .md
 """
 
 import argparse
+import difflib
 import json
+import re
+import zlib
 import os
 import sys
 import time
@@ -593,6 +596,53 @@ def to_markdown(movies: list[dict], start: date, end: date) -> str:
     return "\n".join(lines) + "\n"
 
 
+def auto_norm(title: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", title.lower().replace("&", "and"))
+
+
+def same_film(a: str, b: str, da: str = "", db: str = "") -> bool:
+    """Same film? Same name, one name plus a subtitle, or a Telugu title with the same release date
+    as the TMDB title (e.g. Jana Nayakudu / Jana Nayagan). Mirrors greatandhra_agent.py."""
+    na, nb = auto_norm(a), auto_norm(b)
+    if not na or not nb:
+        return False
+    if na == nb or difflib.SequenceMatcher(None, na, nb).ratio() >= 0.88:
+        return True
+    short, long_ = sorted((na, nb), key=len)
+    if len(short) >= 8 and long_.startswith(short):
+        return True
+    if da and db and abs((date.fromisoformat(da) - date.fromisoformat(db)).days) <= 2:
+        first = lambda t: re.sub(r"[^a-z]", "", re.split(r"[\s:,-]+", t.lower())[0])
+        if difflib.SequenceMatcher(None, na, nb).ratio() >= 0.6 or (len(first(a)) >= 4 and first(a) == first(b)):
+            return True
+    return False
+
+
+def collect_auto_films(folder: str, movies: list[dict]) -> list[dict]:
+    """Telugu releases TMDB does not have, found by greatandhra_agent.py (telugu_dubs/auto_films.json).
+    Skips any film already in the list, so a film that later appears in TMDB is not duplicated."""
+    out = []
+    known = [(m.get("title", ""), m.get("release_date") or "") for m in movies]
+    for e in load_json_file(os.path.join(folder, "auto_films.json")).get("films", []):
+        title = e["title"]
+        rel = e.get("release_date") or ""
+        if any(same_film(title, t, rel, d) for t, d in known):
+            continue
+        # Stable negative id: never collides with a TMDB id, and the same film keeps the same id.
+        mid = -(zlib.crc32(title.encode("utf-8")) % 10**9) - 1
+        out.append({
+            "tmdb_id": mid, "title": title, "original_title": title, "original_language": LANG,
+            "ott_date_abroad": "", "ott_region_abroad": "", "spoken_languages": [LANG],
+            "release_date": rel, "theatre_date": rel, "ott_date": "", "genres": [], "director": [],
+            "main_cast": [], "rating_tmdb": 0, "votes": 0, "runtime_min": None, "certification_in": "",
+            "story": "", "status": "Released (auto)", "imdb_id": None, "tmdb_url": "", "poster": "",
+            "ott_platforms_in": [], "rent_buy_in": [], "watch_link_in": "",
+            "auto_score": e.get("score"), "auto_source": e.get("review_url", ""), "media_type": "movie",
+        })
+        known.append((title, rel))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Collect Telugu movies (theatre + OTT) for a Friday-to-Friday window.")
     ap.add_argument("--from", dest="start", help="Start date YYYY-MM-DD (default: last Friday)")
@@ -701,6 +751,7 @@ def main():
     else:
         print("OMDB_API_KEY not set: skipping IMDb ratings.")
 
+    movies.extend(collect_auto_films(os.path.join(here, "telugu_dubs"), movies))
     movies = dedupe_movies(movies)
     upcoming_extra = collect_manual_upcoming(api, load_json_file(os.path.join(here, "telugu_dubs", "upcoming.json")).get("films", []), {m["tmdb_id"] for m in movies})
     movies.extend(upcoming_extra)
@@ -708,6 +759,8 @@ def main():
 
     sources = {"review": review, "imdb": imdb, "google": manual_google}
     for m in movies:
+        if m.get("auto_score") is not None:
+            sources["review"].setdefault(m["title"], {}).setdefault("GreatAndhra", m["auto_score"])
         tag(m, today, sources)
         if m.get("media_type") == "tv":
             # Series have no theatre run, so they are only ever "on OTT" (never in theatres or upcoming)
