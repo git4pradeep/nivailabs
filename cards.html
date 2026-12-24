@@ -271,6 +271,7 @@
                 </div>
                     <div class="actions">
                         <button class="btn ghost" id="sortBtn">Sort</button>
+                        <button class="btn ghost" id="soundBtn" aria-label="Turn turn sound on or off">🔔 Sound on</button>
                     </div>
                 </div>
                 <div class="hand" id="hand" style="margin-top:0.6rem"></div>
@@ -634,8 +635,12 @@
             }
 
             // ---------- render ----------
+            var lastMyTurn = false;
             function render() {
                 if (!game) return;
+                var myTurnNow = !game.over && game.turn === 0 && game.phase !== 'roundover';
+                if (myTurnNow && !lastMyTurn) turnChime();
+                lastMyTurn = myTurnNow;
                 // the clock runs only while it is your turn (not during bot turns or the Show results)
                 if (!game.over && game.turn === 0 && game.phase !== 'roundover') {
                     if (turnDeadline == null) turnDeadline = Date.now() + TURN_LIMIT_MS;
@@ -859,6 +864,45 @@
             $('btnShow').addEventListener('click', humanShow);
             $('btnDrop').addEventListener('click', humanDrop);
             $('btnQuit').addEventListener('click', humanQuit);
+            // Turn chime: two soft notes when it becomes your turn. Mute is remembered on this device.
+            var soundOn = true;
+            try { soundOn = localStorage.getItem('lc:sound') !== 'off'; } catch (e) {}
+            var audioCtx = null;
+            function unlockAudio() {
+                try {
+                    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                } catch (e) { audioCtx = null; }
+            }
+            document.addEventListener('pointerdown', unlockAudio);
+            function paintSound() {
+                var b = $('soundBtn');
+                b.textContent = soundOn ? '🔔 Sound on' : '🔕 Sound off';
+                b.setAttribute('aria-pressed', String(!soundOn));
+            }
+            function turnChime() {
+                if (!soundOn) return;
+                unlockAudio();
+                if (!audioCtx) return;
+                var t0 = audioCtx.currentTime;
+                [[659.25, 0], [880, 0.14]].forEach(function (n) {
+                    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = 'sine'; o.frequency.value = n[0];
+                    g.gain.setValueAtTime(0.0001, t0 + n[1]);
+                    g.gain.exponentialRampToValueAtTime(0.2, t0 + n[1] + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + 0.28);
+                    o.connect(g); g.connect(audioCtx.destination);
+                    o.start(t0 + n[1]); o.stop(t0 + n[1] + 0.3);
+                });
+            }
+            $('soundBtn').addEventListener('click', function () {
+                soundOn = !soundOn;
+                try { localStorage.setItem('lc:sound', soundOn ? 'on' : 'off'); } catch (e) {}
+                paintSound();
+                if (soundOn) turnChime();   // a short preview when turning sound back on
+            });
+            paintSound();
+
             $('sortBtn').addEventListener('click', sortHand);
 
             $('hamburger').addEventListener('click', function () {
