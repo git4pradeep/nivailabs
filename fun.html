@@ -565,6 +565,35 @@
             header .nav-links a { height: auto; color: var(--muted); text-transform: none; letter-spacing: normal; font-size: 1rem; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
             header .nav-links a:hover, header .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
         }
+        /* Movie detail popup: opens when a tile is clicked */
+        .card { cursor: pointer; }
+        .card:focus-visible { outline: 2px solid #c6ff3d; outline-offset: 3px; }
+        .detail { position: fixed; inset: 0; background: rgba(5,6,12,0.82); display: flex; align-items: flex-start; justify-content: center; padding: 3vh 1rem; overflow-y: auto; z-index: 100; }
+        .detail[hidden] { display: none; }
+        .detail-box { position: relative; background: #11131c; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; max-width: 760px; width: 100%; padding: 1.25rem; color: #f5f7ff; }
+        .detail-close { position: absolute; top: 0.6rem; right: 0.6rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f5f7ff; border-radius: 999px; width: 2.2rem; height: 2.2rem; font-size: 1.2rem; cursor: pointer; }
+        .detail-close:hover { border-color: #c6ff3d; color: #c6ff3d; }
+        .detail-top { display: flex; gap: 1.1rem; align-items: flex-start; }
+        .detail-top .poster { width: 160px; flex: 0 0 160px; }
+        .detail-top .poster img { width: 100%; height: auto; border-radius: 8px; display: block; }
+        .detail h3 { margin: 0 0 0.3rem; font-size: 1.5rem; line-height: 1.2; padding-right: 2rem; }
+        .detail .d-rating { display: inline-block; font-weight: 700; color: #c6ff3d; font-size: 1.3rem; margin: 0.2rem 0 0.4rem; }
+        .detail .d-rating small { font-size: 0.85rem; color: #9aa3bd; font-weight: 500; }
+        .detail .d-rating-src { color: #9aa3bd; font-size: 0.9rem; margin: 0 0 0.5rem; }
+        .detail .d-badge { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; margin: 0 0.3rem 0.3rem 0; border: 1px solid rgba(255,255,255,0.2); color: #9aa3bd; }
+        .detail .d-badge.pick { border-color: #c6ff3d; color: #c6ff3d; }
+        .detail .d-badge.check { border-color: #ffb547; color: #ffb547; }
+        .detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 0.9rem; margin: 1rem 0 0; font-size: 0.95rem; }
+        .detail dt { color: #9aa3bd; }
+        .detail dd { margin: 0; }
+        .detail .d-story { margin: 1rem 0 0; line-height: 1.55; color: #f5f7ff; }
+        .detail .d-links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .detail .d-links a { color: #c6ff3d; font-weight: 600; font-size: 0.92rem; text-decoration: none; border-bottom: 1px solid transparent; }
+        .detail .d-links a:hover { border-bottom-color: #c6ff3d; }
+        @media (max-width: 560px) {
+            .detail-top { flex-direction: column; }
+            .detail-top .poster { width: 60%; flex-basis: auto; margin: 0 auto; }
+        }
     </style>
     <link rel="stylesheet" href="/site-header.css">
     <script src="/site-header.js" defer></script>
@@ -757,6 +786,9 @@
 
             function card(m, mode) {
                 var article = el('article', 'card');
+                article._movie = m;
+                article.tabIndex = 0;
+                article.setAttribute('role', 'button');
                 article.appendChild(poster(m));
 
                 var body = el('div', 'body');
@@ -1208,6 +1240,83 @@
             viewTiles.addEventListener('click', function () { setView('tiles'); });
             viewList.addEventListener('click', function () { setView('list'); });
 
+            // ----- Movie detail popup -----
+            var detail = document.getElementById('detail');
+            var detailContent = document.getElementById('detail-content');
+            var detailClose = document.getElementById('detail-close');
+            var lastFocus = null;
+
+            function dRow(dl, label, value) {
+                if (!value) { return; }
+                dl.appendChild(el('dt', null, label));
+                dl.appendChild(el('dd', null, value));
+            }
+
+            function openDetail(m) {
+                lastFocus = document.activeElement;
+                detailContent.textContent = '';
+                var top = el('div', 'detail-top');
+                top.appendChild(poster(m));
+                var head = el('div', null);
+                head.appendChild(el('h3', null, m.title || 'Untitled')).id = 'detail-title';
+                if (m.rating) {
+                    var r = el('div', 'd-rating', m.rating.toFixed(1));
+                    r.appendChild(el('small', null, ' / 10'));
+                    head.appendChild(r);
+                }
+                if (m.rating_source) { head.appendChild(el('p', 'd-rating-src', 'Rating from: ' + m.rating_source)); }
+                if (m.recommended) { head.appendChild(el('span', 'd-badge pick', 'Recommended')); }
+                if (m.recheck) { head.appendChild(el('span', 'd-badge check', 'Needs a second source')); }
+                if (m.one_time_watch) { head.appendChild(el('span', 'd-badge', 'One Time Watch')); }
+                top.appendChild(head);
+                detailContent.appendChild(top);
+
+                if (m.story) { detailContent.appendChild(el('p', 'd-story', m.story)); }
+
+                var dl = el('dl', null);
+                dRow(dl, 'Director', (m.director || []).join(', '));
+                dRow(dl, 'Cast', (m.main_cast || []).slice(0, 6).join(', '));
+                dRow(dl, 'Genres', (m.genres || []).join(', '));
+                dRow(dl, 'Runtime', m.runtime_min ? m.runtime_min + ' min' : '');
+                dRow(dl, 'Certificate', m.certification_in || '');
+                dRow(dl, 'Released', fmtDay(m.theatre_date || m.release_date));
+                dRow(dl, 'OTT', m.ott_date ? fmtDay(m.ott_date) : '');
+                var platforms = (m.ott_platforms_in || []).map(platformName).join(', ');
+                dRow(dl, 'Streaming on', platforms);
+                if (m.original_language && m.original_language !== 'te') {
+                    dRow(dl, 'Original', (LANGS[m.original_language] || m.original_language) + (m.dubbed_telugu ? ' · Telugu dub' : ''));
+                }
+                detailContent.appendChild(dl);
+
+                var links = el('div', 'd-links');
+                if (m.imdb_id) { var i = el('a', null, 'IMDb'); i.href = 'https://www.imdb.com/title/' + m.imdb_id + '/'; i.target = '_blank'; i.rel = 'noopener'; links.appendChild(i); }
+                if (m.tmdb_url) { var t = el('a', null, 'TMDB'); t.href = m.tmdb_url; t.target = '_blank'; t.rel = 'noopener'; links.appendChild(t); }
+                if (m.watch_link_in) { var w = el('a', null, 'Where to watch'); w.href = m.watch_link_in; w.target = '_blank'; w.rel = 'noopener'; links.appendChild(w); }
+                if (links.childElementCount) { detailContent.appendChild(links); }
+
+                detail.hidden = false;
+                detailClose.focus();
+            }
+
+            function closeDetail() {
+                detail.hidden = true;
+                if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+            }
+
+            detailClose.addEventListener('click', closeDetail);
+            detail.addEventListener('click', function (e) { if (e.target === detail) { closeDetail(); } });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !detail.hidden) { closeDetail(); } });
+            document.addEventListener('click', function (e) {
+                var card = e.target.closest && e.target.closest('article.card');
+                if (card && card._movie && !e.target.closest('a')) { openDetail(card._movie); }
+            });
+            document.addEventListener('keydown', function (e) {
+                if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card')) {
+                    e.preventDefault();
+                    if (e.target._movie) { openDetail(e.target._movie); }
+                }
+            });
+
             fetch('/data/telugu-movies.json', { cache: 'no-cache' })
                 .then(function (r) {
                     if (!r.ok) { throw new Error('HTTP ' + r.status); }
@@ -1219,5 +1328,11 @@
                 });
         })();
     </script>
+    <div class="detail" id="detail" hidden>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+            <button type="button" class="detail-close" id="detail-close" aria-label="Close">&times;</button>
+            <div id="detail-content"></div>
+        </div>
+    </div>
 </body>
 </html>
