@@ -26,6 +26,11 @@ Goal: every released film gets a rating from the most trustworthy source availab
 
 5. **IMDb,** last resort. Shown as it is, not reduced, marked "IMDb only".
 
+## Title matching
+- Review sites often drop extra words at the end of a title. Example: GreatAndhra and Tupaki call 'Aadarsha Kutumbam House No 47' just 'Aadarsha Kutumbam'.
+- When a full-title search finds no review, search again with the shortened title.
+- Accept a match only when the release date and the director or main cast agree. Record the score under our full title.
+
 ## Changes to the plan, and why
 
 - **Do not reduce the IMDb score.** A fixed cut (for example minus 0.5) is an invented number. It would look like a rating from a site when it is not. Show the real IMDb score, marked "IMDb only".
@@ -51,6 +56,7 @@ Goal: every released film gets a rating from the most trustworthy source availab
 ## Open questions
 - Decided: step 3 uses Bollywood Hungama (Hindi) and Behindwoods (Tamil). Behindwoods' 2026 coverage still needs confirming.
 - Decided: step 4 (web search) runs only for films that reach step 4.
+
 
 
 
