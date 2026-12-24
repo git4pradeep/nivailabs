@@ -277,6 +277,7 @@
                     <button class="btn" id="btnStock">Draw from stock</button>
                     <button class="btn cyan" id="btnTake">Take discard</button>
                     <button class="btn pink" id="btnDiscard" disabled>Discard selected</button>
+                    <button class="btn ghost" id="btnDrop">Drop (30)</button>
                     <button class="btn danger" id="btnShow" style="background:var(--amber)">Show</button>
                 </div>
                     <div class="actions">
@@ -309,6 +310,7 @@
             var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
             var SUITS = ['♠', '♥', '♦', '♣'];
             var TARGET = 101;
+            var DROP_POINTS = 30;
             var HAND_SIZE = 7;
             var BOT_NAMES = ['Asha', 'Ravi', 'Meena', 'Kiran'];
             var BOT_DELAY = 1100;
@@ -388,7 +390,7 @@
                 var n = game.players.length;
                 game.round += 1;
                 var deck = newDeck();
-                game.players.forEach(function (p) { p.hand = deck.splice(0, HAND_SIZE); });
+                game.players.forEach(function (p) { p.hand = deck.splice(0, HAND_SIZE); p.dropped = false; });
                 game.discard = [deck.pop()];
                 game.stock = deck;
                 game.turn = (game.round - 1) % n; // the starting seat rotates each round
@@ -439,7 +441,11 @@
             }
             function endTurn() {
                 game.selected = [];
-                game.turn = (game.turn + 1) % game.players.length;
+                var guard = 0;
+                do {
+                    game.turn = (game.turn + 1) % game.players.length;
+                    guard += 1;
+                } while (game.players[game.turn].dropped && guard <= game.players.length);
                 game.phase = 'draw';
                 if (game.players[game.turn].bot) {
                     setStatus(game.players[game.turn].name + ' is playing…');
@@ -484,6 +490,18 @@
                 }
                 render();
             }
+            function humanDrop() {
+                if (game.phase !== 'draw' || game.turn !== 0 || game.over) return;
+                if (game.players.filter(function (p) { return !p.dropped; }).length <= 2) return;
+                if (!window.confirm('Drop out of this round? You score 30 points and your cards are put away.')) return;
+                var me = game.players[0];
+                me.dropped = true;
+                me.hand.forEach(function (c) { game.discard.push(c); });
+                me.hand = [];
+                setLast('You dropped and scored ' + DROP_POINTS + '.');
+                endTurn();
+            }
+
             function humanDiscard() {
                 if (game.phase === 'roundover' || game.turn !== 0 || game.over || game.selected.length === 0) return;
                 var me = game.players[0];
@@ -552,10 +570,12 @@
             function showRound(caller) {
                 clearTimeout(botTimer); botTimer = null;
                 var P = game.players;
-                var totals = P.map(function (p) { return total(p.hand); });
-                var min = Math.min.apply(null, totals);
+                if (P[caller].dropped) return;
+                var totals = P.map(function (p) { return p.dropped ? null : total(p.hand); });
+                var min = Math.min.apply(null, P.filter(function (p) { return !p.dropped; }).map(function (p) { return total(p.hand); }));
                 var win = totals[caller] === min;
                 var points = P.map(function (p, i) {
+                    if (p.dropped) return DROP_POINTS;
                     if (i === caller) return win ? 0 : 50;
                     if (!win && totals[i] === min) return 0;
                     return totals[i];
@@ -565,13 +585,13 @@
                 game.over = over;
                 game.phase = 'roundover';
                 game.selected = [];
-                game.result = { caller: caller, totals: totals, points: points, win: win, min: min };
+                game.result = { caller: caller, totals: totals, points: points, win: win, min: min, dropped: P.map(function (p) { return !!p.dropped; }) };
 
                 var name = P[caller].name;
                 if (win) {
                     setStatus(name + ' showed with ' + totals[caller] + ' and won the round!');
                 } else {
-                    var low = P.filter(function (p, i) { return i !== caller && totals[i] === min; })[0];
+                    var low = P.filter(function (p, i) { return !p.dropped && i !== caller && totals[i] === min; })[0];
                     setStatus(name + ' showed with ' + totals[caller] + ', but ' + low.name + ' had ' + min + '. ' + name + ' takes a 50 penalty.');
                 }
                 render();
@@ -612,6 +632,8 @@
                         var pts = game.result.points[i];
                         st.textContent = 'Round ' + (pts >= 0 ? '+' : '') + pts;
                         st.classList.add(pts === 0 ? 'pos' : 'neg');
+                    } else if (p.dropped) {
+                        st.textContent = 'Dropped';
                     } else if (game.turn === i && !game.over) {
                         st.textContent = i === 0 ? 'Your move' : 'Thinking…';
                     }
@@ -677,6 +699,7 @@
                 $('btnTake').disabled = !(canMove && game.discard.length > 0);
                 $('btnDiscard').disabled = !(game.turn === 0 && game.selected.length > 0 && !game.over && (game.phase === 'discard' || game.phase === 'draw'));
                 $('btnShow').disabled = !canMove;
+                $('btnDrop').disabled = !(canMove && game.phase === 'draw' && !game.players[0].dropped);
                 $('btnShow').textContent = 'Show · my total ' + total(me.hand);
                 $('sortBtn').disabled = game.phase === 'roundover' || game.over;
 
@@ -712,7 +735,7 @@
                         mc.appendChild(s);
                     });
                     tdCards.appendChild(mc);
-                    var tdTotal = document.createElement('td'); tdTotal.className = 'num'; tdTotal.textContent = r.totals[i];
+                    var tdTotal = document.createElement('td'); tdTotal.className = 'num'; tdTotal.textContent = r.totals[i] === null ? 'dropped' : r.totals[i];
                     var tdRound = document.createElement('td'); tdRound.className = 'num'; tdRound.textContent = r.points[i];
                     var tdScore = document.createElement('td'); tdScore.className = 'num'; tdScore.textContent = p.score;
                     tr.appendChild(tdName); tr.appendChild(tdCards); tr.appendChild(tdTotal); tr.appendChild(tdRound); tr.appendChild(tdScore);
@@ -751,6 +774,7 @@
             $('btnTake').addEventListener('click', function () { humanDraw(true); });
             $('btnDiscard').addEventListener('click', humanDiscard);
             $('btnShow').addEventListener('click', humanShow);
+            $('btnDrop').addEventListener('click', humanDrop);
             $('sortBtn').addEventListener('click', sortHand);
 
             $('hamburger').addEventListener('click', function () {

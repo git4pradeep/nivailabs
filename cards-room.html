@@ -264,6 +264,7 @@
                     <button class="btn" id="btnStock">Draw from stock</button>
                     <button class="btn cyan" id="btnTake">Take discard</button>
                     <button class="btn pink" id="btnDiscard" disabled>Discard selected</button>
+                    <button class="btn ghost" id="btnDrop">Drop (30)</button>
                     <button class="btn amber" id="btnShow">Show</button>
                 </div>
                     <button class="btn ghost" id="sortBtn">Sort</button>
@@ -502,6 +503,9 @@
             $('btnTake').addEventListener('click', function () { act('draw', { from: 'discard' }); });
             $('btnDiscard').addEventListener('click', function () { act('discard', { idx: selected.slice() }); });
             $('btnShow').addEventListener('click', function () { act('show', {}); });
+            $('btnDrop').addEventListener('click', function () {
+                if (window.confirm('Drop out of this round? You score 30 points and your cards are put away.')) act('drop', {});
+            });
             $('sortBtn').addEventListener('click', function () { sortHand = !sortHand; render(); });
 
             // ---------- lobby ----------
@@ -590,6 +594,8 @@
                         var pts = view.result.points[p.index];
                         st.textContent = 'Round ' + (pts > 0 ? '+' : '') + pts + (view.result.caller === p.index ? ' · showed' : '');
                         st.classList.add(pts === 0 ? 'pos' : 'neg');
+                    } else if (p.dropped) {
+                        st.textContent = 'Dropped';
                     } else if (view.turnIndex === p.index && view.status === 'playing') {
                         st.textContent = myTurn ? 'Your move' : 'Playing…';
                     }
@@ -646,7 +652,7 @@
                     b.addEventListener('click', function () { toggleSelect(o.i); });
                     handEl.appendChild(b);
                 });
-                $('handHint').textContent = view.phase === 'discard'
+                $('handHint').textContent = me && me.dropped ? 'You dropped out of this round. Waiting for the next one.' : view.phase === 'discard'
                     ? 'Tap cards to select. Same-rank cards can go out together.'
                     : 'Your hand total: ' + (me ? me.total : 0);
 
@@ -656,6 +662,7 @@
                 $('btnTake').disabled = !(canDraw && view.discardTop);
                 $('btnDiscard').disabled = !(myTurn && running && selected.length > 0 && (view.phase === 'discard' || view.phase === 'draw'));
                 $('btnShow').disabled = !canDraw;
+                $('btnDrop').disabled = !(myTurn && view.phase === 'draw' && running && !(me && me.dropped));
                 $('btnShow').textContent = 'Show · my total ' + (me ? me.total : 0);
                 $('sortBtn').textContent = sortHand ? 'Unsort' : 'Sort';
 
@@ -696,7 +703,7 @@
                         mc.appendChild(s);
                     });
                     tdCards.appendChild(mc);
-                    var tdTotal = document.createElement('td'); tdTotal.className = 'num'; tdTotal.textContent = r.totals[p.index];
+                    var tdTotal = document.createElement('td'); tdTotal.className = 'num'; tdTotal.textContent = r.totals[p.index] === null ? 'dropped' : r.totals[p.index];
                     var tdRound = document.createElement('td'); tdRound.className = 'num'; tdRound.textContent = r.points[p.index];
                     var tdScore = document.createElement('td'); tdScore.className = 'num'; tdScore.textContent = p.score;
                     tr.appendChild(tdName); tr.appendChild(tdCards); tr.appendChild(tdTotal); tr.appendChild(tdRound); tr.appendChild(tdScore);
