@@ -25,6 +25,10 @@ Contact: hello@nivailabs.online
 
 - [Telugu Movies](https://nivailabs.online/fun.html): Telugu movies of 2026 in India, with theatre and OTT releases, upcoming OTT releases, recommended picks rated above 7/10, posters, cast, director, rating and story.
 
+## Cards
+
+- [Least Count](https://nivailabs.online/cards.html): Least Count card game against computer players. Keep your hand total low and call Show. The game ends at 101 points and the lowest score wins.
+
 ## Leadership
 
 - Srikanth, Co-Founder.

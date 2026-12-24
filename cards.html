@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cards | Niv AI Labs</title>
+    <meta name="description" content="Play Least Count, the classic Indian card game, against three computer players. Keep your hand total low and call Show at the right moment.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/cards.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Cards | Niv AI Labs">
+    <meta property="og:description" content="Least Count: keep your hand total low, then call Show.">
+    <meta property="og:url" content="https://nivailabs.online/cards.html">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --line: rgba(255,255,255,0.09);
+            --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff; --amber: #ffc83d;
+            --white: #f5f7ff; --muted: #9aa3bd; --bad: #ff5470; --good: #38f5a0;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body {
+            font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white);
+            min-height: 100vh; overflow-x: hidden;
+        }
+        [hidden] { display: none !important; }
+        .glow { position: fixed; border-radius: 50%; filter: blur(100px); opacity: 0.4; pointer-events: none; z-index: 0; animation: drift 16s ease-in-out infinite alternate; }
+        .glow.a { width: 460px; height: 460px; background: var(--cyan); top: -160px; left: -140px; opacity: 0.25; }
+        .glow.b { width: 520px; height: 520px; background: var(--pink); bottom: -200px; right: -160px; animation-delay: -7s; opacity: 0.3; }
+        @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.12); } }
+
+        /* header / nav (same as the rest of the site) */
+        header { position: relative; z-index: 5; }
+        .banner { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; }
+        .logo img { height: 34px; }
+        .logo-ai { color: var(--lime); margin-left: 0.2rem; }
+        .logo-labs { color: var(--muted); margin-left: 0.2rem; }
+        .nav-links { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
+        .hamburger { display: none; background: none; border: 0; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; }
+        @media (max-width: 640px) {
+            .hamburger { display: block; }
+            .nav-links { display: none; position: absolute; right: 1rem; top: 60px; flex-direction: column; background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--line); }
+            .nav-links.active { display: flex; }
+        }
+
+        main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+        h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 900; line-height: 1; margin: 0.5rem 0; letter-spacing: -0.02em; }
+        .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--violet), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+        @keyframes shine { to { background-position: 300% 0; } }
+        .lede { color: var(--muted); font-size: 1.05rem; max-width: 40rem; line-height: 1.6; }
+        .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(61,227,255,0.1); border: 1px solid rgba(61,227,255,0.45); color: var(--cyan); font-weight: 700; font-size: 0.85rem; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(1.1rem, 3.5vw, 2rem); box-shadow: 0 30px 60px -40px rgba(0,0,0,0.8); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            font: inherit; font-weight: 900; font-size: 0.98rem; border: 0; cursor: pointer; border-radius: 14px;
+            padding: 0.75rem 1.2rem; color: var(--ink); background: var(--lime); text-decoration: none;
+            transition: transform 0.12s ease, filter 0.2s;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+        .btn:focus-visible, .pile-btn:focus-visible, button.pcard:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+        .btn.cyan { background: var(--cyan); }
+        .btn.pink { background: var(--pink); color: #fff; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* setup */
+        .setup-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; margin-top: 1.4rem; }
+        @media (max-width: 720px) { .setup-grid { grid-template-columns: minmax(0, 1fr); } }
+        .field label { display: block; font-weight: 800; margin-bottom: 0.5rem; }
+        .count-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        .count-btn { font: inherit; font-weight: 900; font-size: 1.1rem; cursor: pointer; color: var(--white); background: rgba(255,255,255,0.04); border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0; }
+        .count-btn[aria-pressed="true"] { border-color: var(--cyan); background: rgba(61,227,255,0.12); }
+        .count-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+        .rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+        .rules li { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.65rem 0.85rem; }
+        .rules li b { color: var(--white); }
+        .setup-actions { margin-top: 1.4rem; display: flex; justify-content: flex-end; }
+
+        /* table */
+        .table-wrap { display: grid; gap: 1rem; min-width: 0; }
+        .table-top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .felt {
+            background: radial-gradient(ellipse at 50% 20%, #1a4a36 0%, #0d2a20 60%, #081813 100%);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 26px; padding: 1rem; display: grid; gap: 1rem; min-width: 0;
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.45);
+        }
+        .seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0.6rem; min-width: 0; }
+        .seat { background: rgba(0,0,0,0.25); border: 1px solid var(--line); border-radius: 16px; padding: 0.6rem 0.75rem; min-width: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+        .seat.turn { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 22px -6px var(--lime); }
+        .seat .nm { font-weight: 900; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .seat .sc { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+        .seat .st { font-size: 0.8rem; font-weight: 700; color: var(--cyan); min-height: 1.1em; }
+        .seat .st.pos { color: var(--good); }
+        .seat .st.neg { color: var(--bad); }
+        .seat .backs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.35rem; }
+        .seat .you-count { color: var(--muted); font-size: 0.8rem; margin-top: 0.35rem; }
+
+        .status { text-align: center; font-weight: 900; font-size: 1.15rem; overflow-wrap: anywhere; }
+        .lastmove { text-align: center; color: var(--muted); font-size: 0.92rem; min-height: 1.2em; }
+
+        .piles { display: flex; justify-content: center; gap: 2.2rem; flex-wrap: wrap; }
+        .pile { display: grid; justify-items: center; gap: 0.4rem; }
+        .pile .label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .pile-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; border-radius: 12px; }
+        .pile-btn:disabled { cursor: default; opacity: 0.55; }
+        .pile-btn:not(:disabled):hover { transform: translateY(-2px); }
+
+        /* cards */
+        .pcard {
+            position: relative; width: 66px; height: 94px; border-radius: 10px; background: #fff; color: #15161c;
+            border: 0; font: inherit; font-weight: 900; padding: 0; flex: 0 0 auto; display: grid; place-items: center;
+            box-shadow: 0 10px 24px -10px rgba(0,0,0,0.75); transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .pcard.red { color: #d61f4b; }
+        .pcard .corner { position: absolute; font-size: 0.82rem; line-height: 1.05; display: grid; justify-items: center; }
+        .pcard .tl { top: 6px; left: 7px; }
+        .pcard .br { bottom: 6px; right: 7px; transform: rotate(180deg); }
+        .pcard .mid { font-size: 1.9rem; line-height: 1; }
+        .pcard.back { background: repeating-linear-gradient(45deg, var(--violet) 0 8px, var(--pink) 8px 16px); border: 3px solid #fff; }
+        .pcard.back .corner, .pcard.back .mid { display: none; }
+        .pcard.empty { background: transparent; border: 2px dashed rgba(255,255,255,0.25); box-shadow: none; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+        .pcard.mini { width: 26px; height: 38px; border-width: 2px; border-radius: 5px; }
+        button.pcard { cursor: pointer; }
+        button.pcard:hover:not(:disabled) { transform: translateY(-4px); }
+        button.pcard.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px var(--lime), 0 16px 28px -10px rgba(0,0,0,0.85); }
+        button.pcard:disabled { cursor: default; }
+
+        .hand-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .hand-head h2 { margin: 0; font-size: 1.1rem; font-weight: 900; }
+        .hand { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.55rem; padding-top: 14px; min-height: 110px; min-width: 0; }
+        .hint { color: var(--muted); font-size: 0.85rem; text-align: center; }
+        .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+
+        /* round result */
+        .round-panel { background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 20px; padding: 1rem; display: grid; gap: 0.8rem; }
+        .round-panel h2 { margin: 0; font-size: 1.5rem; font-weight: 900; }
+        .res-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        .res-table th, .res-table td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+        .res-table th { color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .res-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+        .res-table tr.win td:first-child { color: var(--good); }
+        .mini-cards { color: var(--muted); font-size: 0.88rem; letter-spacing: 0.02em; }
+        .mini-cards .red { color: #ff7b9c; }
+        .round-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+        footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
+        footer a { color: var(--lime); text-decoration: none; }
+
+        /* phone: the table, hand and buttons fit one screen */
+        @media (max-width: 640px) {
+            .banner { padding: 0.7rem 1rem; }
+            main { padding: 0.9rem 0.7rem 3rem; }
+            h1 { font-size: 2.2rem; }
+            .panel { padding: 0.9rem; border-radius: 20px; }
+            .felt { padding: 0.7rem; border-radius: 20px; gap: 0.7rem; }
+            .seats { grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 0.4rem; }
+            .seat { padding: 0.45rem 0.55rem; border-radius: 12px; }
+            .seat .nm { font-size: 0.9rem; }
+            .pcard { width: 46px; height: 66px; border-radius: 8px; }
+            .pcard .corner { font-size: 0.6rem; }
+            .pcard .tl { top: 4px; left: 4px; }
+            .pcard .br { bottom: 4px; right: 4px; }
+            .pcard .mid { font-size: 1.2rem; }
+            .pcard.back { border-width: 2px; }
+            .pcard.mini { width: 20px; height: 30px; }
+            .hand { gap: 0.35rem; min-height: 84px; padding-top: 12px; }
+            .piles { gap: 1.2rem; }
+            .btn { padding: 0.6rem 0.85rem; font-size: 0.88rem; border-radius: 12px; }
+            .status { font-size: 1rem; }
+            .hint { display: none; }
+            .count-pick { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    </style>
+</head>
+<body>
+    <div class="glow a" aria-hidden="true"></div>
+    <div class="glow b" aria-hidden="true"></div>
+
+    <header>
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/fun.html">Fun</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/cards.html" aria-current="page">Cards</a></li>
+                    <li><a href="/team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SETUP -->
+        <section id="setup">
+            <span class="pill">🃏 Card game · 1 human vs bots</span>
+            <h1 class="grad" style="margin-top:0.9rem">Least Count</h1>
+            <p class="lede">Keep your hand total as low as you can, then call <b>Show</b> at the right moment. The lowest hand wins the round. First player to 101 points ends the game.</p>
+
+            <div class="setup-grid">
+                <div class="panel">
+                    <div class="field">
+                        <label>How many players? (you + computer)</label>
+                        <div class="count-pick" role="group" aria-label="Number of players">
+                            <button class="count-btn" data-count="2" aria-pressed="false">2</button>
+                            <button class="count-btn" data-count="3" aria-pressed="false">3</button>
+                            <button class="count-btn" data-count="4" aria-pressed="true">4</button>
+                            <button class="count-btn" data-count="5" aria-pressed="false">5</button>
+                        </div>
+                    </div>
+                    <div class="setup-actions">
+                        <button class="btn" id="startBtn">Deal me in 🂡</button>
+                    </div>
+                </div>
+                <div class="panel">
+                    <ul class="rules">
+                        <li><b>Cards:</b> standard 52-card deck, 7 cards each. A = 1, 2–10 = face value, J / Q / K = 10.</li>
+                        <li><b>Your turn:</b> draw from the stock or take the top discard, then discard one card, or several cards of the same rank together.</li>
+                        <li><b>Show</b> (at the start of your turn, before drawing): everyone reveals. If your total is the lowest (ties count), you score <b>0</b>. Everyone else scores their hand total.</li>
+                        <li><b>Wrong Show:</b> if someone has a lower total than yours, you take a <b>50</b> penalty and the lowest hand scores 0.</li>
+                        <li><b>Game end:</b> the first player to reach 101 ends the game. The lowest score wins.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLE -->
+        <section id="table" class="table-wrap" hidden>
+            <div class="table-top">
+                <span class="pill" id="roundPill">Round 1</span>
+                <div class="actions">
+                    <button class="btn ghost" id="setupBtn">⚙ Players</button>
+                </div>
+            </div>
+
+            <div class="felt">
+                <div class="seats" id="seats"></div>
+                <div class="status" id="status"></div>
+                <div class="lastmove" id="lastMove"></div>
+                <div class="piles">
+                    <div class="pile">
+                        <span class="label">Stock</span>
+                        <button class="pile-btn" id="stockPile" aria-label="Draw a card from the stock">
+                            <span class="pcard back" id="stockCard"><span id="stockCount" style="display:none"></span></span>
+                        </button>
+                    </div>
+                    <div class="pile">
+                        <span class="label">Discard</span>
+                        <button class="pile-btn" id="discardPile" aria-label="Take the top discard"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="round-panel" id="roundPanel" hidden>
+                <h2 id="roundTitle"></h2>
+                <p class="lede" id="roundText" style="margin:0"></p>
+                <table class="res-table">
+                    <thead><tr><th>Player</th><th>Cards</th><th class="num">Total</th><th class="num">Round</th><th class="num">Score</th></tr></thead>
+                    <tbody id="resBody"></tbody>
+                </table>
+                <div class="round-actions" id="roundActions"></div>
+            </div>
+
+            <div class="panel" style="padding:1rem">
+                <div class="hand-head">
+                    <h2>Your hand</h2>
+                    <div class="actions">
+                        <button class="btn ghost" id="sortBtn">Sort</button>
+                    </div>
+                </div>
+                <div class="hand" id="hand" style="margin-top:0.6rem"></div>
+                <p class="hint" id="handHint" style="margin:0.4rem 0 0.8rem">Tap a card to select it. Same-rank cards can be selected together.</p>
+                <div class="actions">
+                    <button class="btn" id="btnStock">Draw from stock</button>
+                    <button class="btn cyan" id="btnTake">Take discard</button>
+                    <button class="btn pink" id="btnDiscard" disabled>Discard selected</button>
+                    <button class="btn danger" id="btnShow" style="background:var(--amber)">Show</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+            var SUITS = ['♠', '♥', '♦', '♣'];
+            var TARGET = 101;
+            var HAND_SIZE = 7;
+            var BOT_NAMES = ['Asha', 'Ravi', 'Meena', 'Kiran'];
+            var BOT_DELAY = 1100;
+
+            var game = null;
+            var botTimer = null;
+            var playerCount = 4;
+
+            function $(id) { return document.getElementById(id); }
+
+            function shuffle(a) {
+                var b = a.slice();
+                for (var i = b.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var t = b[i]; b[i] = b[j]; b[j] = t;
+                }
+                return b;
+            }
+            function newDeck() {
+                var d = [];
+                for (var s = 0; s < 4; s++) for (var r = 0; r < 13; r++) d.push({ r: r, s: s });
+                return shuffle(d);
+            }
+            function value(c) { return Math.min(c.r + 1, 10); }
+            function total(h) { return h.reduce(function (t, c) { return t + value(c); }, 0); }
+            function maxValue(h) { return h.reduce(function (m, c) { return Math.max(m, value(c)); }, 0); }
+            function isRed(c) { return c.s === 1 || c.s === 2; }
+            function label(c) { return RANKS[c.r] + SUITS[c.s]; }
+            function plural(n) { return n === 1 ? 'card' : 'cards'; }
+
+            function makeCard(c, extraClass) {
+                var el = document.createElement('span');
+                el.className = 'pcard' + (isRed(c) ? ' red' : '') + (extraClass ? ' ' + extraClass : '');
+                var tl = document.createElement('span'); tl.className = 'corner tl';
+                tl.textContent = RANKS[c.r]; tl.appendChild(document.createElement('br'));
+                var sTl = document.createElement('span'); sTl.textContent = SUITS[c.s]; tl.appendChild(sTl);
+                var mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = SUITS[c.s];
+                el.appendChild(tl); el.appendChild(mid);
+                return el;
+            }
+
+            // ---------- setup ----------
+            document.querySelectorAll('.count-btn').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    playerCount = parseInt(b.getAttribute('data-count'), 10);
+                    document.querySelectorAll('.count-btn').forEach(function (x) {
+                        x.setAttribute('aria-pressed', String(x === b));
+                    });
+                });
+            });
+            $('startBtn').addEventListener('click', function () { newGame(playerCount); });
+            $('setupBtn').addEventListener('click', function () {
+                if (game && !game.over && game.round > 0 && !window.confirm('Leave this game? The current scores will be lost.')) return;
+                clearTimeout(botTimer); botTimer = null;
+                game = null;
+                $('table').hidden = true;
+                $('setup').hidden = false;
+                window.scrollTo(0, 0);
+            });
+
+            function newGame(n) {
+                clearTimeout(botTimer); botTimer = null;
+                var players = [{ name: 'You', bot: false, hand: [], score: 0 }];
+                for (var i = 0; i < n - 1; i++) players.push({ name: BOT_NAMES[i], bot: true, hand: [], score: 0 });
+                game = {
+                    players: players, round: 0, stock: [], discard: [], turn: 0,
+                    phase: 'draw', selected: [], over: false, result: null,
+                    message: '', last: ''
+                };
+                $('setup').hidden = true;
+                $('table').hidden = false;
+                window.scrollTo(0, 0);
+                startRound();
+            }
+
+            function startRound() {
+                var n = game.players.length;
+                game.round += 1;
+                var deck = newDeck();
+                game.players.forEach(function (p) { p.hand = deck.splice(0, HAND_SIZE); });
+                game.discard = [deck.pop()];
+                game.stock = deck;
+                game.turn = (game.round - 1) % n; // the starting seat rotates each round
+                game.phase = 'draw';
+                game.selected = [];
+                game.result = null;
+                game.last = game.round === 1 ? '' : 'New round dealt.';
+                if (game.turn === 0) {
+                    setStatus('Your turn: draw from the stock or take the top discard, or call Show.');
+                } else {
+                    setStatus(game.players[game.turn].name + ' is playing…');
+                }
+                render();
+                if (game.players[game.turn].bot) scheduleBot();
+            }
+
+            // ---------- moves ----------
+            function setStatus(t) { game.message = t; }
+            function setLast(t) { game.last = t; }
+
+            function canDraw() {
+                return !!game && !game.over && game.phase === 'draw' && game.turn === 0;
+            }
+            function ensureStock() {
+                if (game.stock.length === 0 && game.discard.length > 1) {
+                    var top = game.discard.pop();
+                    game.stock = shuffle(game.discard);
+                    game.discard = [top];
+                }
+            }
+            function drawStock(p) {
+                ensureStock();
+                if (game.stock.length === 0) return false;
+                p.hand.push(game.stock.pop());
+                return true;
+            }
+            function takeDiscard(p) {
+                if (game.discard.length === 0) return false;
+                p.hand.push(game.discard.pop());
+                return true;
+            }
+            function discardCards(p, idxs) {
+                var sorted = idxs.slice().sort(function (a, b) { return b - a; });
+                var removed = [];
+                sorted.forEach(function (i) { removed.unshift(p.hand.splice(i, 1)[0]); });
+                removed.forEach(function (c) { game.discard.push(c); });
+                return removed;
+            }
+            function endTurn() {
+                game.selected = [];
+                game.turn = (game.turn + 1) % game.players.length;
+                game.phase = 'draw';
+                if (game.players[game.turn].bot) {
+                    setStatus(game.players[game.turn].name + ' is playing…');
+                    render();
+                    scheduleBot();
+                } else {
+                    setStatus('Your turn: draw from the stock or take the top discard, or call Show.');
+                    render();
+                }
+            }
+
+            // human
+            function humanDraw(fromDiscard) {
+                if (!canDraw()) return;
+                var me = game.players[0];
+                var ok = fromDiscard ? takeDiscard(me) : drawStock(me);
+                if (!ok) return;
+                game.phase = 'discard';
+                game.selected = [];
+                setStatus('Now select one card, or several of the same rank, and discard.');
+                setLast(fromDiscard ? 'You took the top discard.' : 'You drew from the stock.');
+                render();
+            }
+            function toggleSelect(i) {
+                if (game.phase !== 'discard' || game.turn !== 0) return;
+                var hand = game.players[0].hand;
+                var pos = game.selected.indexOf(i);
+                if (pos > -1) {
+                    game.selected.splice(pos, 1);
+                } else if (game.selected.length === 0 || hand[game.selected[0]].r === hand[i].r) {
+                    game.selected.push(i);
+                } else {
+                    game.selected = [i];
+                }
+                render();
+            }
+            function humanDiscard() {
+                if (game.phase !== 'discard' || game.turn !== 0 || game.selected.length === 0) return;
+                var me = game.players[0];
+                var gone = discardCards(me, game.selected);
+                setLast('You discarded ' + gone.map(label).join(', ') + '.');
+                endTurn();
+            }
+            function sortHand() {
+                game.players[0].hand.sort(function (a, b) { return a.r - b.r || a.s - b.s; });
+                game.selected = [];
+                render();
+            }
+            function humanShow() {
+                if (!canDraw()) return;
+                showRound(0);
+            }
+
+            // computer
+            function scheduleBot() {
+                clearTimeout(botTimer);
+                botTimer = setTimeout(botTurn, BOT_DELAY);
+            }
+            function botTurn() {
+                botTimer = null;
+                if (!game || game.over || game.phase !== 'draw') return;
+                var idx = game.turn;
+                var p = game.players[idx];
+                var t = total(p.hand);
+                // call Show when the hand is very low, or sometimes when it is fairly low
+                if (t <= 8 || (t <= 12 && Math.random() < 0.25)) {
+                    showRound(idx);
+                    return;
+                }
+                var best = maxValue(p.hand);
+                var top = game.discard[game.discard.length - 1];
+                var fromDiscard = !!top && value(top) < best;
+                if (fromDiscard) takeDiscard(p); else drawStock(p);
+
+                // discard every card of the highest-value rank in hand
+                var hv = maxValue(p.hand);
+                var rank = null;
+                for (var i = 0; i < p.hand.length; i++) {
+                    if (value(p.hand[i]) === hv) { rank = p.hand[i].r; break; }
+                }
+                var idxs = [];
+                p.hand.forEach(function (c, k) { if (c.r === rank) idxs.push(k); });
+                var gone = discardCards(p, idxs);
+                setLast(p.name + (fromDiscard ? ' took the top discard' : ' drew from the stock') +
+                    ' and discarded ' + gone.length + ' ' + plural(gone.length) + '.');
+                endTurn();
+            }
+
+            // ---------- round end ----------
+            function showRound(caller) {
+                clearTimeout(botTimer); botTimer = null;
+                var P = game.players;
+                var totals = P.map(function (p) { return total(p.hand); });
+                var min = Math.min.apply(null, totals);
+                var win = totals[caller] === min;
+                var points = P.map(function (p, i) {
+                    if (i === caller) return win ? 0 : 50;
+                    if (!win && totals[i] === min) return 0;
+                    return totals[i];
+                });
+                P.forEach(function (p, i) { p.score += points[i]; });
+                var over = P.some(function (p) { return p.score >= TARGET; });
+                game.over = over;
+                game.phase = 'roundover';
+                game.selected = [];
+                game.result = { caller: caller, totals: totals, points: points, win: win, min: min };
+
+                var name = P[caller].name;
+                if (win) {
+                    setStatus(name + ' showed with ' + totals[caller] + ' and won the round!');
+                } else {
+                    var low = P.filter(function (p, i) { return i !== caller && totals[i] === min; })[0];
+                    setStatus(name + ' showed with ' + totals[caller] + ', but ' + low.name + ' had ' + min + '. ' + name + ' takes a 50 penalty.');
+                }
+                render();
+            }
+
+            function nextRound() {
+                if (!game || game.over) return;
+                startRound();
+            }
+
+            // ---------- render ----------
+            function render() {
+                if (!game) return;
+                var P = game.players;
+                var me = P[0];
+                var roundOver = game.phase === 'roundover';
+                var canMove = canDraw();
+
+                $('roundPill').textContent = 'Round ' + game.round + ' · target ' + TARGET;
+                $('status').textContent = game.message;
+                $('lastMove').textContent = game.last;
+
+                // seats
+                var seats = $('seats');
+                seats.textContent = '';
+                P.forEach(function (p, i) {
+                    var d = document.createElement('div');
+                    d.className = 'seat' + ((game.turn === i && !roundOver && !game.over) ? ' turn' : '');
+                    var nm = document.createElement('div');
+                    nm.className = 'nm';
+                    nm.textContent = i === 0 ? 'You' : p.name;
+                    var sc = document.createElement('div');
+                    sc.className = 'sc';
+                    sc.textContent = 'Score ' + p.score;
+                    var st = document.createElement('div');
+                    st.className = 'st';
+                    if (roundOver && game.result) {
+                        var pts = game.result.points[i];
+                        st.textContent = 'Round ' + (pts >= 0 ? '+' : '') + pts;
+                        st.classList.add(pts === 0 ? 'pos' : 'neg');
+                    } else if (game.turn === i && !game.over) {
+                        st.textContent = i === 0 ? 'Your move' : 'Thinking…';
+                    }
+                    d.appendChild(nm); d.appendChild(sc); d.appendChild(st);
+                    if (i !== 0) {
+                        var backs = document.createElement('div');
+                        backs.className = 'backs';
+                        for (var k = 0; k < p.hand.length; k++) {
+                            var b = document.createElement('span');
+                            b.className = 'pcard back mini';
+                            backs.appendChild(b);
+                        }
+                        d.appendChild(backs);
+                    } else {
+                        var cnt = document.createElement('div');
+                        cnt.className = 'you-count';
+                        cnt.textContent = me.hand.length + ' cards';
+                        d.appendChild(cnt);
+                    }
+                    seats.appendChild(d);
+                });
+
+                // stock and discard piles
+                $('stockPile').disabled = !canMove || game.stock.length + Math.max(0, game.discard.length - 1) === 0;
+                $('stockCount').textContent = game.stock.length;
+                var disc = $('discardPile');
+                disc.textContent = '';
+                if (game.discard.length) {
+                    disc.disabled = !canMove;
+                    disc.appendChild(makeCard(game.discard[game.discard.length - 1]));
+                } else {
+                    disc.disabled = true;
+                    var empty = document.createElement('span');
+                    empty.className = 'pcard empty';
+                    empty.textContent = 'empty';
+                    disc.appendChild(empty);
+                }
+
+                // my hand
+                var handEl = $('hand');
+                handEl.textContent = '';
+                me.hand.forEach(function (c, i) {
+                    var b = document.createElement('button');
+                    var isSel = game.selected.indexOf(i) > -1;
+                    b.className = 'pcard' + (isRed(c) ? ' red' : '') + (isSel ? ' sel' : '');
+                    b.setAttribute('aria-label', label(c) + (isSel ? ', selected' : ''));
+                    b.setAttribute('aria-pressed', String(isSel));
+                    var canPick = game.phase === 'discard' && game.turn === 0 && !game.over;
+                    b.disabled = !canPick;
+                    var tl = document.createElement('span'); tl.className = 'corner tl';
+                    tl.textContent = RANKS[c.r]; tl.appendChild(document.createElement('br'));
+                    var sTl = document.createElement('span'); sTl.textContent = SUITS[c.s]; tl.appendChild(sTl);
+                    var mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = SUITS[c.s];
+                    b.appendChild(tl); b.appendChild(mid);
+                    b.addEventListener('click', function () { toggleSelect(i); });
+                    handEl.appendChild(b);
+                });
+                $('handHint').textContent = game.phase === 'discard'
+                    ? 'Tap a card to select it. Same-rank cards can be selected together.'
+                    : 'Hand total: ' + total(me.hand);
+
+                // action buttons
+                $('btnStock').disabled = !canMove;
+                $('btnTake').disabled = !(canMove && game.discard.length > 0);
+                $('btnDiscard').disabled = !(game.phase === 'discard' && game.turn === 0 && game.selected.length > 0 && !game.over);
+                $('btnShow').disabled = !canMove;
+                $('btnShow').textContent = 'Show · my total ' + total(me.hand);
+                $('sortBtn').disabled = game.phase === 'roundover' || game.over;
+
+                // round result
+                var panel = $('roundPanel');
+                panel.hidden = !roundOver;
+                if (roundOver) renderRoundResult();
+            }
+
+            function renderRoundResult() {
+                var P = game.players;
+                var r = game.result;
+                $('roundTitle').textContent = game.over ? 'Game over' : 'Round ' + game.round + ' result';
+                $('roundText').textContent = game.over
+                    ? 'Someone reached ' + TARGET + ' points. The lowest score wins.'
+                    : 'Everyone has been revealed. Next round when you are ready.';
+
+                var body = $('resBody');
+                body.textContent = '';
+                P.forEach(function (p, i) {
+                    var tr = document.createElement('tr');
+                    if (game.over && p.score === Math.min.apply(null, P.map(function (x) { return x.score; }))) tr.className = 'win';
+                    var tdName = document.createElement('td');
+                    tdName.textContent = (i === 0 ? 'You' : p.name) + (r.caller === i ? ' (Show)' : '');
+                    var tdCards = document.createElement('td');
+                    var mc = document.createElement('span');
+                    mc.className = 'mini-cards';
+                    p.hand.forEach(function (c, k) {
+                        if (k > 0) mc.appendChild(document.createTextNode(' '));
+                        var s = document.createElement('span');
+                        if (isRed(c)) s.className = 'red';
+                        s.textContent = label(c);
+                        mc.appendChild(s);
+                    });
+                    tdCards.appendChild(mc);
+                    var tdTotal = document.createElement('td'); tdTotal.className = 'num'; tdTotal.textContent = r.totals[i];
+                    var tdRound = document.createElement('td'); tdRound.className = 'num'; tdRound.textContent = r.points[i];
+                    var tdScore = document.createElement('td'); tdScore.className = 'num'; tdScore.textContent = p.score;
+                    tr.appendChild(tdName); tr.appendChild(tdCards); tr.appendChild(tdTotal); tr.appendChild(tdRound); tr.appendChild(tdScore);
+                    body.appendChild(tr);
+                });
+
+                var actions = $('roundActions');
+                actions.textContent = '';
+                if (game.over) {
+                    var lowest = Math.min.apply(null, P.map(function (p) { return p.score; }));
+                    var winner = P.filter(function (p) { return p.score === lowest; })[0];
+                    $('roundTitle').textContent = 'Game over · ' + (winner === P[0] ? 'You win!' : winner.name + ' wins');
+                    var again = document.createElement('button');
+                    again.className = 'btn';
+                    again.textContent = 'Play again ↻';
+                    again.addEventListener('click', function () { newGame(P.length); });
+                    var change = document.createElement('button');
+                    change.className = 'btn ghost';
+                    change.textContent = 'Change players';
+                    change.addEventListener('click', function () { $('setupBtn').click(); });
+                    actions.appendChild(again);
+                    actions.appendChild(change);
+                } else {
+                    var next = document.createElement('button');
+                    next.className = 'btn';
+                    next.textContent = 'Next round ▶';
+                    next.addEventListener('click', nextRound);
+                    actions.appendChild(next);
+                }
+            }
+
+            // ---------- wiring ----------
+            $('stockPile').addEventListener('click', function () { humanDraw(false); });
+            $('discardPile').addEventListener('click', function () { humanDraw(true); });
+            $('btnStock').addEventListener('click', function () { humanDraw(false); });
+            $('btnTake').addEventListener('click', function () { humanDraw(true); });
+            $('btnDiscard').addEventListener('click', humanDiscard);
+            $('btnShow').addEventListener('click', humanShow);
+            $('sortBtn').addEventListener('click', sortHand);
+
+            $('hamburger').addEventListener('click', function () {
+                var open = $('navLinks').classList.toggle('active');
+                $('hamburger').setAttribute('aria-expanded', String(open));
+            });
+        })();
+    </script>
+</body>
+</html>
