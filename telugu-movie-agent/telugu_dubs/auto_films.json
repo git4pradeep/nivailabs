@@ -1,4 +1,12 @@
 {
   "_about": "Telugu releases missing from TMDB, found automatically from GreatAndhra reviews (written by greatandhra_agent.py). Score is out of 5. agent.py adds these to the website.",
-  "films": []
+  "films": [
+    {
+      "title": "Aakasamlo Oka Tara",
+      "release_date": "2026-11-20",
+      "score": 3.0,
+      "review_url": "https://www.greatandhra.com/movies/reviews/aakasamlo-oka-tara-review-a-film-with-a-good-message/",
+      "found": "2026-12-25"
+    }
+  ]
 }
