@@ -15905,7 +15905,7 @@
       "runtime_min": null,
       "certification_in": "",
       "story": "",
-      "status": "Upcoming",
+      "status": "Released",
       "imdb_id": "",
       "tmdb_url": "",
       "poster": "",
@@ -15915,16 +15915,17 @@
       "rent_buy_in": [],
       "watch_link_in": "",
       "in_theatres": false,
-      "on_ott": false,
+      "on_ott": true,
       "rating": null,
       "rating_source": "",
       "recheck": false,
       "now_in_theatres": false,
-      "now_on_ott": false,
-      "upcoming_ott": true,
+      "now_on_ott": true,
+      "upcoming_ott": false,
       "recommended": false,
       "one_time_watch": false,
-      "dubbed_telugu": false
+      "dubbed_telugu": false,
+      "media_type": "tv"
     }
   ]
 }
