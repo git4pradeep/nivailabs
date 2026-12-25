@@ -174,6 +174,11 @@
             .pcard.back { border-width: 2px; }
             .pcard.mini { width: 20px; height: 30px; }
             .hand { gap: 0.35rem; min-height: 84px; padding-top: 12px; }
+        .pslot { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+        .move { display: flex; gap: 0.3rem; }
+        .move button { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f5f7ff; border-radius: 6px; padding: 0.1rem 0.45rem; font-size: 0.8rem; cursor: pointer; }
+        .move button:hover:not(:disabled) { border-color: #c6ff3d; color: #c6ff3d; }
+        .move button:disabled { opacity: 0.3; cursor: default; }
             .piles { gap: 1.2rem; }
             .btn { padding: 0.6rem 0.85rem; font-size: 0.88rem; border-radius: 12px; }
             .status { font-size: 1rem; }
@@ -286,6 +291,7 @@
                 </div>
                     <div class="actions">
                         <button class="btn ghost" id="sortBtn">Sort</button>
+                        <button class="btn ghost" id="arrangeBtn">Arrange</button>
                         <button class="btn ghost" id="soundBtn" aria-label="Turn turn sound on or off">🔔 Sound on</button>
                     </div>
                 </div>
@@ -559,8 +565,19 @@
                 endTurn();
             }
             function sortHand() {
+                arranging = false;
                 game.players[0].hand.sort(function (a, b) { return a.r - b.r || a.s - b.s; });
                 game.selected = [];
+                render();
+            }
+            // Arrange: move a card left or right in your own hand (local game only)
+            var arranging = false;
+            function moveHandCard(i, dir) {
+                var h = game.players[0].hand;
+                var j = i + dir;
+                if (j < 0 || j >= h.length) return;
+                var t = h[i]; h[i] = h[j]; h[j] = t;
+                game.selected = game.selected.map(function (x) { return x === i ? j : (x === j ? i : x); });
                 render();
             }
             function humanShow() {
@@ -734,6 +751,7 @@
                 var handEl = $('hand');
                 handEl.textContent = '';
                 me.hand.forEach(function (c, i) {
+                    var slot = document.createElement('div'); slot.className = 'pslot';
                     var b = document.createElement('button');
                     var isSel = game.selected.indexOf(i) > -1;
                     b.className = 'pcard' + (isRed(c) ? ' red' : '') + (isSel ? ' sel' : '');
@@ -746,7 +764,18 @@
                     var mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = SUITS[c.s];
                     b.appendChild(tl); b.appendChild(mid);
                     b.addEventListener('click', function () { toggleSelect(i); });
-                    handEl.appendChild(b);
+                    slot.appendChild(b);
+                    if (arranging && !game.over) {
+                        var mv = document.createElement('div'); mv.className = 'move';
+                        var left = document.createElement('button'); left.type = 'button'; left.textContent = '\u25C0';
+                        left.setAttribute('aria-label', 'Move card left'); left.disabled = i === 0;
+                        left.addEventListener('click', function () { moveHandCard(i, -1); });
+                        var right = document.createElement('button'); right.type = 'button'; right.textContent = '\u25B6';
+                        right.setAttribute('aria-label', 'Move card right'); right.disabled = i === me.hand.length - 1;
+                        right.addEventListener('click', function () { moveHandCard(i, 1); });
+                        mv.appendChild(left); mv.appendChild(right); slot.appendChild(mv);
+                    }
+                    handEl.appendChild(slot);
                 });
                 $('handHint').textContent = game.phase === 'discard'
                     ? 'Tap a card to select it. Same-rank cards can be selected together.'
@@ -761,6 +790,8 @@
                 $('btnQuit').disabled = $('btnDrop').disabled;
                 $('btnShow').textContent = 'Show · my total ' + total(me.hand);
                 $('sortBtn').disabled = game.phase === 'roundover' || game.over;
+                $('arrangeBtn').textContent = arranging ? 'Done' : 'Arrange';
+                $('arrangeBtn').disabled = game.phase === 'roundover' || game.over;
 
                 // round result
                 var panel = $('roundPanel');
@@ -919,6 +950,7 @@
             paintSound();
 
             $('sortBtn').addEventListener('click', sortHand);
+            $('arrangeBtn').addEventListener('click', function () { arranging = !arranging; render(); });
 
             $('hamburger').addEventListener('click', function () {
                 var open = $('navLinks').classList.toggle('active');

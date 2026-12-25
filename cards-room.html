@@ -178,6 +178,11 @@
             .pcard .mid { font-size: 1.2rem; }
             .pcard.mini { width: 18px; height: 26px; }
             .hand { gap: 0.35rem; min-height: 84px; padding-top: 12px; }
+        .pslot { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+        .move { display: flex; gap: 0.3rem; }
+        .move button { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f5f7ff; border-radius: 6px; padding: 0.1rem 0.45rem; font-size: 0.8rem; cursor: pointer; }
+        .move button:hover:not(:disabled) { border-color: #c6ff3d; color: #c6ff3d; }
+        .move button:disabled { opacity: 0.3; cursor: default; }
             .piles { gap: 1.2rem; }
             .btn { padding: 0.6rem 0.85rem; font-size: 0.88rem; border-radius: 12px; }
             .hint { display: none; }
@@ -297,6 +302,8 @@
                     <button class="btn amber" id="btnShow">Show</button>
                 </div>
                     <button class="btn ghost" id="sortBtn">Sort</button>
+                    <button class="btn ghost" id="arrangeBtn">Arrange</button>
+                    <button class="btn ghost" id="resetOrderBtn" hidden>Reset order</button>
                         <button class="btn ghost" id="soundBtn" aria-label="Turn turn sound on or off">🔔 Sound on</button>
                 </div>
                 <div class="hand" id="hand" style="margin-top:0.6rem"></div>
@@ -362,6 +369,8 @@
             var view = null;
             var selected = [];
             var sortHand = false;
+            var arranging = false;
+            var customOrder = loadOrder();
             var busy = false;
             var pollTimer = null;
             var turnDeadline = null;
@@ -540,6 +549,32 @@
  return view.phase === 'draw' && !!view.discardTop && view.you.hand[i].r === view.discardTop.r;
  }
 
+            // The player's own order for the hand. Saved in this browser only; the server's order is not changed.
+            function loadOrder() { try { return JSON.parse(localStorage.getItem('lc:handorder') || '[]'); } catch (e) { return []; } }
+            function saveOrder() { try { localStorage.setItem('lc:handorder', JSON.stringify(customOrder)); } catch (e) { } }
+            function keyOf(c) { return c.r + '-' + c.s; }
+            // Server hand indexes in the order the player chose. New cards go to the end.
+            function displayOrder(hand) {
+                var used = {}, out = [];
+                customOrder.forEach(function (k) {
+                    for (var i = 0; i < hand.length; i++) {
+                        if (!used[i] && keyOf(hand[i]) === k) { used[i] = true; out.push(i); return; }
+                    }
+                });
+                for (var j = 0; j < hand.length; j++) { if (!used[j]) out.push(j); }
+                return out;
+            }
+            function moveCard(pos, dir) {
+                var hand = view.you.hand;
+                var ord = displayOrder(hand);
+                var j = pos + dir;
+                if (j < 0 || j >= ord.length) return;
+                var t = ord[pos]; ord[pos] = ord[j]; ord[j] = t;
+                customOrder = ord.map(function (i) { return keyOf(hand[i]); });
+                saveOrder();
+                render();
+            }
+
  function toggleSelect(i) {
                 if (!canSelectNow(i)) return;
                 var hand = view.you.hand;
@@ -601,7 +636,9 @@
             });
             paintSound();
 
-            $('sortBtn').addEventListener('click', function () { sortHand = !sortHand; render(); });
+            $('sortBtn').addEventListener('click', function () { sortHand = !sortHand; if (sortHand) arranging = false; render(); });
+            $('arrangeBtn').addEventListener('click', function () { arranging = !arranging; if (arranging) sortHand = false; render(); });
+            $('resetOrderBtn').addEventListener('click', function () { customOrder = []; saveOrder(); render(); });
 
             // ---------- lobby ----------
             $('findBtn').addEventListener('click', function () {
@@ -781,10 +818,10 @@
                 var handEl = $('hand');
                 handEl.textContent = '';
                 var hand = me ? me.hand : [];
-                var order = hand.map(function (c, i) { return { c: c, i: i }; });
+                var order = displayOrder(hand).map(function (i) { return { c: hand[i], i: i }; });
                 if (sortHand) order.sort(function (a, b) { return a.c.r - b.c.r || a.c.s - b.c.s; });
                 var canPick = myTurn && view.status === 'playing';
-                order.forEach(function (o) {
+                order.forEach(function (o, pos) {
                     var isSel = selected.indexOf(o.i) > -1;
                     var b = document.createElement('button');
                     b.className = 'pcard' + (isRed(o.c) ? ' red' : '') + (isSel ? ' sel' : '');
@@ -797,7 +834,19 @@
                     var mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = SUITS[o.c.s];
                     b.appendChild(tl); b.appendChild(mid);
                     b.addEventListener('click', function () { toggleSelect(o.i); });
-                    handEl.appendChild(b);
+                    var slot = document.createElement('div'); slot.className = 'pslot';
+                    slot.appendChild(b);
+                    if (arranging && !sortHand) {
+                        var mv = document.createElement('div'); mv.className = 'move';
+                        var left = document.createElement('button'); left.type = 'button'; left.textContent = '\u25C0';
+                        left.setAttribute('aria-label', 'Move card left'); left.disabled = pos === 0;
+                        left.addEventListener('click', function () { moveCard(pos, -1); });
+                        var right = document.createElement('button'); right.type = 'button'; right.textContent = '\u25B6';
+                        right.setAttribute('aria-label', 'Move card right'); right.disabled = pos === order.length - 1;
+                        right.addEventListener('click', function () { moveCard(pos, 1); });
+                        mv.appendChild(left); mv.appendChild(right); slot.appendChild(mv);
+                    }
+                    handEl.appendChild(slot);
                 });
                 $('handHint').textContent = me && me.quit ? 'You left the game. You score 30 each round.' : me && me.dropped ? 'You dropped out of this round. Waiting for the next one.' : view.phase === 'discard'
                     ? 'Tap cards to select. Same-rank cards can go out together.'
@@ -813,6 +862,9 @@
                 $('btnQuit').disabled = $('btnDrop').disabled;
                 $('btnShow').textContent = 'Show · my total ' + (me ? me.total : 0);
                 $('sortBtn').textContent = sortHand ? 'Unsort' : 'Sort';
+                $('arrangeBtn').textContent = arranging ? 'Done' : 'Arrange';
+                $('arrangeBtn').disabled = sortHand;
+                $('resetOrderBtn').hidden = !arranging;
 
                 // round result panel
                 var panel = $('roundPanel');
