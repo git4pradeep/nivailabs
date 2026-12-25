@@ -15739,6 +15739,49 @@
       "upcoming_ott": false,
       "recommended": false,
       "one_time_watch": false
+    },
+    {
+      "tmdb_id": null,
+      "title": "I Am Kathalan",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "I Am Kathalan",
+      "original_language": "ml",
+      "spoken_languages": [
+        "ml",
+        "te"
+      ],
+      "release_date": "2024-11-07",
+      "theatre_date": "2024-11-07",
+      "ott_date": "",
+      "genres": [],
+      "director": [],
+      "main_cast": [],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": null,
+      "certification_in": "",
+      "story": "",
+      "status": "Released",
+      "imdb_id": "",
+      "tmdb_url": "",
+      "poster": "",
+      "ott_platforms_in": [
+        "aha"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false,
+      "dubbed_telugu": true
     }
   ]
 }
