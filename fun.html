@@ -726,7 +726,13 @@
         &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
     </footer>
 
-    <script>
+        <div class="detail" id="detail" hidden>
+        <div class="detail-box" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+            <button type="button" class="detail-close" id="detail-close" aria-label="Close">&times;</button>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+<script>
         (function () {
             // Mobile menu
             var hamburger = document.getElementById('hamburger');
@@ -1328,11 +1334,5 @@
                 });
         })();
     </script>
-    <div class="detail" id="detail" hidden>
-        <div class="detail-box" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-            <button type="button" class="detail-close" id="detail-close" aria-label="Close">&times;</button>
-            <div id="detail-content"></div>
-        </div>
-    </div>
 </body>
 </html>
