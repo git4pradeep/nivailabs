@@ -85,6 +85,7 @@
         .c-lime { --c1: var(--lime); --c2: var(--cyan); }
         .c-pink { --c1: var(--pink); --c2: var(--violet); }
         .c-cyan { --c1: var(--cyan); --c2: var(--lime); }
+        .c-violet { --c1: var(--violet); --c2: var(--pink); }
 
         /* panels */
         .panel { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(1.2rem, 4vw, 2rem); box-shadow: 0 30px 60px -40px rgba(0,0,0,0.8); }
@@ -130,6 +131,7 @@
         .qbox { position: relative; margin-top: 1.4rem; }
         .qnum { font-size: 0.9rem; color: var(--muted); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
         .question { font-size: clamp(1.4rem, 4vw, 2.1rem); font-weight: 900; margin: 0.4rem 0 1.2rem; line-height: 1.2; }
+        .question.scenario { font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 700; line-height: 1.45; white-space: pre-line; margin-bottom: 1.4rem; }
         .flag img { display: block; width: min(320px, 70vw); max-height: 200px; height: auto; margin: 0 auto; object-fit: contain; border-radius: 10px; box-shadow: 0 14px 40px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.12); }
         .flag { font-size: clamp(5rem, 16vw, 9rem); line-height: 1; text-align: center; margin: 0.3rem 0 1rem; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5)); animation: float 3.2s ease-in-out infinite; }
         @keyframes float { 50% { transform: translateY(-8px); } }
@@ -185,7 +187,8 @@
         .review li.ok { border-color: rgba(56,245,160,0.5); }
         .review li.no { border-color: rgba(255,84,112,0.5); }
         .review li.skip { border-color: rgba(154,163,189,0.4); }
-        .review .q { font-weight: 700; }
+        .review .q { font-weight: 700; white-space: pre-line; }
+        .review .why { font-size: 0.92rem; color: var(--white); opacity: 0.85; line-height: 1.45; }
         .review .a { font-size: 0.92rem; color: var(--muted); }
         .review .a b { color: var(--white); }
         .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
@@ -253,6 +256,13 @@
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>Visual</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
+                <button class="quiz-card c-violet" data-quiz="flaws">
+                    <span class="emoji" aria-hidden="true">🔍</span>
+                    <h2>4. Spot the Flaw</h2>
+                    <p>Every claim sounds reasonable. Can you find the hidden mistake?</p>
+                    <div class="meta"><span>10 Qs</span><span>5 min</span><span>Think it through</span></div>
+                    <span class="play" aria-hidden="true">Play →</span>
+                </button>
             </div>
         </section>
 
@@ -261,7 +271,7 @@
             <span class="pill" id="introPill">Quiz</span>
             <h2 id="introTitle" style="font-size:2rem;font-weight:900;margin:0.8rem 0 0.2rem">Ready?</h2>
             <p class="lede" id="introLede"></p>
-            <div class="diff-pick" role="group" aria-label="Choose difficulty">
+            <div class="diff-pick" id="diffPick" role="group" aria-label="Choose difficulty">
                 <button class="diff-btn" data-diff="easy" aria-pressed="true"><span>😊 Easy</span><small>Famous countries</small></button>
                 <button class="diff-btn medium" data-diff="medium" aria-pressed="false"><span>⚡ Medium</span><small>6 famous + 4 less-known</small></button>
                 <button class="diff-btn hard" data-diff="hard" aria-pressed="false"><span>🔥 Hard</span><small>7 less-known · 3 minutes</small></button>
@@ -469,6 +479,133 @@
                     ask: function () { return 'Which country does this flag belong to?'; },
                     answer: function (c) { return c.n; },
                     flag: true
+                },
+                // Reasoning quiz: no memorizing. Each item: options[0] is the correct answer (shuffled at runtime).
+                flaws: {
+                    title: 'Spot the Flaw', color: 'c-violet', emoji: '🔍', noDifficulty: true,
+                    lede: 'Each claim sounds reasonable. Somewhere in it, a hidden mistake is waiting. Find it before the clock runs out. No memorizing needed, just careful thinking.',
+                    bank: [
+                        {
+                            prompt: 'A study of 40 adults found that 12 of the heavy coffee drinkers (3+ cups a day) had thinning hair.\n\nHeadline: “Coffee causes hair loss!”\n\nWhat is the flaw?',
+                            options: [
+                                'The sample is small and there is no group of non-drinkers to compare against',
+                                'Hair thinning can only come from hormones',
+                                'Thinning hair is always caused by stress',
+                                '12 out of 40 is a majority'
+                            ],
+                            why: 'Without a comparison group, we cannot tell whether coffee made any difference. Many other things cause hair thinning, and a small sample can easily mislead. Correlation is not causation.'
+                        },
+                        {
+                            prompt: 'A bat and a ball cost $1.10 together.\nThe bat costs $1.00 more than the ball.\n\nSo the ball costs 10 cents.\n\nWhat is the flaw?',
+                            options: [
+                                'A 10-cent ball with a bat $1.00 more costs $1.20 in total, not $1.10',
+                                'The bat should cost less than the ball',
+                                'The total should be exactly $1.00',
+                                'The puzzle has no answer at all'
+                            ],
+                            why: 'The ball should cost 5 cents. Then the bat is $1.05, and together they make $1.10. The 10-cent answer feels right but does not add up.'
+                        },
+                        {
+                            prompt: 'In summer, cities with more ice cream sales also had more drowning incidents.\n\nSo ice cream sales cause drowning.\n\nWhat is the flaw?',
+                            options: [
+                                'A third factor, like hot weather, could drive both. The data does not show that ice cream causes anything',
+                                'Ice cream is never sold near water',
+                                'Drowning is too rare to measure',
+                                'Summer has no effect on either one'
+                            ],
+                            why: 'Hot weather makes people buy ice cream and go swimming. Two things can rise together because of a shared cause, without one causing the other.'
+                        },
+                        {
+                            prompt: 'All dogs are animals.\nSome animals can fly.\n\nTherefore, some dogs can fly.\n\nWhat is the flaw?',
+                            options: [
+                                'The flying animals may include no dogs at all, so the conclusion does not follow',
+                                'Dogs are not animals',
+                                'Flying is not a real ability',
+                                'There is no flaw. The logic is perfect'
+                            ],
+                            why: 'The premises say some animals fly. They do not say those animals include dogs. Birds and bats fly, and neither is a dog.'
+                        },
+                        {
+                            prompt: 'Our app had zero crashes in the last three days.\n\nSo the app is now completely bug-free.\n\nWhat is the flaw?',
+                            options: [
+                                'Three days is a short window, and no crashes does not mean no bugs exist',
+                                'Apps can never be bug-free',
+                                'Bugs and crashes are exactly the same thing',
+                                'Three days is too long to measure anything'
+                            ],
+                            why: 'A quiet short period is weak evidence. Many bugs never cause a crash, and the test window may simply have been calm.'
+                        },
+                        {
+                            prompt: 'Last month, a shop doubled all its prices (+100%).\nThis month, it runs a “50% off everything” sale.\n\nSign: “Prices are now HALF of what they were before last month’s increase!”\n\nWhat is the flaw?',
+                            options: [
+                                'Doubling and then halving returns to the original price, not half of it',
+                                'Sales can never go below last month’s price',
+                                '50% off is the same as 25% off',
+                                'Last month’s increase was too small to matter'
+                            ],
+                            why: 'Doubling the price and then taking off half brings it right back to where it started. Percentages do not cancel out the way the sign suggests.'
+                        },
+                        {
+                            prompt: 'A survey asked: “Would you agree that the wonderful new library should get the funding it deserves?”\n\n92% said yes.\n\nHeadline: “The public overwhelmingly supports library funding.”\n\nWhat is the flaw?',
+                            options: [
+                                'The question pushes people toward a yes, so the result is biased',
+                                'A 92% result is too high to be real',
+                                'Surveys can never measure opinions',
+                                'Libraries are not a public service'
+                            ],
+                            why: 'Words like “wonderful” and “deserves” lead people toward agreeing. A neutral question, such as “Should the library receive more funding?”, gives a more honest answer.'
+                        },
+                        {
+                            prompt: 'In a town of 10 people, nine earn $40,000 a year and one earns $1,000,000.\n\nThe average income is $136,000, so a typical resident earns about that much.\n\nWhat is the flaw?',
+                            options: [
+                                'One very high income pulls the average up. Most residents earn $40,000',
+                                'An average can never be a whole number',
+                                'Ten people is too few to calculate an average',
+                                'Incomes should always be rounded down'
+                            ],
+                            why: 'A single outlier can push the average far from what most people earn. The median (the middle value) is $40,000, which describes a typical resident much better.'
+                        },
+                        {
+                            prompt: 'A fair coin has landed heads 6 times in a row.\n\nSo tails is now very likely on the next flip.\n\nWhat is the flaw?',
+                            options: [
+                                'Each flip is independent, so the chance of tails is still 50%',
+                                'Six heads in a row is impossible',
+                                'The coin must be unfair by now',
+                                'A coin cannot land on heads more than five times'
+                            ],
+                            why: 'A fair coin has no memory. This is the gambler’s fallacy: believing a random event is “due” to change.'
+                        },
+                        {
+                            prompt: 'Our password is “Summer2026!”\n\nIt has a capital letter, a number and a symbol, so it is very secure.\n\nWhat is the flaw?',
+                            options: [
+                                'It follows a common pattern (word, year, symbol) that attackers guess quickly',
+                                'Passwords should never include numbers',
+                                'Any password with a symbol is insecure',
+                                'Summer is not a real word'
+                            ],
+                            why: 'Attack tools try common words, seasons, years and simple symbol add-ons first. A long, random passphrase of several unrelated words is much stronger.'
+                        },
+                        {
+                            prompt: 'Train A leaves the station at 3:00 pm, going 60 km/h.\nTrain B leaves the same station at 4:00 pm, going 80 km/h in the same direction.\n\nClaim: “Train B catches up in 1 hour, since it is faster.”\n\nWhat is the flaw?',
+                            options: [
+                                'Train A is 60 km ahead when B starts, and B gains only 20 km/h, so it takes 3 hours',
+                                'Trains cannot travel at 80 km/h',
+                                'The two trains must start from different stations',
+                                'Train B should have left at 3 pm'
+                            ],
+                            why: 'When B leaves, A is already 60 km ahead. B closes that gap at 80 − 60 = 20 km/h, so catching up takes 60 ÷ 20 = 3 hours, not 1.'
+                        },
+                        {
+                            prompt: 'A new drug cut the risk of a disease from 2 in 1,000 people to 1 in 1,000.\n\nHeadline: “This drug cuts your risk by 50%!”\n\nWhat is the flaw?',
+                            options: [
+                                'A 50% relative drop can hide a tiny real change of 1 person in 1,000',
+                                'Percentages cannot be used in medicine',
+                                'Disease risk always goes up over time',
+                                '1,000 people is too many to study'
+                            ],
+                            why: 'The 50% figure is true, but the real change is 1 person per 1,000 (0.1 percentage points). Showing the absolute numbers gives a clearer picture.'
+                        }
+                    ]
                 }
             };
 
@@ -497,7 +634,24 @@
             }
 
             // Build 10 questions: a random country each, 4 options, one correct.
+            // Reasoning quizzes: pick 10 random items; the first option is the correct one.
+            function buildBankQuestions(quiz) {
+                return shuffle(quiz.bank).slice(0, QUESTIONS).map(function (item) {
+                    return {
+                        prompt: item.prompt,
+                        flag: '',
+                        scenario: true,
+                        options: shuffle(item.options),
+                        correct: item.options[0],
+                        why: item.why,
+                        hard: false,
+                        picked: null
+                    };
+                });
+            }
+
             function buildQuestions(quiz) {
+                if (quiz.bank) return buildBankQuestions(quiz);
                 // easy: all well-known; medium: 4 less-known + 6 well-known; hard: 7 less-known + 3 well-known
                 var obscureCount = difficulty === 'hard' ? 7 : (difficulty === 'medium' ? 4 : 0);
                 var obscure = shuffle(COUNTRIES.filter(function (c) { return c.h; })).slice(0, obscureCount);
@@ -542,6 +696,14 @@
                     $('introPill').textContent = q.emoji + ' ' + q.title;
                     $('introTitle').textContent = 'Ready for ' + q.title + '?';
                     $('introLede').textContent = q.lede;
+                    $('diffPick').hidden = !!q.noDifficulty;
+                    if (q.noDifficulty) {
+                        difficulty = 'easy';
+                        document.querySelectorAll('.diff-btn').forEach(function (x) {
+                            x.setAttribute('aria-pressed', String(x.getAttribute('data-diff') === 'easy'));
+                        });
+                    }
+                    $('timeRule').textContent = (timeLimit() / 60000) + ' minutes';
                     show('intro');
                 });
             });
@@ -618,6 +780,7 @@
                 var total = state.questions.length;
                 $('qnum').textContent = 'Question ' + (state.index + 1) + ' of ' + total + (q.hard ? '  🔥 Hard' : '');
                 $('question').textContent = q.prompt;
+                $('question').classList.toggle('scenario', !!q.scenario);
                 var flag = $('flag');
                 flag.textContent = '';
                 flag.hidden = !q.flag;
@@ -742,6 +905,12 @@
                     }
                     li.appendChild(qline);
                     li.appendChild(aline);
+                    if (q.why) {
+                        var why = document.createElement('div');
+                        why.className = 'why';
+                        why.textContent = '💡 ' + q.why;
+                        li.appendChild(why);
+                    }
                     list.appendChild(li);
                 });
 
