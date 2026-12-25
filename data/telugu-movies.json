@@ -15875,6 +15875,56 @@
       "recommended": false,
       "one_time_watch": false,
       "dubbed_telugu": true
+    },
+    {
+      "tmdb_id": null,
+      "title": "Vishakha",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Vishakha",
+      "original_language": "te",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "",
+      "theatre_date": "",
+      "ott_date": "2026-12-25",
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "director": [],
+      "main_cast": [
+        "Kajal Aggarwal",
+        "Siva Balaji",
+        "Subbaraju",
+        "Ajay Ghosh"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": null,
+      "certification_in": "",
+      "story": "",
+      "status": "Upcoming",
+      "imdb_id": "",
+      "tmdb_url": "",
+      "poster": "",
+      "ott_platforms_in": [
+        "JioHotstar"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": false,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": false,
+      "upcoming_ott": true,
+      "recommended": false,
+      "one_time_watch": false,
+      "dubbed_telugu": false
     }
   ]
 }
