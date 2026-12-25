@@ -61,11 +61,12 @@
         .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(198,255,61,0.1); border: 1px solid rgba(198,255,61,0.45); color: var(--lime); font-weight: 700; font-size: 0.85rem; }
 
         /* hub: quiz cards */
-        .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; margin-top: 1.75rem; }
+        .quiz-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.75rem; }
+        @media (max-width: 900px) { .quiz-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
         .quiz-card {
             position: relative; text-align: left; cursor: pointer; color: var(--white);
             background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)), var(--card);
-            border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem 1.3rem 1.3rem;
+            border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem 1rem 1rem;
             font: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
             overflow: hidden;
         }
@@ -73,19 +74,20 @@
         .quiz-card { isolation: isolate; }
         .quiz-card:hover, .quiz-card:focus-visible { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 18px 40px -18px var(--c1); border-color: transparent; outline: none; }
         .quiz-card:hover::after { opacity: 0.35; }
-        .quiz-card .emoji { font-size: 2.6rem; line-height: 1; display: inline-block; animation: bob 3s ease-in-out infinite; }
+        .quiz-card .emoji { font-size: 2rem; line-height: 1; display: inline-block; animation: bob 3s ease-in-out infinite; }
         .quiz-card:nth-child(2) .emoji { animation-delay: -1s; }
         .quiz-card:nth-child(3) .emoji { animation-delay: -2s; }
         @keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
-        .quiz-card h2 { margin: 0.9rem 0 0.35rem; font-size: 1.35rem; font-weight: 900; }
-        .quiz-card p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
-        .quiz-card .meta { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .quiz-card .meta span { font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid var(--line); }
-        .quiz-card .play { position: absolute; right: 1.1rem; bottom: 1.05rem; font-weight: 900; color: var(--c1); }
+        .quiz-card h2 { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; font-weight: 900; line-height: 1.2; }
+        .quiz-card p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+        .quiz-card .meta { margin-top: 0.7rem; display: flex; gap: 0.35rem; flex-wrap: wrap; }
+        .quiz-card .meta span { font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid var(--line); }
+        .quiz-card .play { display: block; margin-top: 0.7rem; font-weight: 900; font-size: 0.9rem; color: var(--c1); }
         .c-lime { --c1: var(--lime); --c2: var(--cyan); }
         .c-pink { --c1: var(--pink); --c2: var(--violet); }
         .c-cyan { --c1: var(--cyan); --c2: var(--lime); }
         .c-violet { --c1: var(--violet); --c2: var(--pink); }
+        .c-amber { --c1: var(--amber); --c2: var(--pink); }
 
         /* panels */
         .panel { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(1.2rem, 4vw, 2rem); box-shadow: 0 30px 60px -40px rgba(0,0,0,0.8); }
@@ -169,6 +171,11 @@
         }
         .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: space-between; margin-top: 1.4rem; }
         .hint { color: var(--muted); font-size: 0.85rem; margin-top: 0.8rem; }
+        .hintbar { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+        .hintbar .hint-left { color: var(--muted); font-weight: 700; font-size: 0.9rem; margin-right: auto; }
+        .hintbar .btn { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+        .clue { margin-top: 0.8rem; padding: 0.7rem 0.9rem; border-radius: 14px; background: rgba(61,227,255,0.1); border: 1px solid rgba(61,227,255,0.4); font-weight: 600; }
+        .opt.gone { opacity: 0.25; text-decoration: line-through; pointer-events: none; }
 
         /* pause overlay */
         .pause {
@@ -263,6 +270,13 @@
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>Think it through</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
+                <button class="quiz-card c-amber" data-quiz="trivia">
+                    <span class="emoji" aria-hidden="true">🧠</span>
+                    <h2>5. Trivia Challenge</h2>
+                    <p>Science, history, music, sports, food and space. Three levels, with clues when you're stuck.</p>
+                    <div class="meta"><span>10 Qs</span><span>Easy → Expert</span><span>Hints</span></div>
+                    <span class="play" aria-hidden="true">Play →</span>
+                </button>
             </div>
         </section>
 
@@ -281,6 +295,7 @@
                 <li><b id="timeRule">5 minutes</b> on the clock. When it hits zero, the quiz ends.</li>
                 <li><b>Pause</b> any time (the clock stops). <b>Give up</b> any time (you still see every answer).</li>
                 <li>Keyboard: press <b>1–4</b> to answer, <b>P</b> to pause.</li>
+                <li id="hintRule" hidden><b>Hints:</b> 3 per game, one per question. <b>Clue</b> gives a nudge. <b>50:50</b> removes two wrong answers. Each costs <b>15 seconds</b>.</li>
             </ul>
             <div class="actions">
                 <button class="btn ghost" id="backToHub">← Back</button>
@@ -307,6 +322,12 @@
                 <div class="question" id="question"></div>
                 <div class="flag" id="flag" hidden></div>
                 <div class="options" id="options"></div>
+                <div class="hintbar" id="hintBar" hidden>
+                    <span class="hint-left" id="hintLeft"></span>
+                    <button class="btn ghost" id="clueBtn">💡 Clue · −15s</button>
+                    <button class="btn ghost" id="fiftyBtn">✂️ 50:50 · −15s</button>
+                </div>
+                <div class="clue" id="clueBox" hidden></div>
                 <p class="hint">Tap an answer. You can change it until you move on.</p>
                 <div class="actions">
                     <button class="btn ghost" id="prevBtn">← Previous</button>
@@ -606,12 +627,69 @@
                             why: 'The 50% figure is true, but the real change is 1 person per 1,000 (0.1 percentage points). Showing the absolute numbers gives a clearer picture.'
                         }
                     ]
+                },
+                // Trivia: three levels (lvl), each with 12 items; a game picks 10 from the chosen level.
+                // Each item: options[0] is correct (shuffled at runtime). hint = the clue.
+                trivia: {
+                    title: 'Trivia Challenge', color: 'c-amber', emoji: '🧠', leveled: true, hints: true,
+                    lede: 'Science, history, music, sports, food, space and more. Pick a level and go. Stuck? Use a clue or 50:50, but each one costs 15 seconds.',
+                    levels: {
+                        easy: ['😊 Easy', 'Simple facts for everyone'],
+                        medium: ['⚡ Medium', 'Everyday general knowledge'],
+                        hard: ['🔥 Hard', 'Expert level · 3 minutes']
+                    },
+                    bank: [
+                        { lvl: 'easy', topic: 'Animals', prompt: 'Which animal is the largest on Earth?', options: ['Blue whale', 'African elephant', 'Giraffe', 'Great white shark'], hint: 'It lives in the ocean and is a mammal.', why: 'Blue whales can grow longer than 30 meters, bigger than any dinosaur.' },
+                        { lvl: 'easy', topic: 'Space', prompt: 'How many planets are in our solar system?', options: ['8', '7', '9', '10'], hint: 'Pluto was reclassified as a dwarf planet in 2006.', why: 'Eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.' },
+                        { lvl: 'easy', topic: 'Geography', prompt: 'Which is the largest ocean on Earth?', options: ['Pacific Ocean', 'Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean'], hint: 'Its name means “peaceful” in Spanish.', why: 'The Pacific covers more area than all the land on Earth combined.' },
+                        { lvl: 'easy', topic: 'Food', prompt: 'Which fruit is the main ingredient in guacamole?', options: ['Avocado', 'Banana', 'Mango', 'Lime'], hint: 'It is green and creamy inside.', why: 'Avocado is a fruit with one large seed in the middle.' },
+                        { lvl: 'easy', topic: 'Math', prompt: 'What is 7 × 8?', options: ['56', '54', '63', '48'], hint: 'Try 7 × 7 and then add 7 more.', why: '7 × 8 = 56.' },
+                        { lvl: 'easy', topic: 'Body', prompt: 'How many bones does an adult human have?', options: ['206', '186', '226', '256'], hint: 'Babies have more, because some bones fuse as we grow.', why: 'Babies are born with roughly 270 to 300 bones, and many of them fuse together.' },
+                        { lvl: 'easy', topic: 'Movies', prompt: 'Which animated film follows a clownfish searching for his lost son?', options: ['Finding Nemo', 'Shark Tale', 'Moana', 'Ratatouille'], hint: 'It is set on a coral reef.', why: 'Finding Nemo (2003) follows Marlin, who travels across the ocean to find Nemo.' },
+                        { lvl: 'easy', topic: 'Art', prompt: 'Which two colors mix to make purple?', options: ['Red and blue', 'Yellow and green', 'Black and white', 'Orange and green'], hint: 'Think of two of the three primary colors.', why: 'In paint, red and blue mix to make purple.' },
+                        { lvl: 'easy', topic: 'Sports', prompt: 'How many players from one team are on a soccer field at the same time?', options: ['11', '9', '10', '12'], hint: 'This includes the goalkeeper.', why: 'Each side has 11 players on the field, including the goalkeeper.' },
+                        { lvl: 'easy', topic: 'Nature', prompt: 'What gas do plants take in from the air to make their food?', options: ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium'], hint: 'Animals breathe this gas out.', why: 'Plants use carbon dioxide, sunlight and water in photosynthesis, and release oxygen.' },
+                        { lvl: 'easy', topic: 'Language', prompt: 'What is the opposite of “ancient”?', options: ['Modern', 'Old', 'Huge', 'Quick'], hint: 'It describes something brand new.', why: 'Ancient means very old, so its opposite is modern.' },
+                        { lvl: 'easy', topic: 'Technology', prompt: 'What does the “www” at the start of many web addresses stand for?', options: ['World Wide Web', 'Wired Web Ways', 'Wide Wireless World', 'Web Works Widely'], hint: 'Tim Berners-Lee invented it in 1989.', why: 'The World Wide Web is the system of linked pages that we browse on the internet.' },
+                        { lvl: 'medium', topic: 'History', prompt: 'In which year did World War II end?', options: ['1945', '1918', '1939', '1950'], hint: 'The war in Europe ended in May of this year.', why: 'Europe’s war ended in May 1945 and the war in the Pacific ended in September 1945.' },
+                        { lvl: 'medium', topic: 'Science', prompt: 'What is the chemical symbol for gold?', options: ['Au', 'Ag', 'Gd', 'Go'], hint: 'It comes from the Latin word “aurum”.', why: 'Au comes from “aurum”, the Latin word for gold.' },
+                        { lvl: 'medium', topic: 'Geography', prompt: 'What is the largest hot desert in the world?', options: ['Sahara', 'Gobi', 'Kalahari', 'Arabian'], hint: 'It covers much of North Africa.', why: 'Antarctica and the Arctic are bigger cold deserts, but the Sahara is the largest hot one.' },
+                        { lvl: 'medium', topic: 'Music', prompt: 'Who composed “The Four Seasons”?', options: ['Vivaldi', 'Bach', 'Mozart', 'Handel'], hint: 'He was born in Venice.', why: 'Antonio Vivaldi wrote The Four Seasons, a set of four violin concertos.' },
+                        { lvl: 'medium', topic: 'Space', prompt: 'Apart from the Sun, what is the closest star to Earth?', options: ['Proxima Centauri', 'Sirius', 'Betelgeuse', 'Polaris'], hint: 'It is part of the Alpha Centauri system.', why: 'Proxima Centauri is about 4.2 light-years away.' },
+                        { lvl: 'medium', topic: 'Literature', prompt: 'Who wrote “Pride and Prejudice”?', options: ['Jane Austen', 'Charlotte Brontë', 'George Eliot', 'Mary Shelley'], hint: 'She also wrote “Emma” and “Sense and Sensibility”.', why: 'Jane Austen published Pride and Prejudice in 1813.' },
+                        { lvl: 'medium', topic: 'Sports', prompt: 'How many rings are on the Olympic flag?', options: ['5', '4', '6', '7'], hint: 'One ring for each inhabited continent.', why: 'The five rings stand for the five continents that take part in the Olympics.' },
+                        { lvl: 'medium', topic: 'Science', prompt: 'Which gas makes up most of Earth’s atmosphere?', options: ['Nitrogen', 'Oxygen', 'Carbon dioxide', 'Argon'], hint: 'It makes up about 78% of the air.', why: 'Nitrogen is about 78% of the air. Oxygen is about 21%.' },
+                        { lvl: 'medium', topic: 'Technology', prompt: 'What does CPU stand for?', options: ['Central Processing Unit', 'Computer Program Utility', 'Core Processing Unit', 'Central Program Upload'], hint: 'It is often called the brain of a computer.', why: 'The CPU carries out the instructions that make up a program.' },
+                        { lvl: 'medium', topic: 'Math', prompt: 'What is pi (π) to two decimal places?', options: ['3.14', '3.12', '3.41', '3.16'], hint: 'It is a circle’s circumference divided by its diameter.', why: 'Pi is approximately 3.14159.' },
+                        { lvl: 'medium', topic: 'Animals', prompt: 'Which bird can fly backwards?', options: ['Hummingbird', 'Owl', 'Penguin', 'Ostrich'], hint: 'It is tiny and beats its wings very fast.', why: 'Hummingbirds can hover and fly backwards by rotating their wings.' },
+                        { lvl: 'medium', topic: 'History', prompt: 'Which country gave the Statue of Liberty to the United States?', options: ['France', 'United Kingdom', 'Spain', 'Italy'], hint: 'The statue was designed by a French sculptor.', why: 'France gave the statue as a gift, and it was dedicated in New York in 1886.' },
+                        { lvl: 'hard', topic: 'Science', prompt: 'What is the hardest natural mineral on the Mohs scale?', options: ['Diamond', 'Quartz', 'Topaz', 'Corundum'], hint: 'It is made of pure carbon.', why: 'Diamond scores 10 on the Mohs scale. Corundum, the next hardest, scores 9.' },
+                        { lvl: 'hard', topic: 'History', prompt: 'Which treaty formally ended World War I between the Allies and Germany?', options: ['Treaty of Versailles', 'Treaty of Utrecht', 'Treaty of Ghent', 'Treaty of Tordesillas'], hint: 'It was signed in a French palace in 1919.', why: 'The Treaty of Versailles was signed in 1919 at the Palace of Versailles.' },
+                        { lvl: 'hard', topic: 'Math', prompt: 'What is the next prime number after 97?', options: ['101', '99', '103', '107'], hint: '99 is 9 × 11, so it is not prime.', why: '98, 99 and 100 are not prime. 101 is prime.' },
+                        { lvl: 'hard', topic: 'Geography', prompt: 'Which is the smallest country in the world by area?', options: ['Vatican City', 'Monaco', 'San Marino', 'Liechtenstein'], hint: 'It is entirely inside another city.', why: 'Vatican City covers about 0.44 square kilometers and sits inside Rome.' },
+                        { lvl: 'hard', topic: 'Language', prompt: 'Which language has the most native speakers in the world?', options: ['Mandarin Chinese', 'English', 'Spanish', 'Hindi'], hint: 'It is spoken mainly in China.', why: 'Mandarin has the most native speakers. English has the most speakers overall, counting second-language speakers.' },
+                        { lvl: 'hard', topic: 'Science', prompt: 'Which organelle is known as the powerhouse of the cell?', options: ['Mitochondria', 'Nucleus', 'Ribosome', 'Golgi apparatus'], hint: 'It produces most of the cell’s ATP energy.', why: 'Mitochondria produce most of the energy a cell uses, as ATP.' },
+                        { lvl: 'hard', topic: 'Physics', prompt: 'Roughly how fast does light travel in a vacuum?', options: ['300,000 km per second', '30,000 km per second', '3,000,000 km per second', '300 km per second'], hint: 'Light from the Sun takes about 8 minutes to reach Earth.', why: 'Light travels at about 299,792 km per second in a vacuum.' },
+                        { lvl: 'hard', topic: 'Literature', prompt: 'Which novel opens with the line “Call me Ishmael”?', options: ['Moby-Dick', 'Typee', 'Billy Budd', 'The Old Man and the Sea'], hint: 'It is about a captain hunting a white whale.', why: 'Herman Melville’s Moby-Dick (1851) begins with “Call me Ishmael.”' },
+                        { lvl: 'hard', topic: 'Art', prompt: 'Who painted “The Starry Night”?', options: ['Vincent van Gogh', 'Claude Monet', 'Pablo Picasso', 'Salvador Dalí'], hint: 'He painted it in 1889 while staying at an asylum.', why: 'Van Gogh painted The Starry Night in 1889 at the Saint-Rémy asylum.' },
+                        { lvl: 'hard', topic: 'Music', prompt: 'How many strings does a standard violin have?', options: ['4', '5', '6', '8'], hint: 'They are tuned in fifths: G, D, A and E.', why: 'A standard violin has four strings, tuned G, D, A and E.' },
+                        { lvl: 'hard', topic: 'History', prompt: 'Which of the Seven Wonders of the Ancient World is the only one still standing today?', options: ['Great Pyramid of Giza', 'Hanging Gardens of Babylon', 'Colossus of Rhodes', 'Lighthouse of Alexandria'], hint: 'It is located in Egypt.', why: 'The Great Pyramid of Giza is the only one of the seven still standing.' },
+                        { lvl: 'hard', topic: 'Technology', prompt: 'In which year was the first version of the Python programming language released?', options: ['1991', '1985', '1995', '2000'], hint: 'Guido van Rossum released it in the early 1990s.', why: 'Python 0.9.0 was released in February 1991.' }
+                    ]
                 }
             };
 
             var TOTAL_MS = 5 * 60 * 1000;
             function timeLimit() { return difficulty === 'hard' ? 3 * 60 * 1000 : TOTAL_MS; }
             var QUESTIONS = 10;
+            var HINT_COST_MS = 15 * 1000;
+            var HINTS_PER_GAME = 3;
+            var LEVEL_NAMES = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+            // Remember the default difficulty labels so other quizzes can restore them.
+            var DIFF_DEFAULTS = {};
+            document.querySelectorAll('.diff-btn').forEach(function (b) {
+                DIFF_DEFAULTS[b.getAttribute('data-diff')] = b.innerHTML;
+            });
             var KEYS = ['A', 'B', 'C', 'D'];
 
             var state = null;
@@ -636,15 +714,22 @@
             // Build 10 questions: a random country each, 4 options, one correct.
             // Reasoning quizzes: pick 10 random items; the first option is the correct one.
             function buildBankQuestions(quiz) {
-                return shuffle(quiz.bank).slice(0, QUESTIONS).map(function (item) {
+                // Leveled quizzes (trivia) draw only from the chosen level.
+                var pool = quiz.leveled ? quiz.bank.filter(function (it) { return it.lvl === difficulty; }) : quiz.bank;
+                return shuffle(pool).slice(0, QUESTIONS).map(function (item) {
                     return {
                         prompt: item.prompt,
                         flag: '',
-                        scenario: true,
+                        scenario: !quiz.leveled,
                         options: shuffle(item.options),
                         correct: item.options[0],
                         why: item.why,
-                        hard: false,
+                        hint: item.hint || '',
+                        tag: quiz.leveled ? item.topic + ' · ' + LEVEL_NAMES[difficulty] : '',
+                        hard: !!quiz.leveled && difficulty === 'hard',
+                        hintUsed: false,
+                        clueUsed: false,
+                        removed: [],
                         picked: null
                     };
                 });
@@ -697,6 +782,21 @@
                     $('introTitle').textContent = 'Ready for ' + q.title + '?';
                     $('introLede').textContent = q.lede;
                     $('diffPick').hidden = !!q.noDifficulty;
+                    $('hintRule').hidden = !q.hints;
+                    document.querySelectorAll('.diff-btn').forEach(function (b) {
+                        var key = b.getAttribute('data-diff');
+                        if (q.levels) {
+                            b.textContent = '';
+                            var s = document.createElement('span');
+                            s.textContent = q.levels[key][0];
+                            var sm = document.createElement('small');
+                            sm.textContent = q.levels[key][1];
+                            b.appendChild(s);
+                            b.appendChild(sm);
+                        } else {
+                            b.innerHTML = DIFF_DEFAULTS[key];
+                        }
+                    });
                     if (q.noDifficulty) {
                         difficulty = 'easy';
                         document.querySelectorAll('.diff-btn').forEach(function (x) {
@@ -714,7 +814,7 @@
 
             // ---------- countdown ----------
             function startCountdown() {
-                state = { quiz: QUIZZES[currentKey], key: currentKey, questions: buildQuestions(QUIZZES[currentKey]), index: 0, ended: false };
+                state = { quiz: QUIZZES[currentKey], key: currentKey, questions: buildQuestions(QUIZZES[currentKey]), index: 0, ended: false, hintsLeft: QUIZZES[currentKey].hints ? HINTS_PER_GAME : 0 };
                 show('countdown');
                 var n = 3;
                 $('countNum').textContent = n;
@@ -778,7 +878,7 @@
             function renderQuestion() {
                 var q = state.questions[state.index];
                 var total = state.questions.length;
-                $('qnum').textContent = 'Question ' + (state.index + 1) + ' of ' + total + (q.hard ? '  🔥 Hard' : '');
+                $('qnum').textContent = 'Question ' + (state.index + 1) + ' of ' + total + (q.hard ? '  🔥 Hard' : '') + (q.tag ? '  · ' + q.tag : '');
                 $('question').textContent = q.prompt;
                 $('question').classList.toggle('scenario', !!q.scenario);
                 var flag = $('flag');
@@ -798,7 +898,7 @@
                 box.textContent = '';
                 q.options.forEach(function (text, i) {
                     var b = document.createElement('button');
-                    b.className = 'opt' + (q.picked === i ? ' picked' : '');
+                    b.className = 'opt' + (q.picked === i ? ' picked' : '') + (q.removed.indexOf(i) !== -1 ? ' gone' : '');
                     b.setAttribute('data-key', KEYS[i]);
                     b.textContent = text;
                     b.addEventListener('click', function () { pick(i); });
@@ -807,10 +907,23 @@
                 $('prevBtn').disabled = state.index === 0;
                 $('nextBtn').disabled = q.picked === null;
                 $('nextBtn').textContent = state.index === total - 1 ? 'Finish 🏁' : 'Next →';
+
+                // hints (trivia only): one per question, shared pool of HINTS_PER_GAME per game
+                var hasHints = !!state.quiz.hints;
+                $('hintBar').hidden = !hasHints;
+                $('clueBox').hidden = !(hasHints && q.clueUsed);
+                $('clueBox').textContent = q.clueUsed ? '💡 ' + q.hint : '';
+                if (hasHints) {
+                    $('hintLeft').textContent = '💡 Hints left: ' + state.hintsLeft + ' of ' + HINTS_PER_GAME;
+                    var noHint = q.hintUsed || state.hintsLeft <= 0;
+                    $('clueBtn').disabled = noHint;
+                    $('fiftyBtn').disabled = noHint;
+                }
             }
 
             function pick(i) {
                 if (!state || state.ended || timer.paused) return;
+                if (state.questions[state.index].removed.indexOf(i) !== -1) return;
                 state.questions[state.index].picked = i;
                 renderQuestion();
             }
@@ -842,6 +955,28 @@
                 if (window.confirm('Give up this quiz? You will still see all the answers.')) finish('gaveup');
             }
 
+            function useHint(kind) {
+                if (!state || state.ended || timer.paused || !state.quiz.hints) return;
+                var q = state.questions[state.index];
+                if (q.hintUsed || state.hintsLeft <= 0) return;
+                q.hintUsed = true;
+                state.hintsLeft -= 1;
+                if (kind === 'clue') {
+                    q.clueUsed = true;
+                } else {
+                    // 50:50: remove two of the wrong answers (the correct one always stays)
+                    var wrong = [];
+                    q.options.forEach(function (t, i) { if (t !== q.correct) wrong.push(i); });
+                    q.removed = shuffle(wrong).slice(0, 2);
+                    if (q.picked !== null && q.removed.indexOf(q.picked) !== -1) q.picked = null;
+                }
+                timer.remaining -= HINT_COST_MS;
+                renderTimer();
+                renderQuestion();
+            }
+
+            $('clueBtn').addEventListener('click', function () { useHint('clue'); });
+            $('fiftyBtn').addEventListener('click', function () { useHint('fifty'); });
             $('nextBtn').addEventListener('click', nextQuestion);
             $('prevBtn').addEventListener('click', prevQuestion);
             $('giveUpBtn').addEventListener('click', giveUp);
