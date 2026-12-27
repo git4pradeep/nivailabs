@@ -59,6 +59,16 @@
             border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0.9rem; min-width: 0;
         }
         .form-row input:focus { outline: none; border-color: var(--cyan); }
+        .ac-wrap { position: relative; flex: 1 1 260px; min-width: 0; }
+        .ac-wrap input { width: 100%; }
+        .suggest {
+            position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 10; list-style: none; margin: 0; padding: 6px;
+            background: var(--card); border: 1px solid var(--line); border-radius: 14px; max-height: 320px; overflow-y: auto;
+            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.9);
+        }
+        .suggest li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 10px; cursor: pointer; color: var(--white); font-weight: 600; }
+        .suggest li:hover, .suggest li.active { background: rgba(198,255,61,0.12); }
+        .suggest li small { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
         .btn {
             font: inherit; font-weight: 900; font-size: 0.98rem; border: 0; cursor: pointer; border-radius: 14px;
             padding: 0.75rem 1.3rem; color: var(--ink); background: var(--lime);
@@ -116,7 +126,7 @@
                     <li><a href="/recommend.html" aria-current="page">Recommend</a></li>
                     <li><a href="/quizzes.html">Quizzes</a></li>
                     <li><a href="/games.html">Games</a></li>
-                    <li><a href="/team.html">Team</a></li>
+                    <li><a href="/about.html">About</a></li>
                 </ul>
             </nav>
         </div>
@@ -131,12 +141,14 @@
             <form id="recForm" class="field" autocomplete="off">
                 <label for="favInput">Your favourite movie</label>
                 <div class="form-row">
-                    <input type="text" id="favInput" list="titleList" placeholder="Type a movie name, e.g. Bhootham Preytham" aria-describedby="favHelp">
-                    <datalist id="titleList"></datalist>
+                    <div class="ac-wrap">
+                        <input type="text" id="favInput" placeholder="Type a movie name, e.g. Sambavam" aria-describedby="favHelp" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
+                        <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+                    </div>
                     <button class="btn" type="submit">Show recommendations</button>
                 </div>
             </form>
-            <p class="rules" id="favHelp"><b>Rules:</b> same genre as your movie, rating above 5 from a review site (films rated only by IMDb or TMDB are left out), best matches first. Same director or shared cast adds to the score.</p>
+            <p class="rules" id="favHelp"><b>Rules:</b> films must share at least half of their genres with your movie (close matches first), rated above 5 by a review site. IMDb- or TMDB-only ratings are left out. A few partial matches are shown only when there are fewer than four close ones. Same director or shared cast adds to the score.</p>
             <p class="msg" id="status" aria-live="polite">Loading the movie list…</p>
         </section>
 
@@ -156,7 +168,9 @@
             var movies = [];
             var form = document.getElementById('recForm');
             var input = document.getElementById('favInput');
-            var titleList = document.getElementById('titleList');
+            var suggest = document.getElementById('suggest');
+            var current = [];
+            var active = -1;
             var status = document.getElementById('status');
             var resultsWrap = document.getElementById('resultsWrap');
             var pickedTitle = document.getElementById('pickedTitle');
@@ -171,30 +185,168 @@
                 return typeof m.rating === 'number' && m.rating > 5 && /^Reviews:/.test(m.rating_source || '');
             }
 
+            // Titles matching what has been typed so far: names that start with the text first,
+            // then names with a word that starts with it, then names that contain it.
+            // Spelling-tolerant matching. Each word is folded to a common spelling first
+            // (bh -> b, ph -> f, w -> v, y -> i, repeated letters collapsed), so
+            // "Sambhavam" and "sambavam" match. Each typed word may then differ from the
+            // start of a title word by a small number of letters.
+            function foldWord(w) {
+                return w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+                    .replace(/ph/g, 'f').replace(/bh/g, 'b').replace(/dh/g, 'd')
+                    .replace(/th/g, 't').replace(/gh/g, 'g').replace(/kh/g, 'k')
+                    .replace(/w/g, 'v').replace(/y/g, 'i')
+                    .replace(/[^a-z0-9]/g, '').replace(/(.)\1+/g, '$1');
+            }
+
+            function foldWords(s) {
+                return String(s || '').split(/[^A-Za-z0-9\u00C0-\u024F]+/)
+                    .map(foldWord).filter(function (w) { return w.length > 0; });
+            }
+
+            function editDistance(a, b) {
+                var prev = [], cur = [], i, j;
+                for (j = 0; j <= b.length; j++) { prev[j] = j; }
+                for (i = 1; i <= a.length; i++) {
+                    cur = [i];
+                    for (j = 1; j <= b.length; j++) {
+                        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+                    }
+                    prev = cur;
+                }
+                return prev[b.length];
+            }
+
+            // How far a typed word is from a title word's start: null if it does not match.
+            function wordDistance(qw, tw) {
+                // Short words must match exactly at the start; longer words may differ by 1 or 2 letters.
+                var allowed = qw.length <= 3 ? 0 : (qw.length <= 5 ? 1 : 2);
+                var d = editDistance(qw, tw.slice(0, qw.length));
+                return d <= allowed ? d : null;
+            }
+
+            function matchTitles(text, limit) {
+                var qWords = foldWords(text);
+                if (!qWords.length) { return []; }
+                var scored = [];
+                movies.forEach(function (m) {
+                    if (!m._words) { m._words = foldWords(m.title); }
+                    var tWords = m._words;
+                    var total = 0;
+                    var ok = qWords.every(function (qw) {
+                        var best = null;
+                        tWords.forEach(function (tw) {
+                            var d = wordDistance(qw, tw);
+                            if (d !== null && (best === null || d < best)) { best = d; }
+                        });
+                        if (best === null) { return false; }
+                        total += best;
+                        return true;
+                    });
+                    if (!ok) { return; }
+                    // Titles whose first word matches the first typed word rank above the rest.
+                    var startsWith = wordDistance(qWords[0], tWords[0] || '') !== null ? 0 : 0.5;
+                    scored.push({ movie: m, score: total + startsWith });
+                });
+                scored.sort(function (a, b) {
+                    return a.score - b.score || a.movie.title.localeCompare(b.movie.title);
+                });
+                return scored.slice(0, limit).map(function (x) { return x.movie; });
+            }
+
             function findMovie(text) {
                 var n = norm(text);
                 if (!n) { return null; }
                 var exact = movies.find(function (m) { return norm(m.title) === n; });
-                if (exact) { return exact; }
-                return movies.find(function (m) { return norm(m.title).indexOf(n) !== -1; }) || null;
+                return exact || matchTitles(text, 1)[0] || null;
             }
+
+            function closeSuggest() {
+                suggest.hidden = true;
+                suggest.textContent = '';
+                input.setAttribute('aria-expanded', 'false');
+                input.removeAttribute('aria-activedescendant');
+                current = [];
+                active = -1;
+            }
+
+            function chooseMovie(m) {
+                input.value = m.title;
+                closeSuggest();
+                showFor(m);
+            }
+
+            function setActive(i) {
+                active = i;
+                Array.prototype.forEach.call(suggest.querySelectorAll('li'), function (li, j) {
+                    li.classList.toggle('active', j === i);
+                });
+                input.setAttribute('aria-activedescendant', i >= 0 ? 'sug' + i : '');
+            }
+
+            // The list appears only while typing, never just from clicking or focusing the box.
+            function renderSuggest() {
+                suggest.textContent = '';
+                current = matchTitles(input.value, 8);
+                if (!current.length) { closeSuggest(); return; }
+                current.forEach(function (m, i) {
+                    var li = document.createElement('li');
+                    li.id = 'sug' + i;
+                    li.setAttribute('role', 'option');
+                    li.appendChild(document.createTextNode(m.title));
+                    var year = (m.release_date || '').slice(0, 4);
+                    if (year) { li.appendChild(el('small', '', year)); }
+                    // mousedown (not click) so the box does not lose focus first
+                    li.addEventListener('mousedown', function (e) { e.preventDefault(); chooseMovie(m); });
+                    suggest.appendChild(li);
+                });
+                active = -1;
+                suggest.hidden = false;
+                input.setAttribute('aria-expanded', 'true');
+            }
+
+            input.addEventListener('input', renderSuggest);
+            input.addEventListener('blur', closeSuggest);
+            input.addEventListener('keydown', function (e) {
+                if (suggest.hidden) { return; }
+                if (e.key === 'ArrowDown') { e.preventDefault(); setActive((active + 1) % current.length); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active <= 0 ? current.length - 1 : active - 1); }
+                else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); chooseMovie(current[active]); }
+                else if (e.key === 'Escape') { closeSuggest(); }
+            });
+
+            // Strong match: the films share at least half of their combined genres.
+            // Partial match: they share only some genres. Strong matches come first.
+            var MIN_RESULTS = 4;
+            var MAX_RESULTS = 12;
 
             function recommend(fav) {
                 var favGenres = fav.genres || [];
                 var favCast = fav.main_cast || [];
                 var favDirs = fav.director || [];
-                return movies
+                var items = movies
                     .filter(function (m) { return m.tmdb_id !== fav.tmdb_id && eligible(m); })
                     .map(function (m) {
-                        var shared = (m.genres || []).filter(function (g) { return favGenres.indexOf(g) !== -1; });
+                        var genres = m.genres || [];
+                        var shared = genres.filter(function (g) { return favGenres.indexOf(g) !== -1; });
+                        var union = {};
+                        genres.concat(favGenres).forEach(function (g) { union[g] = true; });
+                        var overlap = Object.keys(union).length ? shared.length / Object.keys(union).length : 0;
                         var sharedCast = (m.main_cast || []).filter(function (c) { return favCast.indexOf(c) !== -1; });
                         var sameDir = (m.director || []).some(function (d) { return favDirs.indexOf(d) !== -1; });
-                        var score = shared.length * 10 + m.rating + (sameDir ? 3 : 0) + sharedCast.length * 1.5;
-                        return { movie: m, shared: shared, sameDir: sameDir, sharedCast: sharedCast, score: score };
+                        var score = overlap * 10 + m.rating * 0.5 + (sameDir ? 2 : 0) + sharedCast.length;
+                        return { movie: m, shared: shared, overlap: overlap, sameDir: sameDir, sharedCast: sharedCast, score: score };
                     })
                     .filter(function (x) { return x.shared.length > 0; })
-                    .sort(function (a, b) { return b.score - a.score || b.movie.rating - a.movie.rating; })
-                    .slice(0, 12);
+                    .sort(function (a, b) { return b.score - a.score || b.movie.rating - a.movie.rating; });
+
+                var strong = items.filter(function (x) { return x.overlap >= 0.5; });
+                var partial = items.filter(function (x) { return x.overlap < 0.5; });
+                var result = strong.slice(0, MAX_RESULTS);
+                if (result.length < MIN_RESULTS) {
+                    result = result.concat(partial.slice(0, MIN_RESULTS - result.length));
+                }
+                return result;
             }
 
             function el(tag, cls, text) {
@@ -225,7 +377,7 @@
                 var year = (m.release_date || '').slice(0, 4);
                 body.appendChild(el('div', 'meta', [year, (m.genres || []).slice(0, 3).join(' · ')].filter(Boolean).join(' · ')));
                 body.appendChild(el('span', 'score', m.rating.toFixed(1) + ' / 10'));
-                var why = 'Shares: ' + item.shared.join(', ');
+                var why = (item.overlap >= 0.5 ? 'Close match' : 'Partial match') + ' · shares: ' + item.shared.join(', ');
                 if (item.sameDir) { why += ' · same director'; }
                 if (item.sharedCast.length) { why += ' · shared cast'; }
                 body.appendChild(el('div', 'why', why));
@@ -255,6 +407,7 @@
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
+                closeSuggest();
                 if (!movies.length) { return; }
                 var fav = findMovie(input.value);
                 if (!fav) {
@@ -273,11 +426,6 @@
                 })
                 .then(function (data) {
                     movies = (data.movies || []).slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
-                    movies.forEach(function (m) {
-                        var o = document.createElement('option');
-                        o.value = m.title;
-                        titleList.appendChild(o);
-                    });
                     status.textContent = 'Type a movie you like and press the button.';
                 })
                 .catch(function () {
