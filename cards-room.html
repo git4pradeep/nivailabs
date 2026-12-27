@@ -263,10 +263,10 @@
             <h2 style="font-size:1.8rem;font-weight:900;margin:0.8rem 0 0.2rem">Table lobby</h2>
             <p class="lede" style="margin:0" id="lobbyCount"></p>
             <div class="share">
-                <span style="font-weight:800">Tell your friends: open the link, then enter this code</span>
+                <span style="font-weight:800">Send your friends this one link. They open it, type their name and join.</span>
                 <code id="shareLink"></code>
-                <code id="shareCode" style="font-size:1.6rem;letter-spacing:0.2em;font-weight:900"></code>
-                <div class="row"><button class="btn cyan" id="copyBtn">Copy link and code</button><span id="copyNote" style="color:var(--muted);font-size:0.9rem"></span></div>
+                <div class="row"><button class="btn cyan" id="copyBtn">Copy invite link</button><span id="copyNote" style="color:var(--muted);font-size:0.9rem"></span></div>
+                <span style="color:var(--muted);font-size:0.9rem">Table code: <b id="shareCode" style="color:var(--white);letter-spacing:0.15em"></b></span>
             </div>
             <ul class="player-list" id="lobbyPlayers"></ul>
             <div class="lobby-actions">
@@ -652,7 +652,7 @@
             });
 
             $('copyBtn').addEventListener('click', function () {
-                var link = $('shareLink').textContent + '  Code: ' + ($('shareCode').textContent || '');
+                var link = $('shareLink').textContent;
                 var done = function () { $('copyNote').textContent = 'Copied!'; };
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(link).then(done, function () { $('copyNote').textContent = 'Select the link and copy it.'; });
@@ -663,8 +663,9 @@
 
             function renderLobby() {
                 sections('lobbyView');
-                $('shareLink').textContent = location.origin + '/cards-room.html';
-                $('shareCode').textContent = view.code || '';
+                var code = view.code || '';
+                $('shareLink').textContent = location.origin + '/cards-room.html' + (code ? '?code=' + encodeURIComponent(code) : '');
+                $('shareCode').textContent = code;
                 var n = view.players.length;
                 $('lobbyCount').textContent = n + ' of ' + view.maxPlayers + ' players joined. ' +
                     (n < view.minPlayers ? 'Need at least ' + view.minPlayers + ' to start.' : 'Ready to start.');
@@ -1010,6 +1011,21 @@
             }
             setInterval(updateTimer, 500);
 
+            // Invite link with the code in it (cards-room.html?code=XXXX): find the table,
+            // then the visitor is asked for their name and joins.
+            var codeParam = (params.get('code') || '').trim();
+            if (!validId && codeParam) {
+                busy = true;
+                request('POST', 'find', { code: codeParam }).then(function (d) {
+                    busy = false;
+                    if (d.error) { showError(d.message); sections('createView'); return; }
+                    tableId = d.id;
+                    validId = true;
+                    history.replaceState(null, '', '/cards-room.html?s=' + encodeURIComponent(d.id));
+                    route();
+                });
+                return;
+            }
             if (!validId && tableId) {
                 showError('This table link is not valid.');
             }
