@@ -29,13 +29,6 @@
             flex-direction: column;
             min-height: 100vh;
         }
-        .glow {
-            position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none;
-            animation: drift 14s ease-in-out infinite alternate;
-        }
-        .glow.a { width: 420px; height: 420px; background: var(--pink); top: -120px; left: -100px; }
-        .glow.b { width: 480px; height: 480px; background: var(--violet); bottom: -160px; right: -140px; animation-delay: -6s; }
-        .glow.c { width: 260px; height: 260px; background: var(--cyan); top: 40%; left: 55%; opacity: 0.35; animation-delay: -3s; }
         @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, -30px) scale(1.12); } }
 
         .wrap { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem 1.25rem; }
@@ -122,9 +115,6 @@
     <script src="/site-header.js" defer></script>
 </head>
 <body>
-    <div class="glow a" aria-hidden="true"></div>
-    <div class="glow b" aria-hidden="true"></div>
-    <div class="glow c" aria-hidden="true"></div>
 
     <header class="site-header">
         <div class="banner">

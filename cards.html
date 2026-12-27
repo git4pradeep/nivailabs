@@ -29,9 +29,6 @@
             min-height: 100vh; overflow-x: hidden;
         }
         [hidden] { display: none !important; }
-        .glow { position: fixed; border-radius: 50%; filter: blur(100px); opacity: 0.4; pointer-events: none; z-index: 0; animation: drift 16s ease-in-out infinite alternate; }
-        .glow.a { width: 460px; height: 460px; background: var(--cyan); top: -160px; left: -140px; opacity: 0.25; }
-        .glow.b { width: 520px; height: 520px; background: var(--pink); bottom: -200px; right: -160px; animation-delay: -7s; opacity: 0.3; }
         @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.12); } }
 
         /* header / nav (same as the rest of the site) */
@@ -210,8 +207,6 @@
     <script src="/site-header.js" defer></script>
 </head>
 <body>
-    <div class="glow a" aria-hidden="true"></div>
-    <div class="glow b" aria-hidden="true"></div>
 
     <header class="site-header">
         <div class="banner">
