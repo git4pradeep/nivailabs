@@ -73,6 +73,7 @@
   },
   "Mirzapur: The Movie": {
     "rating": 6.2,
+    "confirmations": 6,
     "source": "Bollywood Hungama 4, Deccan Herald 3.5, Outlook 3, Pinkvilla 3, FilmiBeat 3, Open 2 (average of critics, out of 5)"
   },
   "Tere Ishk Mein": {
@@ -85,6 +86,7 @@
   },
   "Idhayam Murali": {
     "rating": 6.0,
+    "confirmations": 3,
     "source": "Flickonclick, Times of India, NDTV (3/5 each)"
   },
     "Adhey Neevu Adhey Nenu": {

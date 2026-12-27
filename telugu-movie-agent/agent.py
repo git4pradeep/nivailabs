@@ -550,7 +550,8 @@ def combine_rating(info: dict, sources: dict) -> tuple[float | None, str, int]:
 
     g = sources.get("google", {}).get(title) or sources.get("google", {}).get(orig)
     if g and g.get("rating"):
-        return round(float(g["rating"]), 1), g.get("source", "Google"), 1
+        # A manual entry can list several sources; "confirmations" gives their count (default 1).
+        return round(float(g["rating"]), 1), g.get("source", "Google"), int(g.get("confirmations", 1))
     return None, "", 0
 
 

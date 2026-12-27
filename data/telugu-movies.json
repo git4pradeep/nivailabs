@@ -13531,11 +13531,11 @@
       "dubbed_telugu": true,
       "rating": 6.0,
       "rating_source": "Flickonclick, Times of India, NDTV (3/5 each)",
-      "recheck": true,
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false,
+      "recommended": true,
       "one_time_watch": false
     },
     {
@@ -13750,11 +13750,11 @@
       "dubbed_telugu": true,
       "rating": 6.2,
       "rating_source": "Bollywood Hungama 4, Deccan Herald 3.5, Outlook 3, Pinkvilla 3, FilmiBeat 3, Open 2 (average of critics, out of 5)",
-      "recheck": true,
+      "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false,
+      "recommended": true,
       "one_time_watch": false
     },
     {
