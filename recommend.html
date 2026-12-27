@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendation Engine | Niv AI Labs</title>
+    <meta name="description" content="Tell us your favourite Telugu movie and get similar films with the same genre and a review-site rating above 5.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/recommend.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Recommendation Engine | Niv AI Labs">
+    <meta property="og:description" content="Enter your favourite Telugu movie and see similar films worth watching.">
+    <meta property="og:url" content="https://nivailabs.online/recommend.html">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --line: rgba(255,255,255,0.09);
+            --lime: #c6ff3d; --cyan: #3de3ff; --pink: #ff3d9a;
+            --white: #f5f7ff; --muted: #9aa3bd;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body { font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+        [hidden] { display: none !important; }
+
+        /* header (same as the rest of the site) */
+        header { position: relative; z-index: 5; }
+        .banner { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; }
+        .logo img { height: 34px; }
+        .logo-ai { color: var(--lime); margin-left: 0.2rem; }
+        .logo-labs { color: var(--muted); margin-left: 0.2rem; }
+        .nav-links { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
+        .hamburger { display: none; background: none; border: 0; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; }
+        @media (max-width: 640px) {
+            .hamburger { display: block; }
+            .nav-links { display: none; position: absolute; right: 1rem; top: 60px; flex-direction: column; background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--line); }
+            .nav-links.active { display: flex; }
+        }
+
+        main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+        h1 { font-size: clamp(2.2rem, 7vw, 4rem); font-weight: 900; line-height: 1; margin: 0.6rem 0; letter-spacing: -0.02em; }
+        .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .lede { color: var(--muted); font-size: 1.05rem; max-width: 42rem; line-height: 1.6; }
+        .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(198,255,61,0.1); border: 1px solid rgba(198,255,61,0.45); color: var(--lime); font-weight: 700; font-size: 0.85rem; }
+
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.1rem, 3vw, 1.6rem); margin-top: 1.4rem; }
+        .field label { display: block; font-weight: 800; margin-bottom: 0.5rem; }
+        .form-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .form-row input {
+            flex: 1 1 260px; font: inherit; font-size: 1rem; color: var(--white); background: rgba(255,255,255,0.04);
+            border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0.9rem; min-width: 0;
+        }
+        .form-row input:focus { outline: none; border-color: var(--cyan); }
+        .btn {
+            font: inherit; font-weight: 900; font-size: 0.98rem; border: 0; cursor: pointer; border-radius: 14px;
+            padding: 0.75rem 1.3rem; color: var(--ink); background: var(--lime);
+        }
+        .btn:hover { filter: brightness(1.08); }
+        .btn:focus-visible, .form-row input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .rules { color: var(--muted); font-size: 0.9rem; margin-top: 0.8rem; line-height: 1.5; }
+        .rules b { color: var(--white); }
+        .msg { color: var(--muted); margin-top: 1rem; line-height: 1.5; }
+        .msg.warn { color: var(--pink); }
+
+        .picked { margin-top: 1.6rem; }
+        .picked h2 { font-size: 1.3rem; font-weight: 900; margin: 0 0 0.3rem; }
+        .picked p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+        .rec {
+            background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+        }
+        .rec .art { aspect-ratio: 2 / 3; background: radial-gradient(ellipse at 50% 20%, #1b1f2e, #0b0d16); display: grid; place-items: center; }
+        .rec .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .rec .art span { font-size: 2.6rem; font-weight: 900; color: var(--muted); }
+        .rec .body { padding: 0.8rem 0.9rem 0.95rem; display: grid; gap: 0.35rem; }
+        .rec .title { font-weight: 800; font-size: 1rem; line-height: 1.25; }
+        .rec .meta { color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
+        .rec .score { display: inline-block; justify-self: start; font-weight: 900; color: var(--ink); background: var(--lime); border-radius: 999px; padding: 0.12rem 0.55rem; font-size: 0.85rem; }
+        .rec .why { color: var(--cyan); font-size: 0.82rem; font-weight: 700; }
+
+        footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
+        footer a { color: var(--lime); text-decoration: none; }
+        @media (max-width: 640px) {
+            .banner { padding: 0.7rem 1rem; }
+            main { padding: 1rem 0.8rem 3rem; }
+            .grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+            .rec .title { font-size: 0.92rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/fun.html">Movies</a></li>
+                    <li><a href="/recommend.html" aria-current="page">Recommend</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/games.html">Games</a></li>
+                    <li><a href="/team.html">Team</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <span class="pill">🎯 Recommendation Engine</span>
+        <h1><span class="grad">Find your next</span> Telugu movie.</h1>
+        <p class="lede">Enter a movie you liked. We suggest films that share its genre and have a review-site rating above 5.</p>
+
+        <section class="panel">
+            <form id="recForm" class="field" autocomplete="off">
+                <label for="favInput">Your favourite movie</label>
+                <div class="form-row">
+                    <input type="text" id="favInput" list="titleList" placeholder="Type a movie name, e.g. Bhootham Preytham" aria-describedby="favHelp">
+                    <datalist id="titleList"></datalist>
+                    <button class="btn" type="submit">Show recommendations</button>
+                </div>
+            </form>
+            <p class="rules" id="favHelp"><b>Rules:</b> same genre as your movie, rating above 5 from a review site (films rated only by IMDb or TMDB are left out), best matches first. Same director or shared cast adds to the score.</p>
+            <p class="msg" id="status" aria-live="polite">Loading the movie list…</p>
+        </section>
+
+        <section class="picked" id="resultsWrap" hidden>
+            <h2 id="pickedTitle"></h2>
+            <p id="pickedMeta"></p>
+            <div class="grid" id="results"></div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            var movies = [];
+            var form = document.getElementById('recForm');
+            var input = document.getElementById('favInput');
+            var titleList = document.getElementById('titleList');
+            var status = document.getElementById('status');
+            var resultsWrap = document.getElementById('resultsWrap');
+            var pickedTitle = document.getElementById('pickedTitle');
+            var pickedMeta = document.getElementById('pickedMeta');
+            var results = document.getElementById('results');
+
+            function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+            // Only films with a review-site score above 5 can be recommended.
+            // IMDb- or TMDB-only ratings are left out, as the user decided.
+            function eligible(m) {
+                return typeof m.rating === 'number' && m.rating > 5 && /^Reviews:/.test(m.rating_source || '');
+            }
+
+            function findMovie(text) {
+                var n = norm(text);
+                if (!n) { return null; }
+                var exact = movies.find(function (m) { return norm(m.title) === n; });
+                if (exact) { return exact; }
+                return movies.find(function (m) { return norm(m.title).indexOf(n) !== -1; }) || null;
+            }
+
+            function recommend(fav) {
+                var favGenres = fav.genres || [];
+                var favCast = fav.main_cast || [];
+                var favDirs = fav.director || [];
+                return movies
+                    .filter(function (m) { return m.tmdb_id !== fav.tmdb_id && eligible(m); })
+                    .map(function (m) {
+                        var shared = (m.genres || []).filter(function (g) { return favGenres.indexOf(g) !== -1; });
+                        var sharedCast = (m.main_cast || []).filter(function (c) { return favCast.indexOf(c) !== -1; });
+                        var sameDir = (m.director || []).some(function (d) { return favDirs.indexOf(d) !== -1; });
+                        var score = shared.length * 10 + m.rating + (sameDir ? 3 : 0) + sharedCast.length * 1.5;
+                        return { movie: m, shared: shared, sameDir: sameDir, sharedCast: sharedCast, score: score };
+                    })
+                    .filter(function (x) { return x.shared.length > 0; })
+                    .sort(function (a, b) { return b.score - a.score || b.movie.rating - a.movie.rating; })
+                    .slice(0, 12);
+            }
+
+            function el(tag, cls, text) {
+                var n = document.createElement(tag);
+                if (cls) { n.className = cls; }
+                if (text !== undefined) { n.textContent = text; }
+                return n;
+            }
+
+            function renderCard(item) {
+                var m = item.movie;
+                var card = el('article', 'rec');
+
+                var art = el('div', 'art');
+                if (m.poster) {
+                    var img = document.createElement('img');
+                    img.src = m.poster;
+                    img.alt = m.title;
+                    img.loading = 'lazy';
+                    art.appendChild(img);
+                } else {
+                    art.appendChild(el('span', '', (m.title || '?').charAt(0)));
+                }
+                card.appendChild(art);
+
+                var body = el('div', 'body');
+                body.appendChild(el('div', 'title', m.title));
+                var year = (m.release_date || '').slice(0, 4);
+                body.appendChild(el('div', 'meta', [year, (m.genres || []).slice(0, 3).join(' · ')].filter(Boolean).join(' · ')));
+                body.appendChild(el('span', 'score', m.rating.toFixed(1) + ' / 10'));
+                var why = 'Shares: ' + item.shared.join(', ');
+                if (item.sameDir) { why += ' · same director'; }
+                if (item.sharedCast.length) { why += ' · shared cast'; }
+                body.appendChild(el('div', 'why', why));
+                if (m.director && m.director.length) {
+                    body.appendChild(el('div', 'meta', 'Director: ' + m.director.join(', ')));
+                }
+                card.appendChild(body);
+                return card;
+            }
+
+            function showFor(fav) {
+                var items = recommend(fav);
+                pickedTitle.textContent = 'Because you liked ' + fav.title;
+                pickedMeta.textContent = 'Genres: ' + ((fav.genres || []).join(', ') || 'not listed');
+                results.textContent = '';
+                if (!items.length) {
+                    status.textContent = 'No films with a matching genre and a review-site rating above 5 yet.';
+                    status.className = 'msg warn';
+                    resultsWrap.hidden = true;
+                    return;
+                }
+                items.forEach(function (item) { results.appendChild(renderCard(item)); });
+                status.textContent = items.length + ' suggestion' + (items.length === 1 ? '' : 's') + ' found.';
+                status.className = 'msg';
+                resultsWrap.hidden = false;
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!movies.length) { return; }
+                var fav = findMovie(input.value);
+                if (!fav) {
+                    status.textContent = 'We could not find that movie. Pick one from the suggestions list.';
+                    status.className = 'msg warn';
+                    resultsWrap.hidden = true;
+                    return;
+                }
+                showFor(fav);
+            });
+
+            fetch('/data/telugu-movies.json', { cache: 'no-cache' })
+                .then(function (r) {
+                    if (!r.ok) { throw new Error('HTTP ' + r.status); }
+                    return r.json();
+                })
+                .then(function (data) {
+                    movies = (data.movies || []).slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
+                    movies.forEach(function (m) {
+                        var o = document.createElement('option');
+                        o.value = m.title;
+                        titleList.appendChild(o);
+                    });
+                    status.textContent = 'Type a movie you like and press the button.';
+                })
+                .catch(function () {
+                    status.textContent = 'The movie list is unavailable right now. Please check back later.';
+                    status.className = 'msg warn';
+                });
+        })();
+    </script>
+</body>
+</html>

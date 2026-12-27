@@ -20,9 +20,6 @@
         html, body { margin: 0; min-height: 100%; }
         body { font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white); min-height: 100vh; overflow-x: hidden; }
         [hidden] { display: none !important; }
-        .glow { position: fixed; border-radius: 50%; filter: blur(100px); opacity: 0.4; pointer-events: none; z-index: 0; }
-        .glow.a { width: 460px; height: 460px; background: var(--cyan); top: -160px; left: -140px; opacity: 0.25; }
-        .glow.b { width: 520px; height: 520px; background: var(--pink); bottom: -200px; right: -160px; opacity: 0.3; }
 
         header { position: relative; z-index: 5; }
         .banner { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto; }
@@ -193,8 +190,6 @@
     <script src="/site-header.js" defer></script>
 </head>
 <body>
-    <div class="glow a" aria-hidden="true"></div>
-    <div class="glow b" aria-hidden="true"></div>
 
     <header class="site-header">
         <div class="banner">
@@ -209,6 +204,7 @@
                 <ul class="nav-links" id="navLinks">
                     <li><a href="/">Home</a></li>
                     <li><a href="/fun.html">Movies</a></li>
+                    <li><a href="/recommend.html">Recommend</a></li>
                     <li><a href="/quizzes.html">Quizzes</a></li>
                     <li><a href="/games.html" aria-current="page">Games</a></li>
                     <li><a href="/team.html">Team</a></li>
