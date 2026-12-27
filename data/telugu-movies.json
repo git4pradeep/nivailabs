@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "window": [
     "2026-01-01",
     "2026-12-31"
@@ -80,8 +80,8 @@
         "Ramesh Indira",
         "Annapoorna"
       ],
-      "rating_tmdb": 0,
-      "votes": 0,
+      "rating_tmdb": 6.0,
+      "votes": 1,
       "runtime_min": 0,
       "certification_in": "",
       "story": "",
@@ -722,15 +722,15 @@
         "Jayaram",
         "Satya"
       ],
-      "rating_tmdb": 6.5,
-      "votes": 2,
+      "rating_tmdb": 6.3,
+      "votes": 3,
       "runtime_min": 174,
       "certification_in": "UA",
       "story": "In a desperate quest to decode ancient cave carvings, a treasure hunter hungry for untold riches, an obsessed archaeologist, and a devoted history student race against time to unravel a prophecy tied to royal lineage and the impending apocalypse, confronting the forces of destiny and evil along the way.",
       "status": "Released",
       "imdb_id": "tt28666886",
       "tmdb_url": "https://www.themoviedb.org/movie/1395627",
-      "poster": "https://image.tmdb.org/t/p/w342/7G1GaDcuznElF1VgC9GnHH9imiH.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg",
       "ott_platforms_in": [
         "Zee5"
       ],
@@ -1191,13 +1191,15 @@
     },
     {
       "tmdb_id": 1322273,
-      "title": "A STAR IN THE SKY",
+      "title": "Aakasamlo Oka Tara",
       "ott_date_abroad": "",
       "ott_region_abroad": "",
       "original_title": "ఆకాశం లో ఒక తార",
       "original_language": "te",
       "spoken_languages": [
-        "te"
+        "te",
+        "ty",
+        "en"
       ],
       "release_date": "2026-11-20",
       "theatre_date": "2026-11-20",
@@ -1216,27 +1218,29 @@
         "Ruhani Sharma",
         "Swasika"
       ],
-      "rating_tmdb": 9.3,
-      "votes": 3,
+      "rating_tmdb": 8.9,
+      "votes": 7,
       "runtime_min": 159,
       "certification_in": "U/A 13+",
       "story": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
       "status": "Released",
       "imdb_id": "tt33044571",
       "tmdb_url": "https://www.themoviedb.org/movie/1322273",
-      "poster": "https://image.tmdb.org/t/p/w342/ti8K4PFdvjqPNaBYHP5xbNsvg2d.jpg",
-      "ott_platforms_in": [],
+      "poster": "https://image.tmdb.org/t/p/w342/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
       "rent_buy_in": [],
-      "watch_link_in": "",
+      "watch_link_in": "https://www.themoviedb.org/movie/1322273-akasm-lo-ok-tar/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
-      "rating": null,
-      "rating_source": "",
+      "rating": 6.0,
+      "rating_source": "Reviews: GreatAndhra",
       "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
-      "recommended": false,
+      "recommended": true,
       "one_time_watch": false
     },
     {
@@ -1266,8 +1270,8 @@
         "Maganti Srinath",
         "Anisha Ambrose"
       ],
-      "rating_tmdb": 7.0,
-      "votes": 3,
+      "rating_tmdb": 7.2,
+      "votes": 5,
       "runtime_min": 155,
       "certification_in": "U/A 16+",
       "story": "After their second film flops, four friends reunite to make another, but clashing egos and mounting responsibilities threaten their friendship and dreams.",
@@ -1566,8 +1570,8 @@
         "Raghu Babu",
         "Rajitha"
       ],
-      "rating_tmdb": 6.3,
-      "votes": 3,
+      "rating_tmdb": 5.5,
+      "votes": 4,
       "runtime_min": 136,
       "certification_in": "",
       "story": "A young man with a compulsive stealing habit brings trouble upon his family, who must deal with the consequences of his actions.",
@@ -1740,7 +1744,7 @@
       "rating": 9.1,
       "rating_source": "IMDb",
       "recheck": true,
-      "now_in_theatres": true,
+      "now_in_theatres": false,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
@@ -2144,7 +2148,7 @@
       "status": "Released",
       "imdb_id": "tt32324552",
       "tmdb_url": "https://www.themoviedb.org/movie/1389379",
-      "poster": "https://image.tmdb.org/t/p/w342/cXaCyYYbafVyMrs8rwKmxezBYPJ.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/rMg3BFUKs8IaekSJgMT1IYmypk.jpg",
       "ott_platforms_in": [
         "Netflix"
       ],
@@ -11456,7 +11460,7 @@
         "Senthil Krishna Rajamani"
       ],
       "rating_tmdb": 7.2,
-      "votes": 26,
+      "votes": 27,
       "runtime_min": 127,
       "certification_in": "U/A 13+",
       "story": "Three Kerala Police officers venture into a mysterious forest on the Kerala-Tamil Nadu border to find a missing officer. They encounter strange time-related phenomena, uncovering the hidden secrets of Velloorkkatt forest.",
@@ -11510,14 +11514,14 @@
         "Vidya Balan"
       ],
       "rating_tmdb": 7.5,
-      "votes": 54,
+      "votes": 55,
       "runtime_min": 165,
       "certification_in": "U/A 16+",
       "story": "When a dangerous syndicate threatens his family, retired jailer Tiger Muthuvel Pandian goes undercover as a driver to battle enemies from the shadows.",
       "status": "Released",
       "imdb_id": "tt33318732",
       "tmdb_url": "https://www.themoviedb.org/movie/1234139",
-      "poster": "https://image.tmdb.org/t/p/w342/pe0waVwp4axDz02myzoYS2TrJbE.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/upwdEyhhYZ7pT2hD535fr2MGfpx.jpg",
       "ott_platforms_in": [
         "Amazon Prime Video",
         "Amazon Prime Video with Ads"
@@ -11566,7 +11570,7 @@
         "Arun Govil"
       ],
       "rating_tmdb": 7.4,
-      "votes": 122,
+      "votes": 126,
       "runtime_min": 195,
       "certification_in": "U",
       "story": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
@@ -11723,8 +11727,8 @@
         "Purnima Tiwari",
         "Anil Rastogi"
       ],
-      "rating_tmdb": 7.8,
-      "votes": 27,
+      "rating_tmdb": 7.7,
+      "votes": 28,
       "runtime_min": 150,
       "certification_in": "U",
       "story": "A grieving boy seeks God to meet his departed mother, and in finding the divine, learns to serve humanity with miracles of love, food and silent blessings, becoming Hanuman Ansh, Neem Karoli Baba.",
@@ -11997,7 +12001,7 @@
         "Sanjay Dutt"
       ],
       "rating_tmdb": 7.3,
-      "votes": 412,
+      "votes": 411,
       "runtime_min": 214,
       "certification_in": "A",
       "story": "In the early 2000s, an undercover operative infiltrates Karachi's underworld, breaking into its inner circle to dismantle a violent nexus from within.",
@@ -12319,8 +12323,8 @@
         "Hakkim Shajahan",
         "Suhasini Maniratnam"
       ],
-      "rating_tmdb": 7.2,
-      "votes": 4,
+      "rating_tmdb": 7.0,
+      "votes": 5,
       "runtime_min": 149,
       "certification_in": "U/A 16+",
       "story": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
@@ -12373,7 +12377,7 @@
         "Suresh Mathiyalagan"
       ],
       "rating_tmdb": 7.8,
-      "votes": 52,
+      "votes": 54,
       "runtime_min": 149,
       "certification_in": "U/A 16+",
       "story": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and...",
@@ -12479,8 +12483,8 @@
         "Ashika Ranganath",
         "Rajisha Vijayan"
       ],
-      "rating_tmdb": 5.0,
-      "votes": 11,
+      "rating_tmdb": 4.8,
+      "votes": 12,
       "runtime_min": 179,
       "certification_in": "U/A 16+",
       "story": "When the mysterious Black Dagger threatens national security, Inspector Vijay embarks on his most dangerous mission yet. As the battle unfolds, the extraordinary origin of legendary spy Sardar is finally revealed, uncovering the sacrifices that forged a legend and the secrets that could shape the future.",
@@ -12585,9 +12589,9 @@
       ],
       "main_cast": [
         "Vijay",
-        "Pooja Hegde",
-        "Bobby Deol",
         "Mamitha Baiju",
+        "Bobby Deol",
+        "Pooja Hegde",
         "Priyamani"
       ],
       "rating_tmdb": 4.8,
@@ -13726,8 +13730,8 @@
         "Jitendra Kumar",
         "Ravi Kishan"
       ],
-      "rating_tmdb": 7.3,
-      "votes": 42,
+      "rating_tmdb": 7.2,
+      "votes": 43,
       "runtime_min": 197,
       "certification_in": "A",
       "story": "Akhandanand Tripathi sits on the throne of Mirzapur. Munna Tripathi is heir apparent. Rati Shankar Shukla is the rival from Jaunpur. And, Guddu and Bablu are the two brothers who came like a tornado and changed things irreversibly. And now comes a new claimant in town. Babban Babua, from the desert of Jaisalmer. A...",
@@ -13833,8 +13837,8 @@
         "Sahasra Sree",
         "Santhy Balachandran"
       ],
-      "rating_tmdb": 8.1,
-      "votes": 35,
+      "rating_tmdb": 8.2,
+      "votes": 36,
       "runtime_min": 159,
       "certification_in": "U/A 13+",
       "story": "In 1986 Madras, a timid eight-year-old boy accidentally traps a feared gangster inside a deserted school toilet. As the gangster is forced to confront hunger, loneliness and his own vulnerability, an unlikely bond begins to grow between the two.",
@@ -13889,7 +13893,7 @@
         "Indrans"
       ],
       "rating_tmdb": 7.6,
-      "votes": 18,
+      "votes": 19,
       "runtime_min": 178,
       "certification_in": "U/A 16+",
       "story": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
@@ -15783,46 +15787,6 @@
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false
-    },
-    {
-      "tmdb_id": -71222352,
-      "title": "Aakasamlo Oka Tara",
-      "original_title": "Aakasamlo Oka Tara",
-      "original_language": "te",
-      "ott_date_abroad": "",
-      "ott_region_abroad": "",
-      "spoken_languages": [
-        "te"
-      ],
-      "release_date": "2026-11-20",
-      "theatre_date": "2026-11-20",
-      "ott_date": "",
-      "genres": [],
-      "director": [],
-      "main_cast": [],
-      "rating_tmdb": 0,
-      "votes": 0,
-      "runtime_min": null,
-      "certification_in": "",
-      "story": "",
-      "status": "Released (auto)",
-      "imdb_id": null,
-      "tmdb_url": "",
-      "poster": "",
-      "ott_platforms_in": [],
-      "rent_buy_in": [],
-      "watch_link_in": "",
-      "auto_score": 3.0,
-      "auto_source": "https://www.greatandhra.com/movies/reviews/aakasamlo-oka-tara-review-a-film-with-a-good-message/",
-      "media_type": "movie",
-      "rating": 6.0,
-      "rating_source": "Reviews: GreatAndhra",
-      "recheck": false,
-      "now_in_theatres": true,
-      "now_on_ott": false,
-      "upcoming_ott": false,
-      "recommended": true,
       "one_time_watch": false
     }
   ]
