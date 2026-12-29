@@ -102,6 +102,9 @@
         .log li b { color: var(--white); }
         .log .ok { color: var(--good); }
         .log .no { color: var(--bad); }
+        .options { list-style: none; padding: 0; margin: 0.8rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 600px; text-align: left; }
+        .options li { background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.8rem; font-weight: 700; }
+        @media (max-width: 640px) { .options { grid-template-columns: 1fr; } }
 
         /* result */
         .winner { font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 900; line-height: 1.1; text-align: center; margin: 0.6rem 0; }
@@ -197,7 +200,7 @@
                 <ul class="rules">
                     <li><b>Turns:</b> Team 1 and Team 2 take turns, starting with Team 1. Each team gets the same number of questions.</li>
                     <li><b>Difficulty:</b> the first rounds are easy, the middle rounds medium, and the last rounds hard. In each round, both teams get a question of the same level.</li>
-                    <li><b>Points:</b> 10 for a correct answer, 0 for a wrong one or no answer.</li>
+                    <li><b>Points:</b> 10 for a correct answer. If you show the options first, a correct answer is worth 5. A wrong or missing answer scores 0.</li>
                     <li><b>Host:</b> tap <b>Show answer</b> to see the answer, then mark it right or wrong. You can undo the last mark.</li>
                 </ul>
 
@@ -235,6 +238,8 @@
                 <div class="qtext" id="qtext"></div>
                 <div class="answer" id="answer" aria-live="polite"></div>
                 <button class="btn ghost" id="revealBtn" style="margin-top:0.8rem">Show answer</button>
+                <div><button class="btn ghost" id="optsBtn" style="margin-top:0.6rem">Show options · team answers for 5 points</button></div>
+                <ol class="options" id="options" hidden></ol>
             </div>
 
             <div class="judge">
@@ -506,6 +511,218 @@
             ];
 
             // Difficulty for each question, by position in the bank: 1 easy, 2 medium, 3 hard.
+            // Three wrong answers for each question, in the same order as the banks. Used for the options.
+            var DISTRACTORS = {"general":[["London","Las Vegas","Los Angeles"],
+                ["Melbourne","Auckland","Singapore"],
+                ["Julian","Lunar","Hijri"],
+                ["December","March","June"],
+                ["Mars","Apollo","Neptune"],
+                ["Samhain","Beltane","Yule"],
+                ["Cherries","Oranges","Dates"],
+                ["12 times","52 times","99 times"],
+                ["Italy","Mexico","Greece"],
+                ["Onam","Pongal","Baisakhi"],
+                ["Vishu","Bihu","Gudi Padwa"],
+                ["Holi","Onam","Pongal"],
+                ["Kerala","Punjab","Rajasthan"],
+                ["Diwali","Onam","Eid"],
+                ["Dragon","Rabbit","Tiger"],
+                ["Eagle","Owl","Swan"],
+                ["December 24","January 1","December 31"],
+                ["Dasher","Comet","Blitzen"],
+                ["Sydney","Melbourne","Perth"],
+                ["Saturn","Neptune","Earth"],
+                ["Venus","Jupiter","Mercury"],
+                ["Venus","Earth","Mars"],
+                ["Mercury","Mars","Jupiter"],
+                ["Jupiter","Uranus","Neptune"],
+                ["Ag","Go","Gd"],
+                ["So","Sd","Sn"],
+                ["CO2","O2","H2O2"],
+                ["Iron","Lead","Silver"],
+                ["Gold","Iron","Quartz"],
+                ["Joule","Watt","Pascal"],
+                ["Galileo Galilei","Albert Einstein","Marie Curie"],
+                ["Isaac Newton","Nikola Tesla","Stephen Hawking"],
+                ["Louis Pasteur","Marie Curie","Joseph Lister"],
+                ["Vitamin C","Vitamin A","Vitamin K"],
+                ["Two","Three","Six"],
+                ["186","226","256"],
+                ["Liver","Brain","Lungs"],
+                ["AB positive","A positive","B negative"],
+                ["Phobos","Titan","Europa"],
+                ["365","364","360"],
+                ["12","48","60"],
+                ["60","360","6000"],
+                ["240","720","3600"],
+                ["7","8","18"],
+                ["124","134","154"],
+                ["90","270","360"],
+                ["1","4","6"],
+                ["6","7","10"],
+                ["25","20","35"],
+                ["Five","Six","Nine"],
+                ["Six","Ten","Four"],
+                ["Two","Four","One"],
+                ["Elephant","Giraffe","Hippopotamus"],
+                ["Lion","Horse","Greyhound"],
+                ["Koala","Wombat","Opossum"],
+                ["Penguin","Emu","Ostrich"],
+                ["Wax","Milk","Silk"],
+                ["Puppy","Cub","Foal"],
+                ["A herd","A flock","A pack"],
+                ["Hanuman","Shiva","Krishna"],
+                ["Asiatic lion","Indian elephant","Snow leopard"],
+                ["Parrot","Crow","Sparrow"],
+                ["Rose","Jasmine","Marigold"],
+                ["Neem","Mango","Peepal"],
+                ["1950","1942","1931"],
+                ["Jawaharlal Nehru","Sardar Patel","Subhas Chandra Bose"],
+                ["Sardar Patel","B. R. Ambedkar","Lal Bahadur Shastri"],
+                ["Bankim Chandra Chattopadhyay","Sarojini Naidu","Mahatma Gandhi"],
+                ["Mumbai","Kolkata","Chennai"],
+                ["Udaipur","Jodhpur","Ajmer"],
+                ["Red Fort","Qutub Minar","Amber Fort"],
+                ["Chennai","Pune","Hyderabad"],
+                ["Yamuna","Godavari","Narmada"],
+                ["Dollar","Taka","Rupiah"],
+                ["Won","Yuan","Ringgit"],
+                ["Euro","Dollar","Franc"],
+                ["Euro","Pound","Yen"],
+                ["Lyon","Marseille","Nice"],
+                ["Munich","Hamburg","Frankfurt"],
+                ["Milan","Naples","Venice"],
+                ["Osaka","Kyoto","Seoul"],
+                ["Toronto","Montreal","Vancouver"],
+                ["Rio de Janeiro","São Paulo","Salvador"],
+                ["Pokhara","Lalitpur","Thimphu"],
+                ["Hanoi","Phnom Penh","Manila"],
+                ["Monaco","San Marino","Liechtenstein"],
+                ["Iceland","Madagascar","Borneo"],
+                ["Atlantic","Indian","Arctic"],
+                ["K2","Kangchenjunga","Makalu"],
+                ["Gobi","Kalahari","Arabian"],
+                ["Asia","Europe","South America"],
+                ["Philippines","Madagascar","Fiji"],
+                ["Amsterdam","Bruges","Bangkok"],
+                ["Japan","Mongolia","Korea"],
+                ["Bolivia","Ecuador","Chile"],
+                ["Norway","Japan","Chile"],
+                ["London","Beijing","Tokyo"],
+                ["Veritas, Virtus, Honor","Do or die","Unity in diversity"],
+                ["Every two years","Every year","Every six years"],
+                ["Brazil","France","Germany"],
+                ["9","10","12"],
+                ["4","6","7"],
+                ["8","12","20"],
+                ["48","60","72"],
+                ["48","50","54"],
+                ["Tennis","Squash","Table tennis"],
+                ["Virat Kohli","Sunil Gavaskar","Kapil Dev"],
+                ["Gagan Narang","Vijay Kumar","Rajyavardhan Rathore"],
+                ["Saina Nehwal","Mary Kom","Sakshi Malik"],
+                ["A. R. Rahman","Ilaiyaraaja","Anirudh Ravichander"],
+                ["Jai Ho","Lagaan","Kesariya"],
+                ["Bollywood","Kollywood","Mollywood"],
+                ["Vyasa","Kalidasa","Tulsidas"],
+                ["Valmiki","Kalidasa","Tulsidas"],
+                ["Two","Three","Six"],
+                ["London","Rome","Berlin"],
+                ["Boston","Washington","Chicago"],
+                ["Iraq","Mexico","Peru"],
+                ["Michelangelo","Raphael","Botticelli"],
+                ["Monet","Picasso","Dali"],
+                ["Charles Dickens","Jane Austen","Mark Twain"],
+                ["Charlotte Brontë","George Eliot","Virginia Woolf"],
+                ["C. S. Lewis","George R. R. Martin","Philip Pullman"],
+                ["Roald Dahl","Enid Blyton","Lemony Snicket"],
+                ["Truman Capote","Ernest Hemingway","John Steinbeck"],
+                ["George Lucas","James Cameron","Ridley Scott"],
+                ["DreamWorks","Disney","Illumination"],
+                ["The Rolling Stones","Led Zeppelin","The Who"],
+                ["Elvis Presley","Prince","Madonna"],
+                ["Bach","Mozart","Handel"],
+                ["Four","Eight","Twelve"],
+                ["76","64","96"],
+                ["Samsung","Nokia","Microsoft"],
+                ["Apple","Microsoft","Amazon"],
+                ["Computer Power Unit","Central Program Utility","Core Processing Unit"],
+                ["High Transfer Text Protocol","HyperText Transmission Path","Home Tool Transfer Protocol"],
+                ["Steve Jobs","Larry Page","Mark Zuckerberg"],
+                ["Thomas Edison","Nikola Tesla","Guglielmo Marconi"],
+                ["Rasgulla","Jalebi","Ladoo"],
+                ["Jackfruit","Papaya","Banana"],
+                ["Cardamom","Cinnamon","Clove"],
+                ["China","Korea","Thailand"],
+                ["Greece","France","Spain"],
+                ["30,000 km/s","3,000 km/s","3,000,000 km/s"],
+                ["90","80","120"],
+                ["0","40","212"],
+                ["Oxygen","Carbon dioxide","Argon"],
+                ["Oxygen","Nitrogen","Hydrogen"],
+                ["Magnetism","Friction","Wind"],
+                ["Sunrise","The Jazz Singer","Metropolis"],
+                ["Horse","Donkey","Llama"],
+                ["54","63","48"],
+                ["C","D","X"],
+                ["Five","Seven","Eight"]],"telugu":[["Trivikram Srinivas","Sukumar","Koratala Siva"],
+                ["Mahesh Babu","Ram Charan","Allu Arjun"],
+                ["Nani","Vijay Deverakonda","Ram Charan"],
+                ["Tamannaah Bhatia","Samantha Ruth Prabhu","Kajal Aggarwal"],
+                ["Bhallaladeva","Sivagami","Devasena"],
+                ["Magadheera","Eega","Baahubali"],
+                ["Magadheera","Simhadri","Maryada Ramanna"],
+                ["Eega","Baahubali","Maryada Ramanna"],
+                ["Student No. 1","Yamadonga","Aadhi"],
+                ["Jalsa","Badri","Thammudu"],
+                ["Balakrishna","Nagarjuna","Venkatesh"],
+                ["Mahesh Babu","Prabhas","Ravi Teja"],
+                ["Ram Charan","Nani","Vijay Deverakonda"],
+                ["Sharwanand","Siddharth","Vijay Deverakonda"],
+                ["Nandamuri Balakrishna","Pawan Kalyan","Venkatesh"],
+                ["Ram Charan","Allu Arjun","Jr NTR"],
+                ["Pawan Kalyan","Jr NTR","Chiranjeevi"],
+                ["Akkineni Nageswara Rao","Krishna","Chiranjeevi"],
+                ["Jersey","Gangs of Godavari","Ammoru"],
+                ["Dear Comrade","Taxiwala","Arjun Reddy"],
+                ["Hi Nanna","Vakeel Saab","Jersey"],
+                ["Gangs of Godavari","Dear Comrade","Jathi Ratnalu"],
+                ["Trivikram Srinivas","Puri Jagannadh","Boyapati Srinu"],
+                ["Race Gurram","Dookudu","Julayi"],
+                ["Pushpa","Sarrainodu","Race Gurram"],
+                ["Maharshi","Guntur Kaaram","Bharat Ane Nenu"],
+                ["Sarkaru Vaari Paata","Srimanthudu","Guntur Kaaram"],
+                ["Krack","Bheemla Nayak","Waltair Veerayya"],
+                ["Jalsa","Gabbar Singh","Cameraman Gangatho Rambabu"],
+                ["Puri Jagannadh","Koratala Siva","Sukumar"],
+                ["Trivikram Srinivas","Sukumar","Boyapati Srinu"],
+                ["Pokiri","Athadu","Murari"],
+                ["Swathi Muthyam","Sagara Sangamam","Saptapadi"],
+                ["Devadasu","Pathala Bhairavi","Missamma"],
+                ["Raja Harishchandra","Lava Kusa","Savitri"],
+                ["Annapurna Studios","Prasad Studios","Ramanaidu Studios"],
+                ["Bollywood","Kollywood","Mollywood"],
+                ["Karnataka and Tamil Nadu","Kerala and Odisha","Maharashtra and Gujarat"],
+                ["Onam","Bonalu","Ugadi"],
+                ["Bharatanatyam","Mohiniyattam","Kathakali"],
+                ["Vijayawada","Visakhapatnam","Warangal"],
+                ["A. R. Rahman","Devi Sri Prasad","Anirudh Ravichander"],
+                ["Sirivennela Seetharama Sastry","Vennelakanti","Ramajogayya Sastry"],
+                ["Sid Sriram","Armaan Malik","Anurag Kulkarni"],
+                ["Jai Ho","Lagaan","Kesariya"],
+                ["Pushpa","Sarrainodu","Race Gurram"],
+                ["Pushpa","Sarrainodu","Julayi"],
+                ["Devi Sri Prasad","M. M. Keeravani","Gopi Sundar"],
+                ["RRR","Sarkaru Vaari Paata","Ala Vaikunthapurramuloo"],
+                ["S. Thaman","M. M. Keeravani","Gopi Sundar"],
+                ["S. Thaman","Anirudh Ravichander","Devi Sri Prasad"],
+                ["Ilaiyaraaja","Anirudh Ravichander","Yuvan Shankar Raja"],
+                ["Ilaiyaraaja","M. S. Viswanathan","G. K. Venkatesh"],
+                ["Ghantasala","K. J. Yesudas","S. Janaki"],
+                ["Vennelakanti","Chandrabose","Ramajogayya Sastry"],
+                ["Sukumar","Srikanth Odela","Vamshi Paidipally"],
+                ["Mayabazar","Pathala Bhairavi","Bhakta Prahlada"]]};
+
             var LEVELS = { general: '1221222322212121111112111313233323223312122222222211111121221213213322122122112113332231123211212312122221132322331111131221322213121333222131131122132132', telugu: '112121323311122212212333233333333332112312332133113332333' };
 
             var BANKS = { general: BANK, telugu: BANK_TELUGU };
@@ -514,8 +731,10 @@
 
             function poolFor(set) {
                 var levels = LEVELS[set] || '';
+                var extra = DISTRACTORS[set] || [];
                 return BANKS[set].map(function (x, i) {
-                    return { q: x[0], a: x[1], lvl: Number(levels.charAt(i)) || 2 };
+                    var opts = shuffle([x[1]].concat(extra[i] || []));
+                    return { q: x[0], a: x[1], lvl: Number(levels.charAt(i)) || 2, opts: opts };
                 });
             }
 
@@ -667,6 +886,7 @@
                 $('qtext').textContent = q.q;
                 $('answer').textContent = '';
                 $('revealBtn').hidden = false;
+                renderOptions();
                 $('undoBtn').disabled = state.history.length === 0;
                 renderLog();
             }
@@ -682,11 +902,36 @@
                     li.appendChild(document.createTextNode(' · Q' + (h.i + 1) + ' · '));
                     var res = document.createElement('span');
                     res.className = h.correct ? 'ok' : 'no';
-                    res.textContent = h.correct ? 'correct, +' + POINTS : 'no points';
+                    res.textContent = h.correct ? 'correct, +' + h.pts : 'no points';
                     li.appendChild(res);
                     log.appendChild(li);
                 });
             }
+
+            // Options are for the team. Once shown, the question is worth 5 points instead of 10.
+            function renderOptions() {
+                var list = $('options');
+                var q = state.qs[state.i];
+                var shown = !!state.optsShown;
+                list.textContent = '';
+                list.hidden = !shown;
+                $('optsBtn').hidden = shown || !q.opts;
+                if (shown && q.opts) {
+                    q.opts.forEach(function (o, k) {
+                        var li = document.createElement('li');
+                        li.textContent = 'ABCD'.charAt(k) + ')  ' + o;
+                        list.appendChild(li);
+                    });
+                }
+                $('rightBtn').textContent = '✅ Correct · +' + (shown ? 5 : 10);
+            }
+
+            $('optsBtn').addEventListener('click', function () {
+                if (state.over || state.optsShown) { return; }
+                state.optsShown = true;
+                save();
+                renderPlay();
+            });
 
             $('revealBtn').addEventListener('click', function () {
                 $('answer').textContent = 'Answer: ' + state.qs[state.i].a;
@@ -696,11 +941,12 @@
             function mark(correct) {
                 if (state.over) { return; }
                 var t = state.i % 2;
-                var pts = correct ? POINTS : 0;
+                var pts = correct ? (state.optsShown ? 5 : 10) : 0;
                 state.scores[t] += pts;
                 if (correct) { state.correct[t] += 1; }
-                state.history.push({ i: state.i, t: t, correct: correct, pts: pts });
+                state.history.push({ i: state.i, t: t, correct: correct, pts: pts, opts: !!state.optsShown });
                 state.i += 1;
+                state.optsShown = false;
                 if (state.i >= state.qs.length) { state.over = true; }
                 save();
                 renderPlay();
@@ -712,6 +958,7 @@
                 state.scores[h.t] -= h.pts;
                 if (h.correct) { state.correct[h.t] -= 1; }
                 state.i = h.i;
+                state.optsShown = !!h.opts;
                 state.over = false;
                 save();
                 renderPlay();
@@ -752,7 +999,7 @@
                     var b1 = document.createElement('b');
                     b1.textContent = 'Q' + (h.i + 1) + ' (' + teamName(h.t) + '): ';
                     li.appendChild(b1);
-                    li.appendChild(document.createTextNode(q.q + ' — ' + q.a + ' · ' + (h.correct ? 'correct, +' + POINTS : 'no points')));
+                    li.appendChild(document.createTextNode(q.q + ' — ' + q.a + ' · ' + (h.correct ? 'correct, +' + h.pts : 'no points')));
                     review.appendChild(li);
                 });
             }
