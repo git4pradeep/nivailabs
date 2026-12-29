@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Trivia | Niv AI Labs</title>
+    <meta name="description" content="New Year team trivia: two teams, one host, points added straight away and a winner at the end.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/trivia.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Team Trivia | Niv AI Labs">
+    <meta property="og:description" content="New Year team trivia with two teams and a host.">
+    <meta property="og:url" content="https://nivailabs.online/trivia.html">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --line: rgba(255,255,255,0.09);
+            --lime: #c6ff3d; --cyan: #3de3ff; --pink: #ff3d9a; --amber: #ffc83d;
+            --white: #f5f7ff; --muted: #9aa3bd; --good: #38f5a0; --bad: #ff5470;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body { font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+        [hidden] { display: none !important; }
+
+        /* header (same as the rest of the site) */
+        header { position: relative; z-index: 5; }
+        .banner { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; }
+        .logo img { height: 34px; }
+        .logo-ai { color: var(--lime); margin-left: 0.2rem; }
+        .logo-labs { color: var(--muted); margin-left: 0.2rem; }
+        .nav-links { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
+        .hamburger { display: none; background: none; border: 0; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; }
+        @media (max-width: 640px) {
+            .hamburger { display: block; }
+            .nav-links { display: none; position: absolute; right: 1rem; top: 60px; flex-direction: column; background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--line); }
+            .nav-links.active { display: flex; }
+        }
+
+        main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+        h1 { font-size: clamp(2.2rem, 7vw, 4rem); font-weight: 900; line-height: 1; margin: 0.6rem 0; letter-spacing: -0.02em; }
+        .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--amber), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .lede { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0.4rem 0 0; }
+        .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(198,255,61,0.1); border: 1px solid rgba(198,255,61,0.45); color: var(--lime); font-weight: 700; font-size: 0.85rem; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.1rem, 3vw, 1.8rem); margin-top: 1.2rem; }
+
+        .btn { font: inherit; font-weight: 900; font-size: 0.98rem; border: 0; cursor: pointer; border-radius: 14px; padding: 0.75rem 1.2rem; color: var(--ink); background: var(--lime); }
+        .btn:hover:not(:disabled) { filter: brightness(1.08); }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+        .btn.good { background: var(--good); }
+        .btn.bad { background: var(--bad); color: #fff; }
+        .btn.cyan { background: var(--cyan); }
+        .btn:focus-visible, input:focus-visible, .count-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+        /* setup */
+        .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.2rem; }
+        @media (max-width: 640px) { .setup-grid { grid-template-columns: 1fr; } }
+        .field label, .group-label { display: block; font-weight: 800; margin-bottom: 0.45rem; }
+        .field input {
+            width: 100%; font: inherit; font-size: 1rem; color: var(--white); background: rgba(255,255,255,0.04);
+            border: 2px solid var(--line); border-radius: 14px; padding: 0.65rem 0.85rem;
+        }
+        .field input:focus { outline: none; border-color: var(--cyan); }
+        .count-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        .count-btn { font: inherit; font-weight: 900; font-size: 1.15rem; cursor: pointer; color: var(--white); background: rgba(255,255,255,0.04); border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0; }
+        .count-btn[aria-pressed="true"] { border-color: var(--lime); background: rgba(198,255,61,0.12); color: var(--lime); }
+        .set-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .set-pick .count-btn { font-size: 1rem; padding: 0.8rem 0.5rem; }
+        .rules { color: var(--muted); font-size: 0.92rem; line-height: 1.55; margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
+        .rules li { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.8rem; }
+        .rules b { color: var(--white); }
+        .setup-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; margin-top: 1.3rem; }
+        .resume { background: rgba(61,227,255,0.08); border: 1px solid rgba(61,227,255,0.4); border-radius: 16px; padding: 0.8rem 1rem; margin-top: 1rem; display: flex; gap: 0.7rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+        /* play */
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+        .score { background: rgba(0,0,0,0.3); border: 2px solid var(--line); border-radius: 20px; padding: 0.9rem 1rem; text-align: center; transition: border-color 0.2s, box-shadow 0.2s; }
+        .score.turn { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 26px -8px var(--lime); }
+        .score .nm { font-weight: 900; font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .score .pts { font-size: 3rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .score .left { color: var(--muted); font-size: 0.85rem; }
+        .turn-banner { text-align: center; font-size: 1.4rem; font-weight: 900; margin-top: 1rem; }
+        .qcard { background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem 1.2rem; margin-top: 0.8rem; text-align: center; }
+        .qno { color: var(--muted); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+        .qtext { font-size: clamp(1.35rem, 4vw, 2rem); font-weight: 800; line-height: 1.3; margin: 0.6rem 0 0.9rem; }
+        .answer { color: var(--lime); font-size: 1.25rem; font-weight: 900; min-height: 1.6em; }
+        .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1rem; }
+        @media (max-width: 640px) { .judge { grid-template-columns: 1fr; } }
+        .judge .btn { padding: 1rem; font-size: 1.1rem; }
+        .tools { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: space-between; margin-top: 0.9rem; }
+        .log { margin: 0.9rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.92rem; }
+        .log li b { color: var(--white); }
+        .log .ok { color: var(--good); }
+        .log .no { color: var(--bad); }
+
+        /* result */
+        .winner { font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 900; line-height: 1.1; text-align: center; margin: 0.6rem 0; }
+        .final { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+        @media (max-width: 640px) { .final { grid-template-columns: 1fr; } }
+        .final .score .pts { font-size: 2.6rem; }
+        .stats { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+        details { margin-top: 1.2rem; }
+        summary { cursor: pointer; font-weight: 800; }
+        .review { margin: 0.7rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; font-size: 0.92rem; color: var(--muted); max-height: 360px; overflow-y: auto; }
+        .review li { background: rgba(255,255,255,0.03); border-radius: 10px; padding: 0.5rem 0.7rem; }
+        .review b { color: var(--white); }
+        .result-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 1.2rem; }
+
+        .msg { color: var(--bad); font-weight: 700; margin-top: 0.8rem; min-height: 1.2em; }
+        footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
+        footer a { color: var(--lime); text-decoration: none; }
+        @media (max-width: 640px) {
+            .banner { padding: 0.7rem 1rem; }
+            main { padding: 1rem 0.8rem 3rem; }
+            .score .pts { font-size: 2.2rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/fun.html">Movies</a></li>
+                    <li><a href="/recommend.html">Recommend</a></li>
+                    <li><a href="/quizzes.html" aria-current="page">Quizzes</a></li>
+                    <li><a href="/games.html">Games</a></li>
+                    <li><a href="/about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SETUP -->
+        <section id="setup" class="panel-wrap">
+            <span class="pill">🎉 New Year party</span>
+            <h1 class="grad" style="margin-top:0.9rem">Team Trivia</h1>
+            <p class="lede">Two teams, one host. The host reads each question, the team answers out loud, and the host marks it right or wrong. Points are added straight away, and the winner is announced at the end.</p>
+
+            <div class="panel">
+                <div class="resume" id="resumeBox" hidden>
+                    <span><b>A game is in progress.</b> Pick up where you left off?</span>
+                    <button class="btn cyan" id="resumeBtn">Resume game</button>
+                </div>
+
+                <div class="setup-grid">
+                    <div class="field">
+                        <label for="teamA">Team 1 name</label>
+                        <input id="teamA" maxlength="20" value="Team 1" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="teamB">Team 2 name</label>
+                        <input id="teamB" maxlength="20" value="Team 2" autocomplete="off">
+                    </div>
+                </div>
+
+                <div style="margin-top:1.1rem">
+                    <span class="group-label">Quiz set</span>
+                    <div class="set-pick" role="group" aria-label="Quiz set">
+                        <button class="count-btn" data-set="general" aria-pressed="true">New Year &amp; general</button>
+                        <button class="count-btn" data-set="telugu" aria-pressed="false">Telugu movies &amp; songs</button>
+                    </div>
+                </div>
+
+                <div style="margin-top:1.1rem">
+                    <span class="group-label">Questions for each team</span>
+                    <div class="count-pick" role="group" aria-label="Questions for each team">
+                        <button class="count-btn" data-count="10" aria-pressed="true">10</button>
+                        <button class="count-btn" data-count="20" aria-pressed="false">20</button>
+                        <button class="count-btn" data-count="30" aria-pressed="false">30</button>
+                        <button class="count-btn" data-count="50" aria-pressed="false">50</button>
+                    </div>
+                </div>
+
+                <ul class="rules">
+                    <li><b>Turns:</b> Team 1 and Team 2 take turns, starting with Team 1. Each team gets the same number of questions.</li>
+                    <li><b>Difficulty:</b> the first rounds are easy, the middle rounds medium, and the last rounds hard. In each round, both teams get a question of the same level.</li>
+                    <li><b>Points:</b> 10 for a correct answer, 0 for a wrong one or no answer.</li>
+                    <li><b>Host:</b> tap <b>Show answer</b> to see the answer, then mark it right or wrong. You can undo the last mark.</li>
+                </ul>
+
+                <p class="msg" id="setupMsg"></p>
+                <div class="setup-actions">
+                    <button class="btn" id="startBtn">Start the game 🎉</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLAY -->
+        <section id="play" hidden>
+            <div class="top">
+                <span class="pill" id="progress">Question 1 of 20</span>
+                <button class="btn ghost" id="endBtn">End game</button>
+            </div>
+
+            <div class="scores">
+                <div class="score" id="scoreA">
+                    <div class="nm" id="nameA"></div>
+                    <div class="pts" id="ptsA">0</div>
+                    <div class="left" id="leftA"></div>
+                </div>
+                <div class="score" id="scoreB">
+                    <div class="nm" id="nameB"></div>
+                    <div class="pts" id="ptsB">0</div>
+                    <div class="left" id="leftB"></div>
+                </div>
+            </div>
+
+            <div class="turn-banner" id="turnBanner" aria-live="polite"></div>
+
+            <div class="qcard">
+                <div class="qno" id="qno"></div>
+                <div class="qtext" id="qtext"></div>
+                <div class="answer" id="answer" aria-live="polite"></div>
+                <button class="btn ghost" id="revealBtn" style="margin-top:0.8rem">Show answer</button>
+            </div>
+
+            <div class="judge">
+                <button class="btn good" id="rightBtn">✅ Correct · +10</button>
+                <button class="btn bad" id="wrongBtn">❌ Wrong / no answer · 0</button>
+            </div>
+            <div class="tools">
+                <button class="btn ghost" id="undoBtn" disabled>↶ Undo last mark</button>
+            </div>
+
+            <ul class="log" id="log" aria-label="Recent marks"></ul>
+        </section>
+
+        <!-- RESULT -->
+        <section id="result" hidden>
+            <div class="panel" style="text-align:center">
+                <span class="pill">🏆 Final score</span>
+                <div class="winner" id="winnerText"></div>
+                <div class="final">
+                    <div class="score" id="finalA">
+                        <div class="nm" id="fnameA"></div>
+                        <div class="pts" id="fptsA"></div>
+                        <div class="stats" id="fstatsA"></div>
+                    </div>
+                    <div class="score" id="finalB">
+                        <div class="nm" id="fnameB"></div>
+                        <div class="pts" id="fptsB"></div>
+                        <div class="stats" id="fstatsB"></div>
+                    </div>
+                </div>
+
+                <details>
+                    <summary>Question by question</summary>
+                    <ol class="review" id="review"></ol>
+                </details>
+
+                <div class="result-actions">
+                    <button class="btn ghost" id="undoEndBtn">↶ Undo last mark</button>
+                    <button class="btn" id="againBtn">Play again, same teams</button>
+                    <button class="btn cyan" id="newBtn">New setup</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/quizzes.html">Back to quizzes</a>
+    </footer>
+
+    <script>
+        (function () {
+            // Question bank: [question, answer]. The host reads the question; the answer is for the host only.
+            var BANK = [
+                ['Which city is famous for its New Year’s Eve ball drop?', 'New York City (Times Square)'],
+                ['Which city hosts a famous New Year’s Eve fireworks show over its Opera House and Harbour Bridge?', 'Sydney'],
+                ['Which calendar is used by most of the world today?', 'The Gregorian calendar'],
+                ['Which month does the Western new year begin in?', 'January'],
+                ['Which Roman god of beginnings gives January its name?', 'Janus'],
+                ['What is the Scottish New Year’s Eve celebration called?', 'Hogmanay'],
+                ['In Spain, people eat one of these at each chime of midnight. What is it?', 'Grapes (12 of them)'],
+                ['In Japan, temples ring a bell at New Year. How many times is it rung?', '108 times'],
+                ['Which country has the tradition of smashing old plates on friends’ doors for luck?', 'Denmark'],
+                ['Which Indian festival marks the Telugu new year?', 'Ugadi'],
+                ['Which Tamil festival marks the new year in mid-April?', 'Puthandu (Tamil New Year)'],
+                ['Which festival of lights is celebrated across India in October or November?', 'Diwali'],
+                ['In which Indian state is the kite festival Uttarayan celebrated?', 'Gujarat'],
+                ['Which festival of colours is celebrated in India in March?', 'Holi'],
+                ['What is the animal of the Chinese zodiac for the year 2026?', 'Horse'],
+                ['Which bird is a common symbol of peace?', 'Dove'],
+                ['On which date is Christmas celebrated?', 'December 25'],
+                ['Which reindeer has a famously red nose in the Christmas story?', 'Rudolph'],
+                ['What is the capital of Australia?', 'Canberra'],
+                ['Which is the largest planet in our solar system?', 'Jupiter'],
+                ['Which planet is known as the Red Planet?', 'Mars'],
+                ['Which planet is nearest to the Sun?', 'Mercury'],
+                ['Which planet is the hottest in our solar system?', 'Venus'],
+                ['Which planet is famous for its rings?', 'Saturn'],
+                ['What is the chemical symbol for gold?', 'Au'],
+                ['What is the chemical symbol for sodium?', 'Na'],
+                ['What is the chemical formula for water?', 'H₂O'],
+                ['Which metal is liquid at room temperature?', 'Mercury'],
+                ['What is the hardest natural substance?', 'Diamond'],
+                ['What unit is used to measure force?', 'Newton'],
+                ['Which scientist is famous for the laws of motion and gravity?', 'Isaac Newton'],
+                ['Which scientist proposed the theory of relativity?', 'Albert Einstein'],
+                ['Who discovered penicillin?', 'Alexander Fleming'],
+                ['What vitamin does the body make when skin is in sunlight?', 'Vitamin D'],
+                ['How many chambers does the human heart have?', 'Four'],
+                ['How many bones does an adult human have?', '206'],
+                ['What is the largest organ of the human body?', 'The skin'],
+                ['Which blood type is the universal donor?', 'O negative'],
+                ['What is the natural satellite of the Earth?', 'The Moon'],
+                ['How many days are there in a leap year?', '366'],
+                ['How many hours are there in a day?', '24'],
+                ['How many seconds are there in an hour?', '3,600'],
+                ['How many minutes are there in a day?', '1,440'],
+                ['What is the square root of 81?', '9'],
+                ['What is 12 squared?', '144'],
+                ['What is the sum of the angles in a triangle?', '180 degrees'],
+                ['Which is the only even prime number?', '2'],
+                ['How many sides does an octagon have?', '8'],
+                ['What is 15% of 200?', '30'],
+                ['How many colours are there in a traditional rainbow?', 'Seven'],
+                ['How many legs does a spider have?', 'Eight'],
+                ['How many hearts does an octopus have?', 'Three'],
+                ['What is the largest mammal in the world?', 'Blue whale'],
+                ['What is the fastest land animal?', 'Cheetah'],
+                ['Which animal is a marsupial that hops and carries its young in a pouch?', 'Kangaroo'],
+                ['Which bird from New Zealand cannot fly?', 'Kiwi'],
+                ['What do bees make?', 'Honey'],
+                ['What is a baby cat called?', 'Kitten'],
+                ['What is a group of lions called?', 'A pride'],
+                ['What is the Hindu god called who is the remover of obstacles?', 'Ganesha'],
+                ['What is the national animal of India?', 'Bengal tiger'],
+                ['What is the national bird of India?', 'Indian peafowl (peacock)'],
+                ['What is the national flower of India?', 'Lotus'],
+                ['What is the national tree of India?', 'Banyan'],
+                ['In which year did India become independent?', '1947'],
+                ['Who is known as the Father of the Nation in India?', 'Mahatma Gandhi'],
+                ['Who was the first Prime Minister of India?', 'Jawaharlal Nehru'],
+                ['Who wrote the national anthem of India?', 'Rabindranath Tagore'],
+                ['What is the capital of India?', 'New Delhi'],
+                ['Which Indian city is known as the Pink City?', 'Jaipur'],
+                ['Which Indian monument is in Agra?', 'The Taj Mahal'],
+                ['Which Indian city is called the Silicon Valley of India?', 'Bengaluru'],
+                ['Which Indian river is considered the holiest?', 'The Ganga'],
+                ['What is the currency of India?', 'Rupee'],
+                ['What is the currency of Japan?', 'Yen'],
+                ['What is the currency of the United Kingdom?', 'Pound sterling'],
+                ['What is the currency of the United States?', 'US dollar'],
+                ['What is the capital of France?', 'Paris'],
+                ['What is the capital of Germany?', 'Berlin'],
+                ['What is the capital of Italy?', 'Rome'],
+                ['What is the capital of Japan?', 'Tokyo'],
+                ['What is the capital of Canada?', 'Ottawa'],
+                ['What is the capital of Brazil?', 'Brasília'],
+                ['What is the capital of Nepal?', 'Kathmandu'],
+                ['What is the capital of Thailand?', 'Bangkok'],
+                ['Which is the smallest country in the world?', 'Vatican City'],
+                ['Which is the largest island in the world?', 'Greenland'],
+                ['Which is the largest ocean on Earth?', 'Pacific Ocean'],
+                ['Which is the highest mountain in the world?', 'Mount Everest'],
+                ['Which is the largest hot desert in the world?', 'The Sahara'],
+                ['Which continent has the most countries?', 'Africa'],
+                ['Where is the Great Barrier Reef?', 'Australia'],
+                ['Which city is known as the City of Canals?', 'Venice'],
+                ['Which country is home to the Great Wall?', 'China'],
+                ['Which country is home to Machu Picchu?', 'Peru'],
+                ['Which country has a maple leaf on its flag?', 'Canada'],
+                ['Which city hosted the 2016 Summer Olympics?', 'Rio de Janeiro'],
+                ['What is the motto of the Olympic Games?', 'Citius, Altius, Fortius (Faster, Higher, Stronger)'],
+                ['How often are the Summer Olympic Games held?', 'Every four years'],
+                ['Which country won the 2022 FIFA World Cup?', 'Argentina'],
+                ['How many players from one side are on a football field at once?', '11'],
+                ['How many players from one side are on a basketball court at once?', '5'],
+                ['How many pieces does each side start with in chess?', '16'],
+                ['How many squares are on a chess board?', '64'],
+                ['How many cards are in a standard deck, without jokers?', '52'],
+                ['Which sport is played with a shuttlecock?', 'Badminton'],
+                ['Which Indian cricketer is nicknamed the Master Blaster?', 'Sachin Tendulkar'],
+                ['Which Indian shooter won India’s first individual Olympic gold, in 2008?', 'Abhinav Bindra'],
+                ['Which Indian badminton player won silver at the 2016 Olympics?', 'P. V. Sindhu'],
+                ['Who composed the song “Naatu Naatu”?', 'M. M. Keeravani'],
+                ['Which Indian song won an Oscar for Best Original Song in 2023?', 'Naatu Naatu'],
+                ['Which film industry is nicknamed Tollywood?', 'The Telugu film industry'],
+                ['Who wrote the Indian epic Ramayana?', 'Valmiki'],
+                ['Who is traditionally credited with writing the Mahabharata?', 'Vyasa'],
+                ['How many Vedas are there in Hinduism?', 'Four'],
+                ['Which city is home to the Eiffel Tower?', 'Paris'],
+                ['Which American city is home to the Statue of Liberty?', 'New York'],
+                ['Which country has the Pyramids of Giza?', 'Egypt'],
+                ['Who painted the Mona Lisa?', 'Leonardo da Vinci'],
+                ['Who painted “The Starry Night”?', 'Vincent van Gogh'],
+                ['Who wrote “Romeo and Juliet”?', 'William Shakespeare'],
+                ['Who wrote “Pride and Prejudice”?', 'Jane Austen'],
+                ['Who wrote “The Lord of the Rings”?', 'J. R. R. Tolkien'],
+                ['Who wrote the Harry Potter books?', 'J. K. Rowling'],
+                ['Who wrote “To Kill a Mockingbird”?', 'Harper Lee'],
+                ['Who directed the film “Jurassic Park”?', 'Steven Spielberg'],
+                ['Which studio made the film “Toy Story”?', 'Pixar'],
+                ['Which band released the album “Abbey Road”?', 'The Beatles'],
+                ['Who is known as the King of Pop?', 'Michael Jackson'],
+                ['Who composed “The Four Seasons”?', 'Antonio Vivaldi'],
+                ['How many strings does a standard guitar have?', 'Six'],
+                ['How many keys does a standard piano have?', '88'],
+                ['Which company created the iPhone?', 'Apple'],
+                ['Which company makes the Android operating system?', 'Google'],
+                ['What does CPU stand for?', 'Central Processing Unit'],
+                ['What does HTTP stand for?', 'HyperText Transfer Protocol'],
+                ['Who co-founded Microsoft with Paul Allen?', 'Bill Gates'],
+                ['Who is credited with inventing the telephone?', 'Alexander Graham Bell'],
+                ['Which Indian sweet is round, made of milk solids and soaked in sugar syrup?', 'Gulab jamun'],
+                ['Which fruit is called the king of fruits in India?', 'Mango'],
+                ['Which spice is the most expensive by weight?', 'Saffron'],
+                ['Sushi is traditionally associated with which country?', 'Japan'],
+                ['Pizza is traditionally associated with which country?', 'Italy'],
+                ['What is the approximate speed of light?', 'About 300,000 km per second'],
+                ['What temperature in Celsius does water boil at sea level?', '100 degrees'],
+                ['What is the freezing point of water in Fahrenheit?', '32 degrees'],
+                ['Which gas makes up most of Earth’s atmosphere?', 'Nitrogen'],
+                ['Which gas do plants take in from the air?', 'Carbon dioxide'],
+                ['What force keeps the planets in orbit around the Sun?', 'Gravity'],
+                ['Which film won the first Best Picture Oscar?', 'Wings'],
+                ['Which animal is called the “Ship of the Desert”?', 'The camel'],
+                ['What is 7 times 8?', '56'],
+                ['What is the Roman numeral for 50?', 'L'],
+                ['How many players are in a volleyball team on the court?', 'Six']
+            ];
+
+            // Telugu movies and songs: [question, answer].
+            var BANK_TELUGU = [
+                ['Who directed the blockbuster films Baahubali and RRR?', 'S. S. Rajamouli'],
+                ['Who played the hero Amarendra Baahubali in Baahubali?', 'Prabhas'],
+                ['Who played Bhallaladeva in Baahubali?', 'Rana Daggubati'],
+                ['Who played Devasena in Baahubali?', 'Anushka Shetty'],
+                ['Which character is the loyal warrior in Baahubali who serves the royal family?', 'Kattappa'],
+                ['Which 2022 Telugu film starred Jr NTR and Ram Charan as freedom fighters?', 'RRR'],
+                ['In which 2012 Rajamouli film does Nani come back as a housefly?', 'Eega'],
+                ['Which 2009 Telugu blockbuster starred Ram Charan and Kajal Aggarwal?', 'Magadheera'],
+                ['Which 2003 Jr NTR film was directed by S. S. Rajamouli?', 'Simhadri'],
+                ['Which 2001 film starred Pawan Kalyan and Bhoomika in a romance directed by S. J. Suryah?', 'Kushi'],
+                ['Which Telugu actor is known as the Megastar?', 'Chiranjeevi'],
+                ['Which actor is known as the Power Star?', 'Pawan Kalyan'],
+                ['Which actor is known as the Stylish Star?', 'Allu Arjun'],
+                ['Which actor is known as the Natural Star?', 'Nani'],
+                ['Which actor is known as the Mass Maharaja?', 'Ravi Teja'],
+                ['Which actor is known as the Rebel Star?', 'Prabhas'],
+                ['Who is the Telugu film actor nicknamed the Super Star, who starred in Okkadu and Pokiri?', 'Mahesh Babu'],
+                ['Who founded the Telugu Desam Party and was also a famous Telugu film actor?', 'N. T. Rama Rao (NTR)'],
+                ['Which 2018 film on the life of actress Savitri starred Keerthy Suresh?', 'Mahanati'],
+                ['Which 2018 hit paired Vijay Deverakonda with Rashmika Mandanna?', 'Geetha Govindam'],
+                ['Which 2022 romance starred Dulquer Salmaan and Mrunal Thakur?', 'Sita Ramam'],
+                ['Which 2016 comedy was the debut film of director Tharun Bhascker?', 'Pelli Choopulu'],
+                ['Who directed the 2004 film Arya starring Allu Arjun?', 'Sukumar'],
+                ['Which 2016 action film starring Allu Arjun was directed by Boyapati Srinu?', 'Sarrainodu'],
+                ['Which 2020 Allu Arjun film was directed by Trivikram?', 'Ala Vaikunthapurramuloo'],
+                ['Which 2022 film starring Mahesh Babu and Keerthy Suresh was directed by Parasuram?', 'Sarkaru Vaari Paata'],
+                ['Which 2019 film starring Mahesh Babu was about a farmer and directed by Vamshi Paidipally?', 'Maharshi'],
+                ['Which 2023 biographical film starred Ravi Teja in the title role?', 'Tiger Nageswara Rao'],
+                ['Which 2013 Pawan Kalyan film was directed by Trivikram and starred Samantha?', 'Attarintiki Daredi'],
+                ['Who directed the 2003 Mahesh Babu hit Athadu?', 'Trivikram Srinivas'],
+                ['Who directed the 2006 Mahesh Babu film Pokiri?', 'Puri Jagannadh'],
+                ['Which 2003 Mahesh Babu film was directed by Gunasekhar?', 'Okkadu'],
+                ['Which 1980 film, directed by K. Viswanath, is built around classical music?', 'Sankarabharanam'],
+                ['Which 1957 Telugu classic has NTR as Krishna and is celebrated for its magic?', 'Mayabazar'],
+                ['What was the first Telugu talkie film?', 'Bhakta Prahlada'],
+                ['Which Hyderabad studio complex is one of the largest film studios in the world?', 'Ramoji Film City'],
+                ['What is the nickname of the Telugu film industry?', 'Tollywood'],
+                ['Which two Indian states have Telugu as their main language?', 'Andhra Pradesh and Telangana'],
+                ['Which Telangana festival celebrates flowers and is known for the Bathukamma?', 'Bathukamma'],
+                ['Which classical dance form from Andhra Pradesh is known for dance-drama?', 'Kuchipudi'],
+                ['Which city is famous for Hyderabadi biryani?', 'Hyderabad'],
+                ['Who composed the music for Baahubali and RRR?', 'M. M. Keeravani'],
+                ['Who wrote the lyrics of the Oscar-winning song Naatu Naatu?', 'Chandrabose'],
+                ['Who sang Naatu Naatu alongside Kaala Bhairava?', 'Rahul Sipligunj'],
+                ['Which Telugu song from RRR won the Oscar for Best Original Song in 2023?', 'Naatu Naatu'],
+                ['Which 2020 Allu Arjun film has the hit song Samajavaragamana?', 'Ala Vaikunthapurramuloo'],
+                ['Which 2020 film has the hit song Ramuloo Ramulaa?', 'Ala Vaikunthapurramuloo'],
+                ['Who composed the music for Ala Vaikunthapurramuloo?', 'S. Thaman'],
+                ['Which 2021 film starring Allu Arjun has the hit song Oo Antava?', 'Pushpa'],
+                ['Who composed the music for Pushpa?', 'Devi Sri Prasad (DSP)'],
+                ['Who composed the music for Geetha Govindam?', 'Gopi Sundar'],
+                ['Who composed the music for the 2010 Telugu film Ye Maaya Chesave?', 'A. R. Rahman'],
+                ['Which music director composed many classics, including the music of Sankarabharanam?', 'K. V. Mahadevan'],
+                ['Which legendary singer sang thousands of Telugu songs and died in 2020?', 'S. P. Balasubrahmanyam'],
+                ['Which renowned Telugu lyricist passed away in 2021?', 'Sirivennela Seetharama Sastry'],
+                ['Who is the director of the film Jersey (2019) starring Nani?', 'Gowtam Tinnanuri'],
+                ['Which 1963 mythological film had NTR playing Lord Krishna?', 'Sri Krishnarjuna Yuddhamu']
+            ];
+
+            // Difficulty for each question, by position in the bank: 1 easy, 2 medium, 3 hard.
+            var LEVELS = { general: '1221222322212121111112111313233323223312122222222211111121221213213322122122112113332231123211212312122221132322331111131221322213121333222131131122132132', telugu: '112121323311122212212333233333333332112312332133113332333' };
+
+            var BANKS = { general: BANK, telugu: BANK_TELUGU };
+            var chosenSet = 'general';
+            var LEVEL_NAMES = ['', 'Easy', 'Medium', 'Hard'];
+
+            function poolFor(set) {
+                var levels = LEVELS[set] || '';
+                return BANKS[set].map(function (x, i) {
+                    return { q: x[0], a: x[1], lvl: Number(levels.charAt(i)) || 2 };
+                });
+            }
+
+            // Rounds go easy, then medium, then hard. In each round both teams get a question of that level.
+            function roundLevel(r, rounds) {
+                var t1 = Math.ceil(rounds / 3), t2 = Math.ceil(2 * rounds / 3);
+                return r < t1 ? 1 : (r < t2 ? 2 : 3);
+            }
+
+            // Returns the questions in turn order (Team 1, Team 2, Team 1, ...), or null if the set is too small.
+            function buildQuestions(set, rounds) {
+                var pool = poolFor(set);
+                var byLvl = { 1: [], 2: [], 3: [] };
+                pool.forEach(function (x) { byLvl[x.lvl].push(x); });
+                var need = { 1: 0, 2: 0, 3: 0 };
+                for (var r = 0; r < rounds; r++) { need[roundLevel(r, rounds)] += 2; }
+                for (var l = 1; l <= 3; l++) { if (need[l] > byLvl[l].length) { return null; } }
+                var lists = { 1: shuffle(byLvl[1]), 2: shuffle(byLvl[2]), 3: shuffle(byLvl[3]) };
+                var used = { 1: 0, 2: 0, 3: 0 };
+                var out = [];
+                for (var k = 0; k < rounds; k++) {
+                    var lvl = roundLevel(k, rounds);
+                    out.push(lists[lvl][used[lvl]++]);
+                    out.push(lists[lvl][used[lvl]++]);
+                }
+                return out;
+            }
+
+            // Disable the question counts this set cannot support, and say why.
+            function refreshAvailability() {
+                var msg = '';
+                document.querySelectorAll('.count-pick .count-btn').forEach(function (b) {
+                    var n = Number(b.getAttribute('data-count'));
+                    var ok = buildQuestions(chosenSet, n) !== null;
+                    b.disabled = !ok;
+                    b.style.opacity = ok ? '' : '0.35';
+                    if (!ok && n === chosenCount) { msg = 'This set does not have enough questions for ' + n + ' each. Pick a smaller number.'; }
+                });
+                $('setupMsg').textContent = msg;
+            }
+
+            var POINTS = 10;
+            var KEY = 'nyTrivia:v1';
+            var $ = function (id) { return document.getElementById(id); };
+
+            var state = null;   // the game in progress
+            var chosenCount = 10;
+
+            function save() {
+                try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: no resume */ }
+            }
+            function load() {
+                try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+            }
+            function clearSave() {
+                try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+            }
+
+            function shuffle(arr) {
+                var a = arr.slice();
+                for (var i = a.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var t = a[i]; a[i] = a[j]; a[j] = t;
+                }
+                return a;
+            }
+
+            function show(name) {
+                ['setup', 'play', 'result'].forEach(function (s) { $(s).hidden = s !== name; });
+                window.scrollTo(0, 0);
+            }
+
+            function teamName(t) { return state.teams[t]; }
+
+            // ---------- setup ----------
+            document.querySelectorAll('.count-pick .count-btn').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    if (b.disabled) { return; }
+                    chosenCount = Number(b.getAttribute('data-count'));
+                    document.querySelectorAll('.count-pick .count-btn').forEach(function (x) {
+                        x.setAttribute('aria-pressed', String(x === b));
+                    });
+                    refreshAvailability();
+                });
+            });
+
+            document.querySelectorAll('.set-pick .count-btn').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    chosenSet = b.getAttribute('data-set');
+                    document.querySelectorAll('.set-pick .count-btn').forEach(function (x) {
+                        x.setAttribute('aria-pressed', String(x === b));
+                    });
+                    refreshAvailability();
+                });
+            });
+
+            $('startBtn').addEventListener('click', function () {
+                var a = $('teamA').value.trim() || 'Team 1';
+                var b = $('teamB').value.trim() || 'Team 2';
+                if (a.toLowerCase() === b.toLowerCase()) { $('setupMsg').textContent = 'The two teams need different names.'; return; }
+                var picked = buildQuestions(chosenSet, chosenCount);
+                if (!picked) { $('setupMsg').textContent = 'This set does not have enough questions for ' + chosenCount + ' each. Pick a smaller number.'; return; }
+                $('setupMsg').textContent = '';
+                state = {
+                    teams: [a, b],
+                    set: chosenSet,
+                    perTeam: chosenCount,
+                    qs: picked,
+                    i: 0,              // index of the question being asked
+                    scores: [0, 0],
+                    correct: [0, 0],
+                    history: [],       // marks made, for undo
+                    over: false
+                };
+                save();
+                renderPlay();
+            });
+
+            $('resumeBtn').addEventListener('click', function () {
+                if (!state) { return; }
+                renderPlay();
+            });
+
+            // ---------- play ----------
+            function leftFor(t) {
+                // questions this team has not been asked yet: its turns are the indexes with i % 2 === t
+                var asked = 0;
+                for (var k = 0; k < state.i; k++) { if (k % 2 === t) { asked++; } }
+                return state.perTeam - asked;
+            }
+
+            function renderPlay() {
+                if (state.over) { renderResult(); return; }
+                show('play');
+                var t = state.i % 2;
+                $('progress').textContent = 'Question ' + (state.i + 1) + ' of ' + state.qs.length;
+                $('nameA').textContent = teamName(0);
+                $('nameB').textContent = teamName(1);
+                $('ptsA').textContent = state.scores[0];
+                $('ptsB').textContent = state.scores[1];
+                $('leftA').textContent = leftFor(0) + ' question' + (leftFor(0) === 1 ? '' : 's') + ' left';
+                $('leftB').textContent = leftFor(1) + ' question' + (leftFor(1) === 1 ? '' : 's') + ' left';
+                $('scoreA').classList.toggle('turn', t === 0);
+                $('scoreB').classList.toggle('turn', t === 1);
+                $('turnBanner').textContent = teamName(t) + ' answers now';
+
+                var q = state.qs[state.i];
+                $('qno').textContent = teamName(t) + ' · ' + (q.lvl ? LEVEL_NAMES[q.lvl] + ' · ' : '') + 'question ' + (Math.floor(state.i / 2) + 1);
+                $('qtext').textContent = q.q;
+                $('answer').textContent = '';
+                $('revealBtn').hidden = false;
+                $('undoBtn').disabled = state.history.length === 0;
+                renderLog();
+            }
+
+            function renderLog() {
+                var log = $('log');
+                log.textContent = '';
+                state.history.slice(-5).reverse().forEach(function (h) {
+                    var li = document.createElement('li');
+                    var who = document.createElement('b');
+                    who.textContent = teamName(h.t);
+                    li.appendChild(who);
+                    li.appendChild(document.createTextNode(' · Q' + (h.i + 1) + ' · '));
+                    var res = document.createElement('span');
+                    res.className = h.correct ? 'ok' : 'no';
+                    res.textContent = h.correct ? 'correct, +' + POINTS : 'no points';
+                    li.appendChild(res);
+                    log.appendChild(li);
+                });
+            }
+
+            $('revealBtn').addEventListener('click', function () {
+                $('answer').textContent = 'Answer: ' + state.qs[state.i].a;
+                $('revealBtn').hidden = true;
+            });
+
+            function mark(correct) {
+                if (state.over) { return; }
+                var t = state.i % 2;
+                var pts = correct ? POINTS : 0;
+                state.scores[t] += pts;
+                if (correct) { state.correct[t] += 1; }
+                state.history.push({ i: state.i, t: t, correct: correct, pts: pts });
+                state.i += 1;
+                if (state.i >= state.qs.length) { state.over = true; }
+                save();
+                renderPlay();
+            }
+
+            function undo() {
+                if (!state.history.length) { return; }
+                var h = state.history.pop();
+                state.scores[h.t] -= h.pts;
+                if (h.correct) { state.correct[h.t] -= 1; }
+                state.i = h.i;
+                state.over = false;
+                save();
+                renderPlay();
+            }
+
+            $('rightBtn').addEventListener('click', function () { mark(true); });
+            $('wrongBtn').addEventListener('click', function () { mark(false); });
+            $('undoBtn').addEventListener('click', undo);
+            $('undoEndBtn').addEventListener('click', undo);
+
+            $('endBtn').addEventListener('click', function () {
+                if (window.confirm('End this game now? The scores so far will be the final result.')) {
+                    state.over = true;
+                    save();
+                    renderResult();
+                }
+            });
+
+            // ---------- result ----------
+            function renderResult() {
+                show('result');
+                var a = state.scores[0], b = state.scores[1];
+                $('winnerText').textContent = a === b ? 'It’s a tie!' : teamName(a > b ? 0 : 1) + ' wins! 🎉';
+                $('fnameA').textContent = teamName(0);
+                $('fnameB').textContent = teamName(1);
+                $('fptsA').textContent = a;
+                $('fptsB').textContent = b;
+                $('fstatsA').textContent = state.correct[0] + ' correct out of ' + asked(0);
+                $('fstatsB').textContent = state.correct[1] + ' correct out of ' + asked(1);
+                $('finalA').classList.toggle('turn', a > b);
+                $('finalB').classList.toggle('turn', b > a);
+
+                var review = $('review');
+                review.textContent = '';
+                state.history.forEach(function (h) {
+                    var li = document.createElement('li');
+                    var q = state.qs[h.i];
+                    var b1 = document.createElement('b');
+                    b1.textContent = 'Q' + (h.i + 1) + ' (' + teamName(h.t) + '): ';
+                    li.appendChild(b1);
+                    li.appendChild(document.createTextNode(q.q + ' — ' + q.a + ' · ' + (h.correct ? 'correct, +' + POINTS : 'no points')));
+                    review.appendChild(li);
+                });
+            }
+
+            function asked(t) {
+                var n = 0;
+                state.history.forEach(function (h) { if (h.t === t) { n++; } });
+                return n;
+            }
+
+            $('againBtn').addEventListener('click', function () {
+                var names = state.teams;
+                var count = state.perTeam;
+                var set = state.set || 'general';
+                var picked = buildQuestions(set, count);
+                if (!picked) { show('setup'); return; }
+                state = { teams: names, set: set, perTeam: count, qs: picked, i: 0, scores: [0, 0], correct: [0, 0], history: [], over: false };
+                save();
+                renderPlay();
+            });
+
+            $('newBtn').addEventListener('click', function () {
+                state = null;
+                clearSave();
+                showSetup();
+            });
+
+            function showSetup() {
+                var saved = load();
+                $('resumeBox').hidden = !(saved && !saved.over);
+                if (saved && !saved.over) { state = saved; }
+                show('setup');
+            }
+
+            // Start on setup; offer to resume a game still in progress.
+            var saved = load();
+            if (saved && saved.qs && !saved.over) { state = saved; $('resumeBox').hidden = false; }
+            show('setup');
+            refreshAvailability();
+
+            var hamburger = $('hamburger');
+            var navLinks = $('navLinks');
+            hamburger.addEventListener('click', function () {
+                var open = navLinks.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', String(open));
+            });
+        })();
+    </script>
+</body>
+</html>

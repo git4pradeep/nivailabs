@@ -271,6 +271,13 @@
                     <div class="meta"><span>10 Qs</span><span>Easy → Expert</span><span>Hints</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
+                <a class="quiz-card c-lime" href="/trivia.html" style="display:block; text-decoration:none; grid-column: 1 / -1;">
+                    <span class="emoji" aria-hidden="true">🎉</span>
+                    <h2>6. Team Trivia · New Year party</h2>
+                    <p>Two teams, one host. Pick 10, 20, 30 or 50 questions each. Points are added as you go, and the winner is announced at the end.</p>
+                    <div class="meta"><span>Host + 2 teams</span><span>10 to 50 Qs each</span><span>Winner at the end</span></div>
+                    <span class="play" aria-hidden="true">Start the game →</span>
+                </a>
             </div>
         </section>
 
@@ -768,7 +775,7 @@
                 });
             });
             var currentKey = null;
-            document.querySelectorAll('.quiz-card').forEach(function (btn) {
+            document.querySelectorAll('button.quiz-card').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     currentKey = btn.getAttribute('data-quiz');
                     var q = QUIZZES[currentKey];
