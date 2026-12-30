@@ -1,4 +1,29 @@
 {
   "_about": "Films to show on the Upcoming OTT tab even when they are not Telugu or have no Telugu dub yet. Added by hand; the India OTT date comes from TMDB. Add by TMDB movie id and note the source.",
-  "films": []
+  "films": [
+    {
+      "tmdb_id": 1713050,
+      "title": "Alias Rukmini",
+      "original_language": "te",
+      "note": "Telugu film. Netflix listed for 2027-01-01 (one tracker; not checked on the platform). Added 2026-12-29."
+    },
+    {
+      "tmdb_id": 1494621,
+      "title": "Dada",
+      "original_language": "te",
+      "note": "Telugu film. Digital release marked 'Soon' on JioHotstar and ZEE5 (one tracker; no date). Added 2026-12-29."
+    },
+    {
+      "tmdb_id": 1619638,
+      "title": "Idupu Kayitham",
+      "original_language": "te",
+      "note": "Telugu film. Netflix marked 'Soon' (one tracker; no date). Added 2026-12-29."
+    },
+    {
+      "tmdb_id": 1654912,
+      "title": "Mayan - Chapter 1",
+      "original_language": "ml",
+      "note": "Malayalam film. JioHotstar listed for 2027-01-01 with Telugu among its languages (one tracker; not checked on the platform). Added 2026-12-29."
+    }
+  ]
 }

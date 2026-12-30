@@ -777,7 +777,8 @@ def main():
 
     movies.extend(collect_auto_films(os.path.join(here, "telugu_dubs"), movies))
     movies = dedupe_movies(movies)
-    upcoming_extra = collect_manual_upcoming(api, load_json_file(os.path.join(here, "telugu_dubs", "upcoming.json")).get("films", []), {m["tmdb_id"] for m in movies})
+    upcoming_films = load_json_file(os.path.join(here, "telugu_dubs", "upcoming.json")).get("films", [])
+    upcoming_extra = collect_manual_upcoming(api, upcoming_films, {m["tmdb_id"] for m in movies})
     movies.extend(upcoming_extra)
     apply_abroad(movies, load_abroad_entries(os.path.join(here, "abroad_ott.json")))
 
@@ -793,6 +794,11 @@ def main():
             m["now_in_theatres"] = False
             m["now_on_ott"] = bool(m["ott_platforms_in"])
             m["upcoming_ott"] = False
+    # Films announced for OTT with no date yet (telugu_dubs/upcoming.json) stay on the Upcoming tab until they stream
+    announced = {int(e["tmdb_id"]) for e in upcoming_films}
+    for m in movies:
+        if m.get("media_type") != "tv" and m.get("tmdb_id") in announced and not m["now_on_ott"]:
+            m["upcoming_ott"] = True
     print(f"Found {len(movies)} movies.")
 
     os.makedirs(args.out, exist_ok=True)

@@ -706,7 +706,7 @@
             <div id="list-ott"></div>
         </div>
         <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming" hidden>
-            <p class="panel-note">Telugu films with a streaming date still to come in India.</p>
+            <p class="panel-note">Films with a streaming date still to come in India, and films announced for OTT whose date is not out yet.</p>
             <div id="list-upcoming"></div>
         </div>
         <div role="tabpanel" id="panel-theatres" aria-labelledby="tab-theatres" hidden>
@@ -896,7 +896,7 @@
 
                 var chips = el('div', 'chips');
                 if (mode === 'upcoming') {
-                    chips.appendChild(el('span', 'chip date', 'OTT ' + fmtDay(m.ott_date)));
+                    chips.appendChild(el('span', 'chip date', m.ott_date ? 'OTT ' + fmtDay(m.ott_date) : 'OTT date to be announced'));
                 } else if (mode === 'ott' || m.now_on_ott) {
                     chips.appendChild(el('span', 'chip date', fmtDay(m.ott_date || m.release_date)));
                 } else {
@@ -1201,7 +1201,7 @@
                 var recommended = movies.filter(function (m) { return m.recommended; })
                     .sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
                 var upcoming = movies.filter(function (m) { return m.upcoming_ott; })
-                    .sort(function (a, b) { return (a.ott_date || '').localeCompare(b.ott_date || ''); });
+                    .sort(function (a, b) { if (!a.ott_date || !b.ott_date) { return (a.ott_date ? 0 : 1) - (b.ott_date ? 0 : 1); } return a.ott_date.localeCompare(b.ott_date); });
                 var series = all.filter(function (m) { return m.media_type === 'tv' && m.now_on_ott; });
 
                 fill('theatres', inTheatres.sort(byDateDesc), 'theatres', 'No movies in theatres this week.');
