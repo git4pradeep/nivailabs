@@ -1,10 +1,110 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-29",
   "window": [
     "2026-01-01",
     "2026-12-31"
   ],
   "movies": [
+    {
+      "tmdb_id": 1891273,
+      "title": "Oh My Bandi",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Oh My Bandi",
+      "original_language": "te",
+      "spoken_languages": [
+        "te",
+        "en"
+      ],
+      "release_date": "2026-12-27",
+      "theatre_date": "",
+      "ott_date": "2026-12-27",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Music"
+      ],
+      "director": [
+        "Karthik Neriyanuri"
+      ],
+      "main_cast": [
+        "Karthik Neriyanuri",
+        "Abheesht Madupathi",
+        "Suhas Venigalla",
+        "Rebha Thimmaiah",
+        "Pabba Mivaan"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 40,
+      "certification_in": "",
+      "story": "Balu, a young guy falls into a dilemma when he must choose between selling his grandfather’s car for money or keeping it as his memóir, in this fun tale.",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1891273",
+      "poster": "https://image.tmdb.org/t/p/w342/7hQhPZuG6egjmNNlMzozOErYTui.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1891516,
+      "title": "Kalavaramaaye Madhilo (Restlessness in Heart)",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Kalavaramaaye Madhilo",
+      "original_language": "te",
+      "spoken_languages": [
+        "te",
+        "en"
+      ],
+      "release_date": "2026-12-27",
+      "theatre_date": "",
+      "ott_date": "2026-12-27",
+      "genres": [
+        "Drama"
+      ],
+      "director": [
+        "Manoj Sri Harsha",
+        "Sravani Kompella"
+      ],
+      "main_cast": [
+        "Manoj Sri Harsha",
+        "Sravani Kompella"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 6,
+      "certification_in": "",
+      "story": "She refuses to sleep. He refuses to let her be. Over one long, restless night in a small house, a woman moves from chore to chore while her husband follows, asking her to rest. What begins as a regular couple's fight over housework slowly unlocks something she has kept buried.",
+      "status": "Released",
+      "imdb_id": null,
+      "tmdb_url": "https://www.themoviedb.org/movie/1891516",
+      "poster": "https://image.tmdb.org/t/p/w342/3czG5zllZA3raXXTKmtux2qZExG.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
     {
       "tmdb_id": 1887437,
       "title": "Venkatalakshmi Tho Yadadhi Kindhata",
@@ -44,9 +144,9 @@
       "watch_link_in": "",
       "in_theatres": true,
       "on_ott": false,
-      "rating": null,
-      "rating_source": "",
-      "recheck": false,
+      "rating": 10.0,
+      "rating_source": "IMDb",
+      "recheck": true,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
@@ -81,8 +181,8 @@
         "Annapoorna"
       ],
       "rating_tmdb": 6.0,
-      "votes": 1,
-      "runtime_min": 0,
+      "votes": 3,
+      "runtime_min": 164,
       "certification_in": "",
       "story": "",
       "status": "Released",
@@ -722,8 +822,8 @@
         "Jayaram",
         "Satya"
       ],
-      "rating_tmdb": 6.3,
-      "votes": 3,
+      "rating_tmdb": 6.7,
+      "votes": 6,
       "runtime_min": 174,
       "certification_in": "UA",
       "story": "In a desperate quest to decode ancient cave carvings, a treasure hunter hungry for untold riches, an obsessed archaeologist, and a devoted history student race against time to unravel a prophecy tied to royal lineage and the impending apocalypse, confronting the forces of destiny and evil along the way.",
@@ -1197,9 +1297,7 @@
       "original_title": "ఆకాశం లో ఒక తార",
       "original_language": "te",
       "spoken_languages": [
-        "te",
-        "ty",
-        "en"
+        "te"
       ],
       "release_date": "2026-11-20",
       "theatre_date": "2026-11-20",
@@ -1218,8 +1316,8 @@
         "Ruhani Sharma",
         "Swasika"
       ],
-      "rating_tmdb": 8.9,
-      "votes": 7,
+      "rating_tmdb": 8.1,
+      "votes": 14,
       "runtime_min": 159,
       "certification_in": "U/A 13+",
       "story": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
@@ -1520,8 +1618,8 @@
         "Mukesh Rishi",
         "Kalaiyarasan"
       ],
-      "rating_tmdb": 6.2,
-      "votes": 6,
+      "rating_tmdb": 6.1,
+      "votes": 7,
       "runtime_min": 164,
       "certification_in": "U/A 16+",
       "story": "A speech-impaired Arjun finds love in Keerthi, while trying to escape his past — until an unexpected encounter draws him into a massive criminal plot.",
@@ -1578,7 +1676,7 @@
       "status": "Released",
       "imdb_id": "tt43738410",
       "tmdb_url": "https://www.themoviedb.org/movie/1641520",
-      "poster": "https://image.tmdb.org/t/p/w342/3KrtkdQJa8QHnydwBOaaQ9oW3Lk.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/ycduYExZfOc2baqjNT3pUf90sQu.jpg",
       "ott_platforms_in": [
         "Netflix"
       ],
@@ -1775,8 +1873,8 @@
         "Venkatesh",
         "Srinidhi Shetty",
         "Nara Rohith",
-        "Nivetha Pethuraj",
-        "Yuvina Parthavi"
+        "Yuvina Parthavi",
+        "Raja Prajwal"
       ],
       "rating_tmdb": 5.2,
       "votes": 8,
@@ -1839,7 +1937,7 @@
       "status": "Released",
       "imdb_id": "tt36915004",
       "tmdb_url": "https://www.themoviedb.org/movie/1637705",
-      "poster": "https://image.tmdb.org/t/p/w342/zSRlij0VRLLpK12iKK4bUFdA2R2.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/6HiG80mTxh5eVZ0OM5m64HmnPoo.jpg",
       "ott_platforms_in": [
         "Amazon Prime Video",
         "Amazon Prime Video with Ads"
@@ -2571,8 +2669,8 @@
     {
       "tmdb_id": 1811964,
       "title": "SI Yugandhar",
-      "ott_date_abroad": "",
-      "ott_region_abroad": "",
+      "ott_date_abroad": "2026-10-30",
+      "ott_region_abroad": "US",
       "original_title": "SI Yugandhar",
       "original_language": "te",
       "spoken_languages": [
@@ -2583,7 +2681,6 @@
       "ott_date": "2026-10-30",
       "genres": [
         "Action",
-        "Crime",
         "Thriller"
       ],
       "director": [
@@ -2854,8 +2951,8 @@
         "Raghav Juyal",
         "Kayadu Lohar"
       ],
-      "rating_tmdb": 4.7,
-      "votes": 21,
+      "rating_tmdb": 4.6,
+      "votes": 22,
       "runtime_min": 170,
       "certification_in": "A",
       "story": "In 1980s Secunderabad, a marginalized tribe battles discrimination and fights for citizenship under an unexpected leader's guidance, challenging systemic oppression.",
@@ -4057,7 +4154,7 @@
       "title": "Agadha",
       "ott_date_abroad": "",
       "ott_region_abroad": "",
-      "original_title": "Agadha",
+      "original_title": "అగధ",
       "original_language": "te",
       "spoken_languages": [
         "te"
@@ -4085,16 +4182,16 @@
       "votes": 1,
       "runtime_min": 137,
       "certification_in": "A",
-      "story": "A solitary girl encounters a towering twelve-handed mystical idol in a torch lit shadowy cave, creating an atmosphere of spirituality and dark intrigue.",
+      "story": "Mahadevi, a woman with psychic abilities, investigates strange family deaths which pulls her toward a forbidden forest cave and a clash with an ancient occult force Agadha.",
       "status": "Released",
       "imdb_id": "tt41790460",
       "tmdb_url": "https://www.themoviedb.org/movie/1747034",
-      "poster": "https://image.tmdb.org/t/p/w342/jc8tGN6w8Gc6yGkELxfUZAYQqYz.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/xObSISByIvuzzObru42PtpwWuZp.jpg",
       "ott_platforms_in": [
         "Zee5"
       ],
       "rent_buy_in": [],
-      "watch_link_in": "https://www.themoviedb.org/movie/1747034-agadha/watch?locale=IN",
+      "watch_link_in": "https://www.themoviedb.org/movie/1747034-agdh/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
       "rating": 4.5,
@@ -7190,15 +7287,15 @@
         "Meena Vasu",
         "Tejal Vikyathi"
       ],
-      "rating_tmdb": 7.0,
-      "votes": 4,
+      "rating_tmdb": 7.6,
+      "votes": 5,
       "runtime_min": 130,
       "certification_in": "A",
       "story": "When a little girl is hunted to be killed by a powerful politician and his ruthless criminal network, an unassuming dog groomer becomes her guardian angel as her fate dangles between survival and certain death.",
       "status": "Released",
       "imdb_id": "tt39286108",
       "tmdb_url": "https://www.themoviedb.org/movie/1688062",
-      "poster": "https://image.tmdb.org/t/p/w342/la5XLMTI7HpzEdrWAZe5vMtyGqt.jpg",
+      "poster": "https://image.tmdb.org/t/p/w342/l6FVVzqj2RCDVR4EuDMIzDZEv24.jpg",
       "ott_platforms_in": [
         "Amazon Prime Video",
         "Amazon Prime Video with Ads",
@@ -11514,7 +11611,7 @@
         "Vidya Balan"
       ],
       "rating_tmdb": 7.5,
-      "votes": 55,
+      "votes": 56,
       "runtime_min": 165,
       "certification_in": "U/A 16+",
       "story": "When a dangerous syndicate threatens his family, retired jailer Tiger Muthuvel Pandian goes undercover as a driver to battle enemies from the shadows.",
@@ -11569,8 +11666,8 @@
         "Ravi Dubey",
         "Arun Govil"
       ],
-      "rating_tmdb": 7.4,
-      "votes": 126,
+      "rating_tmdb": 7.5,
+      "votes": 134,
       "runtime_min": 195,
       "certification_in": "U",
       "story": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
@@ -11584,7 +11681,7 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating": 7.4,
+      "rating": 7.5,
       "rating_source": "TMDB",
       "recheck": true,
       "now_in_theatres": false,
@@ -11622,7 +11719,7 @@
         "Duniya Vijay"
       ],
       "rating_tmdb": 4.0,
-      "votes": 3,
+      "votes": 4,
       "runtime_min": 144,
       "certification_in": "U/A 16+",
       "story": "A queen sacrifices herself to protect her son, the prince, from invading enemies.Mookuthi Amman returns to protect the child and confronts a mysterious woman who embodies a new and dangerous evil.",
@@ -11813,8 +11910,8 @@
     {
       "tmdb_id": 1540824,
       "title": "Sathyavan Savithiri",
-      "ott_date_abroad": "",
-      "ott_region_abroad": "",
+      "ott_date_abroad": "2026-12-18",
+      "ott_region_abroad": "GB",
       "original_title": "சத்தியவான் சாவித்திரி",
       "original_language": "ta",
       "spoken_languages": [
@@ -11891,8 +11988,8 @@
         "Zaara Vineet",
         "Anupama Kumar"
       ],
-      "rating_tmdb": 7.4,
-      "votes": 7,
+      "rating_tmdb": 6.8,
+      "votes": 9,
       "runtime_min": 149,
       "certification_in": "",
       "story": "A police officer investigates a young boy's disappearance and uncovers a serial murder case involving 17 other missing children in a Tamil Nadu town.",
@@ -11945,7 +12042,7 @@
         "Ramesh Girija"
       ],
       "rating_tmdb": 7.3,
-      "votes": 6,
+      "votes": 7,
       "runtime_min": 127,
       "certification_in": "U/A 16+",
       "story": "Follows a stubborn, short-tempered widow named Aasha who gets into a tense altercation with a volatile man named Jeemon following a minor road accident.",
@@ -11975,12 +12072,13 @@
       "title": "Dhurandhar",
       "ott_date_abroad": "2026-01-29",
       "ott_region_abroad": "BR",
-      "original_title": "Dhurandhar",
+      "original_title": "धुरंधर",
       "original_language": "hi",
       "spoken_languages": [
         "hi",
-        "pa",
-        "ur"
+        "en",
+        "ur",
+        "ar"
       ],
       "release_date": "2025-12-05",
       "theatre_date": "2025-12-05",
@@ -12001,7 +12099,7 @@
         "Sanjay Dutt"
       ],
       "rating_tmdb": 7.3,
-      "votes": 411,
+      "votes": 412,
       "runtime_min": 214,
       "certification_in": "A",
       "story": "In the early 2000s, an undercover operative infiltrates Karachi's underworld, breaking into its inner circle to dismantle a violent nexus from within.",
@@ -12014,7 +12112,7 @@
         "Netflix"
       ],
       "rent_buy_in": [],
-      "watch_link_in": "https://www.themoviedb.org/movie/1291608-dhurandhar/watch?locale=IN",
+      "watch_link_in": "https://www.themoviedb.org/movie/1291608-dhurmdhr/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
@@ -12110,7 +12208,7 @@
         "Kathir"
       ],
       "rating_tmdb": 6.4,
-      "votes": 10,
+      "votes": 11,
       "runtime_min": 173,
       "certification_in": "U/A 16+",
       "story": "A fearless gambler who trusts luck more than life gets caught in a series of crazy and unexpected events that turn his world upside down.",
@@ -12215,7 +12313,7 @@
         "Bindu Panicker"
       ],
       "rating_tmdb": 8.3,
-      "votes": 52,
+      "votes": 53,
       "runtime_min": 156,
       "certification_in": "U/A 13+",
       "story": "Ashley's homecoming from abroad takes an emotional turn when a wedding next door stirs memories of her first love, Justin.",
@@ -12269,7 +12367,7 @@
         "Sunil"
       ],
       "rating_tmdb": 6.9,
-      "votes": 48,
+      "votes": 49,
       "runtime_min": 161,
       "certification_in": "U/A 16+",
       "story": "A celebrated Olympian shooter travels to America looking for a donor to help his sick child — but unexpected romance complicates his search.",
@@ -12323,8 +12421,8 @@
         "Hakkim Shajahan",
         "Suhasini Maniratnam"
       ],
-      "rating_tmdb": 7.0,
-      "votes": 5,
+      "rating_tmdb": 7.6,
+      "votes": 9,
       "runtime_min": 149,
       "certification_in": "U/A 16+",
       "story": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
@@ -12377,7 +12475,7 @@
         "Suresh Mathiyalagan"
       ],
       "rating_tmdb": 7.8,
-      "votes": 54,
+      "votes": 56,
       "runtime_min": 149,
       "certification_in": "U/A 16+",
       "story": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and...",
@@ -12483,8 +12581,8 @@
         "Ashika Ranganath",
         "Rajisha Vijayan"
       ],
-      "rating_tmdb": 4.8,
-      "votes": 12,
+      "rating_tmdb": 5.2,
+      "votes": 13,
       "runtime_min": 179,
       "certification_in": "U/A 16+",
       "story": "When the mysterious Black Dagger threatens national security, Inspector Vijay embarks on his most dangerous mission yet. As the battle unfolds, the extraordinary origin of legendary spy Sardar is finally revealed, uncovering the sacrifices that forged a legend and the secrets that could shape the future.",
@@ -12539,8 +12637,8 @@
         "Avinash Raghudevan",
         "Jawahar Sakthi"
       ],
-      "rating_tmdb": 7.5,
-      "votes": 38,
+      "rating_tmdb": 7.6,
+      "votes": 39,
       "runtime_min": 142,
       "certification_in": "A",
       "story": "From avenging his mother’s murder to battling police corruption, Das becomes a fugitive after a deadly heist. Amid a trail of bloodshed and loss, he frees Chandra from a life of exploitation, and she gives him a reason to seek a life beyond violence.",
@@ -12594,8 +12692,8 @@
         "Pooja Hegde",
         "Priyamani"
       ],
-      "rating_tmdb": 4.8,
-      "votes": 29,
+      "rating_tmdb": 4.7,
+      "votes": 30,
       "runtime_min": 183,
       "certification_in": "A",
       "story": "A clash of ideologies. One stands for the people, the other feeds on control. Their paths collided once before. Years later, a child’s silent fear ignites the past, drawing a former police officer into a battle far bigger than personal revenge.",
@@ -12621,6 +12719,274 @@
       "one_time_watch": false
     },
     {
+      "tmdb_id": 1578079,
+      "title": "Dorothy",
+      "ott_date_abroad": "2026-10-22",
+      "ott_region_abroad": "US",
+      "original_title": "டோரதி",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-09-25",
+      "theatre_date": "2026-09-25",
+      "ott_date": "2026-10-22",
+      "genres": [
+        "Drama",
+        "Romance",
+        "Crime"
+      ],
+      "director": [
+        "Karthik Subbaraj"
+      ],
+      "main_cast": [
+        "Sananth",
+        "Rishikanth",
+        "Keerthy Suresh",
+        "Ramachandran Durairaj",
+        "Soundara Raja"
+      ],
+      "rating_tmdb": 7.9,
+      "votes": 24,
+      "runtime_min": 146,
+      "certification_in": "A",
+      "story": "In rural Tamil Nadu, two inseparable childhood friends navigate a world shaped by caste, violence and toxic masculinity, until a compassionate woman enters their lives and quietly challenges the social order around them.",
+      "status": "Released",
+      "imdb_id": "tt38915678",
+      "tmdb_url": "https://www.themoviedb.org/movie/1578079",
+      "poster": "https://image.tmdb.org/t/p/w342/o3r5DmWhOKdFmeIUoRJj4CvCqOP.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1578079-torti/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1367220,
+      "title": "Karuppu",
+      "ott_date_abroad": "2026-06-12",
+      "ott_region_abroad": "GB",
+      "original_title": "கருப்பு",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-05-14",
+      "theatre_date": "2026-05-15",
+      "ott_date": "2026-06-12",
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "director": [
+        "RJ Balaji"
+      ],
+      "main_cast": [
+        "Suriya",
+        "Trisha Krishnan",
+        "RJ Balaji",
+        "Indrans",
+        "Anagha Maya Ravi"
+      ],
+      "rating_tmdb": 6.3,
+      "votes": 42,
+      "runtime_min": 152,
+      "certification_in": "U/A 13+",
+      "story": "In a world where justice falters, guardian deity Vettai Karuppu takes the guise of a lawyer to battle a corrupt legal system preying on the powerless.",
+      "status": "Released",
+      "imdb_id": "tt33988385",
+      "tmdb_url": "https://www.themoviedb.org/movie/1367220",
+      "poster": "https://image.tmdb.org/t/p/w342/4KZXlZ5tTT6ghbW77gS4hSLkCd7.jpg",
+      "ott_platforms_in": [
+        "Amazon Prime Video",
+        "Amazon Prime Video with Ads"
+      ],
+      "rent_buy_in": [
+        "Amazon Video"
+      ],
+      "watch_link_in": "https://www.themoviedb.org/movie/1367220-kruppu/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1685882,
+      "title": "Modha Rathri",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "மொத ராத்திரி",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-08-21",
+      "theatre_date": "2026-08-21",
+      "ott_date": "2026-09-18",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Family"
+      ],
+      "director": [
+        "Raja Karuppasamy"
+      ],
+      "main_cast": [
+        "Rishikanth",
+        "Anishma Anilkumar",
+        "Chetan",
+        "A. Venkatesh",
+        "Bagavathi Perumal"
+      ],
+      "rating_tmdb": 7.0,
+      "votes": 24,
+      "runtime_min": 141,
+      "certification_in": "UA",
+      "story": "Two strangers are brought together at an unusual wedding where, in one night, too many surprises unfold and several lies are told, spiraling into chaos that changes everything.",
+      "status": "Released",
+      "imdb_id": "tt42262473",
+      "tmdb_url": "https://www.themoviedb.org/movie/1685882",
+      "poster": "https://image.tmdb.org/t/p/w342/3VuNFeniljhEe9MDW12MnDbETgH.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1685882-mot-rattiri/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 8.9,
+      "rating_source": "IMDb",
+      "recheck": true,
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1318314,
+      "title": "Irandu Vaanam",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "இரண்டு வானம்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-12-25",
+      "theatre_date": "2026-12-25",
+      "ott_date": "",
+      "genres": [
+        "Romance",
+        "Drama",
+        "Science Fiction"
+      ],
+      "director": [
+        "Ram Kumar"
+      ],
+      "main_cast": [
+        "Vishnu Vishal",
+        "Mamitha Baiju",
+        "Munishkanth",
+        "Vetri",
+        "Yazar Arafath"
+      ],
+      "rating_tmdb": 10.0,
+      "votes": 8,
+      "runtime_min": 159,
+      "certification_in": "U/A 13+",
+      "story": "In a quiet hill town, compassionate radio jockey Kayal uses her broadcasts to help strangers through their struggles. Her world changes when she crosses paths with Jeeva, a mysterious man concealing his true identity. As their unexpected bond deepens, hidden truths and past complications resurface to test their love.",
+      "status": "Released",
+      "imdb_id": "tt26439541",
+      "tmdb_url": "https://www.themoviedb.org/movie/1318314",
+      "poster": "https://image.tmdb.org/t/p/w342/19F2dNaN0eE41OGT5h8eUtM528l.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": true,
+      "now_on_ott": false,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1503283,
+      "title": "Makkal Kaavalan",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "மக்கள் காவலன்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta"
+      ],
+      "release_date": "2026-12-04",
+      "theatre_date": "2026-12-04",
+      "ott_date": "",
+      "genres": [
+        "Drama",
+        "Action",
+        "Crime"
+      ],
+      "director": [
+        "Santhosh Kumar"
+      ],
+      "main_cast": [
+        "Manikandan",
+        "Vagai Chandrasekar",
+        "Divya Sripada",
+        "Unnimaya Prasad",
+        "A. Venkatesh"
+      ],
+      "rating_tmdb": 7.4,
+      "votes": 4,
+      "runtime_min": 146,
+      "certification_in": "U/A 16+",
+      "story": "Ambethkar is an honest trainee police officer who tries to do his job sincerely in a caste-divided region with warring factions, only to face hostility from within the system and locals as his fight for dignity turns him into an unintended protector of the people.",
+      "status": "Released",
+      "imdb_id": "tt43748976",
+      "tmdb_url": "https://www.themoviedb.org/movie/1503283",
+      "poster": "https://image.tmdb.org/t/p/w342/vlMckLoefoqzdeI6YqhcYyYS6Wz.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": true,
+      "now_on_ott": false,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
       "tmdb_id": 339004,
       "media_type": "tv",
       "title": "Notebook 90s – Kadhal Flashback",
@@ -12638,7 +13004,7 @@
         "Mithran Jawahar"
       ],
       "main_cast": [
-        "Muzzammil Elias",
+        "Muzammil Elias",
         "Yuva Latchumi",
         "Gajaraj",
         "Kowshik Kabilan",
@@ -12648,7 +13014,7 @@
       "votes": 0,
       "runtime_min": null,
       "seasons": 1,
-      "episodes": 11,
+      "episodes": 27,
       "certification_in": "",
       "story": "",
       "status": "Returning Series",
@@ -13027,7 +13393,7 @@
         "Suraj Venjaramoodu"
       ],
       "rating_tmdb": 6.0,
-      "votes": 41,
+      "votes": 42,
       "runtime_min": 161,
       "certification_in": "U/A 16+",
       "story": "A thief tries to go straight, but when predatory banks trap his father in debt, he returns to crime — with a determined cop closing in on his trail.",
@@ -13675,8 +14041,8 @@
         "Kumar Natarajan",
         "Lollu Sabha Maaran"
       ],
-      "rating_tmdb": 4.5,
-      "votes": 5,
+      "rating_tmdb": 4.6,
+      "votes": 6,
       "runtime_min": 131,
       "certification_in": "U/A 16+",
       "story": "An unsuspecting man finds himself at the center of a series of mysterious deaths, forcing him to confront a truth that could cost him everything.",
@@ -13838,7 +14204,7 @@
         "Santhy Balachandran"
       ],
       "rating_tmdb": 8.2,
-      "votes": 36,
+      "votes": 37,
       "runtime_min": 159,
       "certification_in": "U/A 13+",
       "story": "In 1986 Madras, a timid eight-year-old boy accidentally traps a feared gangster inside a deserted school toilet. As the gangster is forced to confront hunger, loneliness and his own vulnerability, an unlikely bond begins to grow between the two.",
@@ -13861,61 +14227,6 @@
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": true,
-      "one_time_watch": false
-    },
-    {
-      "tmdb_id": 1384528,
-      "title": "O.M: Operation Mole",
-      "ott_date_abroad": "2026-12-18",
-      "ott_region_abroad": "GB",
-      "original_title": "ஓ.ம்: ஆபரேஷன் மோல்",
-      "original_language": "ta",
-      "spoken_languages": [
-        "ta",
-        "te"
-      ],
-      "release_date": "2026-11-19",
-      "theatre_date": "2026-11-20",
-      "ott_date": "2026-12-18",
-      "genres": [
-        "Crime",
-        "Action",
-        "Thriller"
-      ],
-      "director": [
-        "Rajkumar Periasamy"
-      ],
-      "main_cast": [
-        "Dhanush",
-        "Mammootty",
-        "Sai Pallavi",
-        "Sreeleela",
-        "Indrans"
-      ],
-      "rating_tmdb": 7.6,
-      "votes": 19,
-      "runtime_min": 178,
-      "certification_in": "U/A 16+",
-      "story": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
-      "status": "Released",
-      "imdb_id": "tt34515768",
-      "tmdb_url": "https://www.themoviedb.org/movie/1384528",
-      "poster": "https://image.tmdb.org/t/p/w342/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg",
-      "ott_platforms_in": [
-        "Netflix"
-      ],
-      "rent_buy_in": [],
-      "watch_link_in": "https://www.themoviedb.org/movie/1384528-o-m-apresn-mol/watch?locale=IN",
-      "in_theatres": false,
-      "on_ott": true,
-      "dubbed_telugu": true,
-      "rating": 4.8,
-      "rating_source": "Reviews: GreatAndhra, 123Telugu",
-      "recheck": false,
-      "now_in_theatres": false,
-      "now_on_ott": true,
-      "upcoming_ott": false,
-      "recommended": false,
       "one_time_watch": false
     },
     {
@@ -15011,6 +15322,61 @@
       "one_time_watch": false
     },
     {
+      "tmdb_id": 1384528,
+      "title": "O.M: Operation Mole",
+      "ott_date_abroad": "2026-12-18",
+      "ott_region_abroad": "GB",
+      "original_title": "ஓ.ம்: ஆபரேஷன் மோல்",
+      "original_language": "ta",
+      "spoken_languages": [
+        "ta",
+        "te"
+      ],
+      "release_date": "2026-11-19",
+      "theatre_date": "2026-11-20",
+      "ott_date": "2026-12-18",
+      "genres": [
+        "Crime",
+        "Action",
+        "Thriller"
+      ],
+      "director": [
+        "Rajkumar Periasamy"
+      ],
+      "main_cast": [
+        "Mammootty",
+        "Dhanush",
+        "Sai Pallavi",
+        "Sreeleela",
+        "Indrans"
+      ],
+      "rating_tmdb": 7.5,
+      "votes": 20,
+      "runtime_min": 178,
+      "certification_in": "U/A 16+",
+      "story": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
+      "status": "Released",
+      "imdb_id": "tt34515768",
+      "tmdb_url": "https://www.themoviedb.org/movie/1384528",
+      "poster": "https://image.tmdb.org/t/p/w342/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg",
+      "ott_platforms_in": [
+        "Netflix"
+      ],
+      "rent_buy_in": [],
+      "watch_link_in": "https://www.themoviedb.org/movie/1384528-o-m-apresn-mol/watch?locale=IN",
+      "in_theatres": false,
+      "on_ott": true,
+      "dubbed_telugu": true,
+      "rating": 4.8,
+      "rating_source": "Reviews: GreatAndhra, 123Telugu",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": true,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
       "tmdb_id": 1878115,
       "title": "8 minutes",
       "ott_date_abroad": "",
@@ -15059,49 +15425,6 @@
       "upcoming_ott": false,
       "recommended": false,
       "one_time_watch": false
-    },
-    {
-      "tmdb_id": null,
-      "title": "I Am Kathalan",
-      "ott_date_abroad": "",
-      "ott_region_abroad": "",
-      "original_title": "I Am Kathalan",
-      "original_language": "ml",
-      "spoken_languages": [
-        "ml",
-        "te"
-      ],
-      "release_date": "2024-11-07",
-      "theatre_date": "2024-11-07",
-      "ott_date": "",
-      "genres": [],
-      "director": [],
-      "main_cast": [],
-      "rating_tmdb": 0,
-      "votes": 0,
-      "runtime_min": null,
-      "certification_in": "",
-      "story": "",
-      "status": "Released",
-      "imdb_id": "",
-      "tmdb_url": "",
-      "poster": "",
-      "ott_platforms_in": [
-        "aha"
-      ],
-      "rent_buy_in": [],
-      "watch_link_in": "",
-      "in_theatres": false,
-      "on_ott": true,
-      "rating": null,
-      "rating_source": "",
-      "recheck": false,
-      "now_in_theatres": false,
-      "now_on_ott": true,
-      "upcoming_ott": false,
-      "recommended": false,
-      "one_time_watch": false,
-      "dubbed_telugu": true
     },
     {
       "tmdb_id": 1666667,
@@ -15214,7 +15537,9 @@
       "main_cast": [
         "Kaushik Ghantasala",
         "Divya Sripada",
-        "Abhignya Vuthaluru"
+        "Abhignya Vuthaluru",
+        "Darahas Maturu",
+        "Kamal Krishna"
       ],
       "rating_tmdb": 0,
       "votes": 0,
