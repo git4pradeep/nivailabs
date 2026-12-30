@@ -1123,12 +1123,6 @@
             <p>Spotted a wrong rating or a broken link, or have an idea for something new? Please mail <a href="mailto:pradeep.kothakota@gmail.com">pradeep.kothakota@gmail.com</a>. Feedback is welcome.</p>
             <h3 style="margin-top:1.6rem">Site visits</h3>
             <p class="visits-note" id="visits-note">Loading visit counts...</p>
-            <div style="overflow-x:auto">
-                <table class="visits-table" id="visits-table" hidden>
-                    <thead><tr><th scope="col">Page</th><th scope="col">Today</th><th scope="col">Last 30 days</th></tr></thead>
-                    <tbody id="visits-body"></tbody>
-                </table>
-            </div>
         </div>
     </section>
     </main>
@@ -1139,31 +1133,22 @@
 
     <script>
         (function () {
-            // Visit counts from /api/visits: today and the last 30 days, per page
+            // Overall visit counts from /api/visits: today and the last 30 days, all pages added together
             var note = document.getElementById('visits-note');
-            var table = document.getElementById('visits-table');
-            var body = document.getElementById('visits-body');
             var today = new Date().toISOString().slice(0, 10);
             fetch('/api/visits?days=30', { cache: 'no-cache' })
                 .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
                 .then(function (data) {
-                    var days = data.days || {}, total = data.total || {};
-                    var pages = Object.keys(total).sort(function (a, b) { return total[b] - total[a]; });
-                    if (!pages.length) { note.textContent = 'No visits recorded yet.'; return; }
-                    var sum = 0;
-                    pages.forEach(function (p) {
-                        var t = (days[today] && days[today][p]) || 0;
-                        sum += total[p];
-                        var tr = document.createElement('tr');
-                        [p, String(t), String(total[p])].forEach(function (text) {
-                            var td = document.createElement('td');
-                            td.textContent = text;
-                            tr.appendChild(td);
+                    var days = data.days || {};
+                    var last30 = 0, todayCount = 0;
+                    Object.keys(days).forEach(function (d) {
+                        Object.keys(days[d]).forEach(function (p) {
+                            last30 += days[d][p];
+                            if (d === today) { todayCount += days[d][p]; }
                         });
-                        body.appendChild(tr);
                     });
-                    note.textContent = sum + ' page views in the last 30 days.';
-                    table.hidden = false;
+                    if (!last30) { note.textContent = 'No visits recorded yet.'; return; }
+                    note.textContent = todayCount + ' visits today, ' + last30 + ' in the last 30 days.';
                 })
                 .catch(function () { note.textContent = 'Visit counts are unavailable right now.'; });
 
