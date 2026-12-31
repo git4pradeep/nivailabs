@@ -2231,6 +2231,9 @@
                 list.textContent = '';
                 list.hidden = !shown;
                 $('optsBtn').hidden = shown || !q.opts;
+                $('optsBtn').textContent = state.set === 'telugu'
+                    ? 'Hint · use with caution, 5 points will be reduced'
+                    : 'Show options · team answers for 5 points';
                 if (shown && q.opts) {
                     q.opts.forEach(function (o, k) {
                         var li = document.createElement('li');
