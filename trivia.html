@@ -127,6 +127,11 @@
         .result-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 1.2rem; }
 
         .msg { color: var(--bad); font-weight: 700; margin-top: 0.8rem; min-height: 1.2em; }
+        .host-line { text-align: center; color: var(--cyan); font-weight: 700; font-size: 0.9rem; margin-top: 0.3rem; }
+        details.how { margin-top: 0.9rem; background: rgba(61,227,255,0.06); border: 1px solid rgba(61,227,255,0.35); border-radius: 14px; padding: 0.6rem 0.9rem; }
+        details.how summary { color: var(--cyan); font-weight: 900; }
+        details.how ol { color: var(--muted); font-size: 0.9rem; line-height: 1.5; padding-left: 1.2rem; margin: 0.5rem 0; }
+        details.how .sample { color: var(--white); font-size: 0.9rem; line-height: 1.5; margin: 0.4rem 0 0; }
         footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
         footer a { color: var(--lime); text-decoration: none; }
         @media (max-width: 640px) {
@@ -215,6 +220,11 @@
                     <button class="btn cyan" id="resumeBtn">Resume game</button>
                 </div>
 
+                <div class="field" style="margin-top:0.2rem">
+                    <label for="hostName">Host name <span style="color:var(--muted);font-weight:600">(default: Host)</span></label>
+                    <input id="hostName" maxlength="24" placeholder="Host" autocomplete="off">
+                </div>
+
                 <div style="margin-top:1.1rem">
                     <span class="group-label">Number of teams (1 to 6)</span>
                     <div class="teams-pick" role="group" aria-label="Number of teams">
@@ -254,6 +264,18 @@
                     <li><b>Host:</b> tap <b>Show answer</b> to see the answer, then mark it right or wrong. You can undo the last mark.</li>
                 </ul>
 
+                <details class="how" open>
+                    <summary>How to host (with a sample question)</summary>
+                    <ol>
+                        <li>Type the host's name above, for example <b>Murali</b>. Leave it empty to show <b>Host</b>.</li>
+                        <li>Murali reads the question on screen out loud and waits for the team's answer.</li>
+                        <li>When the team answers, Murali taps <b>Show answer</b>, then <b>Correct</b> or <b>Wrong</b> to score it.</li>
+                        <li>If the audience asks for a hint, Murali taps <b>Hint</b>. The four options A–D appear. Murali taps the option the team picked: it is marked right or wrong, the answer is shown, and the score is added.</li>
+                    </ol>
+                    <p class="sample"><b>Sample:</b> Murali reads “Who directed Sankarabharanam (1980)?” Team 1 answers “K. Viswanath”. Murali taps <b>Show answer</b>, sees “K. Viswanath”, and taps <b>✅ Correct · +10</b>. For Team 2, the audience asks for a hint: Murali taps <b>Hint</b>, the options A–D appear, and Team 2 picks B. Murali taps B. It shows “Wrong” and the right answer, and the game moves on to the next question by itself.</p>
+                    <p class="sample">When you are ready, enter the team names and tap <b>Start the game</b>.</p>
+                </details>
+
                 <p class="msg" id="setupMsg"></p>
                 <div class="setup-actions">
                     <button class="btn" id="startBtn">Start the game 🎉</button>
@@ -271,6 +293,7 @@
             <div class="scores" id="scores"></div>
 
             <div class="turn-banner" id="turnBanner" aria-live="polite"></div>
+            <div class="host-line" id="hostLine"></div>
 
             <div class="qcard">
                 <div class="qno" id="qno"></div>
@@ -2180,6 +2203,7 @@
                 $('setupMsg').textContent = '';
                 state = {
                     teams: names,
+                    host: ($('hostName').value.trim() || 'Host').slice(0, 24),
                     set: chosenSet,
                     perTeam: chosenCount,
                     qs: picked,
@@ -2228,6 +2252,7 @@
                 $('progress').textContent = 'Question ' + (state.i + 1) + ' of ' + state.qs.length;
                 renderScores();
                 $('turnBanner').textContent = teamName(t) + ' answers now';
+                $('hostLine').textContent = '🎙 Host: ' + (state.host || 'Host') + ' · reads the question, then marks the answer';
 
                 var q = state.qs[state.i];
                 $('qno').textContent = teamName(t) + ' · ' + (q.lvl ? LEVEL_NAMES[q.lvl] + ' · ' : '') + 'question ' + (Math.floor(state.i / n) + 1);
@@ -2466,7 +2491,7 @@
                 var set = state.set || 'general';
                 var picked = buildQuestions(set, count, names.length, true);
                 if (!picked) { show('setup'); return; }
-                state = { teams: names, set: set, perTeam: count, qs: picked, i: 0, scores: zeros(names.length), correct: zeros(names.length), history: [], over: false };
+                state = { teams: names, host: state.host || 'Host', set: set, perTeam: count, qs: picked, i: 0, scores: zeros(names.length), correct: zeros(names.length), history: [], over: false };
                 save();
                 renderPlay();
             });
