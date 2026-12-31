@@ -347,6 +347,24 @@
             </div>
         </section>
 
+        <!-- PICK: quick or deep for the left or right test -->
+        <section id="pickLr" hidden>
+            <button class="back-link" data-go="hub">← All tests</button>
+            <span class="pill">🧭 Left or Right?</span>
+            <h1 class="grad" style="margin-top:0.9rem; font-size: clamp(1.8rem, 6vw, 3rem)">Choose your test</h1>
+            <p class="lede">Both use political statements. The deep test covers more of them and gives a more accurate reading.</p>
+            <div class="diff-pick" style="grid-template-columns: 1fr 1fr;">
+                <button class="diff-btn easy" data-kind="lr" data-mode="quick">
+                    <span>⚡ Quicker test</span>
+                    <small>10 statements · about 2 minutes</small>
+                </button>
+                <button class="diff-btn hard" data-kind="lr" data-mode="deep">
+                    <span>🔬 Deep test</span>
+                    <small>24 statements · about 5 minutes</small>
+                </button>
+            </div>
+        </section>
+
         <!-- PLAY: runs any test -->
         <section id="play" hidden>
             <div class="hud">
@@ -544,9 +562,9 @@
         var timer = null;
 
         function show(id) {
-            ['hub', 'pick', 'play', 'result'].forEach(function (s) { $('#' + s).hidden = (s !== id); });
+            ['hub', 'pick', 'pickLr', 'play', 'result'].forEach(function (s) { $('#' + s).hidden = (s !== id); });
             document.body.classList.toggle('playing', id === 'play');
-            if (id === 'hub') { setLink({}); } else if (id === 'pick') { setLink({ test: 'leader' }); }
+            if (id === 'hub') { setLink({}); } else if (id === 'pick') { setLink({ test: 'leader' }); } else if (id === 'pickLr') { setLink({ test: 'lr' }); }
             window.scrollTo(0, 0);
         }
 
@@ -558,7 +576,7 @@
                 items = IQ.map(function (q) {
                     return { text: q.text, opts: q.o.map(function (l, k) { return { label: l, v: k }; }), a: q.a };
                 });
-            } else if (kind === 'lr' || mode === 'deep') {
+            } else if (mode === 'deep' || (kind === 'lr' && !mode)) {
                 items = POL;
             } else {
                 items = POL.filter(function (q) { return q.q; });
@@ -752,9 +770,9 @@
                 subBar('Economy', sc.econ, 'State', 'Market') +
                 subBar('Society', sc.social, 'Progressive', 'Traditional') +
                 '</div>' +
-                '<p class="disclaimer">Based on 24 statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>';
+                '<p class="disclaimer">Based on ' + (cur.mode === 'quick' ? '10' : '24') + ' statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>';
             show('result');
-            $('#again').onclick = function () { start('lr'); };
+            $('#again').onclick = function () { start('lr', cur.mode); };
         }
 
         function showLeader() {
@@ -813,11 +831,12 @@
             card.addEventListener('click', function () {
                 var t = card.dataset.test;
                 if (t === 'leader') show('pick');
+                else if (t === 'lr') show('pickLr');
                 else start(t);
             });
         });
         Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (btn) {
-            btn.addEventListener('click', function () { start('leader', btn.dataset.mode); });
+            btn.addEventListener('click', function () { start(btn.dataset.kind || 'leader', btn.dataset.mode); });
         });
         Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (btn) {
             btn.addEventListener('click', function () { clearTimeout(timer); busy = false; show(btn.dataset.go); });
@@ -829,7 +848,10 @@
                 if (t === 'leader') {
                     var m = p.get('mode');
                     if (m === 'quick' || m === 'deep') { start('leader', m); } else { show('pick'); }
-                } else if (t === 'iq' || t === 'lr' || t === 'type' || t === 'job') {
+                } else if (t === 'lr') {
+                    var ml = p.get('mode');
+                    if (ml === 'quick' || ml === 'deep') { start('lr', ml); } else { show('pickLr'); }
+                } else if (t === 'iq' || t === 'type' || t === 'job') {
                     start(t);
                 }
             })();
