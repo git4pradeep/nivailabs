@@ -1201,6 +1201,13 @@
                     var h1 = document.querySelector('h1'); if (h1) { h1.textContent = info.h1; }
                     var lede = document.querySelector('p.lede'); if (lede) { lede.textContent = info.lede; }
                     document.title = info.title;
+                    if (s === 'telugu' && lede) {
+                        var note = document.createElement('p');
+                        note.className = 'lede';
+                        note.style.cssText = 'margin-top:0.6rem;color:var(--amber, #ffc83d);font-size:0.95rem;';
+                        note.textContent = 'Just for fun: I might have made a mistake, so if I am wrong, you may be right. Chill, it is only a game! 😄';
+                        lede.parentNode.insertBefore(note, lede.nextSibling);
+                    }
                 }
             })();
 
