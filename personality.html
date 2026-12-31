@@ -201,7 +201,7 @@
         footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
         footer a { color: var(--lime); text-decoration: none; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-        .quiz-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .quiz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         @media (max-width: 900px) { .quiz-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
         .opt[data-key=""] { padding-left: 1rem; }
         .opt[data-key=""]::before { display: none; }
@@ -261,7 +261,7 @@
         <section id="hub">
             <span class="pill">🧭 Tests about you · 2 to 10 minutes</span>
             <h1 class="grad" style="margin-top:0.9rem">Personality tests</h1>
-            <p class="lede">Check your IQ, find your personality type out of 16, find out which Indian political leader you resemble, or see where you sit on the left–right scale. For fun, not a clinical or scientific assessment.</p>
+            <p class="lede">Check your IQ, find your personality type out of 16, find the job that suits you, find out which Indian political leader you resemble, or see where you sit on the left–right scale. For fun, not a clinical or scientific assessment.</p>
             <div class="quiz-grid">
                 <button class="quiz-card c-lime" data-test="iq">
                     <span class="emoji" aria-hidden="true">🧩</span>
@@ -289,6 +289,13 @@
                     <h2>4. 16 Personality Types</h2>
                     <p>Introvert or extrovert? Thinker or feeler? Find your type out of 16, with a score for each trait.</p>
                     <div class="meta"><span>20 Qs</span><span>~5 min</span><span>16 types</span></div>
+                    <span class="play" aria-hidden="true">Play →</span>
+                </button>
+                <button class="quiz-card c-amber" data-test="job">
+                    <span class="emoji" aria-hidden="true">💼</span>
+                    <h2>5. Which Job Suits You?</h2>
+                    <p>Answer 24 questions about what you enjoy. Get job ideas where you are likely to feel at home.</p>
+                    <div class="meta"><span>24 Qs</span><span>~5 min</span><span>Career fit</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
             </div>
@@ -464,6 +471,45 @@
             ENTJ: ['The Commander', 'Confident, decisive leader. Sets bold goals and drives people to deliver.']
         };
 
+        // Career fit: six interest areas. Each statement scores one area (agree = more of that area).
+        var JOB_AREAS = {
+            R: 'Hands-on', I: 'Analytical', A: 'Creative', S: 'People', E: 'Leadership', C: 'Organised'
+        };
+        var JOB_Q = [
+            { text: 'I enjoy building, fixing or assembling things with my hands.', ax: 'R', s: 1 },
+            { text: 'I enjoy solving complex problems that need careful analysis.', ax: 'I', s: 1 },
+            { text: 'I enjoy expressing ideas through design, writing, music or film.', ax: 'A', s: 1 },
+            { text: 'I enjoy helping others learn, grow or feel better.', ax: 'S', s: 1 },
+            { text: 'I like leading a team and taking responsibility for the outcome.', ax: 'E', s: 1 },
+            { text: 'I like clear rules, processes and well-organised systems.', ax: 'C', s: 1 },
+            { text: 'I like working outdoors or on the move more than sitting at a desk.', ax: 'R', s: 1 },
+            { text: 'I like reading research or data to understand how things work.', ax: 'I', s: 1 },
+            { text: 'I often imagine new ways of doing things, even unusual ones.', ax: 'A', s: 1 },
+            { text: 'People often come to me for support or advice.', ax: 'S', s: 1 },
+            { text: 'I enjoy persuading people and selling my ideas.', ax: 'E', s: 1 },
+            { text: 'I am good with numbers, records and accurate detail.', ax: 'C', s: 1 },
+            { text: 'I prefer practical tasks with visible results to abstract discussion.', ax: 'R', s: 1 },
+            { text: 'I am curious about why things happen and enjoy finding the evidence.', ax: 'I', s: 1 },
+            { text: 'I value creative freedom more than fixed routines.', ax: 'A', s: 1 },
+            { text: 'I am patient when explaining something to someone who finds it hard.', ax: 'S', s: 1 },
+            { text: 'I am happy to take financial or business risks for a good opportunity.', ax: 'E', s: 1 },
+            { text: 'I prefer knowing exactly what is expected of me each day.', ax: 'C', s: 1 },
+            { text: 'I am comfortable using tools, machines or equipment every day.', ax: 'R', s: 1 },
+            { text: 'I enjoy science, maths or technical puzzles.', ax: 'I', s: 1 },
+            { text: 'I notice how things look, feel and style, and I care about it.', ax: 'A', s: 1 },
+            { text: 'I care more about people\'s wellbeing than about profit.', ax: 'S', s: 1 },
+            { text: 'I like setting goals and pushing hard to reach them quickly.', ax: 'E', s: 1 },
+            { text: 'I enjoy keeping things tidy, accurate and on schedule.', ax: 'C', s: 1 }
+        ];
+        var JOB_LIST = {
+            R: ['Civil or mechanical engineer', 'Electrician or technician', 'Pilot', 'Chef', 'Farmer or agri-scientist', 'Logistics or operations manager', 'Architect'],
+            I: ['Software engineer', 'Data scientist', 'Doctor or surgeon', 'Research scientist', 'Pharmacist', 'Financial analyst', 'Economist'],
+            A: ['Graphic or UX designer', 'Writer or journalist', 'Filmmaker or video editor', 'Music producer', 'Photographer', 'Fashion designer', 'Architect'],
+            S: ['Teacher or professor', 'Nurse', 'Counsellor or therapist', 'HR manager', 'Social worker', 'Physiotherapist', 'Paediatrician'],
+            E: ['Entrepreneur', 'Sales or business development manager', 'Lawyer', 'Marketing manager', 'Product manager', 'Investment banker', 'Public policy adviser'],
+            C: ['Accountant or chartered accountant', 'Bank manager', 'Auditor', 'Project coordinator', 'Compliance officer', 'Operations analyst', 'Office administrator']
+        };
+
         var $ = function (s) { return document.querySelector(s); };
         var cur = null;
         var busy = false;
@@ -477,8 +523,8 @@
 
         function start(kind, mode) {
             var items;
-            if (kind === 'type') {
-                items = TYPE_Q;
+            if (kind === 'type' || kind === 'job') {
+                items = kind === 'job' ? JOB_Q : TYPE_Q;
             } else if (kind === 'iq') {
                 items = IQ.map(function (q) {
                     return { text: q.text, opts: q.o.map(function (l, k) { return { label: l, v: k }; }), a: q.a };
@@ -497,7 +543,7 @@
             render();
         }
 
-        var TITLES = { iq: 'IQ test', leader: 'Which Indian leader are you?', lr: 'Left or right?', type: '16 personality types' };
+        var TITLES = { iq: 'IQ test', leader: 'Which Indian leader are you?', lr: 'Left or right?', type: '16 personality types', job: 'Which job suits you?' };
 
         function render() {
             var n = cur.items.length, it = cur.items[cur.i];
@@ -549,6 +595,7 @@
             if (cur.kind === 'iq') showIQ();
             else if (cur.kind === 'leader') showLeader();
             else if (cur.kind === 'type') showType();
+            else if (cur.kind === 'job') showJob();
             else showLR();
         }
 
@@ -609,6 +656,31 @@
                 '<p class="disclaimer">20 statements. Shows your tendencies on four scales, not a fixed label. Most people sit near the middle on at least one scale. For fun and self-reflection only, not a clinical, hiring or relationship assessment.</p>';
             show('result');
             $('#again').onclick = function () { start('type'); };
+        }
+
+        function showJob() {
+            var sum = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 }, cnt = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+            cur.items.forEach(function (it, k) { sum[it.ax] += cur.ans[k]; cnt[it.ax]++; });
+            var pct = {};
+            Object.keys(sum).forEach(function (d) { pct[d] = Math.round((sum[d] / cnt[d] + 2) / 4 * 100); });
+            var order = Object.keys(pct).sort(function (a, b) { return pct[b] - pct[a]; });
+            var jobs = JOB_LIST[order[0]].slice(0, 3).concat(JOB_LIST[order[1]].slice(0, 2));
+            var bars = Object.keys(JOB_AREAS).map(function (d) {
+                return '<div class="row"><div class="row-top"><span>' + JOB_AREAS[d] + '</span><span>' + pct[d] + '%</span></div>' +
+                    '<div class="track"><span class="fill" style="left:0; width:' + pct[d] + '%"></span></div></div>';
+            }).join('');
+            $('#result-body').innerHTML =
+                '<span class="pill">💼 Your career fit</span>' +
+                '<div class="leader-hero">' +
+                '<span class="tag">Your top strengths</span>' +
+                '<span class="name">' + JOB_AREAS[order[0]] + ' + ' + JOB_AREAS[order[1]] + '</span>' +
+                '<span class="blurb">Jobs where you are likely to feel most at home:</span>' +
+                '</div>' +
+                '<ul class="alt-list">' + jobs.map(function (j) { return '<li><b>' + j + '</b></li>'; }).join('') + '</ul>' +
+                '<div class="sub-bars">' + bars + '</div>' +
+                '<p class="disclaimer">20 to 24 statements on what you enjoy. Happiness at work also depends on pay, location, the people you work with, and work-life balance. Use these as ideas to explore, not as career advice.</p>';
+            show('result');
+            $('#again').onclick = function () { start('job'); };
         }
 
         function showLR() {
