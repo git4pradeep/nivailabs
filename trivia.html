@@ -979,6 +979,18 @@
                 if (/^[1-6]$/.test(t)) { var tb = document.querySelector('.teams-pick .count-btn[data-teams="' + t + '"]'); if (tb) { tb.click(); } }
                 if (/^[0-9]+$/.test(c)) { var cb = document.querySelector('.count-pick .count-btn[data-count="' + c + '"]'); if (cb && !cb.disabled) { cb.click(); } }
                 if (/^[a-z]+$/.test(s)) { var sb = document.querySelector('.set-pick .count-btn[data-set="' + s + '"]'); if (sb) { sb.click(); } }
+                if (s === 'general' || s === 'telugu') {
+                    // Standalone entry: the set is fixed, so the set picker is hidden and the page names the set.
+                    var info = s === 'telugu'
+                        ? { pill: '🎬 Telugu movies & songs', h1: 'Telugu Movies & Songs', title: 'Telugu Movies & Songs Team Trivia | Niv AI Labs', lede: 'Telugu films and songs, one host, up to six teams. The host reads each question, the team answers out loud, and the host marks it right or wrong. Points are added straight away, and the winner is announced at the end.' }
+                        : { pill: '🎉 New Year party', h1: 'New Year Team Trivia', title: 'New Year Team Trivia | Niv AI Labs', lede: 'General knowledge and New Year fun, up to six teams, one host. The host reads each question, the team answers out loud, and the host marks it right or wrong. Points are added straight away, and the winner is announced at the end.' };
+                    var pick = document.querySelector('.set-pick');
+                    if (pick && pick.parentElement) { pick.parentElement.hidden = true; }
+                    var pill = document.querySelector('.pill'); if (pill) { pill.textContent = info.pill; }
+                    var h1 = document.querySelector('h1'); if (h1) { h1.textContent = info.h1; }
+                    var lede = document.querySelector('p.lede'); if (lede) { lede.textContent = info.lede; }
+                    document.title = info.title;
+                }
             })();
 
             // Keeps the address bar in step with the test, quiz, game or setting on screen (no reload).
