@@ -310,6 +310,7 @@
             </div>
             <div class="tools">
                 <button class="btn ghost" id="undoBtn" disabled>↶ Undo last mark</button>
+                <button class="btn ghost" id="replaceBtn" title="Only for this team's question. The other teams keep theirs.">🔄 Debatable? Replace this question</button>
                 <button class="btn ghost" id="reviewBtn">📋 Answered questions (0)</button>
             </div>
 
@@ -2291,6 +2292,7 @@
                 $('revealBtn').hidden = false;
                 renderOptions();
                 $('undoBtn').disabled = state.history.length === 0;
+                $('replaceBtn').disabled = false;
                 $('rightBtn').disabled = false;
                 $('wrongBtn').disabled = false;
                 $('answer').style.color = '';
@@ -2394,6 +2396,34 @@
                 save();
                 renderPlay();
             }
+
+            // Host marks a question as debatable: only this team's current question is swapped for another of the same level.
+            // The removed question is remembered for this game so it does not come back; no points are given or taken.
+            function replaceQuestion() {
+                if (state.over || picking || state.i >= state.qs.length) { return; }
+                var set = state.set || 'general';
+                var cur = state.qs[state.i];
+                state.skipped = (state.skipped || []).concat([cur.q]);
+                var taken = {};
+                state.qs.forEach(function (x) { if (x) { taken[x.q] = true; } });
+                state.skipped.forEach(function (s) { taken[s] = true; });
+                var free = poolFor(set).filter(function (x) { return !taken[x.q]; });
+                var used = loadUsed(set);
+                var fresh = free.filter(function (x) { return used.indexOf(x.q) < 0; });
+                var candidates = fresh.length ? fresh : free;
+                var sameLevel = candidates.filter(function (x) { return x.lvl === cur.lvl; });
+                var pickFrom = sameLevel.length ? sameLevel : candidates;
+                if (!pickFrom.length) { $('answer').textContent = 'No other question is available to replace this one.'; return; }
+                var next = shuffle(pickFrom)[0];
+                state.qs[state.i] = next;
+                state.optsShown = false;
+                saveUsed(set, used.concat([next.q]));
+                save();
+                renderPlay();
+                $('answer').textContent = 'Replaced for this team only. The other teams keep their questions.';
+            }
+
+            $('replaceBtn').addEventListener('click', replaceQuestion);
 
             function undo() {
                 if (!state.history.length || picking) { return; }
