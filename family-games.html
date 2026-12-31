@@ -105,6 +105,11 @@
         .choices { list-style: none; margin: 0.6rem auto 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 560px; text-align: left; }
         .choices li { background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.75rem; font-weight: 700; }
         .answer { color: var(--lime); font-weight: 900; font-size: 1.2rem; min-height: 1.4em; margin-top: 0.6rem; }
+        #teamChoices li { background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.7rem; }
+        #teamChoices li button.opt { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; font-weight: 700; }
+        #teamChoices li:has(button.opt:not(:disabled)):hover { border-color: var(--cyan); }
+        #teamChoices li.right { background: rgba(56,245,160,0.18); border-color: var(--good); }
+        #teamChoices li.wrongpick { background: rgba(255,84,112,0.18); border-color: var(--bad); }
         .judge { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
         .judge.three { grid-template-columns: 1fr 1fr 1fr; }
         .judge .btn { padding: 0.8rem 0.5rem; font-size: 0.95rem; }
@@ -641,6 +646,7 @@ Kid 2</textarea>
                 renderScores();
                 $('teamUndo').disabled = game.history.length === 0;
                 $('teamAnswer').textContent = '';
+                $('teamAnswer').style.color = '';
                 var controls = $('teamControls');
                 controls.textContent = '';
                 var judge = $('teamJudge');
@@ -659,7 +665,15 @@ Kid 2</textarea>
                 if (teamType === 'emoji') {
                     emojiEl.textContent = q.emoji;
                     choices.textContent = '';
-                    q.opts.forEach(function (o, k) { choices.appendChild(el('li', 'ABCD'.charAt(k) + ')  ' + o)); });
+                    q.opts.forEach(function (o, k) {
+                        var li = el('li');
+                        var b = el('button', 'ABCD'.charAt(k) + ')  ' + o);
+                        b.type = 'button';
+                        b.className = 'opt';
+                        b.addEventListener('click', function () { pickEmoji(q, k, choices); });
+                        li.appendChild(b);
+                        choices.appendChild(li);
+                    });
                     var reveal = el('button', 'Show answer');
                     reveal.className = 'btn ghost';
                     reveal.addEventListener('click', function () { $('teamAnswer').textContent = 'Answer: ' + q.a; });
@@ -684,6 +698,20 @@ Kid 2</textarea>
                 });
                 judge.appendChild(judgeButton('Nobody', 'bad', function () { award(-1, 0); }));
                 renderLog();
+            }
+
+            // Clickable emoji choices: show right or wrong at once. The moderator still awards points with the team buttons.
+            function pickEmoji(q, k, list) {
+                var items = list.querySelectorAll('li');
+                var ok = q.opts[k] === q.a;
+                for (var j = 0; j < items.length; j++) {
+                    var b = items[j].querySelector('button.opt');
+                    if (b) { b.disabled = true; }
+                    if (q.opts[j] === q.a) { items[j].classList.add('right'); }
+                }
+                if (!ok) { items[k].classList.add('wrongpick'); }
+                $('teamAnswer').textContent = ok ? '✅ Correct: ' + q.a : '❌ Not this one. The answer is: ' + q.a;
+                $('teamAnswer').style.color = ok ? 'var(--good)' : 'var(--bad)';
             }
 
             function judgeButton(label, cls, fn) {
