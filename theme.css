@@ -1,0 +1,44 @@
+/* Site themes. Dark is the default (the pages' own :root colours). Cream overrides the same variables.
+   Set by theme.js on <html data-theme="cream">. */
+html[data-theme="cream"] {
+    color-scheme: light;
+    --ink: #f7f1e3;          /* page background */
+    --card: #fffdf7;         /* panels and cards */
+    --line: rgba(70, 50, 20, 0.16);
+    --lime: #5b7a0c;         /* accent (buttons, highlights) */
+    --pink: #c2185b;
+    --violet: #5b44c9;
+    --cyan: #0b7a94;
+    --amber: #b26a00;
+    --white: #2a2118;        /* main text */
+    --muted: #6e604c;        /* secondary text */
+    --bad: #c62828;
+    --good: #2e7d4f;
+}
+html[data-theme="cream"] body { background: var(--ink); color: var(--white); }
+
+/* Shared header colours that were hard-coded for the dark theme. */
+html[data-theme="cream"] header.site-header .logo,
+html[data-theme="cream"] header.site-header .logo-niv,
+html[data-theme="cream"] header.site-header .logo span { color: #2a2118 !important; }
+html[data-theme="cream"] header.site-header .logo-ai { color: #5b7a0c !important; }
+html[data-theme="cream"] header.site-header .logo-labs,
+html[data-theme="cream"] header.site-header .nav-links a { color: #6e604c !important; }
+html[data-theme="cream"] header.site-header .nav-links a:hover,
+html[data-theme="cream"] header.site-header .nav-links a[aria-current="page"] { color: #2a2118 !important; border-bottom-color: #5b7a0c !important; }
+html[data-theme="cream"] header.site-header .hamburger span { background: #2a2118; }
+@media (max-width: 640px) {
+    html[data-theme="cream"] header.site-header .nav-links { background: #fffdf7 !important; }
+}
+
+/* Theme button: in the header on every page that has it. */
+.theme-toggle {
+    font: inherit; font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+    color: var(--white); background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.4rem 0.8rem; cursor: pointer; margin-left: 0.6rem;
+}
+.theme-toggle:hover { border-color: var(--lime); }
+.theme-toggle-float { position: fixed; right: 0.9rem; bottom: 0.9rem; z-index: 50; box-shadow: 0 8px 24px -10px rgba(0,0,0,0.5); }
+@media (max-width: 640px) {
+    .theme-toggle { font-size: 0.75rem; padding: 0.35rem 0.6rem; margin-left: 0.4rem; }
+}
