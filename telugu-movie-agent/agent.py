@@ -695,7 +695,8 @@ def main():
     if args.start or args.end:
         coll_start, coll_end = start, end
     else:
-        coll_start, coll_end = date(today.year, 1, 1), date(today.year, 12, 31)
+        # Include the window's Friday too, so a release on 1 Jan (next year) is not cut off
+        coll_start, coll_end = date(today.year, 1, 1), max(date(today.year, 12, 31), end)
 
     print(f"Collecting Telugu releases {coll_start} -> {coll_end} (region {REGION})...")
     movies = collect(api, coll_start, coll_end)

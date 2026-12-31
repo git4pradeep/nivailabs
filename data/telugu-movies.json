@@ -2,9 +2,208 @@
   "generated": "2026-12-31",
   "window": [
     "2026-01-01",
-    "2026-12-31"
+    "2027-01-01"
   ],
   "movies": [
+    {
+      "tmdb_id": 1403738,
+      "title": "VISA - Vintara Saradaga",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "వీసా - వింటారా సరదాగా",
+      "original_language": "te",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2027-01-01",
+      "theatre_date": "2027-01-01",
+      "ott_date": "",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "director": [
+        "Udbhav Raghunandan"
+      ],
+      "main_cast": [
+        "Ashok Galla",
+        "Sri Gouri Priya Reddy",
+        "Rahul Vijay",
+        "Shivathmika",
+        "Satya"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 0,
+      "certification_in": "",
+      "story": "",
+      "status": "Released",
+      "imdb_id": "tt32029049",
+      "tmdb_url": "https://www.themoviedb.org/movie/1403738",
+      "poster": "https://image.tmdb.org/t/p/w342/xFtZJlvvdYn4sU7YyoxQNpLdpua.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": false,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1873541,
+      "title": "Premaku Namaskaram",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "ప్రేమకు నమస్కారం",
+      "original_language": "te",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2027-01-01",
+      "theatre_date": "2027-01-01",
+      "ott_date": "",
+      "genres": [
+        "Romance",
+        "Comedy"
+      ],
+      "director": [
+        "Bhima Shankar"
+      ],
+      "main_cast": [
+        "Shanmukh Jaswanth kandregupa",
+        "Ulka Gupta",
+        "Sivaji Sontineni",
+        "Bhumika Chawla",
+        "Thrigun"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 0,
+      "certification_in": "",
+      "story": "",
+      "status": "Released",
+      "imdb_id": "tt33995724",
+      "tmdb_url": "https://www.themoviedb.org/movie/1873541",
+      "poster": "https://image.tmdb.org/t/p/w342/3v0rbwZbXzzONpgK8ZUFej3S8vK.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": false,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1887457,
+      "title": "Dear Astronaut",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "Dear Astronaut",
+      "original_language": "te",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2027-01-01",
+      "theatre_date": "2027-01-01",
+      "ott_date": "",
+      "genres": [
+        "Science Fiction",
+        "Drama"
+      ],
+      "director": [
+        "Karthik Bhagyaraja"
+      ],
+      "main_cast": [
+        "Geeta Bhaskar",
+        "Shreyasi Sen",
+        "Gautham Vasudev Menon"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 0,
+      "certification_in": "U/A 13+",
+      "story": "",
+      "status": "Released",
+      "imdb_id": "tt51200572",
+      "tmdb_url": "https://www.themoviedb.org/movie/1887457",
+      "poster": "https://image.tmdb.org/t/p/w342/vXG8WVb7UU2xu9QqOf9sbApKbNd.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": false,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
+    {
+      "tmdb_id": 1504630,
+      "title": "Mysaa",
+      "ott_date_abroad": "",
+      "ott_region_abroad": "",
+      "original_title": "మైసా",
+      "original_language": "te",
+      "spoken_languages": [
+        "te"
+      ],
+      "release_date": "2026-12-31",
+      "theatre_date": "2027-01-01",
+      "ott_date": "",
+      "genres": [
+        "Action",
+        "Drama",
+        "Thriller"
+      ],
+      "director": [
+        "Rawindra Pulle"
+      ],
+      "main_cast": [
+        "Rashmika Mandanna",
+        "Easwari Rao",
+        "Rahul Ravindran",
+        "Samuthirakani",
+        "Rao Ramesh"
+      ],
+      "rating_tmdb": 0,
+      "votes": 0,
+      "runtime_min": 150,
+      "certification_in": "U/A 16+",
+      "story": "A fearless young police officer faces institutional corruption and political unrest in her pursuit of a serial killer with links to her own tragic past.",
+      "status": "Released",
+      "imdb_id": "tt37454145",
+      "tmdb_url": "https://www.themoviedb.org/movie/1504630",
+      "poster": "https://image.tmdb.org/t/p/w342/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
+      "ott_platforms_in": [],
+      "rent_buy_in": [],
+      "watch_link_in": "",
+      "in_theatres": true,
+      "on_ott": false,
+      "rating": null,
+      "rating_source": "",
+      "recheck": false,
+      "now_in_theatres": false,
+      "now_on_ott": false,
+      "upcoming_ott": false,
+      "recommended": false,
+      "one_time_watch": false
+    },
     {
       "tmdb_id": 1891273,
       "title": "Oh My Bandi",
