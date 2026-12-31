@@ -207,13 +207,17 @@
         .scale-dot { flex: none; border-radius: 50%; border: 3px solid var(--line); background: rgba(255,255,255,0.05); cursor: pointer; padding: 0; transition: transform 0.12s ease, background 0.15s, border-color 0.15s, box-shadow 0.15s; }
         .scale-dot:hover { transform: scale(1.08); border-color: var(--cyan); }
         .scale-dot:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-        .scale-dot.picked { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 22px -4px var(--lime); }
+        /* colours follow the meaning: disagree = red, neutral = grey, agree = green; the picked circle keeps its colour */
+        .scale-dot.s1 { --c: var(--bad); }
+        .scale-dot.s2 { --c: rgba(255,84,112,0.55); }
+        .scale-dot.s3 { --c: var(--muted); }
+        .scale-dot.s4 { --c: rgba(56,245,160,0.55); }
+        .scale-dot.s5 { --c: var(--good); }
+        .scale-dot.s1, .scale-dot.s2, .scale-dot.s3, .scale-dot.s4, .scale-dot.s5 { border-color: var(--c); }
+        .scale-dot.picked { background: var(--c, var(--lime)); border-color: var(--c, var(--lime)); box-shadow: 0 0 22px -4px var(--c, var(--lime)); }
         .scale-dot.s1, .scale-dot.s5 { width: 66px; height: 66px; }
         .scale-dot.s2, .scale-dot.s4 { width: 50px; height: 50px; }
         .scale-dot.s3 { width: 34px; height: 34px; }
-        .scale-dot.s1 { border-color: var(--cyan); }
-        .scale-dot.s5 { border-color: var(--pink); }
-        .scale-dot.s1.picked, .scale-dot.s5.picked { border-color: var(--lime); }
         .scale-labels { display: flex; justify-content: space-between; color: var(--muted); font-weight: 700; font-size: 0.9rem; }
         @media (max-width: 640px) {
             .scale { gap: 0.4rem; }
