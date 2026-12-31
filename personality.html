@@ -436,7 +436,17 @@
             { text: 'The minimum wage should be raised to protect low-paid workers.', ax: 'e', s: -1, q: false },
             { text: 'Small businesses do better when government stays out of their way.', ax: 'e', s: 1, q: false },
             { text: 'Farm subsidies should protect farmers even when market prices fall.', ax: 'e', s: -1, q: false },
-            { text: 'A basic income should be paid to every citizen, funded by the state.', ax: 'e', s: -1, q: false }
+            { text: 'A basic income should be paid to every citizen, funded by the state.', ax: 'e', s: -1, q: false },
+            { text: 'Public transport and utilities should be run by the government, not private firms.', ax: 'e', s: -1, q: false },
+            { text: 'Taxes on the richest should rise to fund better services for the poor.', ax: 'e', s: -1, q: false },
+            { text: 'Trade unions should have strong bargaining power over wages.', ax: 'e', s: -1, q: false },
+            { text: 'Government should cut red tape so entrepreneurs can start businesses quickly.', ax: 'e', s: 1, q: false },
+            { text: 'Rent control laws help tenants more than they hurt the housing supply.', ax: 'e', s: -1, q: false },
+            { text: 'Competition, not regulation, is the best way to lower prices for consumers.', ax: 'e', s: 1, q: false },
+            { text: 'The state should guarantee public jobs in hard times.', ax: 'e', s: -1, q: false },
+            { text: 'Lower corporate tax rates attract investment and create jobs.', ax: 'e', s: 1, q: false },
+            { text: 'Essential medicines should have prices controlled by the state.', ax: 'e', s: -1, q: false },
+            { text: 'Economic growth should come mainly from private enterprise rather than public spending.', ax: 'e', s: 1, q: false }
         ];
         var SOCIAL = [
             { text: 'Traditional family and religious customs should be protected from rapid change.', ax: 's', s: 1, q: true },
@@ -450,7 +460,18 @@
             { text: 'Inter-caste and inter-faith marriages should be accepted by society.', ax: 's', s: -1, q: true },
             { text: 'Religious and cultural traditions deserve legal protection.', ax: 's', s: 1, q: false },
             { text: 'Children should be taught to question tradition to build a fairer society.', ax: 's', s: -1, q: false },
-            { text: 'Strong national identity matters more than global citizenship.', ax: 's', s: 1, q: false }
+            { text: 'Strong national identity matters more than global citizenship.', ax: 's', s: 1, q: false },
+            { text: 'Religious schools should not receive government funding.', ax: 's', s: -1, q: false },
+            { text: 'Traditional festivals should receive public funding for their celebration.', ax: 's', s: 1, q: false },
+            { text: 'Immigration should be restricted to protect local culture.', ax: 's', s: 1, q: false },
+            { text: 'Freedom of expression should include the right to offend.', ax: 's', s: -1, q: false },
+            { text: 'Children should learn their mother tongue and local heritage at school.', ax: 's', s: 1, q: false },
+            { text: 'Euthanasia should be legal for terminally ill adults who ask for it.', ax: 's', s: -1, q: false },
+            { text: 'Parents should have the final say on who their adult children marry.', ax: 's', s: 1, q: false },
+            { text: 'Women should have full control over decisions about their own bodies.', ax: 's', s: -1, q: false },
+            { text: 'Minority languages should have equal official status in schools and courts.', ax: 's', s: -1, q: false },
+            { text: 'Drug use should be decriminalised and treated as a health issue.', ax: 's', s: -1, q: false },
+            { text: 'Community elders should have a say in local disputes over customs.', ax: 's', s: 1, q: false }
         ];
         var POL = [];
         for (var k = 0; k < Math.max(ECON.length, SOCIAL.length); k++) {
@@ -568,6 +589,38 @@
             window.scrollTo(0, 0);
         }
 
+        // Left or Right: picks a fresh, balanced set of statements each time (5 + 5 quick, 12 + 12 deep),
+        // avoiding statements from the last few tests where the pool allows, then mixes economy and society.
+        var LR_SEEN_KEY = 'nivai-lr-seen';
+        function lrLoadSeen() {
+            try { return JSON.parse(localStorage.getItem(LR_SEEN_KEY) || '[]'); } catch (e) { return []; }
+        }
+        function lrSaveSeen(list) {
+            try { localStorage.setItem(LR_SEEN_KEY, JSON.stringify(list.slice(-30))); } catch (e) { /* storage unavailable: no memory of past tests */ }
+        }
+        function shuffled(a) {
+            var b = a.slice();
+            for (var i = b.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = b[i]; b[i] = b[j]; b[j] = t;
+            }
+            return b;
+        }
+        function pickAxis(list, n, seen) {
+            var fresh = shuffled(list.filter(function (q) { return seen.indexOf(q.text) < 0; }));
+            var old = shuffled(list.filter(function (q) { return seen.indexOf(q.text) >= 0; }));
+            return fresh.concat(old).slice(0, n);
+        }
+        function buildLr(mode) {
+            var n = mode === 'quick' ? 5 : 12;
+            var seen = lrLoadSeen();
+            var e = pickAxis(ECON, n, seen), s = pickAxis(SOCIAL, n, seen);
+            var out = [];
+            for (var k = 0; k < n; k++) { out.push(e[k]); out.push(s[k]); }
+            lrSaveSeen(seen.concat(out.map(function (q) { return q.text; })));
+            return shuffled(out);
+        }
+
         function start(kind, mode) {
             var items;
             if (kind === 'type' || kind === 'job') {
@@ -576,10 +629,8 @@
                 items = IQ.map(function (q) {
                     return { text: q.text, opts: q.o.map(function (l, k) { return { label: l, v: k }; }), a: q.a };
                 });
-            } else if (mode === 'deep' || (kind === 'lr' && !mode)) {
-                items = POL;
             } else {
-                items = POL.filter(function (q) { return q.q; });
+                items = buildLr(mode === 'deep' ? 'deep' : 'quick');
             }
             items = items.map(function (q) {
                 return q.opts ? q : { text: q.text, ax: q.ax, s: q.s, opts: LIKERT.map(function (x) { return { label: x[0], v: x[1] }; }) };
@@ -817,7 +868,7 @@
                 subBar('Society', sc.social, 'Progressive', 'Traditional') +
                 '</div>' +
                 matchHtml +
-                '<p class="disclaimer">Global leader matches are rough, fun estimates based on the same two scores, not a verdict on any person or party. Based on ' + (cur.mode === 'quick' ? '10' : '24') + ' statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>' +
+                '<p class="disclaimer">Global leader matches are rough, fun estimates based on the same two scores, not a verdict on any person or party. Based on ' + cur.items.length + ' statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>' +
                 '<div class="result-actions"><button class="btn ghost" id="undoLast">↶ Undo last answer</button></div>';
             show('result');
             $('#again').onclick = function () { start('lr', cur.mode); };
