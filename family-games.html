@@ -204,10 +204,18 @@
             <h1 class="grad" id="teamTitle" style="margin-top:0.6rem">Game</h1>
             <p class="lede" id="teamLede"></p>
             <div class="panel">
-                <div class="fields">
-                    <div><label for="nameKids">Team 1 name</label><input type="text" id="nameKids" maxlength="20" value="Kids"></div>
-                    <div><label for="nameParents">Team 2 name</label><input type="text" id="nameParents" maxlength="20" value="Parents"></div>
+                <div>
+                    <span class="glabel">Number of teams (1 to 6)</span>
+                    <div class="pick-row" id="teamCountPick" role="group" aria-label="Number of teams" style="grid-template-columns: repeat(6, 1fr);">
+                        <button class="pick" data-teams="1" aria-pressed="false">1</button>
+                        <button class="pick" data-teams="2" aria-pressed="true">2</button>
+                        <button class="pick" data-teams="3" aria-pressed="false">3</button>
+                        <button class="pick" data-teams="4" aria-pressed="false">4</button>
+                        <button class="pick" data-teams="5" aria-pressed="false">5</button>
+                        <button class="pick" data-teams="6" aria-pressed="false">6</button>
+                    </div>
                 </div>
+                <div class="fields" id="teamFields" style="margin-top:1rem"></div>
                 <div style="margin-top:1rem">
                     <span class="glabel">Number of questions</span>
                     <div class="pick-row" id="countPick" role="group" aria-label="Number of questions">
@@ -231,10 +239,7 @@
                 <span class="pill" id="teamProgress"></span>
                 <button class="btn ghost" id="teamEnd">End game</button>
             </div>
-            <div class="scores">
-                <div class="score" id="scoreA"><div class="nm" id="teamNameA"></div><div class="pts" id="teamPtsA">0</div></div>
-                <div class="score" id="scoreB"><div class="nm" id="teamNameB"></div><div class="pts" id="teamPtsB">0</div></div>
-            </div>
+            <div class="scores" id="teamScores"></div>
             <div class="qbox">
                 <div class="qno" id="teamQno"></div>
                 <div class="emoji-big" id="teamEmoji" hidden></div>
@@ -243,7 +248,7 @@
                 <div class="answer" id="teamAnswer" aria-live="polite"></div>
                 <div class="row" id="teamControls" style="justify-content:center; margin-top:0.6rem"></div>
             </div>
-            <div class="judge three" id="teamJudge"></div>
+            <div class="judge" id="teamJudge"></div>
             <div class="row" style="margin-top:0.6rem"><button class="btn ghost" id="teamUndo" disabled>↶ Undo last</button></div>
             <ul class="log" id="teamLog"></ul>
         </section>
@@ -252,10 +257,7 @@
             <div class="panel" style="text-align:center">
                 <span class="pill">🏆 Final score</span>
                 <div class="winner" id="winnerText"></div>
-                <div class="scores">
-                    <div class="score" id="finalA"><div class="nm" id="finalNameA"></div><div class="pts" id="finalPtsA"></div></div>
-                    <div class="score" id="finalB"><div class="nm" id="finalNameB"></div><div class="pts" id="finalPtsB"></div></div>
-                </div>
+                <div class="scores" id="teamFinal"></div>
                 <div class="row" style="justify-content:center; margin-top:1rem">
                     <button class="btn ghost" id="teamUndoEnd">↶ Undo last</button>
                     <button class="btn" id="teamAgain">Play again</button>
@@ -368,7 +370,20 @@ Kid 2</textarea>
                 ['👽📞🏠', 'E.T.', ['Alien', 'Close Encounters', 'Men in Black']],
                 ['🚢🧊💔', 'Titanic', ['Avatar', 'Pearl Harbor', 'Poseidon']],
                 ['🏠🎄🧒', 'Home Alone', ['Elf', 'Matilda', 'Night at the Museum']],
-                ['🦸‍♂️🛡️⭐', 'Captain America', ['Thor', 'Iron Man', 'Hulk']]
+                ['🦸‍♂️🛡️⭐', 'Captain America', ['Thor', 'Iron Man', 'Hulk']],
+                ["🐧🕺🎶", "Happy Feet", ["Penguins of Madagascar","Surf's Up","Ice Age"]],
+                ["🦄🌈🎶", "Trolls", ["Smurfs","Enchanted","Hotel Transylvania"]],
+                ["👻🐶🕵️", "Scooby-Doo", ["Ghostbusters","Casper","Hotel Transylvania"]],
+                ["🤖🌱🌍", "WALL-E", ["Robots","The Iron Giant","Big Hero 6"]],
+                ["🎃💀🌙", "The Nightmare Before Christmas", ["Coco","Corpse Bride","Hocus Pocus"]],
+                ["🪄👠🕛", "Cinderella", ["Frozen","Tangled","Enchanted"]],
+                ["🎮🕹️👾", "Wreck-It Ralph", ["Ready Player One","Tron","Pixels"]],
+                ["🐢🥷🍕", "Teenage Mutant Ninja Turtles", ["Kung Fu Panda","The Karate Kid","Turbo"]],
+                ["🦖🦕🥚", "The Good Dinosaur", ["Jurassic Park","Dinosaur","The Land Before Time"]],
+                ["🦸🇮🇳⚡", "Krrish", ["Ra.One","Bajrangi Bhaijaan","Mr. India"]],
+                ["🐒🏹🌄", "Hanuman", ["Adipurush","Ramayana","Baahubali"]],
+                ["🐶🍝🐱", "Lady and the Tramp", ["Bolt","Oliver & Company","101 Dalmatians"]],
+                ["🐱🌆🐶", "The Secret Life of Pets", ["Bolt","Zootopia","Garfield"]]
             ];
 
             // Who Am I?: four clues, from harder to easier. Points: 10, 7, 5, 3 for the clue that is on screen when a team answers.
@@ -392,7 +407,17 @@ Kid 2</textarea>
                 ['Harry Potter', ['I am a young wizard.', 'I have a lightning-shaped scar.', 'I go to Hogwarts School.', 'My best friends are Ron and Hermione.']],
                 ['Doraemon', ['I am a robot cat from the future.', 'I have a magic pocket.', 'I love eating dorayaki.', 'My best friend is Nobita.']],
                 ['Pikachu', ['I am a Pokémon.', 'I am yellow with pointy ears.', 'I shock my enemies with electricity.', 'My trainer is Ash.']],
-                ['Lord Ganesha', ['I have the head of an elephant.', 'I am the remover of obstacles.', 'I love eating modak.', 'My mother is Parvati.']]
+                ['Lord Ganesha', ['I have the head of an elephant.', 'I am the remover of obstacles.', 'I love eating modak.', 'My mother is Parvati.']],
+                ["Mother Teresa", ["I was born in Skopje, in what is now North Macedonia.","I worked with the poor in Kolkata.","I founded the Missionaries of Charity.","I won the Nobel Peace Prize in 1979."]],
+                ["Neil Armstrong", ["I was an American astronaut.","I flew on Apollo 11.","I was the first person to walk on the Moon.","I said, “That’s one small step for man.”"]],
+                ["Usain Bolt", ["I am a sprinter from Jamaica.","I hold the world record in the 100 metres.","I won eight Olympic gold medals.","People call me Lightning Bolt."]],
+                ["Kalpana Chawla", ["I was born in Karnal, Haryana.","I was the first woman of Indian origin to go to space.","I flew on the Space Shuttle.","I was lost when the Space Shuttle Columbia broke up in 2003."]],
+                ["B. R. Ambedkar", ["I chaired the committee that drafted the Constitution of India.","I was born in Mhow, in Madhya Pradesh.","I worked to end untouchability.","People call me the Father of the Indian Constitution."]],
+                ["Sardar Vallabhbhai Patel", ["I was born in Nadiad, Gujarat.","I helped unite India’s princely states.","People call me the Iron Man of India.","I was India’s first Deputy Prime Minister."]],
+                ["Lata Mangeshkar", ["I am a playback singer from Indore.","I sang “Ae Mere Watan Ke Logon” in 1963.","I received the Bharat Ratna.","People call me the Nightingale of India."]],
+                ["Mount Kilimanjaro", ["I am in Tanzania.","I am the highest mountain in Africa.","I am a dormant volcano.","I have snow on my summit even though I am near the equator."]],
+                ["Big Ben", ["I am in London.","I am the nickname of the great bell in my tower.","I am in the clock tower of the Palace of Westminster.","I chime every hour."]],
+                ["Charlie Chaplin", ["I was a silent film star.","I was born in London.","My character was called the Tramp.","I wore a small moustache and a bowler hat."]]
             ];
 
             var WYR = [
@@ -425,7 +450,20 @@ Kid 2</textarea>
                 ['One extra hour of sleep each day', 'One extra hour of play each day'],
                 ['A magic backpack', 'A magic carpet'],
                 ['Live on Mars', 'Live under the sea'],
-                ['Wish to fly for a year', 'Wish to read every book in the library']
+                ['Wish to fly for a year', 'Wish to read every book in the library'],
+                ["Read minds", "See the future"],
+                ["Eat only spicy food", "Eat only sweet food"],
+                ["A magic backpack", "A flying bicycle"],
+                ["Never need sleep", "Never need to eat"],
+                ["A pet tiger", "A pet dolphin"],
+                ["Speak to plants", "Fly on a broomstick"],
+                ["A robot chef", "A robot cleaner"],
+                ["Become a superhero", "Become a famous singer"],
+                ["Summer holidays forever", "Winter holidays forever"],
+                ["Always win board games", "Always win races"],
+                ["Chai every morning", "Ice cream every evening"],
+                ["Paint like a master", "Play any instrument like a master"],
+                ["Meet your favourite film star", "Visit every country"]
             ];
 
             var $ = function (id) { return document.getElementById(id); };
@@ -467,12 +505,59 @@ Kid 2</textarea>
             // ---------- team games: emoji and who am i ----------
             var teamType = 'emoji';
             var countChoice = 10;
+            var teamCountChoice = 2;
+            var MAX_TEAMS = 6;
             var game = null;
+
+            // Questions already asked in this browser tab are skipped until every question has been used once.
+            function loadUsed(key) {
+                try { return JSON.parse(sessionStorage.getItem(key) || '[]'); } catch (e) { return []; }
+            }
+            function saveUsed(key, list) {
+                try { sessionStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* private mode: repeats possible */ }
+            }
+            function pickFresh(pool, n, key, keyOf) {
+                var used = loadUsed(key);
+                var fresh = pool.filter(function (x) { return used.indexOf(keyOf(x)) < 0; });
+                if (fresh.length < n) { used = []; fresh = pool.slice(); }
+                var picked = shuffle(fresh).slice(0, n);
+                saveUsed(key, used.concat(picked.map(keyOf)));
+                return picked;
+            }
 
             document.querySelectorAll('#countPick .pick').forEach(function (b) {
                 b.addEventListener('click', function () {
                     countChoice = Number(b.getAttribute('data-count'));
                     document.querySelectorAll('#countPick .pick').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+                });
+            });
+
+            // One name box per team, keeping any names already typed.
+            function buildTeamFields(n) {
+                var box = $('teamFields');
+                var old = Array.prototype.map.call(box.querySelectorAll('input'), function (i) { return i.value; });
+                var defaults = ['Kids', 'Parents'];
+                box.textContent = '';
+                for (var t = 0; t < n; t++) {
+                    var wrap = el('div');
+                    var label = mk('label', '', 'Team ' + (t + 1) + ' name');
+                    label.setAttribute('for', 'team' + t);
+                    var input = el('input');
+                    input.type = 'text';
+                    input.id = 'team' + t;
+                    input.maxLength = 20;
+                    input.value = old[t] !== undefined ? old[t] : (defaults[t] || 'Team ' + (t + 1));
+                    wrap.appendChild(label);
+                    wrap.appendChild(input);
+                    box.appendChild(wrap);
+                }
+            }
+
+            document.querySelectorAll('#teamCountPick .pick').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    teamCountChoice = Number(b.getAttribute('data-teams'));
+                    document.querySelectorAll('#teamCountPick .pick').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+                    buildTeamFields(teamCountChoice);
                 });
             });
 
@@ -488,43 +573,78 @@ Kid 2</textarea>
                     $('teamRules').textContent = 'The moderator shows clues one by one. A correct guess scores 10 points after the first clue, 7 after the second, 5 after the third and 3 after the fourth.';
                 }
                 $('teamMsg').textContent = '';
+                buildTeamFields(teamCountChoice);
                 show('teamSetup');
             }
 
-            $('teamStart').addEventListener('click', function () {
-                var a = $('nameKids').value.trim() || 'Kids';
-                var b = $('nameParents').value.trim() || 'Parents';
-                if (a.toLowerCase() === b.toLowerCase()) { $('teamMsg').textContent = 'The two teams need different names.'; return; }
-                var pool = teamType === 'emoji' ? EMOJI : WHO;
-                if (countChoice > pool.length) { $('teamMsg').textContent = 'Not enough questions for that many.'; return; }
-                var picked = shuffle(pool).slice(0, countChoice).map(function (x) {
-                    if (teamType === 'emoji') { return { emoji: x[0], a: x[1], opts: shuffle([x[1]].concat(x[2])) }; }
+            function makeQuestions(type, n) {
+                if (type === 'emoji') {
+                    return pickFresh(EMOJI, n, 'famUsed:emoji', function (x) { return x[1]; }).map(function (x) {
+                        return { emoji: x[0], a: x[1], opts: shuffle([x[1]].concat(x[2])) };
+                    });
+                }
+                return pickFresh(WHO, n, 'famUsed:who', function (x) { return x[0]; }).map(function (x) {
                     return { a: x[0], clues: x[1] };
                 });
-                game = { type: teamType, names: [a, b], qs: picked, i: 0, scores: [0, 0], history: [], clue: 0, over: false };
+            }
+
+            $('teamStart').addEventListener('click', function () {
+                var names = [];
+                for (var t = 0; t < teamCountChoice; t++) { names.push(($('team' + t).value.trim()) || ('Team ' + (t + 1))); }
+                var lower = names.map(function (n) { return n.toLowerCase(); });
+                if (lower.filter(function (n, i) { return lower.indexOf(n) !== i; }).length) { $('teamMsg').textContent = 'Every team needs a different name.'; return; }
+                var pool = teamType === 'emoji' ? EMOJI : WHO;
+                if (countChoice > pool.length) { $('teamMsg').textContent = 'Not enough questions for that many.'; return; }
+                var picked = makeQuestions(teamType, countChoice);
+                game = { type: teamType, names: names, qs: picked, i: 0, scores: zeros(names.length), history: [], clue: 0, over: false };
                 renderTeam();
             });
+
+            function mk(tag, cls, text) {
+                var n = document.createElement(tag);
+                if (cls) { n.className = cls; }
+                if (text !== undefined) { n.textContent = text; }
+                return n;
+            }
+
+            function pickWyr() {
+                return pickFresh(WYR.map(function (_, i) { return i; }), 1, 'famUsed:wyr', function (i) { return WYR[i][0] + ' | ' + WYR[i][1]; })[0];
+            }
+
+            function zeros(n) { var a = []; for (var i = 0; i < n; i++) { a.push(0); } return a; }
 
             $('teamEnd').addEventListener('click', function () {
                 if (!game) { return; }
                 if (window.confirm('End the game now? The scores so far will be the final result.')) { game.over = true; renderTeam(); }
             });
 
+            function renderScores() {
+                var box = $('teamScores');
+                var n = game.names.length;
+                box.textContent = '';
+                box.style.gridTemplateColumns = 'repeat(' + Math.min(n, 3) + ', minmax(0, 1fr))';
+                game.names.forEach(function (name, k) {
+                    var card = mk('div', 'score');
+                    card.appendChild(mk('div', 'nm', name));
+                    card.appendChild(mk('div', 'pts', String(game.scores[k])));
+                    box.appendChild(card);
+                });
+            }
+
             function renderTeam() {
                 if (game.over) { renderTeamResult(); return; }
                 show('teamPlay');
                 var q = game.qs[game.i];
                 $('teamProgress').textContent = 'Question ' + (game.i + 1) + ' of ' + game.qs.length;
-                $('teamNameA').textContent = game.names[0];
-                $('teamNameB').textContent = game.names[1];
-                $('teamPtsA').textContent = game.scores[0];
-                $('teamPtsB').textContent = game.scores[1];
+                renderScores();
                 $('teamUndo').disabled = game.history.length === 0;
                 $('teamAnswer').textContent = '';
                 var controls = $('teamControls');
                 controls.textContent = '';
                 var judge = $('teamJudge');
                 judge.textContent = '';
+                judge.style.display = 'grid';
+                judge.style.gridTemplateColumns = 'repeat(auto-fit, minmax(150px, 1fr))';
 
                 $('teamQno').textContent = teamType === 'emoji'
                     ? 'Which movie?'
@@ -533,6 +653,7 @@ Kid 2</textarea>
                 emojiEl.hidden = teamType !== 'emoji';
                 clueList.hidden = teamType !== 'who';
                 choices.hidden = teamType !== 'emoji';
+                var pts = teamType === 'emoji' ? 10 : [10, 7, 5, 3][game.clue];
                 if (teamType === 'emoji') {
                     emojiEl.textContent = q.emoji;
                     choices.textContent = '';
@@ -541,11 +662,7 @@ Kid 2</textarea>
                     reveal.className = 'btn ghost';
                     reveal.addEventListener('click', function () { $('teamAnswer').textContent = 'Answer: ' + q.a; });
                     controls.appendChild(reveal);
-                    judge.appendChild(judgeButton(game.names[0] + ' got it · +10', 'good', function () { award(0, 10); }));
-                    judge.appendChild(judgeButton(game.names[1] + ' got it · +10', 'cyan', function () { award(1, 10); }));
-                    judge.appendChild(judgeButton('Nobody', 'bad', function () { award(-1, 0); }));
                 } else {
-                    var pts = [10, 7, 5, 3][game.clue];
                     clueList.textContent = '';
                     q.clues.slice(0, game.clue + 1).forEach(function (c) { clueList.appendChild(el('li', c)); });
                     if (game.clue < q.clues.length - 1) {
@@ -558,10 +675,12 @@ Kid 2</textarea>
                     reveal2.className = 'btn ghost';
                     reveal2.addEventListener('click', function () { $('teamAnswer').textContent = 'Answer: ' + q.a; });
                     controls.appendChild(reveal2);
-                    judge.appendChild(judgeButton(game.names[0] + ' · +' + pts, 'good', function () { award(0, pts); }));
-                    judge.appendChild(judgeButton(game.names[1] + ' · +' + pts, 'cyan', function () { award(1, pts); }));
-                    judge.appendChild(judgeButton('Nobody', 'bad', function () { award(-1, 0); }));
                 }
+                game.names.forEach(function (name, k) {
+                    var cls = ['good', 'cyan', 'amber', 'pink', 'violet', 'lime'][k % 6];
+                    judge.appendChild(judgeButton(name + ' · +' + pts, cls, function () { award(k, pts); }));
+                });
+                judge.appendChild(judgeButton('Nobody', 'bad', function () { award(-1, 0); }));
                 renderLog();
             }
 
@@ -610,29 +729,38 @@ Kid 2</textarea>
 
             function renderTeamResult() {
                 show('teamResult');
-                var a = game.scores[0], b = game.scores[1];
-                $('winnerText').textContent = a === b ? 'It’s a tie!' : game.names[a > b ? 0 : 1] + ' wins! 🎉';
-                $('finalNameA').textContent = game.names[0];
-                $('finalNameB').textContent = game.names[1];
-                $('finalPtsA').textContent = a;
-                $('finalPtsB').textContent = b;
+                var n = game.names.length;
+                var top = Math.max.apply(null, game.scores);
+                var winners = [];
+                for (var k = 0; k < n; k++) { if (game.scores[k] === top) { winners.push(k); } }
+                if (n === 1) { $('winnerText').textContent = game.names[0] + ' finished with ' + top + ' points!'; }
+                else if (winners.length > 1) { $('winnerText').textContent = 'It’s a tie!'; }
+                else { $('winnerText').textContent = game.names[winners[0]] + ' wins! 🎉'; }
+                var board = $('teamFinal');
+                board.textContent = '';
+                board.style.gridTemplateColumns = 'repeat(' + Math.min(n, 3) + ', minmax(0, 1fr))';
+                var order = [];
+                for (var j = 0; j < n; j++) { order.push(j); }
+                order.sort(function (a, b) { return game.scores[b] - game.scores[a] || a - b; });
+                order.forEach(function (k) {
+                    var card = mk('div', 'score');
+                    card.appendChild(mk('div', 'nm', game.names[k]));
+                    card.appendChild(mk('div', 'pts', String(game.scores[k])));
+                    board.appendChild(card);
+                });
             }
 
             $('teamAgain').addEventListener('click', function () {
                 if (!game) { show('hub'); return; }
-                var pool = game.type === 'emoji' ? EMOJI : WHO;
-                var picked = shuffle(pool).slice(0, game.qs.length).map(function (x) {
-                    if (game.type === 'emoji') { return { emoji: x[0], a: x[1], opts: shuffle([x[1]].concat(x[2])) }; }
-                    return { a: x[0], clues: x[1] };
-                });
-                game = { type: game.type, names: game.names, qs: picked, i: 0, scores: [0, 0], history: [], clue: 0, over: false };
+                var picked = makeQuestions(game.type, game.qs.length);
+                game = { type: game.type, names: game.names, qs: picked, i: 0, scores: zeros(game.names.length), history: [], clue: 0, over: false };
                 renderTeam();
             });
 
             // ---------- would you rather ----------
             var wyrOrder = [], wyrPos = 0, wyrVotes = [0, 0];
             function startWyr() {
-                wyrOrder = shuffle(WYR.map(function (_, i) { return i; }));
+                wyrOrder = [pickWyr()];
                 wyrPos = 0;
                 showWyr();
                 show('wyr');
@@ -665,7 +793,8 @@ Kid 2</textarea>
                 });
             });
             $('wyrNext').addEventListener('click', function () {
-                wyrPos = (wyrPos + 1) % WYR.length;
+                wyrPos += 1;
+                if (wyrPos >= wyrOrder.length) { wyrOrder.push(pickWyr()); }
                 showWyr();
             });
 

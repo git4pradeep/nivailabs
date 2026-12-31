@@ -71,6 +71,7 @@
         }
         .field input:focus { outline: none; border-color: var(--cyan); }
         .count-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        .teams-pick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
         .count-btn { font: inherit; font-weight: 900; font-size: 1.15rem; cursor: pointer; color: var(--white); background: rgba(255,255,255,0.04); border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0; }
         .count-btn[aria-pressed="true"] { border-color: var(--lime); background: rgba(198,255,61,0.12); color: var(--lime); }
         .set-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
@@ -83,7 +84,7 @@
 
         /* play */
         .top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-        .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
+        .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
         .score { background: rgba(0,0,0,0.3); border: 2px solid var(--line); border-radius: 20px; padding: 0.9rem 1rem; text-align: center; transition: border-color 0.2s, box-shadow 0.2s; }
         .score.turn { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 26px -8px var(--lime); }
         .score .nm { font-weight: 900; font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -108,8 +109,7 @@
 
         /* result */
         .winner { font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 900; line-height: 1.1; text-align: center; margin: 0.6rem 0; }
-        .final { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1rem; }
-        @media (max-width: 640px) { .final { grid-template-columns: 1fr; } }
+        .final { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
         .final .score .pts { font-size: 2.6rem; }
         .stats { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
         details { margin-top: 1.2rem; }
@@ -180,7 +180,7 @@
         <section id="setup" class="panel-wrap">
             <span class="pill">🎉 New Year party</span>
             <h1 class="grad" style="margin-top:0.9rem">Team Trivia</h1>
-            <p class="lede">Two teams, one host. The host reads each question, the team answers out loud, and the host marks it right or wrong. Points are added straight away, and the winner is announced at the end.</p>
+            <p class="lede">Up to six teams, one host. The host reads each question, the team answers out loud, and the host marks it right or wrong. Points are added straight away, and the winner is announced at the end.</p>
 
             <div class="panel">
                 <div class="resume" id="resumeBox" hidden>
@@ -188,16 +188,19 @@
                     <button class="btn cyan" id="resumeBtn">Resume game</button>
                 </div>
 
-                <div class="setup-grid">
-                    <div class="field">
-                        <label for="teamA">Team 1 name</label>
-                        <input id="teamA" maxlength="20" value="Team 1" autocomplete="off">
-                    </div>
-                    <div class="field">
-                        <label for="teamB">Team 2 name</label>
-                        <input id="teamB" maxlength="20" value="Team 2" autocomplete="off">
+                <div style="margin-top:1.1rem">
+                    <span class="group-label">Number of teams (1 to 6)</span>
+                    <div class="teams-pick" role="group" aria-label="Number of teams">
+                        <button class="count-btn" data-teams="1" aria-pressed="false">1</button>
+                        <button class="count-btn" data-teams="2" aria-pressed="true">2</button>
+                        <button class="count-btn" data-teams="3" aria-pressed="false">3</button>
+                        <button class="count-btn" data-teams="4" aria-pressed="false">4</button>
+                        <button class="count-btn" data-teams="5" aria-pressed="false">5</button>
+                        <button class="count-btn" data-teams="6" aria-pressed="false">6</button>
                     </div>
                 </div>
+
+                <div class="setup-grid" id="teamFields"></div>
 
                 <div style="margin-top:1.1rem">
                     <span class="group-label">Quiz set</span>
@@ -218,8 +221,8 @@
                 </div>
 
                 <ul class="rules">
-                    <li><b>Turns:</b> Team 1 and Team 2 take turns, starting with Team 1. Each team gets the same number of questions.</li>
-                    <li><b>Difficulty:</b> the first rounds are easy, the middle rounds medium, and the last rounds hard. In each round, both teams get a question of the same level.</li>
+                    <li><b>Turns:</b> the teams take turns in the order listed, starting with Team 1. Each team gets the same number of questions.</li>
+                    <li><b>Difficulty:</b> the first rounds are easy, the middle rounds medium, and the last rounds hard. In each round, every team gets a question of the same level.</li>
                     <li><b>Points:</b> 10 for a correct answer. If you show the options first, a correct answer is worth 5. A wrong or missing answer scores 0.</li>
                     <li><b>Host:</b> tap <b>Show answer</b> to see the answer, then mark it right or wrong. You can undo the last mark.</li>
                 </ul>
@@ -238,18 +241,7 @@
                 <button class="btn ghost" id="endBtn">End game</button>
             </div>
 
-            <div class="scores">
-                <div class="score" id="scoreA">
-                    <div class="nm" id="nameA"></div>
-                    <div class="pts" id="ptsA">0</div>
-                    <div class="left" id="leftA"></div>
-                </div>
-                <div class="score" id="scoreB">
-                    <div class="nm" id="nameB"></div>
-                    <div class="pts" id="ptsB">0</div>
-                    <div class="left" id="leftB"></div>
-                </div>
-            </div>
+            <div class="scores" id="scores"></div>
 
             <div class="turn-banner" id="turnBanner" aria-live="polite"></div>
 
@@ -278,18 +270,7 @@
             <div class="panel" style="text-align:center">
                 <span class="pill">🏆 Final score</span>
                 <div class="winner" id="winnerText"></div>
-                <div class="final">
-                    <div class="score" id="finalA">
-                        <div class="nm" id="fnameA"></div>
-                        <div class="pts" id="fptsA"></div>
-                        <div class="stats" id="fstatsA"></div>
-                    </div>
-                    <div class="score" id="finalB">
-                        <div class="nm" id="fnameB"></div>
-                        <div class="pts" id="fptsB"></div>
-                        <div class="stats" id="fstatsB"></div>
-                    </div>
-                </div>
+                <div class="final" id="finalBoard"></div>
 
                 <details>
                     <summary>Question by question</summary>
@@ -466,7 +447,35 @@
                 ['Which animal is called the “Ship of the Desert”?', 'The camel'],
                 ['What is 7 times 8?', '56'],
                 ['What is the Roman numeral for 50?', 'L'],
-                ['How many players are in a volleyball team on the court?', 'Six']
+                ['How many players are in a volleyball team on the court?', 'Six'],
+                ["How many continents are there on Earth, by the most common count?", "Seven"],
+                ["Which river flows through Cairo?", "The Nile"],
+                ["What is the square root of 144?", "12"],
+                ["How many sides does a hexagon have?", "Six"],
+                ["Who was the first person to walk on the Moon?", "Neil Armstrong"],
+                ["At what temperature in Celsius does water freeze?", "0 degrees"],
+                ["In which sport would you perform a slam dunk?", "Basketball"],
+                ["Which Indian fruit is known as the king of fruits?", "Mango"],
+                ["Which ocean lies between Africa and Australia?", "Indian Ocean"],
+                ["What is the smallest prime number?", "2"],
+                ["How many players from one cricket team are on the field at once?", "11"],
+                ["Which Greek goddess is associated with wisdom?", "Athena"],
+                ["Which chess piece can move in an L shape?", "Knight"],
+                ["Which Indian scientist won the Nobel Prize in Physics in 1930?", "C. V. Raman"],
+                ["Which Indian city is known as the Garden City?", "Bengaluru"],
+                ["Which Indian state is the largest by area?", "Rajasthan"],
+                ["Which country gave the world the sport of cricket?", "England"],
+                ["Which famous painting shows a woman with a mysterious smile?", "Mona Lisa"],
+                ["Who painted the ceiling of the Sistine Chapel?", "Michelangelo"],
+                ["Which Indian classical dance form originated in Tamil Nadu?", "Bharatanatyam"],
+                ["What is the chemical formula for table salt?", "NaCl"],
+                ["Which mountain range separates Europe from Asia?", "Ural Mountains"],
+                ["What is the smallest bone in the human body?", "Stapes"],
+                ["What is a group of crows called?", "A murder"],
+                ["Which element has the chemical symbol Fe?", "Iron"],
+                ["Which Indian city is home to the Charminar?", "Hyderabad"],
+                ["Which Indian classical dance form originated in Kerala?", "Kathakali"],
+                ["Who was the first woman to win a Nobel Prize?", "Marie Curie"]
             ];
 
             // Telugu movies and songs: [question, answer].
@@ -527,223 +536,24 @@
                 ['Which legendary singer sang thousands of Telugu songs and died in 2020?', 'S. P. Balasubrahmanyam'],
                 ['Which renowned Telugu lyricist passed away in 2021?', 'Sirivennela Seetharama Sastry'],
                 ['Who is the director of the film Jersey (2019) starring Nani?', 'Gowtam Tinnanuri'],
-                ['Which 1963 mythological film had NTR playing Lord Krishna?', 'Sri Krishnarjuna Yuddhamu']
+                ['Which 1963 mythological film had NTR playing Lord Krishna?', 'Sri Krishnarjuna Yuddhamu'],
+                ["Which 2017 film starred Vijay Deverakonda as a hot-headed surgeon?", "Arjun Reddy"],
+                ["Who directed the 2015 film Srimanthudu, starring Mahesh Babu?", "Koratala Siva"],
+                ["Who wrote the lyrics for “Naatu Naatu” from RRR?", "Chandrabose"],
+                ["Which actor is known as Natasimha?", "Nandamuri Balakrishna"],
+                ["Which kingdom is the setting of the film Baahubali?", "Mahishmati"],
+                ["Who directed the 2012 film Eega?", "S. S. Rajamouli"],
+                ["Which 2008 film starring Pawan Kalyan was directed by Trivikram Srinivas?", "Jalsa"],
+                ["Which actor played the lead role opposite Kajal Aggarwal in Magadheera?", "Ram Charan"],
+                ["Who directed the Telugu film Athadu, starring Mahesh Babu?", "Trivikram Srinivas"],
+                ["Which Telugu film features the song “Ramuloo Ramulaa”?", "Ala Vaikunthapurramuloo"]
             ];
 
             // Difficulty for each question, by position in the bank: 1 easy, 2 medium, 3 hard.
             // Three wrong answers for each question, in the same order as the banks. Used for the options.
-            var DISTRACTORS = {"general":[["London","Las Vegas","Los Angeles"],
-                ["Melbourne","Auckland","Singapore"],
-                ["Julian","Lunar","Hijri"],
-                ["December","March","June"],
-                ["Mars","Apollo","Neptune"],
-                ["Samhain","Beltane","Yule"],
-                ["Cherries","Oranges","Dates"],
-                ["12 times","52 times","99 times"],
-                ["Italy","Mexico","Greece"],
-                ["Onam","Pongal","Baisakhi"],
-                ["Vishu","Bihu","Gudi Padwa"],
-                ["Holi","Onam","Pongal"],
-                ["Kerala","Punjab","Rajasthan"],
-                ["Diwali","Onam","Eid"],
-                ["Dragon","Rabbit","Tiger"],
-                ["Eagle","Owl","Swan"],
-                ["December 24","January 1","December 31"],
-                ["Dasher","Comet","Blitzen"],
-                ["Sydney","Melbourne","Perth"],
-                ["Saturn","Neptune","Earth"],
-                ["Venus","Jupiter","Mercury"],
-                ["Venus","Earth","Mars"],
-                ["Mercury","Mars","Jupiter"],
-                ["Jupiter","Uranus","Neptune"],
-                ["Ag","Go","Gd"],
-                ["So","Sd","Sn"],
-                ["CO2","O2","H2O2"],
-                ["Iron","Lead","Silver"],
-                ["Gold","Iron","Quartz"],
-                ["Joule","Watt","Pascal"],
-                ["Galileo Galilei","Albert Einstein","Marie Curie"],
-                ["Isaac Newton","Nikola Tesla","Stephen Hawking"],
-                ["Louis Pasteur","Marie Curie","Joseph Lister"],
-                ["Vitamin C","Vitamin A","Vitamin K"],
-                ["Two","Three","Six"],
-                ["186","226","256"],
-                ["Liver","Brain","Lungs"],
-                ["AB positive","A positive","B negative"],
-                ["Phobos","Titan","Europa"],
-                ["365","364","360"],
-                ["12","48","60"],
-                ["60","360","6000"],
-                ["240","720","3600"],
-                ["7","8","18"],
-                ["124","134","154"],
-                ["90","270","360"],
-                ["1","4","6"],
-                ["6","7","10"],
-                ["25","20","35"],
-                ["Five","Six","Nine"],
-                ["Six","Ten","Four"],
-                ["Two","Four","One"],
-                ["Elephant","Giraffe","Hippopotamus"],
-                ["Lion","Horse","Greyhound"],
-                ["Koala","Wombat","Opossum"],
-                ["Penguin","Emu","Ostrich"],
-                ["Wax","Milk","Silk"],
-                ["Puppy","Cub","Foal"],
-                ["A herd","A flock","A pack"],
-                ["Hanuman","Shiva","Krishna"],
-                ["Asiatic lion","Indian elephant","Snow leopard"],
-                ["Parrot","Crow","Sparrow"],
-                ["Rose","Jasmine","Marigold"],
-                ["Neem","Mango","Peepal"],
-                ["1950","1942","1931"],
-                ["Jawaharlal Nehru","Sardar Patel","Subhas Chandra Bose"],
-                ["Sardar Patel","B. R. Ambedkar","Lal Bahadur Shastri"],
-                ["Bankim Chandra Chattopadhyay","Sarojini Naidu","Mahatma Gandhi"],
-                ["Mumbai","Kolkata","Chennai"],
-                ["Udaipur","Jodhpur","Ajmer"],
-                ["Red Fort","Qutub Minar","Amber Fort"],
-                ["Chennai","Pune","Hyderabad"],
-                ["Yamuna","Godavari","Narmada"],
-                ["Dollar","Taka","Rupiah"],
-                ["Won","Yuan","Ringgit"],
-                ["Euro","Dollar","Franc"],
-                ["Euro","Pound","Yen"],
-                ["Lyon","Marseille","Nice"],
-                ["Munich","Hamburg","Frankfurt"],
-                ["Milan","Naples","Venice"],
-                ["Osaka","Kyoto","Seoul"],
-                ["Toronto","Montreal","Vancouver"],
-                ["Rio de Janeiro","São Paulo","Salvador"],
-                ["Pokhara","Lalitpur","Thimphu"],
-                ["Hanoi","Phnom Penh","Manila"],
-                ["Monaco","San Marino","Liechtenstein"],
-                ["Iceland","Madagascar","Borneo"],
-                ["Atlantic","Indian","Arctic"],
-                ["K2","Kangchenjunga","Makalu"],
-                ["Gobi","Kalahari","Arabian"],
-                ["Asia","Europe","South America"],
-                ["Philippines","Madagascar","Fiji"],
-                ["Amsterdam","Bruges","Bangkok"],
-                ["Japan","Mongolia","Korea"],
-                ["Bolivia","Ecuador","Chile"],
-                ["Norway","Japan","Chile"],
-                ["London","Beijing","Tokyo"],
-                ["Veritas, Virtus, Honor","Do or die","Unity in diversity"],
-                ["Every two years","Every year","Every six years"],
-                ["Brazil","France","Germany"],
-                ["9","10","12"],
-                ["4","6","7"],
-                ["8","12","20"],
-                ["48","60","72"],
-                ["48","50","54"],
-                ["Tennis","Squash","Table tennis"],
-                ["Virat Kohli","Sunil Gavaskar","Kapil Dev"],
-                ["Gagan Narang","Vijay Kumar","Rajyavardhan Rathore"],
-                ["Saina Nehwal","Mary Kom","Sakshi Malik"],
-                ["A. R. Rahman","Ilaiyaraaja","Anirudh Ravichander"],
-                ["Jai Ho","Lagaan","Kesariya"],
-                ["Bollywood","Kollywood","Mollywood"],
-                ["Vyasa","Kalidasa","Tulsidas"],
-                ["Valmiki","Kalidasa","Tulsidas"],
-                ["Two","Three","Six"],
-                ["London","Rome","Berlin"],
-                ["Boston","Washington","Chicago"],
-                ["Iraq","Mexico","Peru"],
-                ["Michelangelo","Raphael","Botticelli"],
-                ["Monet","Picasso","Dali"],
-                ["Charles Dickens","Jane Austen","Mark Twain"],
-                ["Charlotte Brontë","George Eliot","Virginia Woolf"],
-                ["C. S. Lewis","George R. R. Martin","Philip Pullman"],
-                ["Roald Dahl","Enid Blyton","Lemony Snicket"],
-                ["Truman Capote","Ernest Hemingway","John Steinbeck"],
-                ["George Lucas","James Cameron","Ridley Scott"],
-                ["DreamWorks","Disney","Illumination"],
-                ["The Rolling Stones","Led Zeppelin","The Who"],
-                ["Elvis Presley","Prince","Madonna"],
-                ["Bach","Mozart","Handel"],
-                ["Four","Eight","Twelve"],
-                ["76","64","96"],
-                ["Samsung","Nokia","Microsoft"],
-                ["Apple","Microsoft","Amazon"],
-                ["Computer Power Unit","Central Program Utility","Core Processing Unit"],
-                ["High Transfer Text Protocol","HyperText Transmission Path","Home Tool Transfer Protocol"],
-                ["Steve Jobs","Larry Page","Mark Zuckerberg"],
-                ["Thomas Edison","Nikola Tesla","Guglielmo Marconi"],
-                ["Rasgulla","Jalebi","Ladoo"],
-                ["Jackfruit","Papaya","Banana"],
-                ["Cardamom","Cinnamon","Clove"],
-                ["China","Korea","Thailand"],
-                ["Greece","France","Spain"],
-                ["30,000 km/s","3,000 km/s","3,000,000 km/s"],
-                ["90","80","120"],
-                ["0","40","212"],
-                ["Oxygen","Carbon dioxide","Argon"],
-                ["Oxygen","Nitrogen","Hydrogen"],
-                ["Magnetism","Friction","Wind"],
-                ["Sunrise","The Jazz Singer","Metropolis"],
-                ["Horse","Donkey","Llama"],
-                ["54","63","48"],
-                ["C","D","X"],
-                ["Five","Seven","Eight"]],"telugu":[["Trivikram Srinivas","Sukumar","Koratala Siva"],
-                ["Mahesh Babu","Ram Charan","Allu Arjun"],
-                ["Nani","Vijay Deverakonda","Ram Charan"],
-                ["Tamannaah Bhatia","Samantha Ruth Prabhu","Kajal Aggarwal"],
-                ["Bhallaladeva","Sivagami","Devasena"],
-                ["Magadheera","Eega","Baahubali"],
-                ["Magadheera","Simhadri","Maryada Ramanna"],
-                ["Eega","Baahubali","Maryada Ramanna"],
-                ["Student No. 1","Yamadonga","Aadhi"],
-                ["Jalsa","Badri","Thammudu"],
-                ["Balakrishna","Nagarjuna","Venkatesh"],
-                ["Mahesh Babu","Prabhas","Ravi Teja"],
-                ["Ram Charan","Nani","Vijay Deverakonda"],
-                ["Sharwanand","Siddharth","Vijay Deverakonda"],
-                ["Nandamuri Balakrishna","Pawan Kalyan","Venkatesh"],
-                ["Ram Charan","Allu Arjun","Jr NTR"],
-                ["Pawan Kalyan","Jr NTR","Chiranjeevi"],
-                ["Akkineni Nageswara Rao","Krishna","Chiranjeevi"],
-                ["Jersey","Gangs of Godavari","Ammoru"],
-                ["Dear Comrade","Taxiwala","Arjun Reddy"],
-                ["Hi Nanna","Vakeel Saab","Jersey"],
-                ["Gangs of Godavari","Dear Comrade","Jathi Ratnalu"],
-                ["Trivikram Srinivas","Puri Jagannadh","Boyapati Srinu"],
-                ["Race Gurram","Dookudu","Julayi"],
-                ["Pushpa","Sarrainodu","Race Gurram"],
-                ["Maharshi","Guntur Kaaram","Bharat Ane Nenu"],
-                ["Sarkaru Vaari Paata","Srimanthudu","Guntur Kaaram"],
-                ["Krack","Bheemla Nayak","Waltair Veerayya"],
-                ["Jalsa","Gabbar Singh","Cameraman Gangatho Rambabu"],
-                ["Puri Jagannadh","Koratala Siva","Sukumar"],
-                ["Trivikram Srinivas","Sukumar","Boyapati Srinu"],
-                ["Pokiri","Athadu","Murari"],
-                ["Swathi Muthyam","Sagara Sangamam","Saptapadi"],
-                ["Devadasu","Pathala Bhairavi","Missamma"],
-                ["Raja Harishchandra","Lava Kusa","Savitri"],
-                ["Annapurna Studios","Prasad Studios","Ramanaidu Studios"],
-                ["Bollywood","Kollywood","Mollywood"],
-                ["Karnataka and Tamil Nadu","Kerala and Odisha","Maharashtra and Gujarat"],
-                ["Onam","Bonalu","Ugadi"],
-                ["Bharatanatyam","Mohiniyattam","Kathakali"],
-                ["Vijayawada","Visakhapatnam","Warangal"],
-                ["A. R. Rahman","Devi Sri Prasad","Anirudh Ravichander"],
-                ["Sirivennela Seetharama Sastry","Vennelakanti","Ramajogayya Sastry"],
-                ["Sid Sriram","Armaan Malik","Anurag Kulkarni"],
-                ["Jai Ho","Lagaan","Kesariya"],
-                ["Pushpa","Sarrainodu","Race Gurram"],
-                ["Pushpa","Sarrainodu","Julayi"],
-                ["Devi Sri Prasad","M. M. Keeravani","Gopi Sundar"],
-                ["RRR","Sarkaru Vaari Paata","Ala Vaikunthapurramuloo"],
-                ["S. Thaman","M. M. Keeravani","Gopi Sundar"],
-                ["S. Thaman","Anirudh Ravichander","Devi Sri Prasad"],
-                ["Ilaiyaraaja","Anirudh Ravichander","Yuvan Shankar Raja"],
-                ["Ilaiyaraaja","M. S. Viswanathan","G. K. Venkatesh"],
-                ["Ghantasala","K. J. Yesudas","S. Janaki"],
-                ["Vennelakanti","Chandrabose","Ramajogayya Sastry"],
-                ["Sukumar","Srikanth Odela","Vamshi Paidipally"],
-                ["Mayabazar","Pathala Bhairavi","Bhakta Prahlada"]]};
+            var DISTRACTORS = {"general":[["London","Las Vegas","Los Angeles"],["Melbourne","Auckland","Singapore"],["Julian","Lunar","Hijri"],["December","March","June"],["Mars","Apollo","Neptune"],["Samhain","Beltane","Yule"],["Cherries","Oranges","Dates"],["12 times","52 times","99 times"],["Italy","Mexico","Greece"],["Onam","Pongal","Baisakhi"],["Vishu","Bihu","Gudi Padwa"],["Holi","Onam","Pongal"],["Kerala","Punjab","Rajasthan"],["Diwali","Onam","Eid"],["Dragon","Rabbit","Tiger"],["Eagle","Owl","Swan"],["December 24","January 1","December 31"],["Dasher","Comet","Blitzen"],["Sydney","Melbourne","Perth"],["Saturn","Neptune","Earth"],["Venus","Jupiter","Mercury"],["Venus","Earth","Mars"],["Mercury","Mars","Jupiter"],["Jupiter","Uranus","Neptune"],["Ag","Go","Gd"],["So","Sd","Sn"],["CO2","O2","H2O2"],["Iron","Lead","Silver"],["Gold","Iron","Quartz"],["Joule","Watt","Pascal"],["Galileo Galilei","Albert Einstein","Marie Curie"],["Isaac Newton","Nikola Tesla","Stephen Hawking"],["Louis Pasteur","Marie Curie","Joseph Lister"],["Vitamin C","Vitamin A","Vitamin K"],["Two","Three","Six"],["186","226","256"],["Liver","Brain","Lungs"],["AB positive","A positive","B negative"],["Phobos","Titan","Europa"],["365","364","360"],["12","48","60"],["60","360","6000"],["240","720","3600"],["7","8","18"],["124","134","154"],["90","270","360"],["1","4","6"],["6","7","10"],["25","20","35"],["Five","Six","Nine"],["Six","Ten","Four"],["Two","Four","One"],["Elephant","Giraffe","Hippopotamus"],["Lion","Horse","Greyhound"],["Koala","Wombat","Opossum"],["Penguin","Emu","Ostrich"],["Wax","Milk","Silk"],["Puppy","Cub","Foal"],["A herd","A flock","A pack"],["Hanuman","Shiva","Krishna"],["Asiatic lion","Indian elephant","Snow leopard"],["Parrot","Crow","Sparrow"],["Rose","Jasmine","Marigold"],["Neem","Mango","Peepal"],["1950","1942","1931"],["Jawaharlal Nehru","Sardar Patel","Subhas Chandra Bose"],["Sardar Patel","B. R. Ambedkar","Lal Bahadur Shastri"],["Bankim Chandra Chattopadhyay","Sarojini Naidu","Mahatma Gandhi"],["Mumbai","Kolkata","Chennai"],["Udaipur","Jodhpur","Ajmer"],["Red Fort","Qutub Minar","Amber Fort"],["Chennai","Pune","Hyderabad"],["Yamuna","Godavari","Narmada"],["Dollar","Taka","Rupiah"],["Won","Yuan","Ringgit"],["Euro","Dollar","Franc"],["Euro","Pound","Yen"],["Lyon","Marseille","Nice"],["Munich","Hamburg","Frankfurt"],["Milan","Naples","Venice"],["Osaka","Kyoto","Seoul"],["Toronto","Montreal","Vancouver"],["Rio de Janeiro","São Paulo","Salvador"],["Pokhara","Lalitpur","Thimphu"],["Hanoi","Phnom Penh","Manila"],["Monaco","San Marino","Liechtenstein"],["Iceland","Madagascar","Borneo"],["Atlantic","Indian","Arctic"],["K2","Kangchenjunga","Makalu"],["Gobi","Kalahari","Arabian"],["Asia","Europe","South America"],["Philippines","Madagascar","Fiji"],["Amsterdam","Bruges","Bangkok"],["Japan","Mongolia","Korea"],["Bolivia","Ecuador","Chile"],["Norway","Japan","Chile"],["London","Beijing","Tokyo"],["Veritas, Virtus, Honor","Do or die","Unity in diversity"],["Every two years","Every year","Every six years"],["Brazil","France","Germany"],["9","10","12"],["4","6","7"],["8","12","20"],["48","60","72"],["48","50","54"],["Tennis","Squash","Table tennis"],["Virat Kohli","Sunil Gavaskar","Kapil Dev"],["Gagan Narang","Vijay Kumar","Rajyavardhan Rathore"],["Saina Nehwal","Mary Kom","Sakshi Malik"],["A. R. Rahman","Ilaiyaraaja","Anirudh Ravichander"],["Jai Ho","Lagaan","Kesariya"],["Bollywood","Kollywood","Mollywood"],["Vyasa","Kalidasa","Tulsidas"],["Valmiki","Kalidasa","Tulsidas"],["Two","Three","Six"],["London","Rome","Berlin"],["Boston","Washington","Chicago"],["Iraq","Mexico","Peru"],["Michelangelo","Raphael","Botticelli"],["Monet","Picasso","Dali"],["Charles Dickens","Jane Austen","Mark Twain"],["Charlotte Brontë","George Eliot","Virginia Woolf"],["C. S. Lewis","George R. R. Martin","Philip Pullman"],["Roald Dahl","Enid Blyton","Lemony Snicket"],["Truman Capote","Ernest Hemingway","John Steinbeck"],["George Lucas","James Cameron","Ridley Scott"],["DreamWorks","Disney","Illumination"],["The Rolling Stones","Led Zeppelin","The Who"],["Elvis Presley","Prince","Madonna"],["Bach","Mozart","Handel"],["Four","Eight","Twelve"],["76","64","96"],["Samsung","Nokia","Microsoft"],["Apple","Microsoft","Amazon"],["Computer Power Unit","Central Program Utility","Core Processing Unit"],["High Transfer Text Protocol","HyperText Transmission Path","Home Tool Transfer Protocol"],["Steve Jobs","Larry Page","Mark Zuckerberg"],["Thomas Edison","Nikola Tesla","Guglielmo Marconi"],["Rasgulla","Jalebi","Ladoo"],["Jackfruit","Papaya","Banana"],["Cardamom","Cinnamon","Clove"],["China","Korea","Thailand"],["Greece","France","Spain"],["30,000 km/s","3,000 km/s","3,000,000 km/s"],["90","80","120"],["0","40","212"],["Oxygen","Carbon dioxide","Argon"],["Oxygen","Nitrogen","Hydrogen"],["Magnetism","Friction","Wind"],["Sunrise","The Jazz Singer","Metropolis"],["Horse","Donkey","Llama"],["54","63","48"],["C","D","X"],["Five","Seven","Eight"],["Five","Six","Eight"],["The Thames","The Ganges","The Danube"],["14","11","16"],["Five","Seven","Eight"],["Buzz Aldrin","Yuri Gagarin","John Glenn"],["100 degrees","32 degrees","-10 degrees"],["Volleyball","Tennis","Football"],["Jackfruit","Banana","Papaya"],["Atlantic Ocean","Arctic Ocean","Southern Ocean"],["1","3","5"],["9","10","12"],["Aphrodite","Hera","Demeter"],["Bishop","Rook","Queen"],["Homi Bhabha","Meghnad Saha","S. Chandrasekhar"],["Mysuru","Kochi","Pune"],["Madhya Pradesh","Maharashtra","Uttar Pradesh"],["Australia","India","South Africa"],["The Starry Night","The Scream","Girl with a Pearl Earring"],["Leonardo da Vinci","Raphael","Donatello"],["Kathak","Odissi","Kuchipudi"],["KCl","CaCO3","H2O"],["Alps","Himalayas","Caucasus"],["Femur","Kneecap","Collarbone"],["A flock","A pride","A herd"],["Lead","Fluorine","Tin"],["Lucknow","Jaipur","Chennai"],["Bharatanatyam","Kuchipudi","Odissi"],["Mother Teresa","Rosalind Franklin","Jane Addams"]],"telugu":[["Trivikram Srinivas","Sukumar","Koratala Siva"],["Mahesh Babu","Ram Charan","Allu Arjun"],["Nani","Vijay Deverakonda","Ram Charan"],["Tamannaah Bhatia","Samantha Ruth Prabhu","Kajal Aggarwal"],["Bhallaladeva","Sivagami","Devasena"],["Magadheera","Eega","Baahubali"],["Magadheera","Simhadri","Maryada Ramanna"],["Eega","Baahubali","Maryada Ramanna"],["Student No. 1","Yamadonga","Aadhi"],["Jalsa","Badri","Thammudu"],["Balakrishna","Nagarjuna","Venkatesh"],["Mahesh Babu","Prabhas","Ravi Teja"],["Ram Charan","Nani","Vijay Deverakonda"],["Sharwanand","Siddharth","Vijay Deverakonda"],["Nandamuri Balakrishna","Pawan Kalyan","Venkatesh"],["Ram Charan","Allu Arjun","Jr NTR"],["Pawan Kalyan","Jr NTR","Chiranjeevi"],["Akkineni Nageswara Rao","Krishna","Chiranjeevi"],["Jersey","Gangs of Godavari","Ammoru"],["Dear Comrade","Taxiwala","Arjun Reddy"],["Hi Nanna","Vakeel Saab","Jersey"],["Gangs of Godavari","Dear Comrade","Jathi Ratnalu"],["Trivikram Srinivas","Puri Jagannadh","Boyapati Srinu"],["Race Gurram","Dookudu","Julayi"],["Pushpa","Sarrainodu","Race Gurram"],["Maharshi","Guntur Kaaram","Bharat Ane Nenu"],["Sarkaru Vaari Paata","Srimanthudu","Guntur Kaaram"],["Krack","Bheemla Nayak","Waltair Veerayya"],["Jalsa","Gabbar Singh","Cameraman Gangatho Rambabu"],["Puri Jagannadh","Koratala Siva","Sukumar"],["Trivikram Srinivas","Sukumar","Boyapati Srinu"],["Pokiri","Athadu","Murari"],["Swathi Muthyam","Sagara Sangamam","Saptapadi"],["Devadasu","Pathala Bhairavi","Missamma"],["Raja Harishchandra","Lava Kusa","Savitri"],["Annapurna Studios","Prasad Studios","Ramanaidu Studios"],["Bollywood","Kollywood","Mollywood"],["Karnataka and Tamil Nadu","Kerala and Odisha","Maharashtra and Gujarat"],["Onam","Bonalu","Ugadi"],["Bharatanatyam","Mohiniyattam","Kathakali"],["Vijayawada","Visakhapatnam","Warangal"],["A. R. Rahman","Devi Sri Prasad","Anirudh Ravichander"],["Sirivennela Seetharama Sastry","Vennelakanti","Ramajogayya Sastry"],["Sid Sriram","Armaan Malik","Anurag Kulkarni"],["Jai Ho","Lagaan","Kesariya"],["Pushpa","Sarrainodu","Race Gurram"],["Pushpa","Sarrainodu","Julayi"],["Devi Sri Prasad","M. M. Keeravani","Gopi Sundar"],["RRR","Sarkaru Vaari Paata","Ala Vaikunthapurramuloo"],["S. Thaman","M. M. Keeravani","Gopi Sundar"],["S. Thaman","Anirudh Ravichander","Devi Sri Prasad"],["Ilaiyaraaja","Anirudh Ravichander","Yuvan Shankar Raja"],["Ilaiyaraaja","M. S. Viswanathan","G. K. Venkatesh"],["Ghantasala","K. J. Yesudas","S. Janaki"],["Vennelakanti","Chandrabose","Ramajogayya Sastry"],["Sukumar","Srikanth Odela","Vamshi Paidipally"],["Mayabazar","Pathala Bhairavi","Bhakta Prahlada"],["Ala Vaikunthapurramuloo","Sarileru Neekevvaru","Srimanthudu"],["Trivikram Srinivas","Sukumar","Anil Ravipudi"],["Sirivennela Sitarama Sastry","Ramajogayya Sastry","Vennelakanti"],["NTR","Chiranjeevi","Venkatesh"],["Devagiri","Kalinga","Vijayanagara"],["Koratala Siva","Sukumar","Trivikram Srinivas"],["Gabbar Singh","Cameraman Gangatho Rambabu","Kushi"],["Allu Arjun","Prabhas","Mahesh Babu"],["Puri Jagannadh","Sukumar","Koratala Siva"],["Srimanthudu","Eega","Magadheera"]]};
 
-            var LEVELS = { general: '1221222322212121111112111313233323223312122222222211111121221213213322122122112113332231123211212312122221132322331111131221322213121333222131131122132132', telugu: '112121323311122212212333233333333332112312332133113332333' };
+            var LEVELS = { general: '12212223222121211111121113132333232233121222222222111111212212132133221221221121133322311232112123121222211323223311111312213222131213332221311311221321321111111111122222222333332323', telugu: '1121213233111222122123332333333333321123123321331133323332323123221' };
 
             var BANKS = { general: BANK, telugu: BANK_TELUGU };
             var chosenSet = 'general';
@@ -758,50 +568,59 @@
                 });
             }
 
-            // Rounds go easy, then medium, then hard. In each round both teams get a question of that level.
+            // Rounds go easy, then medium, then hard. In each round every team gets a question of that level.
             function roundLevel(r, rounds) {
                 var t1 = Math.ceil(rounds / 3), t2 = Math.ceil(2 * rounds / 3);
                 return r < t1 ? 1 : (r < t2 ? 2 : 3);
             }
 
-            // Returns the questions in turn order (Team 1, Team 2, Team 1, ...), or null if the set is too small.
-            function buildQuestions(set, rounds) {
+            // Questions already asked in this browser tab are skipped until every question in the set has been used once.
+            function loadUsed(set) {
+                try { return JSON.parse(sessionStorage.getItem('nyTriviaUsed:' + set) || '[]'); } catch (e) { return []; }
+            }
+            function saveUsed(set, list) {
+                try { sessionStorage.setItem('nyTriviaUsed:' + set, JSON.stringify(list)); } catch (e) { /* private mode: repeats possible */ }
+            }
+
+            // Returns the questions in turn order: each round has one question for every team, or null if the set is too small.
+            // commit: true when a game really starts, so its questions are remembered as used.
+            function buildQuestions(set, rounds, teams, commit) {
                 var pool = poolFor(set);
-                var byLvl = { 1: [], 2: [], 3: [] };
-                pool.forEach(function (x) { byLvl[x.lvl].push(x); });
-                var need = { 1: 0, 2: 0, 3: 0 };
-                for (var r = 0; r < rounds; r++) { need[roundLevel(r, rounds)] += 2; }
-                for (var l = 1; l <= 3; l++) { if (need[l] > byLvl[l].length) { return null; } }
+                var used = commit ? loadUsed(set) : [];
+                function split(list) {
+                    var byLvl = { 1: [], 2: [], 3: [] };
+                    list.forEach(function (x) { byLvl[x.lvl].push(x); });
+                    return byLvl;
+                }
+                function enough(byLvl) {
+                    var need = { 1: 0, 2: 0, 3: 0 };
+                    for (var r = 0; r < rounds; r++) { need[roundLevel(r, rounds)] += teams; }
+                    for (var l = 1; l <= 3; l++) { if (need[l] > byLvl[l].length) { return false; } }
+                    return true;
+                }
+                var fresh = pool.filter(function (x) { return used.indexOf(x.q) < 0; });
+                var byLvl = split(fresh);
+                if (!enough(byLvl)) { used = []; byLvl = split(pool); }
+                if (!enough(byLvl)) { return null; }
                 var lists = { 1: shuffle(byLvl[1]), 2: shuffle(byLvl[2]), 3: shuffle(byLvl[3]) };
-                var used = { 1: 0, 2: 0, 3: 0 };
+                var counts = { 1: 0, 2: 0, 3: 0 };
                 var out = [];
                 for (var k = 0; k < rounds; k++) {
                     var lvl = roundLevel(k, rounds);
-                    out.push(lists[lvl][used[lvl]++]);
-                    out.push(lists[lvl][used[lvl]++]);
+                    for (var j = 0; j < teams; j++) { out.push(lists[lvl][counts[lvl]++]); }
                 }
+                if (commit) { saveUsed(set, used.concat(out.map(function (x) { return x.q; }))); }
                 return out;
-            }
-
-            // Disable the question counts this set cannot support, and say why.
-            function refreshAvailability() {
-                var msg = '';
-                document.querySelectorAll('.count-pick .count-btn').forEach(function (b) {
-                    var n = Number(b.getAttribute('data-count'));
-                    var ok = buildQuestions(chosenSet, n) !== null;
-                    b.disabled = !ok;
-                    b.style.opacity = ok ? '' : '0.35';
-                    if (!ok && n === chosenCount) { msg = 'This set does not have enough questions for ' + n + ' each. Pick a smaller number.'; }
-                });
-                $('setupMsg').textContent = msg;
             }
 
             var POINTS = 10;
             var KEY = 'nyTrivia:v1';
+            var MAX_TEAMS = 6;
             var $ = function (id) { return document.getElementById(id); };
 
             var state = null;   // the game in progress
             var chosenCount = 10;
+            var chosenTeams = 2;
 
             function save() {
                 try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: no resume */ }
@@ -827,9 +646,62 @@
                 window.scrollTo(0, 0);
             }
 
+            function el(tag, cls, text) {
+                var node = document.createElement(tag);
+                if (cls) { node.className = cls; }
+                if (text !== undefined) { node.textContent = text; }
+                return node;
+            }
+
+            function zeros(n) { var a = []; for (var i = 0; i < n; i++) { a.push(0); } return a; }
             function teamName(t) { return state.teams[t]; }
+            function teamCount() { return state.teams.length; }
 
             // ---------- setup ----------
+            // One name box per team, keeping any names already typed.
+            function buildTeamFields(n) {
+                var box = $('teamFields');
+                var old = Array.prototype.map.call(box.querySelectorAll('input'), function (i) { return i.value; });
+                box.textContent = '';
+                for (var t = 0; t < n; t++) {
+                    var wrap = el('div', 'field');
+                    var label = el('label', '', 'Team ' + (t + 1) + ' name');
+                    label.setAttribute('for', 'team' + t);
+                    var input = el('input');
+                    input.id = 'team' + t;
+                    input.maxLength = 20;
+                    input.autocomplete = 'off';
+                    input.value = old[t] !== undefined ? old[t] : 'Team ' + (t + 1);
+                    wrap.appendChild(label);
+                    wrap.appendChild(input);
+                    box.appendChild(wrap);
+                }
+            }
+
+            document.querySelectorAll('.teams-pick .count-btn').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    chosenTeams = Number(b.getAttribute('data-teams'));
+                    document.querySelectorAll('.teams-pick .count-btn').forEach(function (x) {
+                        x.setAttribute('aria-pressed', String(x === b));
+                    });
+                    buildTeamFields(chosenTeams);
+                    refreshAvailability();
+                });
+            });
+
+            // Disable the question counts this set cannot support, and say why.
+            function refreshAvailability() {
+                var msg = '';
+                document.querySelectorAll('.count-pick .count-btn').forEach(function (b) {
+                    var n = Number(b.getAttribute('data-count'));
+                    var ok = buildQuestions(chosenSet, n, chosenTeams) !== null;
+                    b.disabled = !ok;
+                    b.style.opacity = ok ? '' : '0.35';
+                    if (!ok && n === chosenCount) { msg = 'This set does not have enough questions for ' + n + ' each. Pick a smaller number.'; }
+                });
+                $('setupMsg').textContent = msg;
+            }
+
             document.querySelectorAll('.count-pick .count-btn').forEach(function (b) {
                 b.addEventListener('click', function () {
                     if (b.disabled) { return; }
@@ -852,20 +724,26 @@
             });
 
             $('startBtn').addEventListener('click', function () {
-                var a = $('teamA').value.trim() || 'Team 1';
-                var b = $('teamB').value.trim() || 'Team 2';
-                if (a.toLowerCase() === b.toLowerCase()) { $('setupMsg').textContent = 'The two teams need different names.'; return; }
-                var picked = buildQuestions(chosenSet, chosenCount);
+                var names = [];
+                for (var t = 0; t < chosenTeams; t++) {
+                    names.push(($('team' + t).value.trim()) || ('Team ' + (t + 1)));
+                }
+                var lower = names.map(function (n) { return n.toLowerCase(); });
+                if (lower.filter(function (n, i) { return lower.indexOf(n) !== i; }).length) {
+                    $('setupMsg').textContent = 'Every team needs a different name.';
+                    return;
+                }
+                var picked = buildQuestions(chosenSet, chosenCount, chosenTeams, true);
                 if (!picked) { $('setupMsg').textContent = 'This set does not have enough questions for ' + chosenCount + ' each. Pick a smaller number.'; return; }
                 $('setupMsg').textContent = '';
                 state = {
-                    teams: [a, b],
+                    teams: names,
                     set: chosenSet,
                     perTeam: chosenCount,
                     qs: picked,
                     i: 0,              // index of the question being asked
-                    scores: [0, 0],
-                    correct: [0, 0],
+                    scores: zeros(names.length),
+                    correct: zeros(names.length),
                     history: [],       // marks made, for undo
                     over: false
                 };
@@ -880,29 +758,37 @@
 
             // ---------- play ----------
             function leftFor(t) {
-                // questions this team has not been asked yet: its turns are the indexes with i % 2 === t
+                // questions this team has not been asked yet: its turns are the indexes with i % teams === t
                 var asked = 0;
-                for (var k = 0; k < state.i; k++) { if (k % 2 === t) { asked++; } }
+                for (var k = 0; k < state.i; k++) { if (k % teamCount() === t) { asked++; } }
                 return state.perTeam - asked;
+            }
+
+            function renderScores() {
+                var box = $('scores');
+                var n = teamCount(), turn = state.i % n;
+                box.textContent = '';
+                box.style.gridTemplateColumns = 'repeat(' + Math.min(n, 3) + ', minmax(0, 1fr))';
+                for (var k = 0; k < n; k++) {
+                    var card = el('div', 'score' + (k === turn && !state.over ? ' turn' : ''));
+                    card.appendChild(el('div', 'nm', teamName(k)));
+                    card.appendChild(el('div', 'pts', String(state.scores[k])));
+                    var left = leftFor(k);
+                    card.appendChild(el('div', 'left', left + ' question' + (left === 1 ? '' : 's') + ' left'));
+                    box.appendChild(card);
+                }
             }
 
             function renderPlay() {
                 if (state.over) { renderResult(); return; }
                 show('play');
-                var t = state.i % 2;
+                var n = teamCount(), t = state.i % n;
                 $('progress').textContent = 'Question ' + (state.i + 1) + ' of ' + state.qs.length;
-                $('nameA').textContent = teamName(0);
-                $('nameB').textContent = teamName(1);
-                $('ptsA').textContent = state.scores[0];
-                $('ptsB').textContent = state.scores[1];
-                $('leftA').textContent = leftFor(0) + ' question' + (leftFor(0) === 1 ? '' : 's') + ' left';
-                $('leftB').textContent = leftFor(1) + ' question' + (leftFor(1) === 1 ? '' : 's') + ' left';
-                $('scoreA').classList.toggle('turn', t === 0);
-                $('scoreB').classList.toggle('turn', t === 1);
+                renderScores();
                 $('turnBanner').textContent = teamName(t) + ' answers now';
 
                 var q = state.qs[state.i];
-                $('qno').textContent = teamName(t) + ' · ' + (q.lvl ? LEVEL_NAMES[q.lvl] + ' · ' : '') + 'question ' + (Math.floor(state.i / 2) + 1);
+                $('qno').textContent = teamName(t) + ' · ' + (q.lvl ? LEVEL_NAMES[q.lvl] + ' · ' : '') + 'question ' + (Math.floor(state.i / n) + 1);
                 $('qtext').textContent = q.q;
                 $('answer').textContent = '';
                 $('revealBtn').hidden = false;
@@ -960,7 +846,7 @@
 
             function mark(correct) {
                 if (state.over) { return; }
-                var t = state.i % 2;
+                var t = state.i % teamCount();
                 var pts = correct ? (state.optsShown ? 5 : 10) : 0;
                 state.scores[t] += pts;
                 if (correct) { state.correct[t] += 1; }
@@ -1000,16 +886,31 @@
             // ---------- result ----------
             function renderResult() {
                 show('result');
-                var a = state.scores[0], b = state.scores[1];
-                $('winnerText').textContent = a === b ? 'It’s a tie!' : teamName(a > b ? 0 : 1) + ' wins! 🎉';
-                $('fnameA').textContent = teamName(0);
-                $('fnameB').textContent = teamName(1);
-                $('fptsA').textContent = a;
-                $('fptsB').textContent = b;
-                $('fstatsA').textContent = state.correct[0] + ' correct out of ' + asked(0);
-                $('fstatsB').textContent = state.correct[1] + ' correct out of ' + asked(1);
-                $('finalA').classList.toggle('turn', a > b);
-                $('finalB').classList.toggle('turn', b > a);
+                var n = teamCount();
+                var top = Math.max.apply(null, state.scores);
+                var winners = [];
+                for (var k = 0; k < n; k++) { if (state.scores[k] === top) { winners.push(k); } }
+                if (n === 1) {
+                    $('winnerText').textContent = teamName(0) + ' finished with ' + top + ' points!';
+                } else if (winners.length > 1) {
+                    $('winnerText').textContent = 'It’s a tie!';
+                } else {
+                    $('winnerText').textContent = teamName(winners[0]) + ' wins! 🎉';
+                }
+
+                var board = $('finalBoard');
+                board.textContent = '';
+                board.style.gridTemplateColumns = 'repeat(' + Math.min(n, 3) + ', minmax(0, 1fr))';
+                var order = [];
+                for (var j = 0; j < n; j++) { order.push(j); }
+                order.sort(function (a, b) { return state.scores[b] - state.scores[a] || a - b; });
+                order.forEach(function (k) {
+                    var card = el('div', 'score' + (state.scores[k] === top && n > 1 ? ' turn' : ''));
+                    card.appendChild(el('div', 'nm', teamName(k)));
+                    card.appendChild(el('div', 'pts', String(state.scores[k])));
+                    card.appendChild(el('div', 'stats', state.correct[k] + ' correct out of ' + asked(k)));
+                    board.appendChild(card);
+                });
 
                 var review = $('review');
                 review.textContent = '';
@@ -1034,9 +935,9 @@
                 var names = state.teams;
                 var count = state.perTeam;
                 var set = state.set || 'general';
-                var picked = buildQuestions(set, count);
+                var picked = buildQuestions(set, count, names.length, true);
                 if (!picked) { show('setup'); return; }
-                state = { teams: names, set: set, perTeam: count, qs: picked, i: 0, scores: [0, 0], correct: [0, 0], history: [], over: false };
+                state = { teams: names, set: set, perTeam: count, qs: picked, i: 0, scores: zeros(names.length), correct: zeros(names.length), history: [], over: false };
                 save();
                 renderPlay();
             });
@@ -1057,6 +958,7 @@
             // Start on setup; offer to resume a game still in progress.
             var saved = load();
             if (saved && saved.qs && !saved.over) { state = saved; $('resumeBox').hidden = false; }
+            buildTeamFields(chosenTeams);
             show('setup');
             refreshAvailability();
 
