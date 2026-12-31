@@ -2059,7 +2059,7 @@
             // Rounds go easy, then medium, then hard. In each round every team gets a question of that level.
             function roundLevel(r, rounds, set) {
                 // Telugu set: medium rounds first, then hard.
-                if (set === 'telugu') { return r < Math.ceil(2 * rounds / 3) ? 2 : 3; }
+                if (set === 'telugu') { return r < Math.ceil(rounds / 2) ? 2 : 3; }
                 var t1 = Math.ceil(rounds / 3), t2 = Math.ceil(2 * rounds / 3);
                 return r < t1 ? 1 : (r < t2 ? 2 : 3);
             }
