@@ -202,6 +202,8 @@
         footer a { color: var(--lime); text-decoration: none; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         .quiz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .fun-note { margin: 1.2rem 0 0; padding: 0.8rem 1rem; border-radius: 14px; background: rgba(255,200,61,0.08); border: 1px solid rgba(255,200,61,0.4); color: var(--white); font-size: 0.92rem; line-height: 1.5; }
+        .fun-note b { color: var(--amber); }
         @media (max-width: 900px) { .quiz-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
         .opt[data-key=""] { padding-left: 1rem; }
         .opt[data-key=""]::before { display: none; }
@@ -262,6 +264,7 @@
             <span class="pill">🧭 Tests about you · 2 to 10 minutes</span>
             <h1 class="grad" style="margin-top:0.9rem">Personality tests</h1>
             <p class="lede">Check your IQ, find your personality type out of 16, find the job that suits you, find out which Indian political leader you resemble, or see where you sit on the left–right scale. For fun, not a clinical or scientific assessment.</p>
+            <p class="fun-note"><b>Just for fun.</b> Do not take these results too seriously. None of these tests are a real personality, IQ, political or career assessment.</p>
             <div class="quiz-grid">
                 <button class="quiz-card c-lime" data-test="iq">
                     <span class="emoji" aria-hidden="true">🧩</span>
@@ -345,6 +348,7 @@
                 <button class="btn" id="again">Try again</button>
                 <button class="btn ghost" data-go="hub">All tests</button>
             </div>
+            <p class="fun-note"><b>Just for fun.</b> Do not take this result too seriously. It is not a real personality, IQ, political or career assessment.</p>
         </section>
     </main>
 
