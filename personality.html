@@ -249,19 +249,32 @@
         .alt-list li { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.6rem 0.9rem; color: var(--muted); }
         .alt-list li b { color: var(--white); }
         .disclaimer { color: var(--muted); font-size: 0.82rem; line-height: 1.5; margin-top: 1.2rem; }
-        /* Result screens on phones: tighter cards, wrapping labels, full-width buttons. */
+        /* Left or Right result: side-by-side leader cards, grid of two leaders. */
+        .match-line { margin: 0.9rem 0 0.5rem; color: var(--white); font-size: 1.02rem; line-height: 1.4; }
+        .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+        .match-grid .leader-hero { margin: 0; }
+        .leader-hero .era { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
+        /* Result screens on phones: compact so the whole result fits one screen. */
         @media (max-width: 640px) {
-            .lr-big { font-size: 2.4rem; }
-            .verdict { font-size: 1.25rem; }
-            .leader-hero { padding: 0.95rem; border-radius: 16px; }
-            .leader-hero .name { font-size: 1.5rem; }
-            .leader-hero .blurb { font-size: 0.92rem; }
-            .alt-list li { padding: 0.5rem 0.7rem; font-size: 0.92rem; }
-            .lr-meter { margin: 1.6rem 0 0.5rem; }
-            .lr-scale, .sub-bars .lr-scale { font-size: 0.72rem; gap: 0.5rem; }
-            .sub-bars .row-top { flex-wrap: wrap; gap: 0.2rem 0.6rem; font-size: 0.85rem; }
-            .result-actions .btn { flex: 1 1 100%; }
-            .disclaimer { font-size: 0.78rem; }
+            .lr-big { font-size: 2rem; margin: 0.2rem 0 0; }
+            .verdict { font-size: 1.1rem; }
+            .lr-meter { margin: 1.1rem 0 0.4rem; }
+            .lr-scale { font-size: 0.72rem; }
+            .sub-bars { gap: 0.6rem; margin: 0.8rem 0 0.4rem; }
+            .sub-bars .lr-scale { display: none; }
+            .sub-bars .row-top { font-size: 0.85rem; }
+            .match-line { font-size: 0.92rem; margin: 0.6rem 0 0.3rem; }
+            .match-grid { gap: 0.5rem; }
+            .match-grid .leader-hero { padding: 0.7rem; gap: 0.15rem; border-radius: 14px; }
+            .match-grid .leader-hero .tag { font-size: 0.66rem; }
+            .match-grid .leader-hero .name { font-size: 1.05rem; line-height: 1.2; }
+            .match-grid .leader-hero .era { font-size: 0.75rem; }
+            .match-grid .leader-hero .blurb { display: none; }
+            .disclaimer { margin-top: 0.5rem; font-size: 0.72rem; }
+            .result-actions { margin-top: 0.5rem; }
+            #result .result-actions .btn { padding: 0.5rem 0.7rem; flex: 1 1 0; }
+            #result .fun-note { display: none; }
+            #undoLast { flex: 1 1 100%; }
         }
         .back-link { background: none; border: 0; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; padding: 0.4rem 0; }
         .back-link:hover { color: var(--white); }
@@ -857,20 +870,25 @@
             var indianNear = nearestOf(LEADERS, sc);
             var indian = indianNear[0];
             var matchHtml =
-                '<div class="leader-hero" style="margin-top:0.8rem">' +
-                '<p class="lede" style="font-size:1.05rem; color:var(--white); margin:0 0 0.6rem"><b>You are closer to ' + near[0].name + ' (global) and ' + indian.name + ' (Indian).</b></p>' +
+                '<p class="match-line"><b>You are closer to ' + near[0].name + ' (global) and ' + indian.name + ' (Indian).</b></p>' +
+                '<div class="match-grid">' +
+                '<div class="leader-hero">' +
                 '<span class="tag">Closest global leader</span>' +
                 '<span class="name">' + near[0].name + '</span>' +
-                '<span class="blurb">' + near[0].country + ' · ' + near[0].era + '. ' + near[0].blurb + '</span>' +
-                '<span class="tag" style="display:block; margin-top:0.9rem">Closest Indian leader</span>' +
+                '<span class="era">' + near[0].country + ' · ' + near[0].era + '</span>' +
+                '<span class="blurb">' + near[0].blurb + '</span>' +
+                '</div>' +
+                '<div class="leader-hero">' +
+                '<span class="tag">Closest Indian leader</span>' +
                 '<span class="name">' + indian.name + '</span>' +
-                '<span class="blurb">' + indian.era + '. ' + indian.blurb + '</span>' +
+                '<span class="era">' + indian.era + '</span>' +
+                '<span class="blurb">' + indian.blurb + '</span>' +
+                '</div>' +
                 '</div>';
             $('#result-body').innerHTML =
                 '<span class="pill">⚖️ Your result</span>' +
                 '<div class="lr-big">' + big + '</div>' +
                 '<div class="verdict">' + label + '</div>' +
-                '<p class="lede" style="margin-top:0.4rem">0% is centrist. Each side goes up to 100%.</p>' +
                 '<div class="lr-meter"><span class="lr-marker" style="left:' + marker + '%"></span></div>' +
                 '<div class="lr-scale"><span>100% Left</span><span>Centre</span><span>100% Right</span></div>' +
                 '<div class="sub-bars">' +
@@ -878,7 +896,7 @@
                 subBar('Society', sc.social, 'Progressive', 'Traditional') +
                 '</div>' +
                 matchHtml +
-                '<p class="disclaimer">Global leader matches are rough, fun estimates based on the same two scores, not a verdict on any person or party. Based on ' + cur.items.length + ' statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>' +
+                '<p class="disclaimer">Based on ' + cur.items.length + ' statements. Leader matches are rough, fun estimates, not a verdict on any person or party.</p>' +
                 '<div class="result-actions"><button class="btn ghost" id="undoLast">↶ Undo last answer</button></div>';
             show('result');
             $('#again').onclick = function () { start('lr', cur.mode); };
