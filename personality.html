@@ -670,6 +670,32 @@
             else showLR();
         }
 
+        // Global leaders for the Left or Right result. e = economy (negative: state, positive: market), s = society (negative: progressive, positive: traditional).
+        // Rough, subjective positions for fun. They are not a verdict on any person or party.
+        var GLOBAL_LEADERS = [
+            { name: 'Franklin D. Roosevelt', country: 'United States', era: '1882–1945', e: -60, s: -30, blurb: 'Led America through the Great Depression with the New Deal, a large role for government in the economy.' },
+            { name: 'Winston Churchill', country: 'United Kingdom', era: '1874–1965', e: 25, s: 50, blurb: 'Led Britain through the Second World War. Economically mixed, with traditional views on empire and society.' },
+            { name: 'Margaret Thatcher', country: 'United Kingdom', era: '1925–2013', e: 80, s: 50, blurb: 'Championed free markets, privatisation and lower state spending, with strong traditional values.' },
+            { name: 'Ronald Reagan', country: 'United States', era: '1911–2004', e: 80, s: 40, blurb: 'Pushed tax cuts, smaller government and a firm anti-communist stance.' },
+            { name: 'Bill Clinton', country: 'United States', era: '1946–', e: 0, s: -25, blurb: 'Balanced budgets and free trade, and moved the Democrats to the centre.' },
+            { name: 'Barack Obama', country: 'United States', era: '1961–', e: -20, s: -55, blurb: 'Expanded health coverage and promoted progressive social causes.' },
+            { name: 'Nelson Mandela', country: 'South Africa', era: '1918–2013', e: -40, s: -50, blurb: 'Led the end of apartheid and championed reconciliation, equal rights and social justice.' },
+            { name: 'Angela Merkel', country: 'Germany', era: '1954–', e: 10, s: -10, blurb: 'Pragmatic centrist who kept Germany steady for sixteen years. Socially cautious rather than radical.' },
+            { name: 'Emmanuel Macron', country: 'France', era: '1977–', e: 40, s: -20, blurb: 'Pro-business reforms and a centrist, pro-European agenda.' },
+            { name: 'Tony Blair', country: 'United Kingdom', era: '1953–', e: 20, s: -25, blurb: 'Modernised the Labour Party as the "Third Way", mixing market economics with public services.' },
+            { name: 'Mikhail Gorbachev', country: 'Soviet Union', era: '1931–2022', e: -70, s: -20, blurb: 'Introduced glasnost and perestroika and opened up the Soviet Union.' },
+            { name: 'Lee Kuan Yew', country: 'Singapore', era: '1923–2015', e: 60, s: 60, blurb: 'Built Singapore into a fast-growing trading economy with strong discipline and traditional values.' },
+            { name: 'Abraham Lincoln', country: 'United States', era: '1809–1865', e: -10, s: -15, blurb: 'Led the Union through the Civil War and ended slavery. Favoured a strong national government.' },
+            { name: 'Jacinda Ardern', country: 'New Zealand', era: '1980–', e: -20, s: -55, blurb: 'Focused on child poverty, climate action and social inclusion.' },
+            { name: 'Justin Trudeau', country: 'Canada', era: '1971–', e: -30, s: -60, blurb: 'Pushed progressive social policies and climate measures, with active government spending.' }
+        ];
+
+        function nearestGlobal(sc) {
+            return GLOBAL_LEADERS.map(function (l) {
+                return { l: l, d: Math.hypot(l.e - sc.econ, l.s - sc.social) };
+            }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3).map(function (x) { return x.l; });
+        }
+
         function scorePol() {
             var e = 0, ec = 0, s = 0, sc = 0;
             cur.items.forEach(function (it, k) {
@@ -760,6 +786,15 @@
             var label = v === 0 ? 'Centrist' : (v > 0 ? 'Right-leaning' : 'Left-leaning');
             var big = v === 0 ? '0% · Centrist' : (v > 0 ? v + '% Right' : (-v) + '% Left');
             var marker = (v + 100) / 2;
+            var near = nearestGlobal(sc);
+            var matchHtml =
+                '<div class="leader-hero" style="margin-top:0.8rem">' +
+                '<span class="tag">Closest global leader</span>' +
+                '<span class="name">' + near[0].name + '</span>' +
+                '<span class="blurb">' + near[0].country + ' · ' + near[0].era + '. ' + near[0].blurb + '</span>' +
+                '</div>' +
+                '<p style="font-weight:700; margin:0.6rem 0 0.3rem">Next closest</p>' +
+                '<ul class="alt-list">' + near.slice(1).map(function (l) { return '<li><b>' + l.name + '</b> · ' + l.country + '</li>'; }).join('') + '</ul>';
             $('#result-body').innerHTML =
                 '<span class="pill">⚖️ Your result</span>' +
                 '<div class="lr-big">' + big + '</div>' +
@@ -771,7 +806,8 @@
                 subBar('Economy', sc.econ, 'State', 'Market') +
                 subBar('Society', sc.social, 'Progressive', 'Traditional') +
                 '</div>' +
-                '<p class="disclaimer">Based on ' + (cur.mode === 'quick' ? '10' : '24') + ' statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>' +
+                matchHtml +
+                '<p class="disclaimer">Global leader matches are rough, fun estimates based on the same two scores, not a verdict on any person or party. Based on ' + (cur.mode === 'quick' ? '10' : '24') + ' statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>' +
                 '<div class="result-actions"><button class="btn ghost" id="undoLast">↶ Undo last answer</button></div>';
             show('result');
             $('#again').onclick = function () { start('lr', cur.mode); };
