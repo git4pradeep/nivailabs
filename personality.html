@@ -601,6 +601,7 @@
             $('#qtext').textContent = it.text;
             $('#hint').textContent = cur.kind === 'iq' ? 'Pick one answer. Your answer moves you on.' : 'Pick one. Go back to change an answer.';
             $('#back').disabled = (cur.i === 0);
+            $('#back').textContent = cur.kind === 'lr' ? '↶ Undo last answer' : '← Back';
             var box = $('#opts');
             box.innerHTML = '';
             if (cur.kind === 'iq') {
@@ -770,9 +771,17 @@
                 subBar('Economy', sc.econ, 'State', 'Market') +
                 subBar('Society', sc.social, 'Progressive', 'Traditional') +
                 '</div>' +
-                '<p class="disclaimer">Based on ' + (cur.mode === 'quick' ? '10' : '24') + ' statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>';
+                '<p class="disclaimer">Based on ' + (cur.mode === 'quick' ? '10' : '24') + ' statements on economics and society. It shows broad leanings, not a party or a vote. A single test can miss nuance.</p>' +
+                '<div class="result-actions"><button class="btn ghost" id="undoLast">↶ Undo last answer</button></div>';
             show('result');
             $('#again').onclick = function () { start('lr', cur.mode); };
+            $('#undoLast').onclick = function () {
+                // Go back to the last statement with the answer still selected, so it can be changed and the result recalculated.
+                clearTimeout(timer); busy = false;
+                cur.i = cur.items.length - 1;
+                show('play');
+                render();
+            };
         }
 
         function showLeader() {
