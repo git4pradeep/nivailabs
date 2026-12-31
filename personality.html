@@ -128,6 +128,7 @@
         @keyframes shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
         .qbox { position: relative; margin-top: 1.4rem; }
         .qnum { font-size: 0.9rem; color: var(--muted); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+        .play-title { margin: 0 0 0.6rem; font-size: clamp(1.2rem, 4vw, 1.6rem); font-weight: 900; line-height: 1.2; color: var(--white); }
         .question { font-size: clamp(1.4rem, 4vw, 2.1rem); font-weight: 900; margin: 0.4rem 0 1.2rem; line-height: 1.2; }
         .question.scenario { font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 700; line-height: 1.45; white-space: pre-line; margin-bottom: 1.4rem; }
         .flag img { display: block; width: min(320px, 70vw); max-height: 200px; height: auto; margin: 0 auto; object-fit: contain; border-radius: 10px; box-shadow: 0 14px 40px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.12); }
@@ -394,6 +395,7 @@
 
         <!-- PLAY: runs any test -->
         <section id="play" hidden>
+            <h2 class="play-title" id="playTitle"></h2>
             <div class="hud">
                 <button class="btn ghost" id="quit">✕ Quit</button>
                 <div class="progress" aria-hidden="true"><i id="bar"></i></div>
@@ -664,12 +666,19 @@
             });
             cur = { kind: kind, mode: mode, items: items, i: 0, ans: [] };
             busy = false;
+            var playName = PLAY_TITLES[kind] || TITLES[kind];
+            if (kind === 'leader' || kind === 'lr') {
+                playName += mode === 'deep' ? ' · Deep test' : (mode === 'quick' ? ' · Quicker test' : '');
+            }
+            $('#playTitle').textContent = playName;
             show('play');
             render();
             setLink(kind === 'leader' ? { test: 'leader', mode: mode } : { test: kind });
         }
 
         var TITLES = { iq: 'IQ test', leader: 'Which Indian leader are you?', lr: 'Left or right?', type: '16 personality types', job: 'Which job suits you?' };
+        // Full names with hub numbers, shown at the top of the play screen.
+        var PLAY_TITLES = { iq: '301 · IQ Test', leader: '302 · Which Indian Political Leader Are You?', lr: '303 · Left or Right?', type: '304 · 16 Personality Types', job: '305 · Which Job Suits You?' };
 
         function render() {
             var n = cur.items.length, it = cur.items[cur.i];
