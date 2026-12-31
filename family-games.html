@@ -469,6 +469,7 @@ Kid 2</textarea>
             var $ = function (id) { return document.getElementById(id); };
             var sections = ['hub', 'teamSetup', 'teamPlay', 'teamResult', 'wyr', 'housie'];
             function show(name) {
+                if (name === 'hub') { setLink({}); }
                 sections.forEach(function (s) { $(s).hidden = s !== name; });
                 window.scrollTo(0, 0);
             }
@@ -497,6 +498,7 @@ Kid 2</textarea>
 
             function openGame(g) {
                 chosenGame = g;
+                setLink({ game: g });
                 if (g === 'emoji' || g === 'who') { setupTeam(g); return; }
                 if (g === 'wyr') { startWyr(); return; }
                 if (g === 'housie') { show('housie'); $('housieSetup').hidden = false; $('housiePlay').hidden = true; return; }
@@ -959,6 +961,56 @@ Kid 2</textarea>
             (function () {
                 var g = new URLSearchParams(location.search).get('game');
                 if (g === 'emoji' || g === 'who' || g === 'wyr' || g === 'housie') { openGame(g); }
+            })();
+
+            // Keeps the address bar in step with the test, quiz, game or setting on screen (no reload).
+            function setLink(params) {
+                var q = new URLSearchParams();
+                Object.keys(params || {}).forEach(function (k) {
+                    var v = params[k];
+                    if (v !== undefined && v !== null && v !== '') { q.set(k, String(v)); }
+                });
+                var s = q.toString();
+                try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) { /* ignore */ }
+            }
+
+            // Copy link / share button: copies the address of the screen you are on.
+            (function () {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'copyLinkBtn';
+                btn.textContent = '🔗 Copy link';
+                btn.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:60;font:inherit;font-weight:900;font-size:0.95rem;padding:0.6rem 1rem;border-radius:999px;border:0;background:#c6ff3d;color:#07080d;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,0.6);';
+                function flash(msg) {
+                    btn.textContent = msg;
+                    setTimeout(function () { btn.textContent = '🔗 Copy link'; }, 1800);
+                }
+                function copyFallback(url) {
+                    var ta = document.createElement('textarea');
+                    ta.value = url;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    var ok = false;
+                    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                    ta.remove();
+                    flash(ok ? '✅ Link copied' : 'Copy failed. Copy the address bar instead');
+                }
+                btn.addEventListener('click', function () {
+                    var url = location.href;
+                    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+                        navigator.share({ title: document.title, url: url }).catch(function () { /* cancelled */ });
+                        return;
+                    }
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(function () { flash('✅ Link copied'); }, function () { copyFallback(url); });
+                    } else {
+                        copyFallback(url);
+                    }
+                });
+                document.body.appendChild(btn);
             })();
 })();
     </script>

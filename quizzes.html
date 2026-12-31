@@ -707,6 +707,7 @@
 
             function $(id) { return document.getElementById(id); }
             function show(id) {
+                if (id === 'hub') { setLink({}); }
                 ['hub', 'intro', 'countdown', 'play', 'result'].forEach(function (s) { $(s).hidden = (s !== id); });
                 document.body.classList.toggle('playing', id === 'play');
                 window.scrollTo(0, 0);
@@ -776,6 +777,7 @@
             document.querySelectorAll('.diff-btn').forEach(function (b) {
                 b.addEventListener('click', function () {
                     difficulty = b.getAttribute('data-diff');
+                    if (currentKey) { setLink({ quiz: currentKey, diff: difficulty }); }
                     $('timeRule').textContent = (timeLimit() / 60000) + ' minutes';
                     document.querySelectorAll('.diff-btn').forEach(function (x) {
                         x.setAttribute('aria-pressed', String(x === b));
@@ -786,6 +788,7 @@
             document.querySelectorAll('button.quiz-card').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     currentKey = btn.getAttribute('data-quiz');
+                    setLink({ quiz: currentKey });
                     var q = QUIZZES[currentKey];
                     $('introPill').textContent = q.emoji + ' ' + q.title;
                     $('introTitle').textContent = 'Ready for ' + q.title + '?';
@@ -1110,6 +1113,56 @@
                 var d = p.get('diff') || '';
                 var db = /^[a-z]+$/.test(d) ? document.querySelector('.diff-btn[data-diff="' + d + '"]') : null;
                 if (db && !db.disabled) { db.click(); }
+            })();
+
+            // Keeps the address bar in step with the test, quiz, game or setting on screen (no reload).
+            function setLink(params) {
+                var q = new URLSearchParams();
+                Object.keys(params || {}).forEach(function (k) {
+                    var v = params[k];
+                    if (v !== undefined && v !== null && v !== '') { q.set(k, String(v)); }
+                });
+                var s = q.toString();
+                try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) { /* ignore */ }
+            }
+
+            // Copy link / share button: copies the address of the screen you are on.
+            (function () {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'copyLinkBtn';
+                btn.textContent = '🔗 Copy link';
+                btn.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:60;font:inherit;font-weight:900;font-size:0.95rem;padding:0.6rem 1rem;border-radius:999px;border:0;background:#c6ff3d;color:#07080d;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,0.6);';
+                function flash(msg) {
+                    btn.textContent = msg;
+                    setTimeout(function () { btn.textContent = '🔗 Copy link'; }, 1800);
+                }
+                function copyFallback(url) {
+                    var ta = document.createElement('textarea');
+                    ta.value = url;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    var ok = false;
+                    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                    ta.remove();
+                    flash(ok ? '✅ Link copied' : 'Copy failed. Copy the address bar instead');
+                }
+                btn.addEventListener('click', function () {
+                    var url = location.href;
+                    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+                        navigator.share({ title: document.title, url: url }).catch(function () { /* cancelled */ });
+                        return;
+                    }
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(function () { flash('✅ Link copied'); }, function () { copyFallback(url); });
+                    } else {
+                        copyFallback(url);
+                    }
+                });
+                document.body.appendChild(btn);
             })();
 })();
     </script>
