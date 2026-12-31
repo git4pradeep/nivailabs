@@ -105,6 +105,13 @@
         .log .no { color: var(--bad); }
         .options { list-style: none; padding: 0; margin: 0.5rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; max-width: 560px; text-align: left; }
         .options li { background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem 0.6rem; font-weight: 700; font-size: 0.9rem; }
+        .options li button.opt { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.9rem; color: var(--white); }
+        .options li:has(button.opt:not(:disabled)):hover { border-color: var(--cyan); }
+        .options li.right { background: rgba(56,245,160,0.18); border-color: var(--good); }
+        .options li.wrongpick { background: rgba(255,84,112,0.18); border-color: var(--bad); }
+        .review li b { color: var(--white); }
+        .review .ok { color: var(--good); }
+        .review .no { color: var(--bad); }
         @media (max-width: 640px) { .options { grid-template-columns: 1fr; } }
 
         /* result */
@@ -260,9 +267,15 @@
             </div>
             <div class="tools">
                 <button class="btn ghost" id="undoBtn" disabled>↶ Undo last mark</button>
+                <button class="btn ghost" id="reviewBtn">📋 Answered questions (0)</button>
             </div>
 
             <ul class="log" id="log" aria-label="Recent marks"></ul>
+
+            <section class="panel" id="review" hidden>
+                <div class="qno">Answered so far</div>
+                <ol class="review" id="reviewList"></ol>
+            </section>
         </section>
 
         <!-- RESULT -->
@@ -2203,7 +2216,41 @@
                 $('revealBtn').hidden = false;
                 renderOptions();
                 $('undoBtn').disabled = state.history.length === 0;
+                $('rightBtn').disabled = false;
+                $('wrongBtn').disabled = false;
+                $('answer').style.color = '';
+                $('reviewBtn').textContent = '📋 Answered questions (' + state.history.length + ')';
+                if (!$('review').hidden) { renderReview(); }
                 renderLog();
+            }
+
+            // Answered-questions list: every question so far, with the chosen option and result.
+            function renderReview() {
+                var list = $('reviewList');
+                list.textContent = '';
+                if (!state.history.length) {
+                    var empty = document.createElement('li');
+                    empty.textContent = 'No questions answered yet.';
+                    list.appendChild(empty);
+                    return;
+                }
+                state.history.forEach(function (h) {
+                    var item = state.qs[h.i];
+                    var li = document.createElement('li');
+                    var head = document.createElement('b');
+                    head.textContent = 'Q' + (h.i + 1) + ' · ' + teamName(h.t) + ' · ';
+                    li.appendChild(head);
+                    li.appendChild(document.createTextNode(item.q));
+                    li.appendChild(document.createElement('br'));
+                    if (h.chosen !== null && h.chosen !== undefined) {
+                        li.appendChild(document.createTextNode('Chose: ' + h.chosen + ' · '));
+                    }
+                    var res = document.createElement('span');
+                    res.className = h.correct ? 'ok' : 'no';
+                    res.textContent = h.correct ? '✅ correct, +' + h.pts : '❌ wrong, answer: ' + item.a;
+                    li.appendChild(res);
+                    list.appendChild(li);
+                });
             }
 
             function renderLog() {
@@ -2237,7 +2284,12 @@
                 if (shown && q.opts) {
                     q.opts.forEach(function (o, k) {
                         var li = document.createElement('li');
-                        li.textContent = 'ABCD'.charAt(k) + ')  ' + o;
+                        var b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'opt';
+                        b.textContent = 'ABCD'.charAt(k) + ')  ' + o;
+                        b.addEventListener('click', function () { pickOption(k); });
+                        li.appendChild(b);
                         list.appendChild(li);
                     });
                 }
@@ -2257,12 +2309,12 @@
             });
 
             function mark(correct) {
-                if (state.over) { return; }
+                if (state.over || picking) { return; }
                 var t = state.i % teamCount();
                 var pts = correct ? (state.optsShown ? 5 : 10) : 0;
                 state.scores[t] += pts;
                 if (correct) { state.correct[t] += 1; }
-                state.history.push({ i: state.i, t: t, correct: correct, pts: pts, opts: !!state.optsShown });
+                state.history.push({ i: state.i, t: t, correct: correct, pts: pts, opts: !!state.optsShown, chosen: null });
                 state.i += 1;
                 state.optsShown = false;
                 if (state.i >= state.qs.length) { state.over = true; }
@@ -2271,7 +2323,7 @@
             }
 
             function undo() {
-                if (!state.history.length) { return; }
+                if (!state.history.length || picking) { return; }
                 var h = state.history.pop();
                 state.scores[h.t] -= h.pts;
                 if (h.correct) { state.correct[h.t] -= 1; }
@@ -2281,6 +2333,53 @@
                 save();
                 renderPlay();
             }
+
+            // Hint options: the team picks A-D. Result is shown briefly, then the question is scored and the game moves on.
+            var picking = false;
+            function pickOption(k) {
+                if (state.over || picking || !state.optsShown) { return; }
+                var q = state.qs[state.i];
+                if (!q || !q.opts) { return; }
+                picking = true;
+                var chosen = q.opts[k];
+                var ok = chosen === q.a;
+                var btns = $('options').querySelectorAll('li');
+                for (var j = 0; j < btns.length; j++) {
+                    var b = btns[j].querySelector('button.opt');
+                    if (b) { b.disabled = true; }
+                    if (q.opts[j] === q.a) { btns[j].classList.add('right'); }
+                }
+                if (!ok) { btns[k].classList.add('wrongpick'); }
+                $('answer').textContent = ok ? '✅ Correct! +5 points' : '❌ Wrong. The answer is: ' + q.a;
+                $('answer').style.color = ok ? 'var(--good)' : 'var(--bad)';
+                $('revealBtn').hidden = true;
+                $('rightBtn').disabled = true;
+                $('wrongBtn').disabled = true;
+                $('undoBtn').disabled = true;
+                setTimeout(function () { commitPick(chosen, ok); }, 1800);
+            }
+
+            function commitPick(chosen, ok) {
+                picking = false;
+                if (state.over) { return; }
+                var t = state.i % teamCount();
+                var pts = ok ? 5 : 0;
+                state.scores[t] += pts;
+                if (ok) { state.correct[t] += 1; }
+                var item = state.qs[state.i];
+                state.history.push({ i: state.i, t: t, correct: ok, pts: pts, opts: true, chosen: chosen, a: item.a, q: item.q });
+                state.i += 1;
+                state.optsShown = false;
+                if (state.i >= state.qs.length) { state.over = true; }
+                save();
+                renderPlay();
+            }
+
+            $('reviewBtn').addEventListener('click', function () {
+                var panel = $('review');
+                panel.hidden = !panel.hidden;
+                if (!panel.hidden) { renderReview(); panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+            });
 
             $('rightBtn').addEventListener('click', function () { mark(true); });
             $('wrongBtn').addEventListener('click', function () { mark(false); });
