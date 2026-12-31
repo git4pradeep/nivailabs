@@ -901,7 +901,7 @@
                 } else if (mode === 'ott' || m.now_on_ott) {
                     chips.appendChild(el('span', 'chip date', fmtDay(m.ott_date || m.release_date)));
                 } else {
-                    chips.appendChild(el('span', 'chip date', fmtDay(m.theatre_date || m.release_date)));
+                    chips.appendChild(el('span', 'chip date', fmtDay(m.theatre_date_us || m.theatre_date || m.release_date)));
                 }
                 // Digital release outside India that came first: shows the film is already out abroad
                 var indiaDate = m.ott_date || m.release_date || '';
@@ -1058,7 +1058,7 @@
                 var when;
                 if (mode === 'upcoming') { when = 'OTT ' + fmtDay(m.ott_date); }
                 else if (mode === 'ott' || m.now_on_ott) { when = fmtDay(m.ott_date || m.release_date); }
-                else { when = fmtDay(m.theatre_date || m.release_date); }
+                else { when = fmtDay(m.theatre_date_us || m.theatre_date || m.release_date); }
                 tr.appendChild(cell(when));
 
                 tr.appendChild(cell((m.director || []).slice(0, 2).join(', ')));
@@ -1371,7 +1371,7 @@
                 dRow(dl, 'Genres', (m.genres || []).join(', '));
                 dRow(dl, 'Runtime', m.runtime_min ? m.runtime_min + ' min' : '');
                 dRow(dl, 'Certificate', m.certification_in || '');
-                dRow(dl, 'Released', fmtDay(m.theatre_date || m.release_date));
+                dRow(dl, 'Released', fmtDay(m.theatre_date_us || m.theatre_date || m.release_date));
                 dRow(dl, 'OTT', m.ott_date ? fmtDay(m.ott_date) : '');
                 var platforms = (m.ott_platforms_in || []).map(platformName).join(', ');
                 dRow(dl, 'Streaming on', platforms);

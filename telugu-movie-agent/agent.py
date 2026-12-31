@@ -812,6 +812,10 @@ def main():
     print(f"Wrote {base}.json and {base}.md")
 
     # Latest result for the website (served from /data/telugu-movies.json)
+    # Films usually open in the USA a day before India, so the site shows that US date for theatre releases.
+    for m in movies:
+        if m.get("theatre_date"):
+            m["theatre_date_us"] = (date.fromisoformat(m["theatre_date"]) - timedelta(days=1)).isoformat()
     site_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "telugu-movies.json")
     os.makedirs(os.path.dirname(site_file), exist_ok=True)
     with open(site_file, "w", encoding="utf-8") as f:
