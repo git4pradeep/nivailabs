@@ -1098,7 +1098,20 @@
                 var open = $('navLinks').classList.toggle('active');
                 $('hamburger').setAttribute('aria-expanded', String(open));
             });
-        })();
+                    // Direct links: quizzes.html?quiz=capitals|currencies|flags|flaws|trivia&diff=easy|medium|hard
+            // Opens the quiz intro with the difficulty chosen. Press Start to play.
+            (function () {
+                var p = new URLSearchParams(location.search);
+                var q = p.get('quiz') || '';
+                if (!/^[a-z]+$/.test(q)) { return; }
+                var card = document.querySelector('button.quiz-card[data-quiz="' + q + '"]');
+                if (!card) { return; }
+                card.click();
+                var d = p.get('diff') || '';
+                var db = /^[a-z]+$/.test(d) ? document.querySelector('.diff-btn[data-diff="' + d + '"]') : null;
+                if (db && !db.disabled) { db.click(); }
+            })();
+})();
     </script>
 </body>
 </html>

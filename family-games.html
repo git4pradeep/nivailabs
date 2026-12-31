@@ -955,7 +955,12 @@ Kid 2</textarea>
                 hamburger.setAttribute('aria-expanded', String(open));
             });
             show('hub');
-        })();
+                    // Direct links: family-games.html?game=emoji | who | wyr | housie
+            (function () {
+                var g = new URLSearchParams(location.search).get('game');
+                if (g === 'emoji' || g === 'who' || g === 'wyr' || g === 'housie') { openGame(g); }
+            })();
+})();
     </script>
 </body>
 </html>

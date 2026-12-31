@@ -968,7 +968,16 @@
                 var open = navLinks.classList.toggle('active');
                 hamburger.setAttribute('aria-expanded', String(open));
             });
-        })();
+                    // Direct links: trivia.html?teams=1-6&count=10|20|30|50&set=general|telugu
+            // Fills in the setup. Type the team names and press Start.
+            (function () {
+                var p = new URLSearchParams(location.search);
+                var t = p.get('teams') || '', c = p.get('count') || '', s = p.get('set') || '';
+                if (/^[1-6]$/.test(t)) { var tb = document.querySelector('.teams-pick .count-btn[data-teams="' + t + '"]'); if (tb) { tb.click(); } }
+                if (/^[0-9]+$/.test(c)) { var cb = document.querySelector('.count-pick .count-btn[data-count="' + c + '"]'); if (cb && !cb.disabled) { cb.click(); } }
+                if (/^[a-z]+$/.test(s)) { var sb = document.querySelector('.set-pick .count-btn[data-set="' + s + '"]'); if (sb) { sb.click(); } }
+            })();
+})();
     </script>
 </body>
 </html>

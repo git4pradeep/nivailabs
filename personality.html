@@ -816,7 +816,18 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (btn) {
             btn.addEventListener('click', function () { clearTimeout(timer); busy = false; show(btn.dataset.go); });
         });
-    })();
+                // Direct links: personality.html?test=iq | lr | type | job | leader&mode=quick | leader&mode=deep
+            (function () {
+                var p = new URLSearchParams(location.search);
+                var t = p.get('test');
+                if (t === 'leader') {
+                    var m = p.get('mode');
+                    if (m === 'quick' || m === 'deep') { start('leader', m); } else { show('pick'); }
+                } else if (t === 'iq' || t === 'lr' || t === 'type' || t === 'job') {
+                    start(t);
+                }
+            })();
+})();
     </script>
 </body>
 </html>
