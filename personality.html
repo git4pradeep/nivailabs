@@ -690,11 +690,13 @@
             { name: 'Justin Trudeau', country: 'Canada', era: '1971–', e: -30, s: -60, blurb: 'Pushed progressive social policies and climate measures, with active government spending.' }
         ];
 
-        function nearestGlobal(sc) {
-            return GLOBAL_LEADERS.map(function (l) {
+        function nearestOf(list, sc) {
+            return list.map(function (l) {
                 return { l: l, d: Math.hypot(l.e - sc.econ, l.s - sc.social) };
             }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3).map(function (x) { return x.l; });
         }
+
+        function nearestGlobal(sc) { return nearestOf(GLOBAL_LEADERS, sc); }
 
         function scorePol() {
             var e = 0, ec = 0, s = 0, sc = 0;
@@ -787,13 +789,20 @@
             var big = v === 0 ? '0% · Centrist' : (v > 0 ? v + '% Right' : (-v) + '% Left');
             var marker = (v + 100) / 2;
             var near = nearestGlobal(sc);
+            var indian = nearestOf(LEADERS, sc)[0];
             var matchHtml =
-                '<div class="leader-hero" style="margin-top:0.8rem">' +
+                '<p class="lede" style="font-size:1.1rem; color:var(--white); margin:0.8rem 0 0"><b>You are closer to ' + near[0].name + ' (global) and you are closer to ' + indian.name + ' (Indian).</b></p>' +
+                '<div class="leader-hero" style="margin-top:0.6rem">' +
                 '<span class="tag">Closest global leader</span>' +
                 '<span class="name">' + near[0].name + '</span>' +
                 '<span class="blurb">' + near[0].country + ' · ' + near[0].era + '. ' + near[0].blurb + '</span>' +
                 '</div>' +
-                '<p style="font-weight:700; margin:0.6rem 0 0.3rem">Next closest</p>' +
+                '<div class="leader-hero" style="margin-top:0.6rem">' +
+                '<span class="tag">Closest Indian leader</span>' +
+                '<span class="name">' + indian.name + '</span>' +
+                '<span class="blurb">' + indian.era + '. ' + indian.blurb + '</span>' +
+                '</div>' +
+                '<p style="font-weight:700; margin:0.6rem 0 0.3rem">Next closest global leaders</p>' +
                 '<ul class="alt-list">' + near.slice(1).map(function (l) { return '<li><b>' + l.name + '</b> · ' + l.country + '</li>'; }).join('') + '</ul>';
             $('#result-body').innerHTML =
                 '<span class="pill">⚖️ Your result</span>' +
