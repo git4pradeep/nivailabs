@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangoli | Niv AI Labs</title>
+    <meta name="description" content="Rangoli: draw your own dot-grid rangoli with colours, or colour a ready design and match the reference.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/rangoli.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Rangoli | Niv AI Labs">
+    <meta property="og:description" content="Draw your own rangoli or colour a design and match the reference.">
+    <meta property="og:url" content="https://nivailabs.online/rangoli.html">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --line: rgba(255,255,255,0.09);
+            --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff; --amber: #ffc83d;
+            --white: #f5f7ff; --muted: #9aa3bd; --bad: #ff5470; --good: #38f5a0;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body {
+            font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white);
+            min-height: 100vh; overflow-x: hidden;
+        }
+        [hidden] { display: none !important; }
+        @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.12); } }
+
+        /* header / nav (same as the rest of the site) */
+        header { position: relative; z-index: 5; }
+        .banner { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; }
+        .logo img { height: 34px; }
+        .logo-ai { color: var(--lime); margin-left: 0.2rem; }
+        .logo-labs { color: var(--muted); margin-left: 0.2rem; }
+        .nav-links { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
+        .hamburger { display: none; background: none; border: 0; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; }
+        @media (max-width: 640px) {
+            .hamburger { display: block; }
+            .nav-links { display: none; position: absolute; right: 1rem; top: 60px; flex-direction: column; background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--line); }
+            .nav-links.active { display: flex; }
+        }
+
+        main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+        h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 900; line-height: 1; margin: 0.5rem 0; letter-spacing: -0.02em; }
+        .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--violet), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+        @keyframes shine { to { background-position: 300% 0; } }
+        .lede { color: var(--muted); font-size: 1.05rem; max-width: 40rem; line-height: 1.6; }
+        .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(61,227,255,0.1); border: 1px solid rgba(61,227,255,0.45); color: var(--cyan); font-weight: 700; font-size: 0.85rem; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(1.1rem, 3.5vw, 2rem); box-shadow: 0 30px 60px -40px rgba(0,0,0,0.8); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            font: inherit; font-weight: 900; font-size: 0.98rem; border: 0; cursor: pointer; border-radius: 14px;
+            padding: 0.75rem 1.2rem; color: var(--ink); background: var(--lime); text-decoration: none;
+            transition: transform 0.12s ease, filter 0.2s;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+        .btn:focus-visible, .pile-btn:focus-visible, button.pcard:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+        .btn.cyan { background: var(--cyan); }
+        .btn.pink { background: var(--pink); color: #fff; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* setup */
+        .setup-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; margin-top: 1.4rem; }
+        @media (max-width: 720px) { .setup-grid { grid-template-columns: minmax(0, 1fr); } }
+        .field label { display: block; font-weight: 800; margin-bottom: 0.5rem; }
+        .count-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        .count-btn { font: inherit; font-weight: 900; font-size: 1.1rem; cursor: pointer; color: var(--white); background: rgba(255,255,255,0.04); border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0; }
+        .count-btn[aria-pressed="true"] { border-color: var(--cyan); background: rgba(61,227,255,0.12); }
+        .count-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+        .rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+        .rules li { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.65rem 0.85rem; }
+        .rules li b { color: var(--white); }
+        .setup-actions { margin-top: 1.4rem; display: flex; justify-content: flex-end; }
+
+        /* table */
+        .table-wrap { display: grid; gap: 1rem; min-width: 0; }
+        .table-top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .felt {
+            background: radial-gradient(ellipse at 50% 20%, #1a4a36 0%, #0d2a20 60%, #081813 100%);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 26px; padding: 1rem; display: grid; gap: 1rem; min-width: 0;
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.45);
+        }
+        .seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0.6rem; min-width: 0; }
+        .seat { background: rgba(0,0,0,0.25); border: 1px solid var(--line); border-radius: 16px; padding: 0.6rem 0.75rem; min-width: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+        .seat.turn { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 22px -6px var(--lime); }
+        .seat .nm { font-weight: 900; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .seat .sc { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+        .seat .st { font-size: 0.8rem; font-weight: 700; color: var(--cyan); min-height: 1.1em; }
+        .seat .st.pos { color: var(--good); }
+        .seat .st.neg { color: var(--bad); }
+        .seat .backs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.35rem; }
+        .seat .you-count { color: var(--muted); font-size: 0.8rem; margin-top: 0.35rem; }
+
+        .status { text-align: center; font-weight: 900; font-size: 1.15rem; overflow-wrap: anywhere; }
+        .lastmove { text-align: center; color: var(--muted); font-size: 0.92rem; min-height: 1.2em; }
+
+        .piles { display: flex; justify-content: center; gap: 2.2rem; flex-wrap: wrap; }
+        .pile { display: grid; justify-items: center; gap: 0.4rem; }
+        .pile .label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .pile-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; border-radius: 12px; }
+        .pile-btn:disabled { cursor: default; opacity: 0.55; }
+        .pile-btn:not(:disabled):hover { transform: translateY(-2px); }
+
+        /* cards */
+        .pcard {
+            position: relative; width: 66px; height: 94px; border-radius: 10px; background: #fff; color: #15161c;
+            border: 0; font: inherit; font-weight: 900; padding: 0; flex: 0 0 auto; display: grid; place-items: center;
+            box-shadow: 0 10px 24px -10px rgba(0,0,0,0.75); transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .pcard.red { color: #d61f4b; }
+        .pcard .corner { position: absolute; font-size: 0.82rem; line-height: 1.05; display: grid; justify-items: center; }
+        .pcard .tl { top: 6px; left: 7px; }
+        .pcard .br { bottom: 6px; right: 7px; transform: rotate(180deg); }
+        .pcard .mid { font-size: 1.9rem; line-height: 1; }
+        .pcard.back { background: linear-gradient(135deg, #1b1f2e, var(--card)); border: 3px solid var(--lime); }
+        .pcard.back .corner, .pcard.back .mid { display: none; }
+        .pcard.empty { background: transparent; border: 2px dashed rgba(255,255,255,0.25); box-shadow: none; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+        .pcard.mini { width: 26px; height: 38px; border-width: 2px; border-radius: 5px; }
+        button.pcard { cursor: pointer; }
+        button.pcard:hover:not(:disabled) { transform: translateY(-4px); }
+        button.pcard.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px var(--lime), 0 16px 28px -10px rgba(0,0,0,0.85); }
+        button.pcard:disabled { cursor: default; }
+
+        .hand-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .hand-head h2 { margin: 0; font-size: 1.1rem; font-weight: 900; }
+        .hand { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.55rem; padding-top: 14px; min-height: 110px; min-width: 0; }
+        .hint { color: var(--muted); font-size: 0.85rem; text-align: center; }
+        .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+
+        /* round result */
+        .round-panel { background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 20px; padding: 1rem; display: grid; gap: 0.8rem; }
+        .round-panel h2 { margin: 0; font-size: 1.5rem; font-weight: 900; }
+        .res-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        .res-table th, .res-table td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+        .res-table th { color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .res-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+        .res-table tr.win td:first-child { color: var(--good); }
+        .mini-cards { color: var(--muted); font-size: 0.88rem; letter-spacing: 0.02em; }
+        .mini-cards .red { color: #ff7b9c; }
+        .round-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+        footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
+        footer a { color: var(--lime); text-decoration: none; }
+
+        /* phone: the table, hand and buttons fit one screen */
+        @media (max-width: 640px) {
+            .banner { padding: 0.7rem 1rem; }
+            main { padding: 0.9rem 0.7rem 3rem; }
+            h1 { font-size: 2.2rem; }
+            .panel { padding: 0.9rem; border-radius: 20px; }
+            .felt { padding: 0.7rem; border-radius: 20px; gap: 0.7rem; }
+            .seats { grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 0.4rem; }
+            .seat { padding: 0.45rem 0.55rem; border-radius: 12px; }
+            .seat .nm { font-size: 0.9rem; }
+            .pcard { width: 46px; height: 66px; border-radius: 8px; }
+            .pcard .corner { font-size: 0.6rem; }
+            .pcard .tl { top: 4px; left: 4px; }
+            .pcard .br { bottom: 4px; right: 4px; }
+            .pcard .mid { font-size: 1.2rem; }
+            .pcard.back { border-width: 2px; }
+            .pcard.mini { width: 20px; height: 30px; }
+            .hand { gap: 0.35rem; min-height: 84px; padding-top: 12px; }
+        .pslot { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+        .move { display: flex; gap: 0.3rem; }
+        .move button { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f5f7ff; border-radius: 6px; padding: 0.1rem 0.45rem; font-size: 0.8rem; cursor: pointer; }
+        .move button:hover:not(:disabled) { border-color: #c6ff3d; color: #c6ff3d; }
+        .move button:disabled { opacity: 0.3; cursor: default; }
+            .piles { gap: 1.2rem; }
+            .btn { padding: 0.6rem 0.85rem; font-size: 0.88rem; border-radius: 12px; }
+            .status { font-size: 1rem; }
+            .hint { display: none; }
+            .count-pick { grid-template-columns: repeat(4, 1fr); }
+        }
+        /* Laptop: compact hand so the cards show without scrolling */
+        @media (min-width: 900px) and (max-height: 960px) {
+            .hand-head { gap: 0.4rem; }
+            .hand-head h2 { font-size: 1rem; }
+            .hand-head .actions { gap: 0.4rem; }
+            .hand-head .btn { padding: 0.42rem 0.75rem; font-size: 0.85rem; }
+            .hand { min-height: 0; padding-top: 6px; gap: 0.4rem; }
+            .hand .pcard { width: 54px; height: 77px; }
+            .hand .pcard .mid { font-size: 1.5rem; }
+            .hand .pcard .corner { font-size: 0.7rem; }
+            .hint { display: none; }
+            .round-panel { padding: 0.7rem; gap: 0.5rem; }
+        }
+        /* Laptop: hand on top, players listed down the right side */
+        @media (min-width: 900px) {
+            .felt { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
+            .felt .seats { grid-column: 2; grid-row: 1; grid-template-columns: 1fr; max-height: 64vh; overflow-y: auto; }
+            .felt .felt-main { grid-column: 1; grid-row: 1; display: grid; gap: 1rem; min-width: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+        .bank-row { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: space-between; margin-bottom: 0.8rem; }
+        .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.9rem; min-width: 7rem; }
+        .stat .label, .slot .label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .stat b { font-size: 1.4rem; }
+        .spread { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; justify-items: center; margin: 0.6rem 0; }
+        .slot { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+        .cardslot { min-height: 96px; display: flex; align-items: center; justify-content: center; }
+        .status { min-height: 2.6rem; font-weight: 700; margin: 0.6rem 0 0.2rem; text-align: center; }
+        .bet-box { display: flex; flex-direction: column; gap: 0.6rem; align-items: center; margin-top: 0.6rem; }
+        .quick, .bet-row { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+        .bet-row input { width: 7.5rem; font: inherit; font-size: 1.1rem; padding: 0.5rem 0.7rem; border-radius: 12px; border: 1px solid var(--line); background: var(--ink); color: var(--white); text-align: center; }
+        .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+        .log li { font-size: 0.9rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 0.45rem 0.7rem; }
+        .log li.win { color: var(--white); border-color: rgba(56,245,160,0.35); }
+        .log li.lose { color: var(--white); border-color: rgba(255,84,112,0.35); }
+        .next-row { display: flex; justify-content: center; margin-top: 0.8rem; }
+        [hidden] { display: none !important; }
+            .vk-panel, .pm-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 1rem; align-items: start; }
+        @media (max-width: 760px) { .vk-panel, .pm-panel { grid-template-columns: 1fr; } }
+        .vk-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 560px; margin: 0 auto; }
+        .vk-cell { position: relative; aspect-ratio: 1; border-radius: 6px; background: rgba(70, 50, 20, 0.06); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+        .vk-cell.ladder { background: rgba(56, 245, 160, 0.16); }
+        .vk-cell.snake { background: rgba(255, 84, 112, 0.16); }
+        .vk-n { position: absolute; top: 2px; left: 4px; font-size: 0.6rem; color: var(--muted); font-weight: 700; }
+        .vk-tok { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.4); }
+        .vk-tok.you { background: var(--lime); }
+        .vk-tok.cpu { background: var(--pink); }
+        .vk-side { display: grid; gap: 0.6rem; justify-items: center; }
+        .vk-side .stat { width: 100%; }
+        .die { width: 4rem; height: 4rem; border-radius: 14px; display: grid; place-items: center; font-size: 1.8rem; font-weight: 900; background: var(--card); border: 2px solid var(--line); }
+        .pm-board { width: 100%; max-width: 420px; height: auto; margin: 0 auto; display: block; }
+        .pm-pt { cursor: pointer; }
+        .pm-side { display: grid; gap: 0.6rem; align-content: start; }
+        .pm-side .stat { width: 100%; }
+        .status { min-height: 2.4rem; font-weight: 700; margin: 0.2rem 0 0; }
+        .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; max-height: 280px; overflow-y: auto; }
+        .log li { font-size: 0.9rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; }
+        .log li.win { color: var(--white); border-color: rgba(56,245,160,0.35); }
+        .log li.lose { color: var(--white); border-color: rgba(255,84,112,0.35); }
+        .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.9rem; }
+        .stat .label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .stat b { font-size: 1.3rem; }
+        .rules li { margin-bottom: 0.35rem; }
+            [hidden] { display: none !important; }
+        .rg-modes { display: flex; gap: 0.6rem; margin: 1rem 0 0.4rem; flex-wrap: wrap; }
+        .rg-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1rem; align-items: start; margin-top: 1rem; }
+        @media (max-width: 860px) { .rg-layout { grid-template-columns: 1fr; } }
+        .rg-stage { display: grid; gap: 0.7rem; }
+        #view { width: 100%; max-width: 600px; height: auto; aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--line); background: #fffaf0; touch-action: none; cursor: crosshair; justify-self: center; }
+        #refView { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin-top: 0.8rem; }
+        .rg-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+        .rg-side { display: grid; gap: 0.6rem; align-content: start; }
+        .palette { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); cursor: pointer; padding: 0; }
+        .sw.on, .tool.on { outline: 3px solid var(--cyan); outline-offset: 2px; }
+        .rg-size { font-size: 0.9rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
+        .rg-size input { width: 120px; }
+        .status { min-height: 2.4rem; font-weight: 700; margin: 0.2rem 0 0; }
+        .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.6rem; }
+        .toggle { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+    </style>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
+    <link rel="stylesheet" href="/theme.css">
+    <script src="/theme.js"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/movies.html">Movies</a></li>
+                    <li><a href="/recommend.html">Recommend</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/games.html" aria-current="page">Games</a></li>
+                    <li><a href="/personality.html">Personality Tests</a></li>
+                    <li><a href="/about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <span class="pill">Creative · Rangoli</span>
+        <h1 class="grad" style="margin-top:0.9rem">Rangoli</h1>
+        <p class="lede">Draw your own rangoli on a dot grid, or pick a ready design, colour it in, and match the reference.</p>
+
+        <div class="rg-modes">
+            <button class="btn" id="modeDraw">Draw your own</button>
+            <button class="btn ghost" id="modeColour">Colour a design</button>
+        </div>
+
+        <div class="rg-layout">
+            <div class="panel rg-stage">
+                <canvas id="view" width="600" height="600" aria-label="Rangoli canvas"></canvas>
+                <div class="rg-row" id="tools">
+                    <button class="btn ghost tool" data-tool="brush" data-draw-only>Brush</button>
+                    <button class="btn ghost tool" data-tool="line" data-draw-only>Line between dots</button>
+                    <button class="btn ghost tool" data-tool="fill">Fill</button>
+                    <button class="btn ghost tool" data-tool="erase">Eraser</button>
+                </div>
+                <div class="rg-row">
+                    <div class="palette" id="palette"></div>
+                    <label class="rg-size">Size <input type="range" id="size" min="2" max="30" value="8"> <span id="sizeLbl">8</span></label>
+                </div>
+                <div class="rg-row">
+                    <button class="btn ghost" id="undoBtn">Undo</button>
+                    <button class="btn ghost" id="clearBtn">Clear</button>
+                    <button class="btn ghost" id="saveBtn">Save as PNG</button>
+                </div>
+                <div class="status" id="status" aria-live="polite"></div>
+            </div>
+
+            <aside class="panel rg-side">
+                <div id="drawSide">
+                    <p class="hint" style="margin:0 0 0.8rem">Start from the dot grid. Use the line tool to join two dots, the brush for freehand, and fill to colour any closed shape.</p>
+                    <label class="toggle"><input type="checkbox" id="dotsChk" checked> Show dot grid</label>
+                </div>
+                <div id="colourSide" hidden>
+                    <div class="label" style="margin-top:0">Pick a design</div>
+                    <div class="rg-row" id="tpls"></div>
+                    <div class="rg-row" style="margin-top:0.8rem">
+                        <button class="btn ghost" id="refBtn">Show reference</button>
+                        <button class="btn" id="checkBtn">Check my colours</button>
+                    </div>
+                    <canvas id="refView" width="600" height="600" hidden></canvas>
+                    <p class="status" id="result" style="min-height:0"></p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            var W = 600, H = 600, C = 300;
+            function $(id) { return document.getElementById(id); }
+            function mk() { var c = document.createElement('canvas'); c.width = W; c.height = H; return c; }
+            function ctx(c) { return c.getContext('2d', { willReadFrequently: true }); }
+            function hexRGBA(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 255]; }
+
+            var view = $('view'), vctx = view.getContext('2d');
+            var PAL = ['#e53935', '#ff7043', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#ec407a', '#ffffff', '#5d4037'];
+            var DOTS = [];
+            for (var r = 0; r < 9; r++) { for (var c = 0; c < 9; c++) { DOTS.push({ x: 60 + 60 * c, y: 60 + 60 * r }); } }
+
+            var S = { mode: 'draw', tool: 'brush', colour: '#e53935', size: 8, dots: true, tpl: 0, hist: [], selDot: -1,
+                      marks: [], drawing: false, last: null, colourLoaded: false, refShown: false };
+            var layers = { draw: { lines: mk(), fill: mk() }, colour: { lines: mk(), fill: mk() } };
+            var refC = mk();
+            function cur() { return layers[S.mode]; }
+
+            // Template outlines: a centre disc, a petal ring, a band, then the background.
+            function makeTemplate(name, n, R, rx, ry, cR, cols) {
+                var st = 2 * Math.PI / n, petals = [];
+                for (var k = 0; k < n; k++) { petals.push({ a: k * st, c: cols.petal[k % cols.petal.length] }); }
+                var draw = function (x) {
+                    x.save(); x.strokeStyle = '#2b2b2b'; x.lineWidth = 4;
+                    x.beginPath(); x.arc(C, C, cR, 0, 2 * Math.PI); x.stroke();
+                    x.beginPath(); x.arc(C, C, 265, 0, 2 * Math.PI); x.stroke();
+                    x.beginPath(); x.arc(C, C, 285, 0, 2 * Math.PI); x.stroke();
+                    petals.forEach(function (p) {
+                        x.beginPath();
+                        x.ellipse(C + R * Math.cos(p.a), C + R * Math.sin(p.a), rx, ry, p.a - Math.PI / 2, 0, 2 * Math.PI);
+                        x.stroke();
+                    });
+                    x.restore();
+                };
+                var seeds = [{ x: C, y: C, c: cols.centre }, { x: C + 275, y: C, c: cols.band },
+                             { x: C + 250 * Math.cos(st / 2), y: C + 250 * Math.sin(st / 2), c: cols.bg }];
+                petals.forEach(function (p) { seeds.push({ x: C + R * Math.cos(p.a), y: C + R * Math.sin(p.a), c: p.c }); });
+                return { name: name, draw: draw, seeds: seeds };
+            }
+            var TEMPLATES = [
+                makeTemplate('Sun', 8, 150, 35, 75, 60, { centre: '#e53935', petal: ['#ff9800', '#fdd835'], band: '#43a047', bg: '#1e88e5' }),
+                makeTemplate('Lotus', 16, 170, 18, 55, 60, { centre: '#8e24aa', petal: ['#ec407a', '#ff7043', '#fdd835'], band: '#43a047', bg: '#1e88e5' }),
+                makeTemplate('Flower', 12, 160, 22, 70, 60, { centre: '#fdd835', petal: ['#e53935', '#8e24aa'], band: '#43a047', bg: '#ff9800' })
+            ];
+
+            function maskOf(x) {
+                var d = x.getImageData(0, 0, W, H).data, m = new Uint8Array(W * H);
+                for (var i = 0; i < W * H; i++) { m[i] = d[i * 4 + 3] > 20 ? 1 : 0; }
+                return m;
+            }
+
+            // Bucket fill: spreads over pixels not blocked by the line mask.
+            function fillRegion(blocked, x0, y0, hex, target) {
+                x0 = Math.round(x0); y0 = Math.round(y0);
+                if (x0 < 0 || y0 < 0 || x0 >= W || y0 >= H) { return 0; }
+                var start = y0 * W + x0;
+                if (blocked[start]) { return 0; }
+                var img = target.getImageData(0, 0, W, H), d = img.data, rgba = hexRGBA(hex);
+                var stack = [start], seen = new Uint8Array(W * H), n = 0;
+                seen[start] = 1;
+                while (stack.length) {
+                    var p = stack.pop(), px = p % W, py = (p - px) / W, o = p * 4;
+                    d[o] = rgba[0]; d[o + 1] = rgba[1]; d[o + 2] = rgba[2]; d[o + 3] = 255; n++;
+                    var nb = [[px + 1, py], [px - 1, py], [px, py + 1], [px, py - 1]];
+                    for (var k = 0; k < 4; k++) {
+                        var nx = nb[k][0], ny = nb[k][1];
+                        if (nx < 0 || ny < 0 || nx >= W || ny >= H) { continue; }
+                        var q = ny * W + nx;
+                        if (seen[q] || blocked[q]) { continue; }
+                        seen[q] = 1; stack.push(q);
+                    }
+                }
+                target.putImageData(img, 0, 0);
+                return n;
+            }
+
+            function buildRef(t) {
+                var tmp = mk(); t.draw(ctx(tmp));
+                var mask = maskOf(ctx(tmp));
+                var rc = ctx(refC);
+                rc.fillStyle = '#fffaf0'; rc.fillRect(0, 0, W, H);
+                t.seeds.forEach(function (s) { fillRegion(mask, s.x, s.y, s.c, rc); });
+                t.draw(rc);
+                var rv = ctx($('refView'));
+                rv.drawImage(refC, 0, 0);
+            }
+
+            function seg(c, a, b, w, col, erase) {
+                c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = w;
+                if (erase) { c.globalCompositeOperation = 'destination-out'; c.strokeStyle = '#000'; }
+                else { c.strokeStyle = col; }
+                c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.restore();
+            }
+            function paintStroke(a, b) {
+                var L = cur(), erase = S.tool === 'erase';
+                if (erase) {
+                    if (S.mode === 'draw') { seg(ctx(L.lines), a, b, S.size * 2, null, true); }
+                    seg(ctx(L.fill), a, b, S.size * 2, null, true);
+                } else {
+                    seg(ctx(L.lines), a, b, S.size, S.colour, false);
+                }
+            }
+
+            function snapshot() {
+                var L = cur();
+                S.hist.push({ lines: ctx(L.lines).getImageData(0, 0, W, H), fill: ctx(L.fill).getImageData(0, 0, W, H) });
+                if (S.hist.length > 25) { S.hist.shift(); }
+                S.marks = [];
+            }
+            function undo() {
+                var h = S.hist.pop(); if (!h) { return; }
+                var L = cur();
+                ctx(L.lines).putImageData(h.lines, 0, 0);
+                ctx(L.fill).putImageData(h.fill, 0, 0);
+                S.marks = []; render();
+            }
+            function clearAll() {
+                snapshot();
+                var L = cur();
+                if (S.mode === 'draw') { ctx(L.lines).clearRect(0, 0, W, H); }
+                ctx(L.fill).clearRect(0, 0, W, H);
+                render();
+            }
+
+            function nearDot(p) {
+                var best = -1, bd = 22;
+                DOTS.forEach(function (d, i) {
+                    var dd = Math.hypot(d.x - p.x, d.y - p.y);
+                    if (dd < bd) { bd = dd; best = i; }
+                });
+                return best;
+            }
+
+            function onDown(p) {
+                var L = cur();
+                if (S.mode === 'colour' && (S.tool === 'brush' || S.tool === 'line')) { S.tool = 'fill'; }
+                if (S.tool === 'line') {
+                    var d = nearDot(p);
+                    if (d < 0) { return; }
+                    if (S.selDot < 0) { S.selDot = d; render(); return; }
+                    if (d === S.selDot) { S.selDot = -1; render(); return; }
+                    snapshot();
+                    seg(ctx(L.lines), DOTS[S.selDot], DOTS[d], S.size, S.colour, false);
+                    S.selDot = -1; render(); return;
+                }
+                if (S.tool === 'fill') {
+                    var m = maskOf(ctx(L.lines));
+                    if (m[Math.round(p.y) * W + Math.round(p.x)]) { return; }
+                    snapshot();
+                    fillRegion(m, p.x, p.y, S.colour, ctx(L.fill));
+                    render(); return;
+                }
+                snapshot(); S.drawing = true; S.last = p;
+                paintStroke(p, p); render();
+            }
+
+            function check() {
+                var t = TEMPLATES[S.tpl], d = ctx(layers.colour.fill).getImageData(0, 0, W, H).data, ok = 0;
+                S.marks = [];
+                t.seeds.forEach(function (s) {
+                    var o = (Math.round(s.y) * W + Math.round(s.x)) * 4, w = hexRGBA(s.c);
+                    var close = d[o + 3] > 200 && (Math.abs(d[o] - w[0]) + Math.abs(d[o + 1] - w[1]) + Math.abs(d[o + 2] - w[2]) < 60);
+                    if (close) { ok++; }
+                    S.marks.push({ x: s.x, y: s.y, ok: close });
+                });
+                $('result').textContent = ok === t.seeds.length
+                    ? 'Perfect! Every region matches the reference.'
+                    : ok + ' of ' + t.seeds.length + ' regions match. Red marks need another look.';
+                render();
+            }
+
+            function loadTemplate(i) {
+                S.tpl = i; S.colourLoaded = true;
+                var t = TEMPLATES[i], L = layers.colour;
+                ctx(L.lines).clearRect(0, 0, W, H);
+                ctx(L.fill).clearRect(0, 0, W, H);
+                t.draw(ctx(L.lines));
+                S.marks = []; S.hist = [];
+                buildRef(t);
+                $('result').textContent = '';
+                document.querySelectorAll('[data-tpl]').forEach(function (b) { b.classList.toggle('on', +b.dataset.tpl === i); });
+                render();
+            }
+
+            function setMode(m) {
+                S.mode = m; S.selDot = -1; S.hist = []; S.marks = []; S.drawing = false;
+                $('modeDraw').classList.toggle('ghost', m !== 'draw');
+                $('modeColour').classList.toggle('ghost', m !== 'colour');
+                $('drawSide').hidden = m !== 'draw';
+                $('colourSide').hidden = m !== 'colour';
+                document.querySelectorAll('[data-draw-only]').forEach(function (b) { b.hidden = m !== 'draw'; });
+                if (m === 'colour') {
+                    if (S.tool === 'brush' || S.tool === 'line') { S.tool = 'fill'; }
+                    if (!S.colourLoaded) { loadTemplate(S.tpl); }
+                }
+                render();
+            }
+
+            function statusText() {
+                if (S.mode === 'colour') { return 'Pick a colour, then tap a region to fill it. Press Check when you are done.'; }
+                if (S.tool === 'line') { return S.selDot >= 0 ? 'Now tap a second dot to join the line.' : 'Tap one dot, then another dot to draw a straight line.'; }
+                if (S.tool === 'fill') { return 'Tap inside any shape to fill it with the chosen colour.'; }
+                if (S.tool === 'erase') { return 'Drag to erase.'; }
+                return 'Drag to draw freely with the chosen colour.';
+            }
+
+            function render() {
+                var L = cur(), v = vctx;
+                v.clearRect(0, 0, W, H);
+                v.fillStyle = '#fffaf0'; v.fillRect(0, 0, W, H);
+                v.drawImage(L.fill, 0, 0);
+                if (S.mode === 'draw' && S.dots) {
+                    v.fillStyle = '#6d4c41';
+                    DOTS.forEach(function (d) { v.beginPath(); v.arc(d.x, d.y, 5, 0, 2 * Math.PI); v.fill(); });
+                }
+                v.drawImage(L.lines, 0, 0);
+                if (S.selDot >= 0) {
+                    var sd = DOTS[S.selDot];
+                    v.strokeStyle = '#38f5a0'; v.lineWidth = 4; v.beginPath(); v.arc(sd.x, sd.y, 14, 0, 2 * Math.PI); v.stroke();
+                }
+                S.marks.forEach(function (m) {
+                    if (m.ok) { v.strokeStyle = '#38f5a0'; v.lineWidth = 5; v.beginPath(); v.arc(m.x, m.y, 12, 0, 2 * Math.PI); v.stroke(); }
+                    else {
+                        v.strokeStyle = '#ff3b3b'; v.lineWidth = 5; v.beginPath();
+                        v.moveTo(m.x - 10, m.y - 10); v.lineTo(m.x + 10, m.y + 10);
+                        v.moveTo(m.x + 10, m.y - 10); v.lineTo(m.x - 10, m.y + 10); v.stroke();
+                    }
+                });
+                document.querySelectorAll('.tool').forEach(function (b) { b.classList.toggle('on', b.dataset.tool === S.tool); });
+                document.querySelectorAll('.sw').forEach(function (b) { b.classList.toggle('on', b.dataset.c === S.colour); });
+                $('undoBtn').disabled = !S.hist.length;
+                $('status').textContent = statusText();
+            }
+
+            function toCanvas(e) {
+                var r = view.getBoundingClientRect();
+                return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+            }
+            view.addEventListener('pointerdown', function (e) { view.setPointerCapture(e.pointerId); onDown(toCanvas(e)); });
+            view.addEventListener('pointermove', function (e) {
+                if (!S.drawing) { return; }
+                var p = toCanvas(e); paintStroke(S.last, p); S.last = p; render();
+            });
+            function endStroke() { if (S.drawing) { S.drawing = false; S.last = null; render(); } }
+            view.addEventListener('pointerup', endStroke);
+            view.addEventListener('pointercancel', endStroke);
+
+            PAL.forEach(function (col) {
+                var b = document.createElement('button');
+                b.className = 'sw'; b.dataset.c = col; b.style.background = col; b.setAttribute('aria-label', 'Colour ' + col);
+                b.addEventListener('click', function () { S.colour = col; render(); });
+                $('palette').appendChild(b);
+            });
+            document.querySelectorAll('.tool').forEach(function (b) {
+                b.addEventListener('click', function () { S.tool = b.dataset.tool; S.selDot = -1; render(); });
+            });
+            TEMPLATES.forEach(function (t, i) {
+                var b = document.createElement('button');
+                b.className = 'btn ghost'; b.dataset.tpl = i; b.textContent = t.name;
+                b.addEventListener('click', function () { loadTemplate(i); });
+                $('tpls').appendChild(b);
+            });
+            $('size').addEventListener('input', function (e) { S.size = +e.target.value; $('sizeLbl').textContent = S.size; });
+            $('dotsChk').addEventListener('change', function (e) { S.dots = e.target.checked; render(); });
+            $('undoBtn').addEventListener('click', undo);
+            $('clearBtn').addEventListener('click', clearAll);
+            $('saveBtn').addEventListener('click', function () {
+                var L = cur(), t = mk(), x = ctx(t);
+                x.fillStyle = '#fffaf0'; x.fillRect(0, 0, W, H);
+                x.drawImage(L.fill, 0, 0); x.drawImage(L.lines, 0, 0);
+                var a = document.createElement('a');
+                a.href = t.toDataURL('image/png');
+                a.download = S.mode === 'draw' ? 'my-rangoli.png' : 'coloured-' + TEMPLATES[S.tpl].name.toLowerCase() + '.png';
+                a.click();
+            });
+            $('modeDraw').addEventListener('click', function () { setMode('draw'); });
+            $('modeColour').addEventListener('click', function () { setMode('colour'); });
+            $('refBtn').addEventListener('click', function () {
+                S.refShown = !S.refShown;
+                $('refView').hidden = !S.refShown;
+                $('refBtn').textContent = S.refShown ? 'Hide reference' : 'Show reference';
+            });
+            $('checkBtn').addEventListener('click', check);
+
+            setMode('draw');
+        })();
+    </script>
+</body>
+</html>
