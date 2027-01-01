@@ -404,7 +404,8 @@
                 return starts[seat];
             }
             function squareOf(seat, p) {
-                return (startSquare(seat) + p - 1 + S.ring) % S.ring;
+                // pawns go anti-clockwise: the ring index runs clockwise on screen, so step backwards
+                return (startSquare(seat) - (p - 1) + S.ring) % S.ring;
             }
             // On the 7 x 7 board the four edge middles are marked safe: pieces there cannot be captured.
             function isSafe(sq) {
