@@ -377,8 +377,8 @@
                 else if (i < 2 * k) { c = k; r = i - k; }
                 else if (i < 3 * k) { c = k - (i - 2 * k); r = k; }
                 else { c = 0; r = k - (i - 3 * k); }
-                var step = 360 / k;
-                return { x: 50 + c * step, y: 50 + r * step };
+                var step = 360 / S.n;
+                return { x: 50 + step / 2 + c * step, y: 50 + step / 2 + r * step };
             }
 
             function squareOf(side, p) {
@@ -455,13 +455,21 @@
             }
 
             function drawBoard() {
-                var k = S.n - 1, out = [];
-                function P(c, r) { return { x: 50 + c * (360 / k), y: 50 + r * (360 / k) }; }
+                var k = S.n - 1, n = S.n, cell = 360 / n, out = [];
+                function P(c, r) { return { x: 50 + c * cell, y: 50 + r * cell }; }
+                // Marked squares as on the Chinna Asta board (images/CA.jpg): the middle of each edge and the centre.
+                var m = k / 2;
+                [[m, 0], [0, m], [k, m], [m, k], [m, m]].forEach(function (mk) {
+                    var q = P(mk[0], mk[1]), x2 = q.x + cell, y2 = q.y + cell;
+                    out.push('<rect x="' + q.x + '" y="' + q.y + '" width="' + cell + '" height="' + cell + '" fill="rgba(61,227,255,0.55)"/>');
+                    out.push('<line x1="' + q.x + '" y1="' + q.y + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>');
+                    out.push('<line x1="' + x2 + '" y1="' + q.y + '" x2="' + q.x + '" y2="' + y2 + '" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>');
+                });
                 // grid of squares
-                for (var g = 0; g <= k; g++) {
-                    var a = P(0, g), b = P(k, g), c1 = P(g, 0), c2 = P(g, k);
-                    out.push('<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>');
-                    out.push('<line x1="' + c1.x + '" y1="' + c1.y + '" x2="' + c2.x + '" y2="' + c2.y + '" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>');
+                for (var g = 0; g <= n; g++) {
+                    var a = P(0, g), b = P(n, g), c1 = P(g, 0), c2 = P(g, n);
+                    out.push('<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>');
+                    out.push('<line x1="' + c1.x + '" y1="' + c1.y + '" x2="' + c2.x + '" y2="' + c2.y + '" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>');
                 }
                 // the loop of squares
                 var pts = [];
