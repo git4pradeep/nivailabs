@@ -424,18 +424,54 @@
                         layer.appendChild(el('line', { x1: cx + px, y1: cy + py, x2: cx - px, y2: cy - py, stroke: '#38f5a0', 'stroke-width': 5, 'stroke-linecap': 'round' }));
                     }
                 });
+                // Snake colourings taken from the reference: red-banded, yellow with brown blotches, green-striped.
+                var SKINS = [
+                    { base: '#d7263d', pattern: '#ffd23f', dash: '7 7', w: 0.6 },
+                    { base: '#f2c94c', pattern: '#7a3e12', dash: '5 8', w: 0.75 },
+                    { base: '#3f9b4a', pattern: '#d9f2a6', dash: '2 6', w: 0.25 },
+                    { base: '#e8742c', pattern: '#3b2412', dash: '4 6', w: 0.7 }
+                ];
                 Object.keys(SNAKES).forEach(function (k, idx) {
                     var h = cen(+k), t = cen(SNAKES[k]);
                     var dx = t.x - h.x, dy = t.y - h.y, len = Math.hypot(dx, dy);
-                    var px = -dy / len, py = dx / len, amp = idx % 2 ? 26 : -26;
-                    var d = 'M' + h.x + ' ' + h.y + ' C' + (h.x + dx * 0.3 + px * amp) + ' ' + (h.y + dy * 0.3 + py * amp) + ' ' + (h.x + dx * 0.7 - px * amp) + ' ' + (h.y + dy * 0.7 - py * amp) + ' ' + t.x + ' ' + t.y;
-                    var col = idx % 2 ? '#ff9f43' : '#ff5470';
-                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: '#0b0d1a', 'stroke-width': 22, 'stroke-linecap': 'round', opacity: 0.45 }));
-                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: col, 'stroke-width': 16, 'stroke-linecap': 'round' }));
-                    layer.appendChild(el('circle', { cx: t.x, cy: t.y, r: 7, fill: col }));
-                    layer.appendChild(el('circle', { cx: h.x, cy: h.y, r: 15, fill: col, stroke: '#0b0d1a', 'stroke-width': 2 }));
-                    layer.appendChild(el('circle', { cx: h.x - 5, cy: h.y - 4, r: 3, fill: '#fff' }));
-                    layer.appendChild(el('circle', { cx: h.x + 5, cy: h.y - 4, r: 3, fill: '#fff' }));
+                    var ux = dx / len, uy = dy / len, px = -uy, py = ux;
+                    var waves = 2.2 + (idx % 2) * 0.5, amp = 24 - (idx % 3) * 3;
+                    var N = 60, pts = [];
+                    for (var i = 0; i <= N; i++) {
+                        var s = i / N, wob = Math.sin(2 * Math.PI * waves * s) * amp * (1 - 0.3 * s);
+                        pts.push({ x: h.x + dx * s + px * wob, y: h.y + dy * s + py * wob });
+                    }
+                    var d = 'M' + pts.map(function (p) { return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L');
+                    var skin = SKINS[idx % SKINS.length], dark = '#0b0d1a', W = 18;
+                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: dark, 'stroke-width': W + 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: skin.base, 'stroke-width': W, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: skin.pattern, 'stroke-width': W * skin.w, 'stroke-dasharray': skin.dash, 'stroke-linecap': 'round', opacity: 0.95 }));
+                    // head points away from the body
+                    var hx = pts[0].x - pts[1].x, hy = pts[0].y - pts[1].y, hl = Math.hypot(hx, hy);
+                    var fx = hx / hl, fy = hy / hl, gx = -fy, gy = fx;
+                    var hc = { x: pts[0].x, y: pts[0].y };
+                    if (idx % 4 === 3) {
+                        // cobra hood behind the head
+                        var hb = { x: hc.x - fx * 6, y: hc.y - fy * 6 };
+                        var hp = 'M' + (hb.x + gx * 26) + ' ' + (hb.y + gy * 26) + ' Q' + (hb.x - fx * 10) + ' ' + (hb.y - fy * 10) + ' ' + (hb.x - gx * 26) + ' ' + (hb.y - gy * 26) + ' Z';
+                        layer.appendChild(el('path', { d: hp, fill: skin.base, stroke: dark, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+                    }
+                    var front = { x: hc.x + fx * 20, y: hc.y + fy * 20 };
+                    var back1 = { x: hc.x - fx * 8 + gx * 16, y: hc.y - fy * 8 + gy * 16 };
+                    var back2 = { x: hc.x - fx * 8 - gx * 16, y: hc.y - fy * 8 - gy * 16 };
+                    layer.appendChild(el('path', { d: 'M' + front.x + ' ' + front.y + ' L' + back1.x + ' ' + back1.y + ' L' + back2.x + ' ' + back2.y + ' Z',
+                        fill: skin.base, stroke: dark, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+                    [-1, 1].forEach(function (side) {
+                        var ex = hc.x + fx * 6 + gx * 8 * side, ey = hc.y + fy * 6 + gy * 8 * side;
+                        layer.appendChild(el('circle', { cx: ex, cy: ey, r: 4.5, fill: '#ffd23f', stroke: dark, 'stroke-width': 1.5 }));
+                        layer.appendChild(el('ellipse', { cx: ex + fx * 1.5, cy: ey + fy * 1.5, rx: 1.2, ry: 3, fill: dark,
+                            transform: 'rotate(' + (Math.atan2(fy, fx) * 180 / Math.PI) + ' ' + ex + ' ' + ey + ')' }));
+                    });
+                    var tx = hc.x + fx * 20, ty = hc.y + fy * 20;
+                    layer.appendChild(el('path', { d: 'M' + tx + ' ' + ty + ' L' + (tx + fx * 12) + ' ' + (ty + fy * 12) +
+                        ' M' + (tx + fx * 12) + ' ' + (ty + fy * 12) + ' L' + (tx + fx * 19 + gx * 5) + ' ' + (ty + fy * 19 + gy * 5) +
+                        ' M' + (tx + fx * 12) + ' ' + (ty + fy * 12) + ' L' + (tx + fx * 19 - gx * 5) + ' ' + (ty + fy * 19 - gy * 5),
+                        fill: 'none', stroke: '#ff4d6d', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
                 });
                 var tok = el('g', { id: 'tokens' });
                 svg.appendChild(tok);
