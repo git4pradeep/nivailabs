@@ -696,7 +696,9 @@ def main():
         coll_start, coll_end = start, end
     else:
         # Include the window's Friday too, so a release on 1 Jan (next year) is not cut off
-        coll_start, coll_end = date(today.year, 1, 1), max(date(today.year, 12, 31), end)
+        # Start at the 1st of the month that is 31 days before today
+        anchor = today - timedelta(days=31)
+        coll_start, coll_end = date(anchor.year, anchor.month, 1), max(date(today.year, 12, 31), end)
 
     print(f"Collecting Telugu releases {coll_start} -> {coll_end} (region {REGION})...")
     movies = collect(api, coll_start, coll_end)
@@ -818,9 +820,21 @@ def main():
             m["theatre_date_us"] = (date.fromisoformat(m["theatre_date"]) - timedelta(days=1)).isoformat()
     site_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "telugu-movies.json")
     os.makedirs(os.path.dirname(site_file), exist_ok=True)
+
+    # Merge into the existing website list instead of replacing it: titles from this run
+    # replace the same tmdb_id, older titles are kept, and the window covers both ranges.
+    previous = load_json_file(site_file)
+    merged = {}
+    for m in previous.get("movies", []):
+        merged[m.get("tmdb_id") or m.get("title")] = m
+    for m in movies:
+        merged[m.get("tmdb_id") or m.get("title")] = m
+    window = [str(coll_start), str(coll_end)]
+    if previous.get("window"):
+        window = [min(previous["window"][0], window[0]), max(previous["window"][1], window[1])]
     with open(site_file, "w", encoding="utf-8") as f:
         json.dump(
-            {"generated": today.isoformat(), "window": [str(coll_start), str(coll_end)], "movies": movies},
+            {"generated": today.isoformat(), "window": window, "movies": list(merged.values())},
             f, ensure_ascii=False, indent=2,
         )
     print(f"Updated website data: {os.path.normpath(site_file)}")
