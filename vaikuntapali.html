@@ -371,8 +371,9 @@
             // Board: 11 columns x 12 rows of 100-unit squares. Square 1 is bottom-left; odd rows run right to left.
             var LAST = 132;
             // Snakes: head -> tail. Ladders: bottom -> top.
-            var SNAKES = { 111: 89, 113: 109, 119: 95, 121: 99, 105: 1, 97: 73, 59: 8, 55: 33, 47: 25, 43: 21, 26: 3, 17: 6 };
+            var SNAKES = { 111: 89, 113: 109, 119: 95, 121: 99, 106: 1, 97: 73, 59: 8, 55: 33, 47: 25, 43: 21, 26: 3, 17: 6 };
             var LADDERS = { 19: 39, 16: 28, 30: 50, 41: 61, 63: 83, 65: 105, 74: 94, 79: 117 };
+            var NAMES = {"1": "క్రోధి", "3": "పాము", "4": "చేప", "6": "కుక్క", "8": "కప్ప", "10": "వంది", "28": "సాలోక్యము", "39": "గోలోకము", "41": "యాగము", "43": "నరకాసురుడు", "50": "తపోలోకము", "52": "యోగి", "56": "గాడిద", "61": "స్వర్గలోకము", "63": "భక్తి", "73": "గుంటనక్క", "77": "చిరుత", "79": "జ్ఞానము", "83": "బ్రహ్మలోకము", "84": "నక్క", "88": "వైరాగ్యము", "98": "రాక్షసుడు", "104": "మొసలి", "105": "మహాలోకము", "111": "వామదేవుడు", "113": "అంబరీషుడు", "117": "కైలాసము", "119": "శతకంఠరావణుడు", "121": "అహంకారము", "132": "పరాశక్తి"};
             var S = { pos: { you: 0, cpu: 0 }, turn: 'you', over: false, started: false };
 
             function $(id) { return document.getElementById(id); }
@@ -410,6 +411,11 @@
                     var t = el('text', { x: x + 12, y: y + 26, 'font-size': 20, 'font-weight': 700, fill: n === LAST || n === 1 ? '#0b0d1a' : '#9aa3c7' });
                     t.textContent = n;
                     svg.appendChild(t);
+                    if (NAMES[n]) {
+                        var nm = el('text', { x: x + 50, y: y + 44, 'font-size': 13, 'font-weight': 700, fill: '#ffd166', 'text-anchor': 'middle', textLength: 84, lengthAdjust: 'spacingAndGlyphs' });
+                        nm.textContent = NAMES[n];
+                        svg.appendChild(nm);
+                    }
                 }
                 var layer = el('g', { id: 'layer' });
                 svg.appendChild(layer);
