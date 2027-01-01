@@ -404,17 +404,42 @@
             function buildBoard() {
                 var svg = $('board');
                 svg.replaceChildren();
+                // Unnamed squares get the same glow and line texture as the game posters.
+                var defs = el('defs', {});
+                var texture = el('pattern', { id: 'vkLines', width: 14, height: 14, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+                texture.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 14, stroke: '#ffffff', 'stroke-opacity': 0.07, 'stroke-width': 2 }));
+                defs.appendChild(texture);
+                var glow = el('radialGradient', { id: 'vkGlow', cx: 0.75, cy: 0.3, r: 0.7 });
+                glow.appendChild(el('stop', { offset: 0, 'stop-color': '#c6ff3d', 'stop-opacity': 0.3 }));
+                glow.appendChild(el('stop', { offset: 1, 'stop-color': '#c6ff3d', 'stop-opacity': 0 }));
+                defs.appendChild(glow);
+                svg.appendChild(defs);
                 for (var n = 1; n <= LAST; n++) {
                     var c = cen(n), x = c.x - 50, y = c.y - 50;
                     var fill = n === LAST ? '#e0b24d' : (n === 1 ? '#38f5a0' : ((Math.floor((n - 1) / 11) + ((n - 1) % 11)) % 2 ? '#1c2136' : '#232a44'));
                     svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: fill, stroke: '#343d60', 'stroke-width': 2 }));
+                    if (!NAMES[n] && n !== LAST && n !== 1) {
+                        svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: 'url(#vkGlow)' }));
+                        svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: 'url(#vkLines)' }));
+                    }
                     var t = el('text', { x: x + 12, y: y + 26, 'font-size': 20, 'font-weight': 700, fill: n === LAST || n === 1 ? '#0b0d1a' : '#9aa3c7' });
                     t.textContent = n;
                     svg.appendChild(t);
                     if (NAMES[n]) {
-                        var nm = el('text', { x: x + 50, y: y + 44, 'font-size': 13, 'font-weight': 700, fill: '#ffd166', 'text-anchor': 'middle', textLength: 84, lengthAdjust: 'spacingAndGlyphs' });
-                        nm.textContent = NAMES[n];
-                        svg.appendChild(nm);
+                        // Short names on one line; long ones split at the space nearest the middle.
+                        var full = String(NAMES[n]), parts = [full], sp = -1;
+                        if (full.length > 9) {
+                            for (var q = 0; q < full.length; q++) {
+                                if (full[q] === ' ' && (sp < 0 || Math.abs(q - full.length / 2) < Math.abs(sp - full.length / 2))) sp = q;
+                            }
+                            if (sp > 0) parts = [full.slice(0, sp), full.slice(sp + 1)];
+                        }
+                        var base = y + (parts.length === 2 ? 54 : 60);
+                        parts.forEach(function (ln, j) {
+                            var nm = el('text', { x: x + 50, y: base + j * 13, 'font-size': 11, 'font-weight': 700, fill: '#ffd166', 'text-anchor': 'middle' });
+                            nm.textContent = ln;
+                            svg.appendChild(nm);
+                        });
                     }
                 }
                 var layer = el('g', { id: 'layer' });
