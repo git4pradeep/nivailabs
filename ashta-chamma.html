@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashta Chamma | Niv AI Labs</title>
-    <meta name="description" content="Ashta Chamma, the Andhra cowrie-throw race game. Throw four cowries, bring your pieces home first.">
+    <title>Ashta Chamma (అష్టాచమ్మా) | Niv AI Labs</title>
+    <meta name="description" content="Ashta Chamma (అష్టాచమ్మా), the Andhra cowrie-throw race game, with small 5x5 and big 7x7 boards, against the computer.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nivailabs.online/ashta-chamma.html">
     <meta property="og:type" content="website">
@@ -238,6 +238,13 @@
         .log li.win { color: var(--white); border-color: rgba(56,245,160,0.35); }
         .log li.lose { color: var(--white); border-color: rgba(255,84,112,0.35); }
         .rules li { margin-bottom: 0.35rem; }
+            .te { font-size: 0.7em; color: var(--muted); font-weight: 700; }
+        .ac-opts { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+        .ac-opt { text-align: left; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; color: var(--white); cursor: pointer; font: inherit; display: grid; gap: 0.2rem; }
+        .ac-opt b { font-size: 1rem; }
+        .ac-opt span { font-size: 0.85rem; color: var(--muted); }
+        .ac-opt.on { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(56,220,255,0.35); }
+        .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.8rem; }
     </style>
     <link rel="stylesheet" href="/site-header.css">
     <script src="/site-header.js" defer></script>
@@ -270,26 +277,38 @@
     </header>
 
     <main>
+        <!-- Game title: always visible, also during play -->
+        <span class="pill">Traditional Andhra game · సాంప్రదాయ తెలుగు ఆట</span>
+        <h1 class="grad" style="margin-top:0.9rem">Ashta Chamma <span class="te">అష్టాచమ్మా</span></h1>
+
         <!-- SETUP -->
         <section id="setup">
-            <span class="pill">Traditional Andhra game · you vs computer</span>
-            <h1 class="grad" style="margin-top:0.9rem">Ashta Chamma</h1>
-            <p class="lede">Throw four cowry shells, move your pieces round the ring, and bring all four home before the computer does.</p>
+            <p class="lede">Throw the cowries (గవ్వలు), move your four pieces (పావులు) round the board and bring them all home (ఇల్లు) before the computer does.</p>
 
             <div class="setup-grid">
                 <div class="panel">
-                    <p class="hint" style="margin:0 0 1rem">You play first. Each player has four pieces.</p>
-                    <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap">
-                        <button class="btn" id="startBtn">Start game</button>
+                    <div class="label" style="margin-top:0">Choose a board · బోర్డు ఎంచుకోండి</div>
+                    <div class="ac-opts" id="sizes">
+                        <button class="ac-opt" data-n="5">
+                            <b>Chinna Asta · చిన్న అష్టా</b>
+                            <span>Small Asta · 5 × 5 · 5 gavvalu</span>
+                        </button>
+                        <button class="ac-opt" data-n="7">
+                            <b>Pedda Asta · పెద్ద అష్టా</b>
+                            <span>Big Asta · 7 × 7 · 7 gavvalu</span>
+                        </button>
+                    </div>
+                    <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap;margin-top:1rem">
+                        <button class="btn" id="startBtn">Start game · ఆట ప్రారంభించండి</button>
                     </div>
                 </div>
                 <div class="panel">
                     <ul class="rules">
-                        <li><b>Throw:</b> four cowries. Each one lands mouth up or down. The number mouth up is your roll. No mouths up counts as 8.</li>
-                        <li><b>Enter and move:</b> a piece leaves home onto the ring with its roll, then moves round. You need an exact roll to finish.</li>
-                        <li><b>Capture:</b> landing on a computer piece sends it back home.</li>
-                        <li><b>Extra throw:</b> a roll of 4 or 8 gives you another throw. A roll you cannot use passes your turn.</li>
-                        <li><b>Win:</b> be the first to get all four pieces home.</li>
+                        <li><b>Throw · విసరడం:</b> cowries (గవ్వలు): 5 in Chinna Asta, 7 in Pedda Asta. Each lands mouth up or down. The number mouth up is your roll; none up counts as 8.</li>
+                        <li><b>Move · కదలిక:</b> a piece leaves home with its roll and goes round the board. It needs an exact roll to reach home.</li>
+                        <li><b>Capture · కొట్టడం:</b> landing on a computer piece sends it back home.</li>
+                        <li><b>Extra throw:</b> a roll of 4 or 8 gives you another throw.</li>
+                        <li><b>Win · గెలుపు:</b> be the first to bring all four pieces home.</li>
                     </ul>
                 </div>
             </div>
@@ -298,27 +317,27 @@
         <!-- TABLE -->
         <section id="table" class="table-wrap" hidden>
             <div class="table-top">
-                <span class="pill" id="turnPill">Your turn</span>
+                <span class="pill" id="turnPill">Your turn · మీ వంతు</span>
                 <div class="actions">
-                    <button class="btn ghost" id="quitBtn">End game</button>
+                    <button class="btn ghost" id="quitBtn">End game · ఆట ముగించండి</button>
                 </div>
             </div>
 
             <div class="panel ac-panel">
-                <svg id="ring" class="ac-ring" viewBox="0 0 460 460" role="img" aria-label="Ashta Chamma ring"></svg>
+                <svg id="ring" class="ac-ring" viewBox="0 0 460 460" role="img" aria-label="Ashta Chamma board"></svg>
                 <div class="ac-side">
                     <div class="cowries" id="cowries" aria-live="polite"></div>
-                    <div class="roll-line" id="rollText">Roll: –</div>
-                    <button class="btn" id="throwBtn">Throw cowries</button>
+                    <div class="roll-line" id="rollText">Roll · విసిరిన సంఖ్య: –</div>
+                    <button class="btn" id="throwBtn">Throw cowries · గవ్వలు విసరండి</button>
                     <div class="moves" id="moves"></div>
-                    <div class="stat"><span class="label">You: home / ring / finished</span><b id="youCount">4 / 0 / 0</b></div>
-                    <div class="stat"><span class="label">Computer: home / ring / finished</span><b id="cpuCount">4 / 0 / 0</b></div>
+                    <div class="stat"><span class="label">You · మీరు (home / board / home-run)</span><b id="youCount">4 / 0 / 0</b></div>
+                    <div class="stat"><span class="label">Computer · కంప్యూటర్ (home / board / home-run)</span><b id="cpuCount">4 / 0 / 0</b></div>
                     <p class="status" id="status" aria-live="polite"></p>
                 </div>
             </div>
 
             <div class="panel" style="padding:1rem">
-                <h2 style="margin:0 0 0.4rem;font-size:1.05rem">Moves</h2>
+                <h2 style="margin:0 0 0.4rem;font-size:1.05rem">Moves · ఎత్తులు</h2>
                 <ul class="log" id="log"></ul>
             </div>
         </section>
@@ -326,10 +345,10 @@
         <!-- GAME OVER -->
         <section id="over" hidden>
             <div class="panel">
-                <h2 style="margin-top:0">Game over</h2>
+                <h2 style="margin-top:0">Game over · ఆట ముగిసింది</h2>
                 <p class="lede" id="overText"></p>
                 <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap">
-                    <button class="btn" id="againBtn">Play again</button>
+                    <button class="btn" id="againBtn">Play again · మళ్ళీ ఆడండి</button>
                 </div>
             </div>
         </section>
@@ -341,32 +360,42 @@
 
     <script>
         (function () {
-            var RING = 32, FINISH = 32, CPU_OFFSET = 16, PIECES = 4;
-            var state = null;
+            var S = { n: 5, ring: 16, offset: 8, cowries: 4, pieces: [], turn: 'you', over: false, lastRoll: null, picked: 5 };
             var cpuTimer = null;
+            var COL = { you: '#c6ff3d', cpu: '#ff3d9a' };
+            var MARK = { you: 'Y', cpu: 'C' };
 
             function $(id) { return document.getElementById(id); }
             function show(id, on) { $(id).hidden = !on; }
-            function label(side) { return side === 'you' ? 'You' : 'Computer'; }
+            function other(s) { return s === 'you' ? 'cpu' : 'you'; }
+            function name(s) { return s === 'you' ? 'You' : 'Computer'; }
 
-            // Track square for a piece at progress p (1..31) on the shared ring.
-            function squareOf(side, p) {
-                var offset = side === 'you' ? 0 : CPU_OFFSET;
-                return (offset + p - 1 + RING) % RING;
+            // Board geometry: the ring of squares runs round the outside of an n x n grid, clockwise.
+            function ringP(i) {
+                var k = S.n - 1, c, r;
+                if (i < k) { c = i; r = 0; }
+                else if (i < 2 * k) { c = k; r = i - k; }
+                else if (i < 3 * k) { c = k - (i - 2 * k); r = k; }
+                else { c = 0; r = k - (i - 3 * k); }
+                var step = 360 / k;
+                return { x: 50 + c * step, y: 50 + r * step };
             }
 
-            function pieces(side) { return state.pieces.filter(function (x) { return x.side === side; }); }
+            function squareOf(side, p) {
+                var off = side === 'you' ? 0 : S.offset;
+                return (off + p - 1 + S.ring) % S.ring;
+            }
+            function pieces(side) { return S.pieces.filter(function (x) { return x.side === side; }); }
 
-            // Legal moves for one side with a given roll.
             function legalMoves(side, v) {
                 var out = [];
                 pieces(side).forEach(function (pc) {
-                    if (pc.p === FINISH) { return; }
+                    if (pc.p === S.ring) { return; }
                     var np = pc.p === 0 ? v : pc.p + v;
-                    if (np > FINISH) { return; }
-                    if (np < FINISH) {
+                    if (np > S.ring) { return; }
+                    if (np < S.ring) {
                         var sq = squareOf(side, np);
-                        var own = pieces(side).some(function (o) { return o !== pc && o.p > 0 && o.p < FINISH && squareOf(side, o.p) === sq; });
+                        var own = pieces(side).some(function (o) { return o !== pc && o.p > 0 && o.p < S.ring && squareOf(side, o.p) === sq; });
                         if (own) { return; }
                     }
                     out.push({ piece: pc, np: np });
@@ -374,30 +403,33 @@
                 return out;
             }
 
+            function addLog(text, kind) {
+                var li = document.createElement('li');
+                if (kind) { li.className = kind; }
+                li.textContent = text;
+                var list = $('log');
+                list.insertBefore(li, list.firstChild);
+                while (list.children.length > 40) { list.removeChild(list.lastChild); }
+            }
+            function setStatus(t) { $('status').textContent = t; }
+
             function applyMove(mv, side) {
-                var pc = mv.piece;
-                var captured = null;
-                if (mv.np < FINISH) {
+                var pc = mv.piece, captured = null;
+                if (mv.np < S.ring) {
                     var sq = squareOf(side, mv.np);
-                    state.pieces.forEach(function (o) {
-                        if (o.side !== side && o.p > 0 && o.p < FINISH && squareOf(o.side, o.p) === sq) {
-                            o.p = 0; captured = o;
-                        }
+                    S.pieces.forEach(function (o) {
+                        if (o.side !== side && o.p > 0 && o.p < S.ring && squareOf(o.side, o.p) === sq) { o.p = 0; captured = o; }
                     });
                 }
                 pc.p = mv.np;
-                var text = label(side) + ' moved piece ' + (pc.id + 1) + (mv.np === FINISH ? ' home.' : ' to step ' + mv.np + '.');
-                if (captured) { text += ' Captured a ' + label(captured.side) + ' piece, sent home.'; }
+                var text = name(side) + ' moved piece ' + (pc.id + 1) + (mv.np === S.ring ? ' home.' : ' to square ' + (mv.np) + '.');
+                if (captured) { text += ' Captured a ' + name(captured.side) + ' piece; it goes home.'; }
                 addLog(text, side === 'you' ? 'win' : (captured ? 'lose' : ''));
             }
 
             function throwCowries() {
                 var up = 0, cells = [];
-                for (var i = 0; i < 4; i++) {
-                    var open = Math.random() < 0.5;
-                    if (open) { up++; }
-                    cells.push(open);
-                }
+                for (var i = 0; i < S.cowries; i++) { var o = Math.random() < 0.5; if (o) { up++; } cells.push(o); }
                 var value = up === 0 ? 8 : up;
                 return { cells: cells, value: value, extra: value === 8 || value === 4 };
             }
@@ -411,65 +443,57 @@
                     c.textContent = open ? '●' : '○';
                     box.appendChild(c);
                 });
-                $('rollText').textContent = 'Roll: ' + res.value + (res.extra ? ' (extra throw)' : '');
+                $('rollText').textContent = 'Roll · విసిరిన సంఖ్య: ' + res.value + (res.extra ? ' (extra throw · మళ్ళీ విసరండి)' : '');
             }
-
-            function addLog(text, kind) {
-                var li = document.createElement('li');
-                if (kind) { li.className = kind; }
-                li.textContent = text;
-                var list = $('log');
-                list.insertBefore(li, list.firstChild);
-                while (list.children.length > 40) { list.removeChild(list.lastChild); }
-            }
-
-            function setStatus(t) { $('status').textContent = t; }
 
             function counts(side) {
-                var home = 0, ring = 0, done = 0;
+                var home = 0, board = 0, done = 0;
                 pieces(side).forEach(function (pc) {
-                    if (pc.p === 0) { home++; } else if (pc.p === FINISH) { done++; } else { ring++; }
+                    if (pc.p === 0) { home++; } else if (pc.p === S.ring) { done++; } else { board++; }
                 });
-                return home + ' / ' + ring + ' / ' + done;
+                return home + ' / ' + board + ' / ' + done;
             }
 
-            function renderCounts() {
-                $('youCount').textContent = counts('you');
-                $('cpuCount').textContent = counts('cpu');
-            }
-
-            function drawRing() {
-                var svg = $('ring');
-                var cx = 230, cy = 230, R = 170, out = [];
-                for (var i = 0; i < RING; i++) {
-                    var a = -Math.PI / 2 + i * (2 * Math.PI / RING);
-                    out.push('<circle cx="' + (cx + R * Math.cos(a)).toFixed(1) + '" cy="' + (cy + R * Math.sin(a)).toFixed(1) + '" r="9" fill="rgba(70,50,20,0.12)" stroke="rgba(70,50,20,0.3)" stroke-width="1.5"/>');
+            function drawBoard() {
+                var k = S.n - 1, out = [];
+                function P(c, r) { return { x: 50 + c * (360 / k), y: 50 + r * (360 / k) }; }
+                // grid of squares
+                for (var g = 0; g <= k; g++) {
+                    var a = P(0, g), b = P(k, g), c1 = P(g, 0), c2 = P(g, k);
+                    out.push('<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>');
+                    out.push('<line x1="' + c1.x + '" y1="' + c1.y + '" x2="' + c2.x + '" y2="' + c2.y + '" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>');
                 }
-                // start markers
-                [[0, 'var(--lime)'], [CPU_OFFSET, 'var(--pink)']].forEach(function (s) {
-                    var a = -Math.PI / 2 + s[0] * (2 * Math.PI / RING);
-                    out.push('<circle cx="' + (cx + (R + 26) * Math.cos(a)).toFixed(1) + '" cy="' + (cy + (R + 26) * Math.sin(a)).toFixed(1) + '" r="5" fill="' + s[1] + '"/>');
+                // the loop of squares
+                var pts = [];
+                for (var i = 0; i < S.ring; i++) { var q = ringP(i); pts.push(q.x + ',' + q.y); }
+                out.push('<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="6" stroke-linejoin="round"/>');
+                for (var j = 0; j < S.ring; j++) {
+                    var s = ringP(j);
+                    out.push('<circle cx="' + s.x + '" cy="' + s.y + '" r="10" fill="rgba(255,255,255,0.18)"/>');
+                }
+                // starting squares and their labels, pulled inside the board
+                [['you', 0, 'మీరు'], ['cpu', S.offset, 'కంప్యూటర్']].forEach(function (st) {
+                    var q = ringP(st[1]);
+                    var dx = 230 - q.x, dy = 230 - q.y, len = Math.hypot(dx, dy) || 1;
+                    var lx = q.x + dx / len * 34, ly = q.y + dy / len * 34;
+                    out.push('<circle cx="' + q.x + '" cy="' + q.y + '" r="13" fill="none" stroke="' + COL[st[0]] + '" stroke-width="3"/>');
+                    out.push('<text x="' + lx + '" y="' + (ly + 4) + '" text-anchor="middle" font-size="13" font-weight="800" fill="' + COL[st[0]] + '">' + st[2] + '</text>');
                 });
-                // pieces on the ring
+                out.push('<text x="230" y="236" text-anchor="middle" font-size="24" font-weight="900" fill="rgba(255,255,255,0.3)">అష్టా</text>');
+                // pieces on the loop
                 var occ = {};
-                state.pieces.forEach(function (pc) {
-                    if (pc.p > 0 && pc.p < FINISH) {
+                S.pieces.forEach(function (pc) {
+                    if (pc.p > 0 && pc.p < S.ring) {
                         var sq = squareOf(pc.side, pc.p);
                         (occ[sq] = occ[sq] || []).push(pc);
                     }
                 });
                 Object.keys(occ).forEach(function (sq) {
-                    var pcs = occ[sq], pc = pcs[0];
-                    var a = -Math.PI / 2 + Number(sq) * (2 * Math.PI / RING);
-                    var x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
-                    var col = pc.side === 'you' ? 'var(--lime)' : 'var(--pink)';
-                    var t = pc.side === 'you' ? 'Y' : 'C';
-                    out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="14" fill="' + col + '" stroke="#fff" stroke-width="2"/>');
-                    out.push('<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#0b0d1a">' + t + (pcs.length > 1 ? pcs.length : '') + '</text>');
+                    var list = occ[sq], pc = list[0], q = ringP(Number(sq));
+                    out.push('<circle cx="' + q.x + '" cy="' + q.y + '" r="16" fill="' + COL[pc.side] + '" stroke="#fff" stroke-width="2"/>');
+                    out.push('<text x="' + q.x + '" y="' + (q.y + 5) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#0b0d1a">' + MARK[pc.side] + (list.length > 1 ? list.length : '') + '</text>');
                 });
-                out.push('<text x="230" y="222" text-anchor="middle" font-size="22" font-weight="900" fill="currentColor" opacity="0.7">Ashta</text>');
-                out.push('<text x="230" y="248" text-anchor="middle" font-size="22" font-weight="900" fill="currentColor" opacity="0.7">Chamma</text>');
-                svg.innerHTML = out.join('');
+                $('ring').innerHTML = out.join('');
             }
 
             function renderMoves(moves) {
@@ -478,57 +502,54 @@
                 moves.forEach(function (mv) {
                     var b = document.createElement('button');
                     b.className = 'btn ghost';
-                    b.textContent = 'Move piece ' + (mv.piece.id + 1) + (mv.piece.p === 0 ? ' out' : ' (step ' + mv.piece.p + ')') + ' → ' + (mv.np === FINISH ? 'home' : 'step ' + mv.np);
+                    b.textContent = 'Move piece ' + (mv.piece.id + 1) + (mv.piece.p === 0 ? ' out' : ' (from ' + mv.piece.p + ')') + ' → ' + (mv.np === S.ring ? 'home' : 'square ' + mv.np);
                     b.addEventListener('click', function () { chooseMove(mv); });
                     box.appendChild(b);
                 });
             }
 
             function refresh() {
-                drawRing();
-                renderCounts();
+                drawBoard();
+                $('youCount').textContent = counts('you');
+                $('cpuCount').textContent = counts('cpu');
+            }
+
+            function finish(winner) {
+                S.over = true;
+                if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
+                show('table', false); show('over', true);
+                $('overText').textContent = winner === 'you'
+                    ? 'You brought all four pieces home first. · మీరు నాలుగు పావులనూ ముందుగా ఇంటికి చేర్చారు. గెలిచారు!'
+                    : 'The computer brought all four pieces home first. · కంప్యూటర్ ముందుగా గెలిచింది.';
             }
 
             function endIfWon() {
+                var won = null;
                 ['you', 'cpu'].forEach(function (s) {
-                    if (pieces(s).every(function (pc) { return pc.p === FINISH; })) {
-                        state.over = true;
-                        show('table', false);
-                        show('over', true);
-                        $('overText').textContent = s === 'you' ? 'All four of your pieces are home. Well played.' : 'The computer brought all four pieces home first.';
-                    }
+                    if (pieces(s).every(function (pc) { return pc.p === S.ring; })) { won = s; }
                 });
-                return state.over;
-            }
-
-            function nextSide(extra) {
-                if (extra) { return state.turn; }
-                return state.turn === 'you' ? 'cpu' : 'you';
+                if (won) { finish(won); }
+                return !!won;
             }
 
             function beginTurn() {
-                if (state.over) { return; }
+                if (S.over) { return; }
                 $('moves').replaceChildren();
-                $('throwBtn').disabled = state.turn !== 'you';
-                $('turnPill').textContent = state.turn === 'you' ? 'Your turn' : 'Computer\u2019s turn';
-                if (state.turn === 'you') {
-                    setStatus('Throw the cowries.');
-                } else {
-                    setStatus('Computer is throwing…');
-                    cpuTimer = setTimeout(cpuThrow, 700);
-                }
+                $('throwBtn').disabled = S.turn !== 'you';
+                $('turnPill').textContent = S.turn === 'you' ? 'Your turn · మీ వంతు' : 'Computer’s turn · కంప్యూటర్ వంతు';
+                if (S.turn === 'you') { setStatus('Throw the cowries. · గవ్వలు విసరండి.'); }
+                else { setStatus('Computer is throwing…'); cpuTimer = setTimeout(cpuThrow, 700); }
             }
 
             function handleThrow(side) {
                 var res = throwCowries();
-                state.lastRoll = res;
+                S.lastRoll = res;
                 showCowries(res);
                 var moves = legalMoves(side, res.value);
                 if (!moves.length) {
-                    addLog(label(side) + ' threw ' + res.value + ' and has no move. Turn passes.', '');
-                    state.turn = side === 'you' ? 'cpu' : 'you';
-                    refresh();
-                    beginTurn();
+                    addLog(name(side) + ' threw ' + res.value + ' and has no move. Turn passes.', '');
+                    S.turn = other(side);
+                    refresh(); beginTurn();
                     return;
                 }
                 if (side === 'you') {
@@ -536,61 +557,67 @@
                     $('throwBtn').disabled = true;
                     renderMoves(moves);
                 } else {
-                    var best = moves.filter(function (mv) {
+                    // computer prefers a capture, then a safe move, then anything
+                    var caps = moves.filter(function (mv) {
+                        if (mv.np >= S.ring) { return false; }
                         var sq = squareOf('cpu', mv.np);
-                        return mv.np < FINISH && state.pieces.some(function (o) { return o.side === 'you' && o.p > 0 && o.p < FINISH && squareOf('you', o.p) === sq; });
+                        return S.pieces.some(function (o) { return o.side === 'you' && o.p > 0 && o.p < S.ring && squareOf('you', o.p) === sq; });
                     });
-                    var pool = best.length ? best : moves;
-                    var mv = pool[Math.floor(Math.random() * pool.length)];
-                    chooseMove(mv);
+                    var pool = caps.length ? caps : moves;
+                    chooseMove(pool[Math.floor(Math.random() * pool.length)]);
                 }
             }
 
             function chooseMove(mv) {
-                if (!state || state.over) { return; }
-                var side = state.turn;
+                if (S.over) { return; }
+                var side = S.turn;
                 applyMove(mv, side);
                 $('moves').replaceChildren();
                 refresh();
                 if (endIfWon()) { return; }
-                var extra = state.lastRoll && state.lastRoll.extra;
-                state.turn = nextSide(extra);
+                S.turn = (S.lastRoll && S.lastRoll.extra) ? side : other(side);
                 beginTurn();
             }
 
-            function cpuThrow() {
-                if (!state || state.over) { return; }
-                handleThrow('cpu');
-            }
+            function cpuThrow() { if (!S.over && S.turn === 'cpu') { handleThrow('cpu'); } }
 
             function startGame() {
                 if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
-                state = { pieces: [], turn: 'you', over: false, lastRoll: null };
-                for (var i = 0; i < PIECES; i++) {
-                    state.pieces.push({ side: 'you', id: i, p: 0 });
-                    state.pieces.push({ side: 'cpu', id: i, p: 0 });
-                }
+                S.n = S.picked;
+                S.ring = 4 * (S.n - 1);
+                S.offset = S.ring / 2;
+                S.cowries = S.n === 7 ? 7 : 5;
+                S.pieces = [];
+                for (var i = 0; i < 4; i++) { S.pieces.push({ side: 'you', id: i, p: 0 }); S.pieces.push({ side: 'cpu', id: i, p: 0 }); }
+                S.turn = 'you'; S.over = false; S.lastRoll = null;
                 $('log').replaceChildren();
                 $('cowries').replaceChildren();
-                $('rollText').textContent = 'Roll: –';
+                $('rollText').textContent = 'Roll · విసిరిన సంఖ్య: –';
                 show('setup', false); show('over', false); show('table', true);
                 refresh();
                 beginTurn();
             }
 
+            function markPicked() {
+                document.querySelectorAll('#sizes .ac-opt').forEach(function (b) { b.classList.toggle('on', +b.dataset.n === S.picked); });
+            }
+            document.querySelectorAll('#sizes .ac-opt').forEach(function (b) {
+                b.addEventListener('click', function () { S.picked = +b.dataset.n; markPicked(); });
+            });
+            markPicked();
+
             $('startBtn').addEventListener('click', startGame);
-            $('againBtn').addEventListener('click', startGame);
+            $('againBtn').addEventListener('click', function () { show('over', false); show('setup', true); show('table', false); });
             $('throwBtn').addEventListener('click', function () {
-                if (!state || state.over || state.turn !== 'you') { return; }
+                if (S.over || S.turn !== 'you') { return; }
                 handleThrow('you');
             });
             $('quitBtn').addEventListener('click', function () {
-                if (!state) { return; }
+                if (!S.pieces.length) { return; }
                 if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
-                state.over = true;
-                show('table', false);
-                show('over', true);
-                $('overText').textContent = 'Game ended. You had ' + counts('you') + ' and the computer ' + counts('cpu') + ' (home / ring / finished).';
+                S.over = true;
+                show('table', false); show('over', true);
+                $('overText').textContent = 'Game ended. You: ' + counts('you') + ' · Computer: ' + counts('cpu') + ' (home / board / home-run)';
             });
         })();
     </script>
