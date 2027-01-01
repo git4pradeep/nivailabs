@@ -443,23 +443,41 @@
                 };
                 var GENERIC = ['chakra', 'shankha', 'tulsi', 'gada', 'garuda', 'kalash'];
                 var PICK = { 1: 'flame', 3: 'snake', 4: 'fish', 6: 'dog', 8: 'frog', 10: 'lyre', 28: 'temple', 39: 'cow', 41: 'altar', 43: 'demon', 50: 'sage', 52: 'sage', 56: 'donkey', 61: 'cloud', 63: 'lamp', 73: 'fox', 77: 'leopard', 79: 'book', 83: 'lotus', 84: 'fox', 88: 'tree', 98: 'demon', 104: 'croc', 105: 'sun', 111: 'flute', 113: 'crown', 117: 'mountain', 119: 'heads', 121: 'mirror', 132: 'shankha' };
-                // Shared artwork for the empty squares: the same glow and line texture as the game posters.
+                // Square backgrounds drawn from the concepts on the Moksha-Patam board (OV.jpg): the three
+                // gunas (sattva, rajas, tamas), the elements (earth, water, fire, air, space), radiance and the starry sky.
                 var defs = el('defs', {});
-                var texture = el('pattern', { id: 'vkLines', width: 14, height: 14, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
-                texture.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 14, stroke: '#ffffff', 'stroke-opacity': 0.07, 'stroke-width': 2 }));
-                defs.appendChild(texture);
-                var glow = el('radialGradient', { id: 'vkGlow', cx: 0.75, cy: 0.3, r: 0.7 });
-                glow.appendChild(el('stop', { offset: 0, 'stop-color': '#c6ff3d', 'stop-opacity': 0.3 }));
-                glow.appendChild(el('stop', { offset: 1, 'stop-color': '#c6ff3d', 'stop-opacity': 0 }));
-                defs.appendChild(glow);
+                defs.innerHTML = '<radialGradient id="cSattva" cx="0.5" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#7a5a10"/></radialGradient>' +
+                    '<radialGradient id="cRajas" cx="0.6" cy="0.4" r="0.8"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#5a1010"/></radialGradient>' +
+                    '<radialGradient id="cTamas" cx="0.5" cy="0.5" r="0.8"><stop offset="0" stop-color="#3a3f4c"/><stop offset="1" stop-color="#07080d"/></radialGradient>' +
+                    '<radialGradient id="cTejas" cx="0.5" cy="0.85" r="0.9"><stop offset="0" stop-color="#ffd166"/><stop offset="0.5" stop-color="#e2541b"/><stop offset="1" stop-color="#2a0a04"/></radialGradient>' +
+                    '<linearGradient id="cJala" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb8e0"/><stop offset="1" stop-color="#0a2140"/></linearGradient>' +
+                    '<linearGradient id="cPrithvi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a4e"/><stop offset="1" stop-color="#3b2412"/></linearGradient>' +
+                    '<radialGradient id="cVayu" cx="0.3" cy="0.3" r="0.9"><stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#2a4a6a"/></radialGradient>' +
+                    '<radialGradient id="cAkasha" cx="0.5" cy="0.5" r="0.8"><stop offset="0" stop-color="#3b2a6e"/><stop offset="1" stop-color="#0a0720"/></radialGradient>' +
+                    '<pattern id="pStars" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1.2" fill="#ffffff"/><circle cx="13" cy="14" r="0.9" fill="#ffffff"/><circle cx="15" cy="3" r="0.7" fill="#ffffff"/></pattern>' +
+                    '<pattern id="pWaves" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 Q6 0 12 6 T24 6" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/></pattern>' +
+                    '<pattern id="pHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="10" stroke="#000" stroke-opacity="0.25" stroke-width="3"/></pattern>';
                 svg.appendChild(defs);
+                var CONCEPT_ART = {
+                    sattva: '<rect width="94" height="94" rx="10" fill="url(#cSattva)" opacity="0.6"/><path d="M47 47 L47 4 M47 47 L86 26 M47 47 L86 68 M47 47 L47 90 M47 47 L8 68 M47 47 L8 26" stroke="#fff4c2" stroke-opacity="0.35" stroke-width="3"/>',
+                    rajas: '<rect width="94" height="94" rx="10" fill="url(#cRajas)" opacity="0.6"/><path d="M12 70 Q47 0 82 70 M20 84 Q47 24 74 84" fill="none" stroke="#ffb27a" stroke-opacity="0.4" stroke-width="3"/>',
+                    tamas: '<rect width="94" height="94" rx="10" fill="url(#cTamas)" opacity="0.7"/><circle cx="30" cy="40" r="26" fill="#000" fill-opacity="0.25"/><circle cx="66" cy="60" r="20" fill="#ffffff" fill-opacity="0.06"/>',
+                    tejas: '<rect width="94" height="94" rx="10" fill="url(#cTejas)" opacity="0.6"/><path d="M18 90 Q30 60 24 44 Q40 60 38 90 Z M50 90 Q62 50 54 30 Q74 52 70 90 Z" fill="#ffd166" fill-opacity="0.35"/>',
+                    jala: '<rect width="94" height="94" rx="10" fill="url(#cJala)" opacity="0.6"/><rect width="94" height="94" rx="10" fill="url(#pWaves)"/>',
+                    prithvi: '<rect width="94" height="94" rx="10" fill="url(#cPrithvi)" opacity="0.6"/><rect width="94" height="94" rx="10" fill="url(#pHatch)"/>',
+                    vayu: '<rect width="94" height="94" rx="10" fill="url(#cVayu)" opacity="0.55"/><path d="M10 30 Q40 6 70 30 T94 30 M10 60 Q40 36 70 60 T94 60 M10 86 Q40 64 70 86" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>',
+                    akasha: '<rect width="94" height="94" rx="10" fill="url(#cAkasha)" opacity="0.7"/><rect width="94" height="94" rx="10" fill="url(#pStars)"/>'
+                };
+                var CONCEPT = { 3: 'tamas', 4: 'jala', 6: 'sattva', 8: 'jala', 10: 'sattva', 28: 'sattva', 39: 'prithvi', 41: 'tejas', 43: 'tamas', 50: 'sattva', 52: 'sattva', 56: 'prithvi', 61: 'akasha', 63: 'sattva', 73: 'rajas', 77: 'rajas', 79: 'akasha', 83: 'akasha', 84: 'rajas', 88: 'prithvi', 98: 'tamas', 104: 'jala', 105: 'tejas', 111: 'vayu', 113: 'sattva', 117: 'prithvi', 119: 'rajas', 121: 'tamas' };
+                var CYCLE = ['sattva', 'rajas', 'tamas', 'prithvi', 'jala', 'vayu', 'akasha', 'tejas'];
                 for (var n = 1; n <= LAST; n++) {
                     var c = cen(n), x = c.x - 50, y = c.y - 50;
                     var fill = n === LAST ? '#e0b24d' : (n === 1 ? '#38f5a0' : ((Math.floor((n - 1) / 11) + ((n - 1) % 11)) % 2 ? '#1c2136' : '#232a44'));
                     svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: fill, stroke: '#343d60', 'stroke-width': 2 }));
                     if (n !== LAST && n !== 1) {
-                        svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: 'url(#vkGlow)' }));
-                        svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: 'url(#vkLines)' }));
+                        var bg = el('g', { transform: 'translate(' + (x + 3) + ' ' + (y + 3) + ')' });
+                        bg.innerHTML = CONCEPT_ART[CONCEPT[n] || CYCLE[n % CYCLE.length]];
+                        svg.appendChild(bg);
                     }
                     var pic = el('g', { transform: 'translate(' + (x + 3) + ' ' + (y + 3) + ') scale(0.94)', fill: (n === 1 || n === LAST) ? '#0b0d1a' : '#ffd166', stroke: 'none', opacity: 0.42 });
                     pic.innerHTML = ART[PICK[n] || GENERIC[n % GENERIC.length]];
