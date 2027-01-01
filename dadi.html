@@ -88,7 +88,7 @@ details li{margin-bottom:6px}
 <div class="wrap">
   <a class="back" href="/games.html">← Back to games</a>
   <header>
-    <h1>Nine Men's Morris</h1>
+    <h1>Dadi</h1>
     <div class="sub" id="sub">You (gold pieces) vs. the Computer</div>
   </header>
 
@@ -533,7 +533,7 @@ function render(){
   $('pipH').innerHTML=pips(HUMAN);$('pipA').innerHTML=pips(AI);
   $('numH').textContent=numText(HUMAN);$('numA').textContent=numText(AI);
   $('nameH').textContent=pname(HUMAN);$('nameA').textContent=pname(AI);
-  $('sub').textContent=two()?'Two players: gold vs. dark, taking turns':'You (gold pieces) vs. the Computer';
+  $('sub').textContent="Nine Men's Morris · "+(two()?'two players: gold vs. dark, taking turns':'you (gold pieces) vs. the Computer');
   $('diffBox').classList.toggle('hidden',two());
   $('status').textContent=statusText();
   $('undoBtn').disabled=game.busy||!game.history.length;

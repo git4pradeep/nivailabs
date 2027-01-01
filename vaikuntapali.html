@@ -221,12 +221,14 @@
         [hidden] { display: none !important; }
             .vk-panel, .pm-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 1rem; align-items: start; }
         @media (max-width: 760px) { .vk-panel, .pm-panel { grid-template-columns: 1fr; } }
-        .vk-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 560px; margin: 0 auto; }
+        .vk-wrap { position: relative; width: 100%; max-width: 560px; margin: 0 auto; }
+        .vk-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; width: 100%; }
+        .vk-snakes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
         .vk-cell { position: relative; aspect-ratio: 1; border-radius: 6px; background: rgba(70, 50, 20, 0.06); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
         .vk-cell.ladder { background: rgba(56, 245, 160, 0.16); }
         .vk-cell.snake { background: rgba(255, 84, 112, 0.16); }
         .vk-n { position: absolute; top: 2px; left: 4px; font-size: 0.6rem; color: var(--muted); font-weight: 700; }
-        .vk-tok { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.4); }
+        .vk-tok { position: relative; z-index: 3; width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.4); }
         .vk-tok.you { background: var(--lime); }
         .vk-tok.cpu { background: var(--pink); }
         .vk-side { display: grid; gap: 0.6rem; justify-items: center; }
@@ -278,9 +280,10 @@
 
     <main>
         <!-- SETUP -->
+        <!-- Game title: always visible, also during play -->
+        <span class="pill">Traditional Andhra game · you vs computer</span>
+        <h1 class="grad" style="margin-top:0.9rem">Vaikuntapali</h1>
         <section id="setup">
-            <span class="pill">Traditional Andhra game · you vs computer</span>
-            <h1 class="grad" style="margin-top:0.9rem">Vaikuntapali</h1>
             <p class="lede">Snakes and ladders, the Andhra way. Roll the dice and race your token to 100. Climb ladders, slide down snakes, and finish with an exact roll.</p>
 
             <div class="setup-grid">
@@ -311,7 +314,10 @@
             </div>
 
             <div class="panel vk-panel">
-                <div class="vk-board" id="board" aria-label="Board, squares 1 to 100"></div>
+                <div class="vk-wrap">
+                    <div class="vk-board" id="board" aria-label="Board, squares 1 to 100"></div>
+                    <svg id="snakes" class="vk-snakes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                </div>
                 <div class="vk-side">
                     <div class="stat"><span class="label">You</span><b id="youPos">0</b></div>
                     <div class="stat"><span class="label">Computer</span><b id="cpuPos">0</b></div>
@@ -371,6 +377,45 @@
                         board.appendChild(cell);
                     }
                 }
+            }
+
+            // Cell centre in a 0-100 box: square n, row 0 at the bottom, odd rows run right to left.
+            function centre(n) {
+                var r = Math.floor((n - 1) / 10), c = (n - 1) % 10;
+                if (r % 2 === 1) { c = 9 - c; }
+                return { x: c * 10 + 5, y: (9 - r) * 10 + 5 };
+            }
+
+            function drawSnakesLadders() {
+                var out = [];
+                Object.keys(LADDERS).forEach(function (k) {
+                    var a = centre(+k), b = centre(LADDERS[k]);
+                    var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+                    var px = -dy / len * 2.2, py = dx / len * 2.2;
+                    out.push('<path d="M' + (a.x + px) + ' ' + (a.y + py) + ' L' + (b.x + px) + ' ' + (b.y + py) +
+                             ' M' + (a.x - px) + ' ' + (a.y - py) + ' L' + (b.x - px) + ' ' + (b.y - py) +
+                             '" stroke="#38f5a0" stroke-width="1.2" stroke-linecap="round" fill="none"/>');
+                    for (var i = 1; i < 8; i++) {
+                        var t = i / 8, cx = a.x + dx * t, cy = a.y + dy * t;
+                        out.push('<line x1="' + (cx + px) + '" y1="' + (cy + py) + '" x2="' + (cx - px) + '" y2="' + (cy - py) +
+                                 '" stroke="#38f5a0" stroke-width="0.9" stroke-linecap="round"/>');
+                    }
+                });
+                Object.keys(SNAKES).forEach(function (k, idx) {
+                    var h = centre(+k), t = centre(SNAKES[k]);
+                    var dx = t.x - h.x, dy = t.y - h.y, len = Math.hypot(dx, dy);
+                    var px = -dy / len, py = dx / len, amp = idx % 2 ? 6 : -6;
+                    var c1x = h.x + dx * 0.3 + px * amp, c1y = h.y + dy * 0.3 + py * amp;
+                    var c2x = h.x + dx * 0.7 - px * amp, c2y = h.y + dy * 0.7 - py * amp;
+                    var col = idx % 2 ? '#ff9f43' : '#ff5470';
+                    out.push('<path d="M' + h.x + ' ' + h.y + ' C' + c1x + ' ' + c1y + ' ' + c2x + ' ' + c2y + ' ' + t.x + ' ' + t.y +
+                             '" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.92"/>');
+                    out.push('<circle cx="' + t.x + '" cy="' + t.y + '" r="1.1" fill="' + col + '"/>');
+                    out.push('<circle cx="' + h.x + '" cy="' + h.y + '" r="2.8" fill="' + col + '"/>');
+                    out.push('<circle cx="' + (h.x - 1) + '" cy="' + (h.y - 0.6) + '" r="0.6" fill="#fff"/>');
+                    out.push('<circle cx="' + (h.x + 1) + '" cy="' + (h.y - 0.6) + '" r="0.6" fill="#fff"/>');
+                });
+                $('snakes').innerHTML = out.join('');
             }
 
             function drawTokens() {
@@ -475,6 +520,7 @@
             });
 
             buildBoard();
+            drawSnakesLadders();
         })();
     </script>
 </body>
