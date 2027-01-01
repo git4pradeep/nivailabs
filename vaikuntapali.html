@@ -248,10 +248,10 @@
         .stat b { font-size: 1.3rem; }
         .rules li { margin-bottom: 0.35rem; }
             .te { font-size: 0.7em; color: var(--muted); font-weight: 700; }
-        .vk-stage { position: relative; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 432 / 640; }
-        .vk-img { width: 100%; height: 100%; display: block; border-radius: 12px; }
-        .vk-ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        .vk-panel { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 1rem; align-items: start; }
+        .vk-stage { width: 100%; max-width: 900px; margin: 0 auto; }
+        .vk-board { width: 100%; height: auto; display: block; border-radius: 14px; background: #0f1322; }
+        
+        .vk-panel { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 1rem; align-items: start; }
         @media (max-width: 760px) { .vk-panel { grid-template-columns: 1fr; } }
         .vk-side { display: grid; gap: 0.6rem; justify-items: center; align-content: start; }
         .vk-side .stat { width: 100%; }
@@ -333,8 +333,7 @@
 
             <div class="panel vk-panel">
                 <div class="vk-stage">
-                    <img src="images/Vaikuntapali.jpg" alt="Vaikuntapali board, squares 1 to 132" class="vk-img">
-                    <svg id="ov" class="vk-ov" viewBox="0 0 432 640" aria-hidden="true"></svg>
+                    <svg id="board" class="vk-board" viewBox="0 0 1100 1200" role="img" aria-label="Vaikuntapali board, squares 1 to 132"></svg>
                 </div>
                 <div class="vk-side">
                     <div class="die" id="die" aria-live="polite">–</div>
@@ -369,68 +368,91 @@
 
     <script>
         (function () {
-            // Board is the picture in images/Vaikuntapali.jpg: 11 columns x 12 rows, 1 at bottom-left,
-            // 132 at top-left. Coordinates below are in picture pixels (432 x 640).
-            var X0 = 10.5, CW = 410 / 11, Y0 = 157.5, RH = 434.5 / 12;
+            // Board: 11 columns x 12 rows of 100-unit squares. Square 1 is bottom-left; odd rows run right to left.
             var LAST = 132;
-            // Read from the picture. Snakes: head -> tail. Ladders: bottom -> top.
+            // Snakes: head -> tail. Ladders: bottom -> top.
             var SNAKES = { 111: 89, 113: 109, 119: 95, 121: 99, 105: 1, 97: 73, 59: 8, 55: 33, 47: 25, 43: 21, 26: 3, 17: 6 };
             var LADDERS = { 19: 39, 16: 28, 30: 50, 41: 61, 63: 83, 65: 105, 74: 94, 79: 117 };
-            var S = { pos: { you: 0, cpu: 0 }, turn: 'you', over: false };
+            var S = { pos: { you: 0, cpu: 0 }, turn: 'you', over: false, started: false };
 
             function $(id) { return document.getElementById(id); }
             function show(id, on) { $(id).hidden = !on; }
             function name(w) { return w === 'you' ? 'You' : 'Computer'; }
+            var SVGNS = 'http://www.w3.org/2000/svg';
 
-            // Centre of square n in picture pixels. Square 1 is bottom-left; odd rows run right to left.
+            // Centre of square n in board units.
             function cen(n) {
                 var r = Math.floor((n - 1) / 11), k = (n - 1) % 11;
                 var col = r % 2 === 0 ? k : 10 - k;
-                return { x: X0 + (col + 0.5) * CW, y: Y0 + (11 - r + 0.5) * RH };
+                return { x: col * 100 + 50, y: (11 - r) * 100 + 50 };
             }
 
             function tokenPos(w) {
                 var p = S.pos[w];
-                if (p === 0) { var c = cen(1); return { x: c.x + (w === 'you' ? -9 : 9), y: c.y + 9 }; }
-                var q = cen(p), off = (S.pos.you === S.pos.cpu && p > 0) ? (w === 'you' ? -7 : 7) : 0;
+                if (p === 0) { var c = cen(1); return { x: c.x + (w === 'you' ? -22 : 22), y: c.y + 26 }; }
+                var q = cen(p), off = (S.pos.you === S.pos.cpu) ? (w === 'you' ? -16 : 16) : 0;
                 return { x: q.x + off, y: q.y };
             }
 
-            function drawOverlay() {
-                var out = [];
+            function el(tag, attrs) {
+                var e = document.createElementNS(SVGNS, tag);
+                Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+                return e;
+            }
+
+            function buildBoard() {
+                var svg = $('board');
+                svg.replaceChildren();
+                for (var n = 1; n <= LAST; n++) {
+                    var c = cen(n), x = c.x - 50, y = c.y - 50;
+                    var fill = n === LAST ? '#e0b24d' : (n === 1 ? '#38f5a0' : ((Math.floor((n - 1) / 11) + ((n - 1) % 11)) % 2 ? '#1c2136' : '#232a44'));
+                    svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: fill, stroke: '#343d60', 'stroke-width': 2 }));
+                    var t = el('text', { x: x + 12, y: y + 26, 'font-size': 20, 'font-weight': 700, fill: n === LAST || n === 1 ? '#0b0d1a' : '#9aa3c7' });
+                    t.textContent = n;
+                    svg.appendChild(t);
+                }
+                var layer = el('g', { id: 'layer' });
+                svg.appendChild(layer);
                 Object.keys(LADDERS).forEach(function (k) {
                     var a = cen(+k), b = cen(LADDERS[k]);
                     var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
-                    var px = -dy / len * 5, py = dx / len * 5;
-                    out.push('<path d="M' + (a.x + px) + ' ' + (a.y + py) + ' L' + (b.x + px) + ' ' + (b.y + py) +
-                             ' M' + (a.x - px) + ' ' + (a.y - py) + ' L' + (b.x - px) + ' ' + (b.y - py) +
-                             '" stroke="#38f5a0" stroke-width="2.4" stroke-linecap="round" fill="none"/>');
-                    for (var i = 1; i < 8; i++) {
-                        var t = i / 8, cx = a.x + dx * t, cy = a.y + dy * t;
-                        out.push('<line x1="' + (cx + px) + '" y1="' + (cy + py) + '" x2="' + (cx - px) + '" y2="' + (cy - py) +
-                                 '" stroke="#38f5a0" stroke-width="2" stroke-linecap="round"/>');
+                    var px = -dy / len * 16, py = dx / len * 16;
+                    layer.appendChild(el('line', { x1: a.x + px, y1: a.y + py, x2: b.x + px, y2: b.y + py, stroke: '#38f5a0', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+                    layer.appendChild(el('line', { x1: a.x - px, y1: a.y - py, x2: b.x - px, y2: b.y - py, stroke: '#38f5a0', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+                    for (var i = 1; i < 7; i++) {
+                        var tt = i / 7, cx = a.x + dx * tt, cy = a.y + dy * tt;
+                        layer.appendChild(el('line', { x1: cx + px, y1: cy + py, x2: cx - px, y2: cy - py, stroke: '#38f5a0', 'stroke-width': 5, 'stroke-linecap': 'round' }));
                     }
                 });
                 Object.keys(SNAKES).forEach(function (k, idx) {
                     var h = cen(+k), t = cen(SNAKES[k]);
                     var dx = t.x - h.x, dy = t.y - h.y, len = Math.hypot(dx, dy);
-                    var px = -dy / len, py = dx / len, amp = idx % 2 ? 14 : -14;
-                    var c1x = h.x + dx * 0.3 + px * amp, c1y = h.y + dy * 0.3 + py * amp;
-                    var c2x = h.x + dx * 0.7 - px * amp, c2y = h.y + dy * 0.7 - py * amp;
+                    var px = -dy / len, py = dx / len, amp = idx % 2 ? 26 : -26;
+                    var d = 'M' + h.x + ' ' + h.y + ' C' + (h.x + dx * 0.3 + px * amp) + ' ' + (h.y + dy * 0.3 + py * amp) + ' ' + (h.x + dx * 0.7 - px * amp) + ' ' + (h.y + dy * 0.7 - py * amp) + ' ' + t.x + ' ' + t.y;
                     var col = idx % 2 ? '#ff9f43' : '#ff5470';
-                    out.push('<path d="M' + h.x + ' ' + h.y + ' C' + c1x + ' ' + c1y + ' ' + c2x + ' ' + c2y + ' ' + t.x + ' ' + t.y +
-                             '" stroke="' + col + '" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>');
-                    out.push('<circle cx="' + h.x + '" cy="' + h.y + '" r="6" fill="' + col + '"/>');
+                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: '#0b0d1a', 'stroke-width': 22, 'stroke-linecap': 'round', opacity: 0.45 }));
+                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: col, 'stroke-width': 16, 'stroke-linecap': 'round' }));
+                    layer.appendChild(el('circle', { cx: t.x, cy: t.y, r: 7, fill: col }));
+                    layer.appendChild(el('circle', { cx: h.x, cy: h.y, r: 15, fill: col, stroke: '#0b0d1a', 'stroke-width': 2 }));
+                    layer.appendChild(el('circle', { cx: h.x - 5, cy: h.y - 4, r: 3, fill: '#fff' }));
+                    layer.appendChild(el('circle', { cx: h.x + 5, cy: h.y - 4, r: 3, fill: '#fff' }));
                 });
+                var tok = el('g', { id: 'tokens' });
+                svg.appendChild(tok);
+            }
+
+            function drawTokens() {
+                var g = $('tokens');
+                g.replaceChildren();
                 ['you', 'cpu'].forEach(function (w) {
-                    if (S.pos[w] === 0 && !S.started) { return; }
                     var q = tokenPos(w);
-                    out.push('<circle cx="' + q.x + '" cy="' + q.y + '" r="8" fill="' + (w === 'you' ? '#c6ff3d' : '#ff3d9a') + '" stroke="#fff" stroke-width="2"/>');
+                    g.appendChild(el('circle', { cx: q.x, cy: q.y, r: 20, fill: w === 'you' ? '#c6ff3d' : '#ff3d9a', stroke: '#fff', 'stroke-width': 4 }));
                 });
-                $('ov').innerHTML = out.join('');
                 $('youPos').textContent = S.pos.you;
                 $('cpuPos').textContent = S.pos.cpu;
             }
+
+            function drawOverlay() { drawTokens(); }
 
             function addLog(text, kind) {
                 var li = document.createElement('li');
@@ -487,6 +509,7 @@
                 $('log').replaceChildren();
                 $('die').textContent = '–';
                 show('setup', false); show('over', false); show('table', true);
+                if (!$('board').childElementCount) { buildBoard(); }
                 drawOverlay();
                 beginTurn();
             }
