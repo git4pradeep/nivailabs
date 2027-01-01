@@ -14,7 +14,6 @@ const GAMES = {
     '104': 'Countries & Capitals',
     '105': 'Countries & Currencies',
     '106': 'Countries & Flags',
-    '107': 'Spot the Flaw',
     '108': 'Trivia Challenge',
     '201': 'In-Between',
     '202': 'Least Count with friends',
