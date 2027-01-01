@@ -45,13 +45,13 @@
             .nav-links.active { display: flex; }
         }
 
-        main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
-        h1 { font-size: clamp(2.2rem, 7vw, 4rem); font-weight: 900; line-height: 1; margin: 0.6rem 0; letter-spacing: -0.02em; }
+        main { max-width: 1000px; margin: 0 auto; padding: 0.9rem 1.25rem 4rem; }
+        h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); font-weight: 900; line-height: 1.05; margin: 0.35rem 0; letter-spacing: -0.02em; }
         .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .lede { color: var(--muted); font-size: 1.05rem; max-width: 42rem; line-height: 1.6; }
+        .lede { color: var(--muted); font-size: 0.95rem; max-width: 42rem; line-height: 1.5; margin: 0.3rem 0 0; }
         .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(198,255,61,0.1); border: 1px solid rgba(198,255,61,0.45); color: var(--lime); font-weight: 700; font-size: 0.85rem; }
 
-        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.1rem, 3vw, 1.6rem); margin-top: 1.4rem; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(0.85rem, 2.4vw, 1.1rem); margin-top: 0.9rem; }
         .field label { display: block; font-weight: 800; margin-bottom: 0.5rem; }
         .form-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
         .form-row input {
@@ -75,15 +75,17 @@
         }
         .btn:hover { filter: brightness(1.08); }
         .btn:focus-visible, .form-row input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-        .rules { color: var(--muted); font-size: 0.9rem; margin-top: 0.8rem; line-height: 1.5; }
+        .rules { color: var(--muted); font-size: 0.85rem; margin-top: 0.6rem; line-height: 1.5; }
+        .rules summary { cursor: pointer; color: var(--cyan); font-weight: 700; }
+        .rules p { margin: 0.4rem 0 0; }
         .rules b { color: var(--white); }
-        .msg { color: var(--muted); margin-top: 1rem; line-height: 1.5; }
+        .msg { color: var(--muted); margin: 0.6rem 0 0; line-height: 1.5; font-size: 0.9rem; }
         .msg.warn { color: var(--pink); }
 
-        .picked { margin-top: 1.6rem; }
+        .picked { margin-top: 0.9rem; }
         .picked h2 { font-size: 1.3rem; font-weight: 900; margin: 0 0 0.3rem; }
         .picked p { color: var(--muted); margin: 0; font-size: 0.95rem; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 150px)); gap: 0.9rem; margin-top: 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 150px)); gap: 0.9rem; margin-top: 0.6rem; }
         .rec {
             background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
         }
@@ -101,7 +103,7 @@
         @media (max-width: 640px) {
             .banner { padding: 0.7rem 1rem; }
             main { padding: 1rem 0.8rem 3rem; }
-            .grid { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+            .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
             .rec .title { font-size: 0.85rem; }
         }
     </style>
@@ -151,7 +153,7 @@
                     <button class="btn" type="submit">Show recommendations</button>
                 </div>
             </form>
-            <p class="rules" id="favHelp"><b>Rules:</b> films must share at least half of their genres with your movie (close matches first), rated above 5 by a review site. IMDb- or TMDB-only ratings are left out. A few partial matches are shown only when there are fewer than four close ones. Same director or shared cast adds to the score.</p>
+            <details class="rules" id="favHelp"><summary>How suggestions are picked</summary><p><b>Rules:</b> films must share at least half of their genres with your movie (close matches first), rated above 5 by a review site. IMDb- or TMDB-only ratings are left out. A few partial matches are shown only when there are fewer than four close ones. Same director or shared cast adds to the score.</p></details>
             <p class="msg" id="status" aria-live="polite">Loading the movie list…</p>
         </section>
 
