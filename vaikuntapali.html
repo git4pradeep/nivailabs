@@ -437,16 +437,60 @@
                     { base: '#3f9b4a', pattern: '#d9f2a6', dash: '2 6', w: 0.25 },
                     { base: '#e8742c', pattern: '#3b2412', dash: '4 6', w: 0.7 }
                 ];
-                Object.keys(SNAKES).forEach(function (k, idx) {
-                    var h = cen(+k), t = cen(SNAKES[k]);
-                    var dx = t.x - h.x, dy = t.y - h.y, len = Math.hypot(dx, dy);
-                    var ux = dx / len, uy = dy / len, px = -uy, py = ux;
-                    var waves = 2.2 + (idx % 2) * 0.5, amp = 24 - (idx % 3) * 3;
-                    var N = 90, pts = [];
-                    for (var i = 0; i <= N; i++) {
-                        var s = i / N, wob = Math.sin(2 * Math.PI * waves * s) * amp * (1 - 0.3 * s);
+                // Each snake is a bent curve from head to tail. Snakes are placed in order, and each
+                // one takes the least bend that keeps clear of every snake placed before it.
+                var SN = 90, CLEAR = 30, keys = Object.keys(SNAKES), curves = {}, placed = [];
+                var BULGES = [0, 20, 40, 60, 80, 100, 120], WAVES = [2.2, 2.7, 1.8];
+                function snakeCurve(h, t, bulge, waves, sign) {
+                    var dx = t.x - h.x, dy = t.y - h.y, len = Math.hypot(dx, dy), px = -dy / len, py = dx / len;
+                    var pts = [];
+                    for (var i = 0; i <= SN; i++) {
+                        var s = i / SN;
+                        var wob = sign * (bulge * Math.sin(Math.PI * s) + 12 * Math.sin(2 * Math.PI * waves * s) * (1 - s));
                         pts.push({ x: h.x + dx * s + px * wob, y: h.y + dy * s + py * wob });
                     }
+                    return pts;
+                }
+                function inBoard(pts) {
+                    return pts.every(function (p) { return p.x >= 10 && p.x <= 1090 && p.y >= 10 && p.y <= 1190; });
+                }
+                function distToSeg(p, a, b) {
+                    var vx = b.x - a.x, vy = b.y - a.y, l2 = vx * vx + vy * vy;
+                    var u = l2 ? Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / l2)) : 0;
+                    return Math.hypot(p.x - a.x - u * vx, p.y - a.y - u * vy);
+                }
+                function tooClose(A, B) {
+                    for (var i = 0; i < A.length; i++) {
+                        for (var j = 0; j < B.length - 1; j++) if (distToSeg(A[i], B[j], B[j + 1]) < CLEAR) return true;
+                    }
+                    for (var m = 0; m < B.length; m++) {
+                        for (var n = 0; n < A.length - 1; n++) if (distToSeg(B[m], A[n], A[n + 1]) < CLEAR) return true;
+                    }
+                    return false;
+                }
+                keys.forEach(function (k) {
+                    var h = cen(+k), t = cen(SNAKES[k]);
+                    var cands = [];
+                    BULGES.forEach(function (b) {
+                        [1, -1].forEach(function (sg) {
+                            WAVES.forEach(function (w) { cands.push({ b: b, w: w, sg: sg }); });
+                        });
+                    });
+                    var best = null, bestClash = Infinity;
+                    for (var c = 0; c < cands.length && bestClash > 0; c++) {
+                        var cand = snakeCurve(h, t, cands[c].b, cands[c].w, cands[c].sg);
+                        if (!inBoard(cand)) continue;
+                        var clash = 0;
+                        placed.forEach(function (o) { if (tooClose(cand, o)) clash++; });
+                        if (clash < bestClash) { bestClash = clash; best = cand; }
+                    }
+                    if (!best) best = snakeCurve(h, t, 0, WAVES[0], 1);
+                    placed.push(best);
+                    curves[k] = best;
+                });
+                keys.forEach(function (k, idx) {
+                    var pts = curves[k], N = SN, len = 0;
+                    for (var i = 1; i <= N; i++) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
                     var skin = SKINS[idx % SKINS.length], dark = '#0b0d1a', W = 18;
                     // Body is stamped as discs that shrink from head to tail, so it tapers.
                     var dash = skin.dash.split(' '), on = +dash[0], period = on + (+dash[1]);
