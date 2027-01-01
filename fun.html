@@ -1184,6 +1184,7 @@
                 return normalize([
                     m.title,
                     m.original_title,
+                    (m.telugu_titles || []).join(' '),
                     (m.director || []).join(' '),
                     (m.main_cast || []).join(' '),
                     (m.genres || []).join(' '),
