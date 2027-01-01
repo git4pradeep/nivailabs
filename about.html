@@ -1126,6 +1126,20 @@
             <p>Spotted a wrong rating or a broken link, or have an idea for something new? Please mail <a href="mailto:pradeep.kothakota@gmail.com">pradeep.kothakota@gmail.com</a>. Feedback is welcome.</p>
             <h3 style="margin-top:1.6rem">Site visits</h3>
             <p class="visits-note" id="visits-note">Loading visit counts...</p>
+            <h3 style="margin-top:1.6rem">Game plays</h3>
+            <p class="visits-note" id="plays-note">Loading play counts...</p>
+            <div style="overflow-x:auto">
+                <table id="plays-table" style="display:none; width:100%; border-collapse:collapse; font-size:0.92rem; margin-top:0.6rem;">
+                    <thead><tr>
+                        <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">No.</th>
+                        <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Game</th>
+                        <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Plays</th>
+                        <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Last played</th>
+                        <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Time</th>
+                    </tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
         </div>
     </section>
     </main>
@@ -1154,6 +1168,56 @@
                     note.textContent = todayCount + ' visits today, ' + last30 + ' in the last 30 days.';
                 })
                 .catch(function () { note.textContent = 'Visit counts are unavailable right now.'; });
+
+            // Game plays from /api/plays: plays, last played (relative) and active time for each numbered item
+            (function () {
+                var note = document.getElementById('plays-note');
+                var table = document.getElementById('plays-table');
+                function ago(ts) {
+                    if (!ts) { return '—'; }
+                    var mins = Math.floor((Date.now() - ts) / 60000);
+                    if (mins < 1) { return 'just now'; }
+                    if (mins < 60) { return mins + ' min ago'; }
+                    var hours = Math.floor(mins / 60);
+                    if (hours < 24) { return hours + ' h ago'; }
+                    var days = Math.floor(hours / 24);
+                    return days === 1 ? '1 day ago' : days + ' days ago';
+                }
+                function spent(secs) {
+                    if (!secs) { return '0 mins'; }
+                    var mins = Math.round(secs / 60);
+                    if (mins < 1) { return 'under 1 min'; }
+                    if (mins < 60) { return mins + (mins === 1 ? ' min' : ' mins'); }
+                    return Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min';
+                }
+                function cell(text, align) {
+                    var td = document.createElement('td');
+                    td.style.padding = '0.45rem 0.5rem';
+                    td.style.borderBottom = '1px solid var(--line)';
+                    td.style.textAlign = align || 'left';
+                    td.textContent = text;
+                    return td;
+                }
+                fetch('/api/plays', { cache: 'no-cache' })
+                    .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+                    .then(function (data) {
+                        var items = data.items || [];
+                        if (!items.some(function (i) { return i.plays > 0; })) { note.textContent = 'No plays recorded yet.'; return; }
+                        note.textContent = 'Counted since tracking began. Time is active time on the item.';
+                        var body = table.querySelector('tbody');
+                        items.forEach(function (i) {
+                            var tr = document.createElement('tr');
+                            tr.appendChild(cell(i.id));
+                            tr.appendChild(cell(i.name));
+                            tr.appendChild(cell(i.plays + (i.plays === 1 ? ' time' : ' times'), 'left'));
+                            tr.appendChild(cell(i.plays ? ago(i.last) : '—'));
+                            tr.appendChild(cell(i.plays ? spent(i.secs) : '—'));
+                            body.appendChild(tr);
+                        });
+                        table.style.display = '';
+                    })
+                    .catch(function () { note.textContent = 'Play counts are unavailable right now.'; });
+            })();
 
             var hamburger = document.getElementById('hamburger');
             var navLinks = document.getElementById('navLinks');
