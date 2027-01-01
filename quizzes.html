@@ -61,7 +61,7 @@
         @media (max-width: 900px) { .quiz-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
         .quiz-card {
             position: relative; text-align: left; cursor: pointer; color: var(--white);
-            background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)), var(--card);
+            background: linear-gradient(90deg, rgba(7,8,13,0.96) 0%, rgba(7,8,13,0.82) 60%, rgba(7,8,13,0.5) 100%), var(--poster) center / cover no-repeat, var(--card);
             border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem 1rem 1rem;
             font: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
             overflow: hidden;
@@ -70,9 +70,6 @@
         .quiz-card { isolation: isolate; }
         .quiz-card:hover, .quiz-card:focus-visible { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 18px 40px -18px var(--c1); border-color: transparent; outline: none; }
         .quiz-card:hover::after { opacity: 0.35; }
-        .quiz-card .emoji { font-size: 2rem; line-height: 1; display: inline-block; animation: bob 3s ease-in-out infinite; }
-        .quiz-card:nth-child(2) .emoji { animation-delay: -1s; }
-        .quiz-card:nth-child(3) .emoji { animation-delay: -2s; }
         @keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
         .quiz-card h2 { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; font-weight: 900; line-height: 1.2; }
         .quiz-card p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
@@ -235,61 +232,53 @@
     <main>
         <!-- HUB: pick a quiz -->
         <section id="hub">
-            <span class="pill">⚡ 10 questions · 5 minutes · instant score</span>
+            <span class="pill">10 questions · 5 minutes · instant score</span>
             <h1 class="grad" style="margin-top:0.9rem">Quiz time</h1>
             <p class="lede">Pick a quiz. Answer 10 questions before the clock runs out. Pause whenever you like, give up whenever you like. Answers come at the end, so no peeking.</p>
             <div class="quiz-grid">
-                <a class="quiz-card c-lime" href="/trivia.html?set=general" style="display:block; text-decoration:none; grid-column: 1 / -1;">
-                    <span class="emoji" aria-hidden="true">🎉</span>
-                    <h2>101 · Team Trivia · New Year &amp; general</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 15 min</p>
-                    <p>General knowledge and New Year fun. Two to six teams, pick 10, 20, 30 or 50 questions each. Points are added as you go, and the winner is announced at the end.</p>
+                <a class="quiz-card c-lime" href="/trivia.html?set=general" style="--poster:url(images/posters/quiz-trivia-general.svg);display:block; text-decoration:none; grid-column: 1 / -1;">
+                    <h2>101 · Trivia General</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 15 min</p>
+                    <p>General knowledge. Two to six teams, pick 10, 20, 30 or 50 questions each. Points are added as you go, and the winner is announced at the end.</p>
                     <div class="meta"><span>1 to 6 teams</span><span>10 to 50 Qs each</span><span>Winner at the end</span></div>
                     <span class="play" aria-hidden="true">Start the game →</span>
                 </a>
-                <a class="quiz-card c-lime" href="/trivia.html?set=telugu" style="display:block; text-decoration:none; grid-column: 1 / -1;">
-                    <span class="emoji" aria-hidden="true">🎬</span>
+                <a class="quiz-card c-lime" href="/trivia.html?set=telugu" style="--poster:url(images/posters/quiz-telugu-trivia.svg);display:block; text-decoration:none; grid-column: 1 / -1;">
                     <h2>102 · Team Trivia · Telugu movies &amp; songs</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 15 min</p>
                     <p>Telugu films and songs. Two to six teams, pick 10, 20, 30 or 50 questions each. Points are added as you go, and the winner is announced at the end.</p>
                     <div class="meta"><span>1 to 6 teams</span><span>10 to 50 Qs each</span><span>Winner at the end</span></div>
                     <span class="play" aria-hidden="true">Start the game →</span>
                 </a>
-                <a class="quiz-card c-cyan" href="/family-games.html" style="display:block; text-decoration:none; grid-column: 1 / -1;">
-                    <span class="emoji" aria-hidden="true">👨‍👩‍👧‍👦</span>
+                <a class="quiz-card c-cyan" href="/family-games.html" style="--poster:url(images/posters/quiz-family-games.svg);display:block; text-decoration:none; grid-column: 1 / -1;">
                     <h2>103 · Family Games · for kids and parents</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 10 min</p>
                     <p>Guess the movie from emoji, Who Am I?, Would You Rather and Housie. A moderator runs it and scores it.</p>
                     <div class="meta"><span>Kids + parents</span><span>Moderator scores</span><span>Easy to play</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </a>
-                <button class="quiz-card c-lime" data-quiz="capitals">
-                    <span class="emoji" aria-hidden="true">🏙️</span>
+                <button class="quiz-card c-lime" data-quiz="capitals" style="--poster:url(images/posters/quiz-capitals.svg)">
                     <h2>104 · Countries &amp; Capitals</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Can you name the capital city of every country on the board?</p>
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>Easy → Hard</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
-                <button class="quiz-card c-pink" data-quiz="currencies">
-                    <span class="emoji" aria-hidden="true">💰</span>
+                <button class="quiz-card c-pink" data-quiz="currencies" style="--poster:url(images/posters/quiz-currencies.svg)">
                     <h2>105 · Countries &amp; Currencies</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Rupees, yen, dollars, dirhams. Which money belongs where?</p>
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>Money talk</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
-                <button class="quiz-card c-cyan" data-quiz="flags">
-                    <span class="emoji" aria-hidden="true">🚩</span>
+                <button class="quiz-card c-cyan" data-quiz="flags" style="--poster:url(images/posters/quiz-flags.svg)">
                     <h2>106 · Countries &amp; Flags</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Spot the flag, name the nation. No pressure. (Okay, some pressure.)</p>
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>Visual</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
-                <button class="quiz-card c-violet" data-quiz="flaws">
-                    <span class="emoji" aria-hidden="true">🔍</span>
+                <button class="quiz-card c-violet" data-quiz="flaws" style="--poster:url(images/posters/quiz-spot-flaw.svg)">
                     <h2>107 · Spot the Flaw</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Every claim sounds reasonable. Can you find the hidden mistake?</p>
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>Think it through</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
-                <button class="quiz-card c-amber" data-quiz="trivia">
-                    <span class="emoji" aria-hidden="true">🧠</span>
+                <button class="quiz-card c-amber" data-quiz="trivia" style="--poster:url(images/posters/quiz-trivia-challenge.svg)">
                     <h2>108 · Trivia Challenge</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Science, history, music, sports, food and space. Three levels, with clues when you're stuck.</p>
                     <div class="meta"><span>10 Qs</span><span>Easy → Expert</span><span>Hints</span></div>
@@ -799,7 +788,7 @@
                     currentKey = btn.getAttribute('data-quiz');
                     setLink({ quiz: currentKey });
                     var q = QUIZZES[currentKey];
-                    $('introPill').textContent = q.emoji + ' ' + q.title;
+                    $('introPill').textContent = q.title;
                     $('introTitle').textContent = 'Ready for ' + q.title + '?';
                     $('introLede').textContent = q.lede;
                     $('diffPick').hidden = !!q.noDifficulty;

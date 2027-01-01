@@ -61,7 +61,7 @@
         @media (max-width: 900px) { .quiz-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
         .quiz-card {
             position: relative; text-align: left; cursor: pointer; color: var(--white);
-            background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)), var(--card);
+            background: linear-gradient(90deg, rgba(7,8,13,0.96) 0%, rgba(7,8,13,0.82) 60%, rgba(7,8,13,0.5) 100%), var(--poster) center / cover no-repeat, var(--card);
             border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem 1rem 1rem;
             font: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
             overflow: hidden;
@@ -70,9 +70,6 @@
         .quiz-card { isolation: isolate; }
         .quiz-card:hover, .quiz-card:focus-visible { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 18px 40px -18px var(--c1); border-color: transparent; outline: none; }
         .quiz-card:hover::after { opacity: 0.35; }
-        .quiz-card .emoji { font-size: 2rem; line-height: 1; display: inline-block; animation: bob 3s ease-in-out infinite; }
-        .quiz-card:nth-child(2) .emoji { animation-delay: -1s; }
-        .quiz-card:nth-child(3) .emoji { animation-delay: -2s; }
         @keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
         .quiz-card h2 { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; font-weight: 900; line-height: 1.2; }
         .quiz-card p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
@@ -315,41 +312,36 @@
     <main>
         <!-- HUB: pick a test -->
         <section id="hub">
-            <span class="pill">🧭 Tests about you · 2 to 10 minutes</span>
+            <span class="pill">Tests about you · 2 to 10 minutes</span>
             <h1 class="grad" style="margin-top:0.9rem">Personality tests</h1>
             <p class="lede">Check your IQ, find your personality type out of 16, find the job that suits you, find out which Indian political leader you resemble, or see where you sit on the left–right scale. For fun, not a clinical or scientific assessment.</p>
             <p class="fun-note"><b>Just for fun.</b> Do not take these results too seriously. None of these tests are a real personality, IQ, political or career assessment.</p>
             <div class="quiz-grid">
-                <button class="quiz-card c-lime" data-test="iq">
-                    <span class="emoji" aria-hidden="true">🧩</span>
+                <button class="quiz-card c-lime" data-test="iq" style="--poster:url(images/posters/test-iq.svg)">
                     <h2>301 · IQ Test</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 10 min</p>
                     <p>Number patterns, logic, words and maths. See your estimated score.</p>
                     <div class="meta"><span>15 Qs</span><span>~10 min</span><span>Estimate</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
-                <button class="quiz-card c-pink" data-test="leader">
-                    <span class="emoji" aria-hidden="true">🏛️</span>
+                <button class="quiz-card c-pink" data-test="leader" style="--poster:url(images/posters/test-political-leader.svg)">
                     <h2>302 · Which Indian Political Leader Are You?</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 3 min</p>
                     <p>Answer statements on the economy and society. Get your closest match from 10 leaders.</p>
                     <div class="meta"><span>Quick 10 Qs</span><span>Deep 24 Qs</span></div>
                     <span class="play" aria-hidden="true">Choose →</span>
                 </button>
-                <button class="quiz-card c-cyan" data-test="lr">
-                    <span class="emoji" aria-hidden="true">⚖️</span>
+                <button class="quiz-card c-cyan" data-test="lr" style="--poster:url(images/posters/test-left-right.svg)">
                     <h2>303 · Left or Right?</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 2 min</p>
                     <p>See how far left or right you lean, from 0% (centrist) to 100%.</p>
                     <div class="meta"><span>24 Qs</span><span>~5 min</span><span>Meter</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
-                <button class="quiz-card c-violet" data-test="type">
-                    <span class="emoji" aria-hidden="true">🧬</span>
+                <button class="quiz-card c-violet" data-test="type" style="--poster:url(images/posters/test-16-types.svg)">
                     <h2>304 · 16 Personality Types</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Introvert or extrovert? Thinker or feeler? Find your type out of 16, with a score for each trait.</p>
                     <div class="meta"><span>20 Qs</span><span>~5 min</span><span>16 types</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
-                <button class="quiz-card c-amber" data-test="job">
-                    <span class="emoji" aria-hidden="true">💼</span>
+                <button class="quiz-card c-amber" data-test="job" style="--poster:url(images/posters/test-job.svg)">
                     <h2>305 · Which Job Suits You?</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 3 min</p>
                     <p>Answer 24 questions about what you enjoy. Get job ideas where you are likely to feel at home.</p>
                     <div class="meta"><span>24 Qs</span><span>~5 min</span><span>Career fit</span></div>
@@ -362,7 +354,7 @@
         <!-- PICK: quick or deep for the leader test -->
         <section id="pick" hidden>
             <button class="back-link" data-go="hub">← All tests</button>
-            <span class="pill">🏛️ Which Indian Political Leader Are You?</span>
+            <span class="pill">Which Indian Political Leader Are You?</span>
             <h1 class="grad" style="margin-top:0.9rem; font-size: clamp(1.8rem, 6vw, 3rem)">Choose your test</h1>
             <p class="lede">Both use the same statements. The deep test is more accurate.</p>
             <div class="diff-pick" style="grid-template-columns: 1fr 1fr;">
@@ -380,7 +372,7 @@
         <!-- PICK: quick or deep for the left or right test -->
         <section id="pickLr" hidden>
             <button class="back-link" data-go="hub">← All tests</button>
-            <span class="pill">🧭 Left or Right?</span>
+            <span class="pill">Left or Right?</span>
             <h1 class="grad" style="margin-top:0.9rem; font-size: clamp(1.8rem, 6vw, 3rem)">Choose your test</h1>
             <p class="lede">Both use political statements. The deep test covers more of them and gives a more accurate reading.</p>
             <div class="diff-pick" style="grid-template-columns: 1fr 1fr;">

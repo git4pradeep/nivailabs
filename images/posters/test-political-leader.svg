@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Which Indian political leader are you">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0b12"/><stop offset="0.55" stop-color="#c6ff3d" stop-opacity="0.35"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0.9"/></linearGradient>
+<radialGradient id="glow" cx="0.78" cy="0.3" r="0.6"><stop offset="0" stop-color="#ffc83d" stop-opacity="0.55"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+<pattern id="lines" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="16" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/></pattern>
+</defs>
+<rect width="640" height="400" fill="url(#bg)"/>
+<rect width="640" height="400" fill="url(#glow)"/>
+<rect width="640" height="400" fill="url(#lines)"/>
+<g transform="translate(330 30)" opacity="0.9"><rect x="60" y="180" width="220" height="130" rx="12" fill="#ffc83d" fill-opacity="0.4" stroke="#ffc83d" stroke-width="3"/><rect x="120" y="120" width="100" height="70" rx="6" fill="#fff" fill-opacity="0.85"/><rect x="132" y="136" width="76" height="6" rx="3" fill="#0a0b12" fill-opacity="0.5"/><rect x="132" y="152" width="76" height="6" rx="3" fill="#0a0b12" fill-opacity="0.5"/><rect x="132" y="168" width="76" height="6" rx="3" fill="#0a0b12" fill-opacity="0.5"/><rect x="100" y="222" width="140" height="10" rx="5" fill="#c6ff3d"/><path d="M370 120 L 430 180 L 520 70" fill="none" stroke="#c6ff3d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

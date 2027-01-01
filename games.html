@@ -61,7 +61,7 @@
         @media (max-width: 900px) { .quiz-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
         .quiz-card {
             position: relative; text-align: left; cursor: pointer; color: var(--white);
-            background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)), var(--card);
+            background: linear-gradient(90deg, rgba(7,8,13,0.96) 0%, rgba(7,8,13,0.82) 60%, rgba(7,8,13,0.5) 100%), var(--poster) center / cover no-repeat, var(--card);
             border: 1px solid var(--line); border-radius: 20px; padding: 1.1rem 1rem 1rem;
             font: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
             overflow: hidden;
@@ -70,9 +70,6 @@
         .quiz-card { isolation: isolate; }
         .quiz-card:hover, .quiz-card:focus-visible { transform: translateY(-4px) rotate(-0.4deg); box-shadow: 0 18px 40px -18px var(--c1); border-color: transparent; outline: none; }
         .quiz-card:hover::after { opacity: 0.35; }
-        .quiz-card .emoji { font-size: 2rem; line-height: 1; display: inline-block; animation: bob 3s ease-in-out infinite; }
-        .quiz-card:nth-child(2) .emoji { animation-delay: -1s; }
-        .quiz-card:nth-child(3) .emoji { animation-delay: -2s; }
         @keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
         .quiz-card h2 { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; font-weight: 900; line-height: 1.2; }
         .quiz-card p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
@@ -240,22 +237,20 @@
 
     <main>
         <section>
-            <span class="pill">🎮 Games</span>
+            <span class="pill">Games</span>
             <h1 class="grad" style="margin-top:0.9rem">Games</h1>
             <p class="lede">Pick a section, then a game. Everything runs in your browser.</p>
 
             <h2 class="section-title">🃏 Card Games</h2>
             <p class="section-lede">Classic card games, played online.</p>
             <div class="quiz-grid">
-                <a class="quiz-card c-lime" href="/cards.html">
-                    <span class="emoji" aria-hidden="true">🃏</span>
+                <a class="quiz-card c-lime" href="/cards.html" style="--poster:url(images/posters/game-least-count.svg)">
                     <h2>201 · Least Count</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 10 min</p>
                     <p>Keep your hand total low, then call Show at the right moment. Play against three computer players.</p>
                     <div class="meta"><span>vs computer</span><span>3 players</span><span>Classic</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </a>
-                <a class="quiz-card c-pink" href="/cards-room.html">
-                    <span class="emoji" aria-hidden="true">👥</span>
+                <a class="quiz-card c-pink" href="/cards-room.html" style="--poster:url(images/posters/game-least-count-friends.svg)">
                     <h2>202 · Least Count with friends</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 15 min</p>
                     <p>Create a table, share the link, and play with 2 to 10 players.</p>
                     <div class="meta"><span>Multiplayer</span><span>2–10 players</span></div>
@@ -266,15 +261,13 @@
             <h2 class="section-title">🧩 Puzzle &amp; Board</h2>
             <p class="section-lede">Think a little, then play.</p>
             <div class="quiz-grid">
-                <a class="quiz-card c-cyan" href="/memory.html">
-                    <span class="emoji" aria-hidden="true">🧩</span>
+                <a class="quiz-card c-cyan" href="/memory.html" style="--poster:url(images/posters/game-memory-match.svg)">
                     <h2>203 · Memory Match</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 3 min</p>
                     <p>Flip two cards at a time and find all eight pairs in as few moves as you can.</p>
                     <div class="meta"><span>16 cards</span><span>Solo</span><span>Timed</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </a>
-                <a class="quiz-card c-violet" href="/tictactoe.html">
-                    <span class="emoji" aria-hidden="true">❌</span>
+                <a class="quiz-card c-violet" href="/tictactoe.html" style="--poster:url(images/posters/game-tictactoe.svg)">
                     <h2>204 · Tic-Tac-Toe</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 2 min</p>
                     <p>You are X. The computer is O and never misses a winning move, so a draw is a good result.</p>
                     <div class="meta"><span>vs computer</span><span>Quick</span></div>
@@ -285,8 +278,7 @@
             <h2 class="section-title">🕹️ Arcade</h2>
             <p class="section-lede">Fast, simple, and hard to put down.</p>
             <div class="quiz-grid">
-                <a class="quiz-card c-amber" href="/snake.html">
-                    <span class="emoji" aria-hidden="true">🐍</span>
+                <a class="quiz-card c-amber" href="/snake.html" style="--poster:url(images/posters/game-snake.svg)">
                     <h2>205 · Snake</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Eat the food to grow. Do not hit the walls or your own tail. Beat your best score.</p>
                     <div class="meta"><span>Arrow keys</span><span>Touch pad</span><span>High score</span></div>

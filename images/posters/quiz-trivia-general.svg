@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Trivia General">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0b12"/><stop offset="0.55" stop-color="#3de3ff" stop-opacity="0.35"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0.9"/></linearGradient>
+<radialGradient id="glow" cx="0.78" cy="0.3" r="0.6"><stop offset="0" stop-color="#c6ff3d" stop-opacity="0.55"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0"/></radialGradient>
+<pattern id="lines" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="16" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/></pattern>
+</defs>
+<rect width="640" height="400" fill="url(#bg)"/>
+<rect width="640" height="400" fill="url(#glow)"/>
+<rect width="640" height="400" fill="url(#lines)"/>
+<g transform="translate(330 30)" opacity="0.9"><polygon points="150.0,0.0 168.5,56.8 207.4,11.4 202.8,71.0 256.1,43.9 229.0,97.2 288.6,92.6 243.2,131.5 300.0,150.0 243.2,168.5 288.6,207.4 229.0,202.8 256.1,256.1 202.8,229.0 207.4,288.6 168.5,243.2 150.0,300.0 131.5,243.2 92.6,288.6 97.2,229.0 43.9,256.1 71.0,202.8 11.4,207.4 56.8,168.5 0.0,150.0 56.8,131.5 11.4,92.6 71.0,97.2 43.9,43.9 97.2,71.0 92.6,11.4 131.5,56.8" fill="#c6ff3d" fill-opacity="0.25" stroke="#c6ff3d" stroke-opacity="0.7" stroke-width="3"/><circle cx="150" cy="150" r="60" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="6 10"/><circle cx="150" cy="150" r="28" fill="#c6ff3d"/></g>
+</svg>
