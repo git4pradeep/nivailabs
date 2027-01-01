@@ -291,7 +291,7 @@
                     <div class="ac-opts" id="sizes">
                         <button class="ac-opt" data-n="5">
                             <b>Chinna Asta · చిన్న అష్టా</b>
-                            <span>Small Asta · 5 × 5 · 5 gavvalu</span>
+                            <span>Small Asta · 5 × 5 · 5 pikkalu</span>
                         </button>
                         <button class="ac-opt" data-n="7">
                             <b>Pedda Asta · పెద్ద అష్టా</b>
@@ -321,7 +321,7 @@
                 </div>
                 <div class="panel">
                     <ul class="rules">
-                        <li><b>Throw · విసరడం:</b> Pedda Asta: 7 split seeds (పిక్కలు). Count the flat sides facing up: 7 up counts 7, 0 up counts 14, and both give another throw. Chinna Asta: 5 cowries (గవ్వలు); none up counts 8.</li>
+                        <li><b>Throw · విసరడం:</b> Pedda Asta: 7 split seeds (పిక్కలు). Count the flat sides facing up: 7 up counts 7, 0 up counts 14, and both give another throw. Chinna Asta: 5 pikkalu (పిక్కలు); none up counts 8.</li>
                         <li><b>Move · కదలిక:</b> a piece leaves home with its roll and goes round the board. It needs an exact roll to reach home.</li>
                         <li><b>Capture · కొట్టడం:</b> landing on another player's piece sends it home. Pedda Asta: pieces on the marked (X) squares cannot be captured.</li>
                         <li><b>Extra throw:</b> see the throw rules above.</li>
@@ -663,6 +663,12 @@
                 S.turn = 0; S.over = false; S.lastRoll = null;
                 $('log').replaceChildren();
                 $('cowries').replaceChildren();
+                for (var c = 0; c < S.cowries; c++) {
+                    var seed = document.createElement('span');
+                    seed.className = 'cowrie';
+                    seed.textContent = '○';
+                    $('cowries').appendChild(seed);
+                }
                 $('rollText').textContent = 'Roll · విసిరిన సంఖ్య: –';
                 show('setup', false); show('over', false); show('table', true);
                 refresh();
