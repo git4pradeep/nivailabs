@@ -3,112 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Niv AI Labs | Explore</title>
-    <meta name="description" content="Niv AI Labs: explore Telugu movies, play quizzes and card games like Least Count.">
+    <title>Niv AI Labs | Telugu movies, quizzes and games</title>
+    <meta name="description" content="Niv AI Labs: Telugu movies in theatres and on OTT, movie recommendations, trivia quizzes, card and board games, and personality tests.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nivailabs.online/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Niv AI Labs">
-    <meta property="og:title" content="Niv AI Labs | Explore">
-    <meta property="og:description" content="Explore Telugu movies, quizzes and card games.">
+    <meta property="og:title" content="Niv AI Labs | Telugu movies, quizzes and games">
+    <meta property="og:description" content="Telugu movies in theatres and on OTT, recommendations, quizzes, games and personality tests.">
     <meta property="og:url" content="https://nivailabs.online/">
     <link rel="icon" href="/images/fevicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --ink: #07080d; --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff; --white: #f5f7ff; --muted: #9aa3bd; }
+        :root {
+            --ink: #07080d; --card: #11131c; --line: rgba(255,255,255,0.09);
+            --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff; --amber: #ffc83d;
+            --white: #f5f7ff; --muted: #9aa3bd; --good: #38f5a0;
+        }
         * { box-sizing: border-box; }
-        html, body { height: 100%; margin: 0; }
-        body {
-            font-family: 'Outfit', system-ui, sans-serif;
-            background: var(--ink);
-            color: var(--white);
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, -30px) scale(1.12); } }
+        html, body { margin: 0; min-height: 100%; }
+        body { font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+        [hidden] { display: none !important; }
+        main { max-width: 1100px; margin: 0 auto; padding: 2.2rem 1.25rem 3rem; }
+        a { color: inherit; }
 
-        .wrap { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem 1.25rem; }
-
-        .pill {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.45rem 0.95rem; border-radius: 999px;
-            background: rgba(198, 255, 61, 0.1); border: 1px solid rgba(198, 255, 61, 0.45);
-            color: var(--lime); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.04em;
-        }
-        .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); animation: blink 1.4s infinite; }
-        @keyframes blink { 50% { opacity: 0.2; } }
-
-        h1 {
-            font-size: clamp(1.8rem, 3.4vw, 3.6rem);
-            font-weight: 900; line-height: 0.95; margin: 1.1rem 0 0.4rem; letter-spacing: -0.02em;
-        }
-        .grad {
-            background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--violet), var(--lime));
-            background-size: 300% 100%;
-            -webkit-background-clip: text; background-clip: text; color: transparent;
-            animation: shine 6s linear infinite;
-        }
+        .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.9rem; border-radius: 999px; background: rgba(198,255,61,0.1); border: 1px solid rgba(198,255,61,0.45); color: var(--lime); font-weight: 700; font-size: 0.85rem; }
+        h1 { font-size: clamp(2.1rem, 5.2vw, 3.8rem); font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; margin: 1rem 0 0.8rem; max-width: 16ch; }
+        .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
         @keyframes shine { to { background-position: 300% 0; } }
+        .lede { color: var(--muted); font-size: 1.08rem; line-height: 1.6; max-width: 40rem; margin: 0; }
 
-        .te { font-size: clamp(1.2rem, 3.5vw, 1.8rem); color: var(--muted); margin: 0.2rem 0 1.4rem; }
-        .lede { max-width: 34rem; color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0 auto 2rem; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.3rem; border-radius: 14px; font-weight: 900; text-decoration: none; font-size: 1rem; }
+        .btn.primary { background: var(--lime); color: var(--ink); }
+        .btn.alt { box-shadow: inset 0 0 0 2px var(--pink); color: var(--white); }
+        .btn.alt:hover { background: rgba(255,61,154,0.12); }
+        .btn.primary:hover { filter: brightness(1.06); }
+        .btn:focus-visible, .area:focus-visible, .theatre a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 
-        .cta {
-            display: inline-flex; align-items: center; gap: 0.6rem;
-            padding: 1rem 1.6rem; border-radius: 16px;
-            background: var(--lime); color: var(--ink);
-            font-weight: 900; font-size: 1.1rem; text-decoration: none;
-            box-shadow: 0 0 0 0 rgba(198, 255, 61, 0.6);
-            animation: pulse 2.4s infinite;
-            transition: transform 0.15s ease;
+        .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 2.2rem; }
+        .stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0.9rem 1rem; }
+        .stat b { display: block; font-size: 2rem; font-weight: 900; line-height: 1; color: var(--lime); }
+        .stat span { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 0.35rem; font-weight: 600; }
+
+        .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 2.6rem 0 0.9rem; flex-wrap: wrap; }
+        .sec-head h2 { margin: 0; font-size: 1.45rem; font-weight: 900; letter-spacing: -0.01em; }
+        .sec-head a { color: var(--lime); font-weight: 700; text-decoration: none; }
+        .sec-head p { margin: 0; color: var(--muted); width: 100%; font-size: 0.95rem; }
+
+        .theatre { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; }
+        .theatre a { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform 0.18s ease, border-color 0.18s ease; }
+        .theatre a:hover { transform: translateY(-3px); border-color: rgba(198,255,61,0.45); }
+        .theatre img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #0b0d16; }
+        .theatre .t { padding: 0.5rem 0.6rem 0.6rem; font-weight: 800; font-size: 0.85rem; line-height: 1.25; }
+        .theatre .r { display: inline-block; margin: 0 0.6rem 0.6rem; font-size: 0.75rem; font-weight: 900; color: var(--ink); background: var(--lime); border-radius: 999px; padding: 0.1rem 0.45rem; }
+
+        .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+        .area {
+            position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 200px;
+            padding: 1.1rem; border-radius: 20px; border: 1px solid var(--line); text-decoration: none; overflow: hidden; isolation: isolate;
+            background: linear-gradient(90deg, rgba(7,8,13,0.96) 0%, rgba(7,8,13,0.8) 60%, rgba(7,8,13,0.55) 100%), var(--poster) center / cover no-repeat, var(--card);
+            transition: transform 0.18s ease, border-color 0.18s ease;
         }
-        .cta:hover { transform: translateY(-2px) scale(1.02); }
-        .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
-        .cta.alt { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px var(--pink); animation: none; }
-        .cta.alt:hover { background: rgba(255,61,154,0.12); }
-        .cta:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(198, 255, 61, 0.55); } 70% { box-shadow: 0 0 0 18px rgba(198, 255, 61, 0); } 100% { box-shadow: 0 0 0 0 rgba(198, 255, 61, 0); } }
+        .area:hover { transform: translateY(-4px); border-color: rgba(198,255,61,0.45); }
+        .area .no { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); }
+        .area h3 { margin: 0.3rem 0 0.35rem; font-size: 1.25rem; font-weight: 900; line-height: 1.15; }
+        .area p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; max-width: 26rem; }
+        .area .go { margin-top: 0.7rem; font-weight: 800; color: var(--cyan); font-size: 0.9rem; }
 
-        .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 2rem; }
-        .chips span {
-            padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
-            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .ticker { position: relative; z-index: 1; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.35); }
-        .ticker-track { display: inline-block; padding: 0.8rem 0; animation: scroll 22s linear infinite; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; color: var(--muted); }
+        .ticker { margin-top: 3rem; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.35); }
+        .ticker-track { display: inline-block; padding: 0.8rem 0; animation: scroll 30s linear infinite; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; color: var(--muted); }
         .ticker-track b { color: var(--lime); font-weight: 800; margin: 0 1.2rem; }
         @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-        footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1rem; }
+        footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.4rem 1rem 2rem; }
         footer a { color: var(--lime); text-decoration: none; }
 
+        @media (max-width: 900px) {
+            .theatre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            main { padding: 1.4rem 1rem 2.4rem; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stat b { font-size: 1.6rem; }
+            .theatre { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+            .areas { grid-template-columns: 1fr; }
+            .btn { width: 100%; justify-content: center; }
+            .cta-row { flex-direction: column; }
+        }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
-        }
-            /* Top tab bar, same tabs as the other pages */
-        .home-nav { position: sticky; top: 0; z-index: 20; background: rgba(7, 8, 13, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(198, 255, 61, 0.35); }
-        .home-nav-in { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-        .home-logo { display: flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; flex-shrink: 0; }
-        .home-logo img { height: 34px; width: auto; }
-        .home-logo .logo-ai { color: var(--lime); margin-left: 0.2rem; }
-        .home-logo .logo-labs { color: var(--muted); margin-left: 0.2rem; }
-        .home-nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-        .home-nav a { color: rgba(245, 247, 255, 0.72); text-decoration: none; font-weight: 700; padding: 1.1rem 0; border-bottom: 2px solid transparent; display: inline-block; }
-        .home-nav a:hover { color: var(--white); }
-        .home-nav a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
-        @media (max-width: 640px) {
-            .home-nav-in { flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 0.55rem 1rem 0; }
-            .home-logo { justify-content: center; }
-            .home-nav ul { justify-content: center; gap: 1.1rem; }
-            .home-nav a { padding: 0.6rem 0; font-size: 0.9rem; }
-            .cta-row { flex-direction: column; align-items: center; }
-            .wrap { min-width: 0; width: 100%; box-sizing: border-box; }
-            .cta { white-space: normal; text-align: center; width: 100%; max-width: 21rem; box-sizing: border-box; }
         }
     </style>
     <link rel="stylesheet" href="/site-header.css">
@@ -130,7 +117,7 @@
             <nav aria-label="Primary">
                 <ul class="nav-links" id="navLinks">
                     <li><a href="/" aria-current="page">Home</a></li>
-                    <li><a href="/fun.html">Movies</a></li>
+                    <li><a href="/movies.html">Movies</a></li>
                     <li><a href="/recommend.html">Recommend</a></li>
                     <li><a href="/quizzes.html">Quizzes</a></li>
                     <li><a href="/games.html">Games</a></li>
@@ -141,34 +128,134 @@
         </div>
     </header>
 
-    <main class="wrap">
-        <span class="pill"><span class="dot" aria-hidden="true"></span> Niv AI Labs · Explore</span>
-        <h1><span class="grad">Explore below</span> while we build something new.</h1>
-        <p class="te">త్వరలో వస్తోంది</p>
-        <p class="lede">Telugu movies, quizzes and card games, all in one place. Pick one and start.</p>
+    <main>
+        <span class="pill">Niv AI Labs</span>
+        <h1><span class="grad">Telugu movies</span> and games, in one place.</h1>
+        <p class="lede">See what is in theatres and on OTT, get picks based on a movie you liked, then test your trivia, play a card game or take a personality test.</p>
         <div class="cta-row">
-            <a class="cta" href="/fun.html">🎬 Explore Telugu Movies list <span aria-hidden="true">→</span></a>
-            <a class="cta alt" href="/quizzes.html">🧠 Play Quizzes <span aria-hidden="true">→</span></a>
-            <a class="cta alt" href="/games.html">🃏 Games <span aria-hidden="true">→</span></a>
-            <a class="cta alt" href="/personality.html">🧭 Personality Tests <span aria-hidden="true">→</span></a>
+            <a class="btn primary" href="/movies.html">Browse Telugu movies <span aria-hidden="true">→</span></a>
+            <a class="btn alt" href="/recommend.html">Get recommendations</a>
+            <a class="btn alt" href="/quizzes.html">Play a quiz</a>
         </div>
-        <div class="chips" aria-label="What you will find">
-            <span>🎬 In theatres</span>
-            <span>📺 On OTT</span>
-            <span>⭐ Ratings</span>
-            <span>🔥 Recommended</span>
-            <span>🗓️ Upcoming</span>
+
+        <div class="stats" aria-label="Telugu movie list at a glance">
+            <div class="stat"><b id="statTheatres">—</b><span>In theatres now</span></div>
+            <div class="stat"><b id="statOtt">—</b><span>On OTT now</span></div>
+            <div class="stat"><b id="statUpcoming">—</b><span>Coming to OTT</span></div>
+            <div class="stat"><b id="statTitles">—</b><span>Telugu titles tracked</span></div>
+        </div>
+
+        <section id="theatreSection" hidden>
+            <div class="sec-head">
+                <h2>In theatres now</h2>
+                <a href="/movies.html">See all movies →</a>
+            </div>
+            <div class="theatre" id="theatreGrid"></div>
+        </section>
+
+        <div class="sec-head">
+            <h2>Explore</h2>
+            <p>Everything on the site, by section.</p>
+        </div>
+        <div class="areas">
+            <a class="area" href="/movies.html" style="--poster:url(images/posters/quiz-telugu-trivia.svg)">
+                <span class="no">Movies</span>
+                <h3>Telugu movie list</h3>
+                <p>Theatre and OTT releases, ratings, cast, directors and where to watch.</p>
+                <span class="go">Open →</span>
+            </a>
+            <a class="area" href="/recommend.html" style="--poster:url(images/posters/home-recommend.svg)">
+                <span class="no">Recommend</span>
+                <h3>Find your next movie</h3>
+                <p>Tell us a movie you liked and get films with a similar genre and good reviews.</p>
+                <span class="go">Open →</span>
+            </a>
+            <a class="area" href="/quizzes.html" style="--poster:url(images/posters/quiz-trivia-general.svg)">
+                <span class="no">Quizzes · 8</span>
+                <h3>Trivia and quizzes</h3>
+                <p>Team trivia, Telugu movies and songs, countries, capitals, flags and more.</p>
+                <span class="go">Open →</span>
+            </a>
+            <a class="area" href="/games.html" style="--poster:url(images/posters/game-in-between.svg)">
+                <span class="no">Games · 5</span>
+                <h3>Card and board games</h3>
+                <p>In-Between, Least Count with friends, Memory Match, Tic-Tac-Toe and Snake.</p>
+                <span class="go">Open →</span>
+            </a>
+            <a class="area" href="/personality.html" style="--poster:url(images/posters/test-iq.svg)">
+                <span class="no">Personality tests · 5</span>
+                <h3>Just for fun</h3>
+                <p>IQ test, 16 personality types, left or right, job fit and political leaders.</p>
+                <span class="go">Open →</span>
+            </a>
+            <a class="area" href="/about.html" style="--poster:url(images/posters/test-16-types.svg)">
+                <span class="no">About</span>
+                <h3>About Niv AI Labs</h3>
+                <p>What the site is, how the data is collected and who makes it.</p>
+                <span class="go">Read more →</span>
+            </a>
         </div>
     </main>
 
     <div class="ticker" aria-hidden="true">
         <div class="ticker-track">
-            <b>Telugu movies</b> Coming soon <b>✦</b> Ratings you can trust <b>✦</b> OTT drops <b>✦</b> Theatre picks <b>✦</b> Telugu movies <b>✦</b> Coming soon <b>✦</b> Ratings you can trust <b>✦</b> OTT drops <b>✦</b> Theatre picks <b>✦</b>
+            <b>Telugu movies</b> Theatres <b>✦</b> OTT <b>✦</b> Recommendations <b>✦</b> Quizzes <b>✦</b> Card games <b>✦</b> Personality tests <b>✦</b> Telugu movies <b>✦</b> Theatres <b>✦</b> OTT <b>✦</b> Recommendations <b>✦</b> Quizzes <b>✦</b> Card games <b>✦</b> Personality tests <b>✦</b>
         </div>
     </div>
 
     <footer>
-        &copy; 2026 Niv AI. All rights reserved.
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/about.html">About</a>
     </footer>
+
+    <script>
+        (function () {
+            function $(id) { return document.getElementById(id); }
+            function esc(s) { return String(s == null ? '' : s); }
+
+            fetch('/data/telugu-movies.json', { cache: 'no-cache' })
+                .then(function (r) { if (!r.ok) { throw new Error('list'); } return r.json(); })
+                .then(function (d) {
+                    var movies = d.movies || [];
+                    function count(flag) {
+                        return movies.filter(function (m) { return !!m[flag]; }).length;
+                    }
+                    $('statTheatres').textContent = count('now_in_theatres');
+                    $('statOtt').textContent = count('now_on_ott');
+                    $('statUpcoming').textContent = count('upcoming_ott');
+                    $('statTitles').textContent = movies.length;
+
+                    var now = movies
+                        .filter(function (m) { return m.now_in_theatres && m.poster; })
+                        .sort(function (a, b) { return (b.theatre_date || '').localeCompare(a.theatre_date || ''); })
+                        .slice(0, 6);
+                    if (!now.length) { return; }
+
+                    var grid = $('theatreGrid');
+                    now.forEach(function (m) {
+                        var a = document.createElement('a');
+                        a.href = '/movies.html';
+                        a.setAttribute('aria-label', esc(m.title) + ' — see all movies');
+                        var img = document.createElement('img');
+                        img.src = m.poster;
+                        img.alt = '';
+                        img.loading = 'lazy';
+                        a.appendChild(img);
+                        var t = document.createElement('div');
+                        t.className = 't';
+                        t.textContent = esc(m.title);
+                        a.appendChild(t);
+                        if (m.rating && m.rating > 0) {
+                            var r = document.createElement('span');
+                            r.className = 'r';
+                            r.textContent = Number(m.rating).toFixed(1) + ' / 10';
+                            a.appendChild(r);
+                        }
+                        grid.appendChild(a);
+                    });
+                    $('theatreSection').hidden = false;
+                })
+                .catch(function () { /* keep the dashes and hide the theatre row */ });
+        })();
+    </script>
 </body>
 </html>

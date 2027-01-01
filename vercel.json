@@ -8,7 +8,12 @@
   "redirects": [
     {
       "source": "/weekend-fun.html",
-      "destination": "/fun.html",
+      "destination": "/movies.html",
+      "permanent": true
+    },
+    {
+      "source": "/fun.html",
+      "destination": "/movies.html",
       "permanent": true
     }
   ],

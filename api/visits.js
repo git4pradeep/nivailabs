@@ -1,7 +1,7 @@
 'use strict';
 // Site visit counts. Routes (under /api/visits):
-//   POST { page }        -> adds one visit for that page today. Page is a path such as "/fun.html".
-//   GET  ?days=30        -> { days: { "YYYY-MM-DD": { "/fun.html": n, ... } }, total: { "/fun.html": n } }
+//   POST { page }        -> adds one visit for that page today. Page is a path such as "/movies.html".
+//   GET  ?days=30        -> { days: { "YYYY-MM-DD": { "/movies.html": n, ... } }, total: { "/movies.html": n } }
 // Only page paths are stored: no IP address, no cookie, no user details.
 //
 // Storage: the same Upstash Redis as the other APIs (see api/cards.js).
