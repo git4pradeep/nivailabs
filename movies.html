@@ -556,7 +556,43 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
-    </style>
+    
+        /* Cream theme: the dark-theme colours above are light text on dark tiles. Cream gets dark text. */
+        html[data-theme="cream"] body { background: #f7f1e3; color: #2a2118; }
+        html[data-theme="cream"] header { background: rgba(247, 241, 227, 0.9); border-bottom-color: rgba(91, 122, 12, 0.35); }
+        html[data-theme="cream"] footer { background: #efe8d6; color: #6e604c; }
+        html[data-theme="cream"] .hero-line .intro, html[data-theme="cream"] .meta-line .intro,
+        html[data-theme="cream"] .panel-note, html[data-theme="cream"] .meta, html[data-theme="cream"] .page-note,
+        html[data-theme="cream"] .detail dt, html[data-theme="cream"] .vote button { color: #6e604c; }
+        html[data-theme="cream"] .intro, html[data-theme="cream"] .summary, html[data-theme="cream"] .sheet td { color: #4a3f31; }
+        html[data-theme="cream"] .eyebrow, html[data-theme="cream"] .sheet td.pick { color: #5b7a0c; }
+        html[data-theme="cream"] .tabs { background: rgba(70, 50, 20, 0.05); border-color: rgba(70, 50, 20, 0.14); }
+        html[data-theme="cream"] .tab { color: #6e604c; }
+        html[data-theme="cream"] .tab:hover { color: #2a2118; background: rgba(70, 50, 20, 0.07); }
+        html[data-theme="cream"] .count { color: #6e604c; background: rgba(70, 50, 20, 0.1); }
+        html[data-theme="cream"] .year, html[data-theme="cream"] .title, html[data-theme="cream"] .sheet td.name,
+        html[data-theme="cream"] .sheet th, html[data-theme="cream"] .sheet th.sortable:hover,
+        html[data-theme="cream"] .sheet th[aria-sort="ascending"], html[data-theme="cream"] .sheet th[aria-sort="descending"] { color: #2a2118; }
+        html[data-theme="cream"] .month { color: #0b7a94; }
+        html[data-theme="cream"] .rating { color: #2a2118; background: rgba(70, 50, 20, 0.08); border-color: rgba(70, 50, 20, 0.18); }
+        html[data-theme="cream"] .chip { background: rgba(70, 50, 20, 0.07); color: #2a2118; }
+        html[data-theme="cream"] .chip.date { background: rgba(11, 122, 148, 0.14); color: #075e7d; }
+        html[data-theme="cream"] .chip.lang { background: rgba(198, 40, 40, 0.1); color: #8a1f1f; }
+        html[data-theme="cream"] .chip.abroad { background: rgba(91, 122, 12, 0.14); color: #4a6308; }
+        html[data-theme="cream"] .empty { background: rgba(70, 50, 20, 0.04); border-color: rgba(70, 50, 20, 0.25); color: #6e604c; }
+        html[data-theme="cream"] .search input::placeholder { color: #8a7a62; }
+        html[data-theme="cream"] .search button.clear { background: rgba(70, 50, 20, 0.08); color: #2a2118; }
+        html[data-theme="cream"] .vote button { background: rgba(70, 50, 20, 0.05); border-color: rgba(70, 50, 20, 0.16); }
+        html[data-theme="cream"] .vote button:hover { color: #2a2118; }
+        html[data-theme="cream"] .sheet tbody tr:hover td { background: rgba(70, 50, 20, 0.05); }
+        html[data-theme="cream"] .search { background: #fffdf7; border-color: rgba(70, 50, 20, 0.18); }
+        html[data-theme="cream"] .search input { color: #2a2118; }
+        html[data-theme="cream"] .toolbar select { background: #fffdf7; color: #2a2118; border-color: rgba(70, 50, 20, 0.2); }
+        html[data-theme="cream"] .toolbar select option { background: #fffdf7; color: #2a2118; }
+        html[data-theme="cream"] .view-toggle { background: rgba(70, 50, 20, 0.05); border-color: rgba(70, 50, 20, 0.14); }
+        html[data-theme="cream"] .view-toggle button { color: #6e604c; }
+        html[data-theme="cream"] .search button.clear { color: #2a2118; }
+</style>
 <style>
         /* Logo: same look as the Quizzes and Cards pages */
         header .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 900; text-decoration: none; flex-shrink: 0; }

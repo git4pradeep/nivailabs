@@ -42,3 +42,15 @@ html[data-theme="cream"] header.site-header .hamburger span { background: #2a211
 @media (max-width: 640px) {
     .theme-toggle { font-size: 0.75rem; padding: 0.35rem 0.6rem; margin-left: 0.4rem; }
 }
+
+/* Poster cards (quizzes, games, tests, home sections) keep a dark picture behind the text in
+   both themes, so their text stays light in cream too. */
+html[data-theme="cream"] .quiz-card,
+html[data-theme="cream"] .area {
+    --white: #f5f7ff; --muted: #c9cfe0; --lime: #c6ff3d; --cyan: #3de3ff;
+    --pink: #ff3d9a; --amber: #ffc83d; --violet: #7b5cff;
+    color: #f5f7ff;
+}
+html[data-theme="cream"] .quiz-card p,
+html[data-theme="cream"] .quiz-card .eta,
+html[data-theme="cream"] .area p { color: #c9cfe0 !important; }
