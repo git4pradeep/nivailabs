@@ -404,7 +404,47 @@
             function buildBoard() {
                 var svg = $('board');
                 svg.replaceChildren();
-                // Unnamed squares get the same glow and line texture as the game posters.
+                // Every square shows a picture: named squares show the picture for their name (the name
+                // stays as a hover tooltip), unnamed squares show a generic motif. Pictures are simple SVG
+                // shapes on a 100 x 100 grid.
+                var ART = {
+                    flame: '<path d="M50 10 C62 30 76 42 70 64 C66 80 58 88 50 88 C38 88 28 78 30 62 C32 50 40 46 42 32 C50 42 50 46 50 46 C56 38 52 24 50 10 Z"/>',
+                    snake: '<path d="M18 82 C6 62 38 58 40 44 C42 30 14 30 20 16 C26 4 52 8 60 24 C68 40 92 40 86 56 C80 72 60 62 64 76" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/><circle cx="18" cy="82" r="7"/>',
+                    fish: '<ellipse cx="44" cy="50" rx="30" ry="18"/><path d="M70 50 L92 34 L92 66 Z"/><circle cx="30" cy="46" r="3.5" fill="#0b0d1a"/>',
+                    dog: '<path d="M32 50 Q16 48 14 32" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><rect x="30" y="44" width="44" height="22" rx="11"/><rect x="34" y="58" width="7" height="24" rx="3.5"/><rect x="42" y="58" width="7" height="24" rx="3.5"/><rect x="62" y="58" width="7" height="24" rx="3.5"/><rect x="68" y="58" width="7" height="24" rx="3.5"/><path d="M62 46 L72 30 L80 32 L72 50 Z"/><ellipse cx="78" cy="30" rx="11" ry="9"/><path d="M86 26 Q97 27 97 33 Q96 37 86 36 Z"/><path d="M74 24 Q68 32 78 36 Q81 28 76 21 Z"/>',
+                    frog: '<ellipse cx="50" cy="58" rx="32" ry="18"/><circle cx="32" cy="38" r="11"/><circle cx="68" cy="38" r="11"/><circle cx="32" cy="38" r="4" fill="#0b0d1a"/><circle cx="68" cy="38" r="4" fill="#0b0d1a"/>',
+                    lyre: '<path d="M30 30 Q16 52 34 74 L66 74 Q84 52 70 30 Z" fill="none" stroke="#ffd166" stroke-width="5"/><path d="M40 32 V72 M50 32 V72 M60 32 V72" fill="none" stroke="#ffd166" stroke-width="2.5"/><path d="M28 28 H72" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>',
+                    temple: '<path d="M50 12 L90 40 L10 40 Z"/><rect x="14" y="44" width="72" height="7"/><rect x="22" y="54" width="9" height="28"/><rect x="45" y="54" width="9" height="28"/><rect x="69" y="54" width="9" height="28"/><rect x="10" y="84" width="80" height="7"/>',
+                    cow: '<ellipse cx="46" cy="52" rx="30" ry="18"/><circle cx="80" cy="34" r="13"/><path d="M72 26 L66 10 L77 22 Z M88 22 L94 10 L84 22 Z"/><rect x="28" y="64" width="7" height="22"/><rect x="58" y="64" width="7" height="22"/>',
+                    altar: '<path d="M18 88 L82 88 L68 68 L32 68 Z"/><path d="M50 8 C62 28 70 36 66 50 C64 58 58 62 50 62 C42 62 36 58 36 50 C36 40 42 36 42 28 C48 34 50 38 50 38 C52 30 50 20 50 8 Z"/>',
+                    demon: '<path d="M20 34 L30 10 L42 30 Z M80 34 L70 10 L58 30 Z"/><ellipse cx="50" cy="56" rx="30" ry="28"/><circle cx="38" cy="50" r="5" fill="#0b0d1a"/><circle cx="62" cy="50" r="5" fill="#0b0d1a"/><path d="M34 72 L42 66 L50 74 L58 66 L66 72 L60 80 L40 80 Z" fill="#0b0d1a"/>',
+                    sage: '<circle cx="50" cy="24" r="11"/><path d="M50 38 Q38 50 30 60 L70 60 Q62 50 50 38 Z"/><path d="M16 74 Q50 52 84 74 Q50 86 16 74 Z"/>',
+                    donkey: '<ellipse cx="44" cy="54" rx="28" ry="16"/><circle cx="74" cy="36" r="12"/><path d="M66 28 L58 8 L70 24 Z M82 26 L90 6 L86 28 Z"/><rect x="26" y="62" width="6" height="26"/><rect x="56" y="62" width="6" height="26"/>',
+                    cloud: '<path d="M30 70 Q12 70 16 54 Q20 42 36 46 Q40 30 58 34 Q76 36 74 54 Q90 50 88 66 Q86 72 76 72 Z"/><path d="M80 6 L83 14 L91 14 L85 19 L87 27 L80 22 L73 27 L75 19 L69 14 L77 14 Z"/>',
+                    lamp: '<path d="M18 58 L82 58 Q76 82 50 82 Q24 82 18 58 Z"/><path d="M50 58 Q34 42 50 18 Q66 42 50 58 Z"/>',
+                    fox: '<path d="M22 20 L40 40 L50 36 L60 40 L78 20 L78 56 Q50 86 22 56 Z"/><path d="M40 54 L50 64 L60 54 L50 74 Z" fill="#0b0d1a"/>',
+                    leopard: '<circle cx="50" cy="56" r="30"/><path d="M22 36 L30 14 L44 32 Z M78 36 L70 14 L56 32 Z"/><circle cx="36" cy="50" r="4" fill="#0b0d1a"/><circle cx="62" cy="50" r="4" fill="#0b0d1a"/><circle cx="50" cy="68" r="4" fill="#0b0d1a"/><circle cx="30" cy="66" r="3" fill="#0b0d1a"/><circle cx="70" cy="66" r="3" fill="#0b0d1a"/>',
+                    book: '<path d="M50 30 Q34 20 12 26 L12 76 Q34 70 50 80 Q66 70 88 76 L88 26 Q66 20 50 30 Z"/><path d="M50 30 L50 80" fill="none" stroke="#0b0d1a" stroke-width="3"/>',
+                    lotus: '<path d="M50 72 Q30 60 34 38 Q42 48 50 42 Q58 48 66 38 Q70 60 50 72 Z"/><path d="M50 72 Q18 62 20 34 Q34 42 42 54 Z"/><path d="M50 72 Q82 62 80 34 Q66 42 58 54 Z"/><path d="M12 80 Q50 92 88 80 Q50 84 12 80 Z"/>',
+                    tree: '<rect x="46" y="58" width="8" height="30"/><path d="M50 10 Q84 20 78 48 Q74 62 50 62 Q26 62 22 48 Q16 20 50 10 Z"/>',
+                    croc: '<path d="M6 58 Q28 40 60 50 L94 46 Q86 58 94 68 Q62 72 40 68 Q20 74 6 58 Z"/><circle cx="26" cy="52" r="3" fill="#0b0d1a"/>',
+                    sun: '<circle cx="50" cy="50" r="20"/><path d="M50 12 V24 M50 76 V88 M12 50 H24 M76 50 H88 M24 24 L32 32 M76 76 L68 68 M76 24 L68 32 M24 76 L32 68" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>',
+                    flute: '<rect x="12" y="44" width="76" height="11" rx="5.5" transform="rotate(-20 50 50)"/><circle cx="40" cy="48" r="2.5" fill="#0b0d1a"/><circle cx="54" cy="44" r="2.5" fill="#0b0d1a"/><circle cx="66" cy="40" r="2.5" fill="#0b0d1a"/>',
+                    crown: '<path d="M14 72 L14 34 L34 52 L50 22 L66 52 L86 34 L86 72 Z"/><rect x="14" y="72" width="72" height="8" rx="2"/>',
+                    mountain: '<path d="M6 86 L38 32 L52 56 L64 40 L94 86 Z"/>',
+                    heads: '<circle cx="28" cy="40" r="17"/><circle cx="72" cy="40" r="17"/><circle cx="50" cy="66" r="19"/>',
+                    mirror: '<circle cx="50" cy="40" r="26"/><rect x="46" y="64" width="8" height="26"/><rect x="34" y="86" width="32" height="6" rx="3"/>',
+                    sparkle: '<path d="M50 4 Q56 44 96 50 Q56 56 50 96 Q44 56 4 50 Q44 44 50 4 Z"/>',
+                    star: '<path d="M50 10 L60 38 L90 40 L66 58 L74 88 L50 70 L26 88 L34 58 L10 40 L40 38 Z"/>',
+                    moon: '<path d="M62 12 A38 38 0 1 0 88 70 A30 30 0 1 1 62 12 Z"/>',
+                    leaf: '<path d="M20 82 Q18 30 82 16 Q82 82 20 82 Z"/><path d="M20 82 L62 40" fill="none" stroke="#0b0d1a" stroke-width="3"/>',
+                    diamond: '<path d="M50 12 L86 40 L50 88 L14 40 Z"/><path d="M14 40 H86" fill="none" stroke="#0b0d1a" stroke-width="2.5"/>',
+                    bird: '<path d="M8 50 Q30 26 50 52 Q70 26 92 50 Q72 46 50 66 Q28 46 8 50 Z"/>',
+                    wave: '<path d="M6 44 Q20 30 34 44 T62 44 T90 44 L90 66 Q76 52 62 66 T34 66 T6 66 Z"/>'
+                };
+                var GENERIC = ['star', 'moon', 'leaf', 'diamond', 'bird', 'wave'];
+                var PICK = { 1: 'flame', 3: 'snake', 4: 'fish', 6: 'dog', 8: 'frog', 10: 'lyre', 28: 'temple', 39: 'cow', 41: 'altar', 43: 'demon', 50: 'sage', 52: 'sage', 56: 'donkey', 61: 'cloud', 63: 'lamp', 73: 'fox', 77: 'leopard', 79: 'book', 83: 'lotus', 84: 'fox', 88: 'tree', 98: 'demon', 104: 'croc', 105: 'sun', 111: 'flute', 113: 'crown', 117: 'mountain', 119: 'heads', 121: 'mirror', 132: 'sparkle' };
+                // Shared artwork for the empty squares: the same glow and line texture as the game posters.
                 var defs = el('defs', {});
                 var texture = el('pattern', { id: 'vkLines', width: 14, height: 14, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
                 texture.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 14, stroke: '#ffffff', 'stroke-opacity': 0.07, 'stroke-width': 2 }));
@@ -418,44 +458,21 @@
                     var c = cen(n), x = c.x - 50, y = c.y - 50;
                     var fill = n === LAST ? '#e0b24d' : (n === 1 ? '#38f5a0' : ((Math.floor((n - 1) / 11) + ((n - 1) % 11)) % 2 ? '#1c2136' : '#232a44'));
                     svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: fill, stroke: '#343d60', 'stroke-width': 2 }));
-                    if (!NAMES[n] && n !== LAST && n !== 1) {
+                    if (n !== LAST && n !== 1) {
                         svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: 'url(#vkGlow)' }));
                         svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: 'url(#vkLines)' }));
                     }
-                    if (n === 6) {
-                        // Square 6 shows a dog as its background picture, in place of its name.
-                        svg.appendChild(el('rect', { x: x + 3, y: y + 3, width: 94, height: 94, rx: 10, fill: 'url(#vkGlow)' }));
-                        var dog = el('g', { transform: 'translate(' + (x + 3) + ' ' + (y + 3) + ') scale(0.94)', fill: '#ffd166', opacity: 0.4 });
-                        dog.appendChild(el('path', { d: 'M32 50 Q16 48 14 32', fill: 'none', stroke: '#ffd166', 'stroke-width': 5, 'stroke-linecap': 'round' }));
-                        dog.appendChild(el('rect', { x: 30, y: 44, width: 44, height: 22, rx: 11 }));
-                        [34, 42, 62, 68].forEach(function (lx) { dog.appendChild(el('rect', { x: lx, y: 58, width: 7, height: 24, rx: 3.5 })); });
-                        dog.appendChild(el('path', { d: 'M62 46 L72 30 L80 32 L72 50 Z' }));
-                        dog.appendChild(el('ellipse', { cx: 78, cy: 30, rx: 11, ry: 9 }));
-                        dog.appendChild(el('path', { d: 'M86 26 Q97 27 97 33 Q96 37 86 36 Z' }));
-                        dog.appendChild(el('path', { d: 'M74 24 Q68 32 78 36 Q81 28 76 21 Z' }));
-                        svg.appendChild(dog);
-                    }
+                    var pic = el('g', { transform: 'translate(' + (x + 3) + ' ' + (y + 3) + ') scale(0.94)', fill: (n === 1 || n === LAST) ? '#0b0d1a' : '#ffd166', stroke: 'none', opacity: 0.42 });
+                    pic.innerHTML = ART[PICK[n] || GENERIC[n % GENERIC.length]];
+                    var tip = el('title', {});
+                    tip.textContent = NAMES[n] ? NAMES[n] : 'Square ' + n;
+                    pic.appendChild(tip);
+                    svg.appendChild(pic);
                     var t = el('text', { x: x + 12, y: y + 26, 'font-size': 20, 'font-weight': 700, fill: n === LAST || n === 1 ? '#0b0d1a' : '#9aa3c7' });
                     t.textContent = n;
                     svg.appendChild(t);
-                    if (NAMES[n] && n !== 6) {
-                        // Short names on one line; long ones split at the space nearest the middle.
-                        var full = String(NAMES[n]), parts = [full], sp = -1;
-                        if (full.length > 9) {
-                            for (var q = 0; q < full.length; q++) {
-                                if (full[q] === ' ' && (sp < 0 || Math.abs(q - full.length / 2) < Math.abs(sp - full.length / 2))) sp = q;
-                            }
-                            if (sp > 0) parts = [full.slice(0, sp), full.slice(sp + 1)];
-                        }
-                        var base = y + (parts.length === 2 ? 54 : 60);
-                        parts.forEach(function (ln, j) {
-                            var nm = el('text', { x: x + 50, y: base + j * 13, 'font-size': 11, 'font-weight': 700, fill: '#ffd166', 'text-anchor': 'middle' });
-                            nm.textContent = ln;
-                            svg.appendChild(nm);
-                        });
-                    }
                 }
-                var layer = el('g', { id: 'layer' });
+                                var layer = el('g', { id: 'layer' });
                 svg.appendChild(layer);
                 Object.keys(LADDERS).forEach(function (k) {
                     var a = cen(+k), b = cen(LADDERS[k]);
