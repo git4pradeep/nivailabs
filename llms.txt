@@ -32,6 +32,7 @@ Contact: hello@nivailabs.online
 - [Ashta Chamma](https://nivailabs.online/ashta-chamma.html): Andhra cowrie-throw race game against the computer.
 - [Dadi](https://nivailabs.online/dadi.html): Nine Men's Morris mill game, against the computer or a friend.
 - [Rangoli](https://nivailabs.online/rangoli.html): Draw your own rangoli on a dot grid, or colour a ready design and match the reference.
+- [Dots and Boxes](https://nivailabs.online/dots-and-boxes.html): Classic pencil-and-paper game. Draw lines to close boxes, against the computer or a friend.
 - [In-Between](https://nivailabs.online/in-between.html): In-Between (also called Acey-Deucey or Yablon) betting card game against the pot. Bet that the third card lands between the first two.
 - [Least Count](https://nivailabs.online/cards.html): Least Count card game against computer players. Keep your hand total low and call Show. The game ends at 101 points and the lowest score wins.
 

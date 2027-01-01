@@ -63,6 +63,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://nivailabs.online/dots-and-boxes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nivailabs.online/in-between.html</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
