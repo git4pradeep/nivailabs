@@ -350,6 +350,8 @@ def collect_manual_dubs(api: TMDB, entries: list[dict], known: set) -> list[dict
             info = enrich(api, mid)
         # Telugu release titles (for search), e.g. a Tamil film released in Telugu under another name
         info["telugu_titles"] = entry.get("telugu_titles", [])
+        if entry.get("display_title"):  # show the Telugu release name as the card title (TMDB keeps the original)
+            info["title"] = entry["display_title"]
         if entry.get("telugu_original"):
             # A Telugu film that TMDB labels with another language: its dates decide the tabs, not a dub flag
             info["original_language"] = LANG

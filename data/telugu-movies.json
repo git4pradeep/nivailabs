@@ -1145,9 +1145,11 @@
       "imdb_id": "tt43731538",
       "tmdb_url": "https://www.themoviedb.org/movie/1713050",
       "poster": "https://image.tmdb.org/t/p/w342/eFTRw95lgDGbf5nUvcCUamXhkRI.jpg",
-      "ott_platforms_in": [],
+      "ott_platforms_in": [
+        "Netflix"
+      ],
       "rent_buy_in": [],
-      "watch_link_in": "",
+      "watch_link_in": "https://www.themoviedb.org/movie/1713050-aliyas-rukmini/watch?locale=IN",
       "in_theatres": true,
       "on_ott": true,
       "rating": 5.2,
@@ -12496,7 +12498,7 @@
         "Sanjay Dutt"
       ],
       "rating_tmdb": 7.3,
-      "votes": 412,
+      "votes": 413,
       "runtime_min": 214,
       "certification_in": "A",
       "story": "In the early 2000s, an undercover operative infiltrates Karachi's underworld, breaking into its inner circle to dismantle a violent nexus from within.",
@@ -12661,8 +12663,8 @@
         "Aju Varghese",
         "Janardhanan"
       ],
-      "rating_tmdb": 7.7,
-      "votes": 43,
+      "rating_tmdb": 7.8,
+      "votes": 44,
       "runtime_min": 147,
       "certification_in": "U",
       "story": "An atheist priest's life is upended after performing an exorcism, bonding with a charming spirit who helps him pursue music and heal his past.",
@@ -13311,7 +13313,7 @@
     },
     {
       "tmdb_id": 1318314,
-      "title": "Irandu Vaanam",
+      "title": "Rendu Aakasalu",
       "ott_date_abroad": "",
       "ott_region_abroad": "",
       "original_title": "இரண்டு வானம்",
@@ -13350,8 +13352,8 @@
       "rent_buy_in": [],
       "watch_link_in": "",
       "telugu_titles": [
-        "Rendu Aakashalu",
-        "Rendu Aakasalu"
+        "Rendu Aakasalu",
+        "Rendu Aakashalu"
       ],
       "in_theatres": false,
       "on_ott": true,
@@ -14612,8 +14614,8 @@
         "Asha Sarath",
         "Murali Gopy"
       ],
-      "rating_tmdb": 6.2,
-      "votes": 32,
+      "rating_tmdb": 6.1,
+      "votes": 33,
       "runtime_min": 157,
       "certification_in": "U/A 13+",
       "story": "To protect his family and their dark secret, Georgekutty faces an organized new threat. As walls close in and cracks widen, how much more is he willing to sacrifice?",
