@@ -91,8 +91,9 @@
             .stat b { font-size: 1.6rem; }
             .theatre { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
             .areas { grid-template-columns: 1fr; }
-            .btn { width: 100%; justify-content: center; }
-            .cta-row { flex-direction: column; }
+            .btn { justify-content: center; text-align: center; padding: 0.75rem 0.8rem; font-size: 0.92rem; }
+            .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+            .cta-row .btn.primary { grid-column: 1 / -1; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -136,6 +137,8 @@
             <a class="btn primary" href="/movies.html">Browse Telugu movies <span aria-hidden="true">→</span></a>
             <a class="btn alt" href="/recommend.html">Get recommendations</a>
             <a class="btn alt" href="/quizzes.html">Play a quiz</a>
+            <a class="btn alt" href="/games.html">Card &amp; board games</a>
+            <a class="btn alt" href="/personality.html">Personality tests</a>
         </div>
 
         <div class="stats" aria-label="Telugu movie list at a glance">
