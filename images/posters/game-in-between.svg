@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="In-Between">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0b12"/><stop offset="0.55" stop-color="#ff3d9a" stop-opacity="0.35"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0.9"/></linearGradient>
+<radialGradient id="glow" cx="0.78" cy="0.3" r="0.6"><stop offset="0" stop-color="#c6ff3d" stop-opacity="0.55"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0"/></radialGradient>
+<pattern id="lines" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="16" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/></pattern>
+</defs>
+<rect width="640" height="400" fill="url(#bg)"/>
+<rect width="640" height="400" fill="url(#glow)"/>
+<rect width="640" height="400" fill="url(#lines)"/>
+<g transform="translate(330 30)" opacity="0.9"><g transform="translate(70 200) rotate(-14)"><rect x="-55" y="-80" width="110" height="160" rx="14" fill="#3de3ff" fill-opacity="0.35" stroke="#3de3ff" stroke-width="3"/><text x="0" y="14" text-anchor="middle" font-size="58" font-family="Georgia, serif" fill="#fff" fill-opacity="0.85">4</text></g><g transform="translate(270 200) rotate(14)"><rect x="-55" y="-80" width="110" height="160" rx="14" fill="#ff3d9a" fill-opacity="0.35" stroke="#ff3d9a" stroke-width="3"/><text x="0" y="14" text-anchor="middle" font-size="58" font-family="Georgia, serif" fill="#fff" fill-opacity="0.85">K</text></g><g transform="translate(170 150) rotate(0)"><rect x="-55" y="-80" width="110" height="160" rx="14" fill="#c6ff3d" fill-opacity="0.55" stroke="#c6ff3d" stroke-width="3"/><text x="0" y="14" text-anchor="middle" font-size="58" font-family="Georgia, serif" fill="#fff" fill-opacity="0.85">7</text></g><path d="M70 70 L 270 70" stroke="#fff" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="6 10"/><path d="M70 70 L 90 60 M70 70 L 90 80 M270 70 L 250 60 M270 70 L 250 80" stroke="#fff" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/><text x="170" y="62" text-anchor="middle" font-size="18" font-family="Outfit, sans-serif" fill="#fff" fill-opacity="0.75">bet on the middle</text></g>
+</svg>

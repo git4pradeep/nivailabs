@@ -33,6 +33,12 @@
   </url>
 
   <url>
+    <loc>https://nivailabs.online/in-between.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nivailabs.online/cards.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>

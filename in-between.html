@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In-Between | Niv AI Labs</title>
+    <meta name="description" content="Play In-Between (Acey-Deucey, Yablon), a card betting game. Bet that the third card lands between the first two.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/in-between.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="In-Between | Niv AI Labs">
+    <meta property="og:description" content="In-Between: bet that the third card lands between the first two.">
+    <meta property="og:url" content="https://nivailabs.online/in-between.html">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --line: rgba(255,255,255,0.09);
+            --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff; --amber: #ffc83d;
+            --white: #f5f7ff; --muted: #9aa3bd; --bad: #ff5470; --good: #38f5a0;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body {
+            font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white);
+            min-height: 100vh; overflow-x: hidden;
+        }
+        [hidden] { display: none !important; }
+        @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.12); } }
+
+        /* header / nav (same as the rest of the site) */
+        header { position: relative; z-index: 5; }
+        .banner { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; }
+        .logo img { height: 34px; }
+        .logo-ai { color: var(--lime); margin-left: 0.2rem; }
+        .logo-labs { color: var(--muted); margin-left: 0.2rem; }
+        .nav-links { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
+        .hamburger { display: none; background: none; border: 0; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; }
+        @media (max-width: 640px) {
+            .hamburger { display: block; }
+            .nav-links { display: none; position: absolute; right: 1rem; top: 60px; flex-direction: column; background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--line); }
+            .nav-links.active { display: flex; }
+        }
+
+        main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+        h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 900; line-height: 1; margin: 0.5rem 0; letter-spacing: -0.02em; }
+        .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--violet), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+        @keyframes shine { to { background-position: 300% 0; } }
+        .lede { color: var(--muted); font-size: 1.05rem; max-width: 40rem; line-height: 1.6; }
+        .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(61,227,255,0.1); border: 1px solid rgba(61,227,255,0.45); color: var(--cyan); font-weight: 700; font-size: 0.85rem; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(1.1rem, 3.5vw, 2rem); box-shadow: 0 30px 60px -40px rgba(0,0,0,0.8); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            font: inherit; font-weight: 900; font-size: 0.98rem; border: 0; cursor: pointer; border-radius: 14px;
+            padding: 0.75rem 1.2rem; color: var(--ink); background: var(--lime); text-decoration: none;
+            transition: transform 0.12s ease, filter 0.2s;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+        .btn:focus-visible, .pile-btn:focus-visible, button.pcard:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+        .btn.cyan { background: var(--cyan); }
+        .btn.pink { background: var(--pink); color: #fff; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* setup */
+        .setup-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; margin-top: 1.4rem; }
+        @media (max-width: 720px) { .setup-grid { grid-template-columns: minmax(0, 1fr); } }
+        .field label { display: block; font-weight: 800; margin-bottom: 0.5rem; }
+        .count-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        .count-btn { font: inherit; font-weight: 900; font-size: 1.1rem; cursor: pointer; color: var(--white); background: rgba(255,255,255,0.04); border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0; }
+        .count-btn[aria-pressed="true"] { border-color: var(--cyan); background: rgba(61,227,255,0.12); }
+        .count-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+        .rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+        .rules li { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.65rem 0.85rem; }
+        .rules li b { color: var(--white); }
+        .setup-actions { margin-top: 1.4rem; display: flex; justify-content: flex-end; }
+
+        /* table */
+        .table-wrap { display: grid; gap: 1rem; min-width: 0; }
+        .table-top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .felt {
+            background: radial-gradient(ellipse at 50% 20%, #1a4a36 0%, #0d2a20 60%, #081813 100%);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 26px; padding: 1rem; display: grid; gap: 1rem; min-width: 0;
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.45);
+        }
+        .seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0.6rem; min-width: 0; }
+        .seat { background: rgba(0,0,0,0.25); border: 1px solid var(--line); border-radius: 16px; padding: 0.6rem 0.75rem; min-width: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+        .seat.turn { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 22px -6px var(--lime); }
+        .seat .nm { font-weight: 900; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .seat .sc { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+        .seat .st { font-size: 0.8rem; font-weight: 700; color: var(--cyan); min-height: 1.1em; }
+        .seat .st.pos { color: var(--good); }
+        .seat .st.neg { color: var(--bad); }
+        .seat .backs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.35rem; }
+        .seat .you-count { color: var(--muted); font-size: 0.8rem; margin-top: 0.35rem; }
+
+        .status { text-align: center; font-weight: 900; font-size: 1.15rem; overflow-wrap: anywhere; }
+        .lastmove { text-align: center; color: var(--muted); font-size: 0.92rem; min-height: 1.2em; }
+
+        .piles { display: flex; justify-content: center; gap: 2.2rem; flex-wrap: wrap; }
+        .pile { display: grid; justify-items: center; gap: 0.4rem; }
+        .pile .label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .pile-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; border-radius: 12px; }
+        .pile-btn:disabled { cursor: default; opacity: 0.55; }
+        .pile-btn:not(:disabled):hover { transform: translateY(-2px); }
+
+        /* cards */
+        .pcard {
+            position: relative; width: 66px; height: 94px; border-radius: 10px; background: #fff; color: #15161c;
+            border: 0; font: inherit; font-weight: 900; padding: 0; flex: 0 0 auto; display: grid; place-items: center;
+            box-shadow: 0 10px 24px -10px rgba(0,0,0,0.75); transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .pcard.red { color: #d61f4b; }
+        .pcard .corner { position: absolute; font-size: 0.82rem; line-height: 1.05; display: grid; justify-items: center; }
+        .pcard .tl { top: 6px; left: 7px; }
+        .pcard .br { bottom: 6px; right: 7px; transform: rotate(180deg); }
+        .pcard .mid { font-size: 1.9rem; line-height: 1; }
+        .pcard.back { background: linear-gradient(135deg, #1b1f2e, var(--card)); border: 3px solid var(--lime); }
+        .pcard.back .corner, .pcard.back .mid { display: none; }
+        .pcard.empty { background: transparent; border: 2px dashed rgba(255,255,255,0.25); box-shadow: none; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+        .pcard.mini { width: 26px; height: 38px; border-width: 2px; border-radius: 5px; }
+        button.pcard { cursor: pointer; }
+        button.pcard:hover:not(:disabled) { transform: translateY(-4px); }
+        button.pcard.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px var(--lime), 0 16px 28px -10px rgba(0,0,0,0.85); }
+        button.pcard:disabled { cursor: default; }
+
+        .hand-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .hand-head h2 { margin: 0; font-size: 1.1rem; font-weight: 900; }
+        .hand { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.55rem; padding-top: 14px; min-height: 110px; min-width: 0; }
+        .hint { color: var(--muted); font-size: 0.85rem; text-align: center; }
+        .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+
+        /* round result */
+        .round-panel { background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 20px; padding: 1rem; display: grid; gap: 0.8rem; }
+        .round-panel h2 { margin: 0; font-size: 1.5rem; font-weight: 900; }
+        .res-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        .res-table th, .res-table td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+        .res-table th { color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .res-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+        .res-table tr.win td:first-child { color: var(--good); }
+        .mini-cards { color: var(--muted); font-size: 0.88rem; letter-spacing: 0.02em; }
+        .mini-cards .red { color: #ff7b9c; }
+        .round-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+        footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
+        footer a { color: var(--lime); text-decoration: none; }
+
+        /* phone: the table, hand and buttons fit one screen */
+        @media (max-width: 640px) {
+            .banner { padding: 0.7rem 1rem; }
+            main { padding: 0.9rem 0.7rem 3rem; }
+            h1 { font-size: 2.2rem; }
+            .panel { padding: 0.9rem; border-radius: 20px; }
+            .felt { padding: 0.7rem; border-radius: 20px; gap: 0.7rem; }
+            .seats { grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 0.4rem; }
+            .seat { padding: 0.45rem 0.55rem; border-radius: 12px; }
+            .seat .nm { font-size: 0.9rem; }
+            .pcard { width: 46px; height: 66px; border-radius: 8px; }
+            .pcard .corner { font-size: 0.6rem; }
+            .pcard .tl { top: 4px; left: 4px; }
+            .pcard .br { bottom: 4px; right: 4px; }
+            .pcard .mid { font-size: 1.2rem; }
+            .pcard.back { border-width: 2px; }
+            .pcard.mini { width: 20px; height: 30px; }
+            .hand { gap: 0.35rem; min-height: 84px; padding-top: 12px; }
+        .pslot { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+        .move { display: flex; gap: 0.3rem; }
+        .move button { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f5f7ff; border-radius: 6px; padding: 0.1rem 0.45rem; font-size: 0.8rem; cursor: pointer; }
+        .move button:hover:not(:disabled) { border-color: #c6ff3d; color: #c6ff3d; }
+        .move button:disabled { opacity: 0.3; cursor: default; }
+            .piles { gap: 1.2rem; }
+            .btn { padding: 0.6rem 0.85rem; font-size: 0.88rem; border-radius: 12px; }
+            .status { font-size: 1rem; }
+            .hint { display: none; }
+            .count-pick { grid-template-columns: repeat(4, 1fr); }
+        }
+        /* Laptop: compact hand so the cards show without scrolling */
+        @media (min-width: 900px) and (max-height: 960px) {
+            .hand-head { gap: 0.4rem; }
+            .hand-head h2 { font-size: 1rem; }
+            .hand-head .actions { gap: 0.4rem; }
+            .hand-head .btn { padding: 0.42rem 0.75rem; font-size: 0.85rem; }
+            .hand { min-height: 0; padding-top: 6px; gap: 0.4rem; }
+            .hand .pcard { width: 54px; height: 77px; }
+            .hand .pcard .mid { font-size: 1.5rem; }
+            .hand .pcard .corner { font-size: 0.7rem; }
+            .hint { display: none; }
+            .round-panel { padding: 0.7rem; gap: 0.5rem; }
+        }
+        /* Laptop: hand on top, players listed down the right side */
+        @media (min-width: 900px) {
+            .felt { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
+            .felt .seats { grid-column: 2; grid-row: 1; grid-template-columns: 1fr; max-height: 64vh; overflow-y: auto; }
+            .felt .felt-main { grid-column: 1; grid-row: 1; display: grid; gap: 1rem; min-width: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+        .bank-row { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: space-between; margin-bottom: 0.8rem; }
+        .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.9rem; min-width: 7rem; }
+        .stat .label, .slot .label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .stat b { font-size: 1.4rem; }
+        .spread { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; justify-items: center; margin: 0.6rem 0; }
+        .slot { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+        .cardslot { min-height: 96px; display: flex; align-items: center; justify-content: center; }
+        .status { min-height: 2.6rem; font-weight: 700; margin: 0.6rem 0 0.2rem; text-align: center; }
+        .bet-box { display: flex; flex-direction: column; gap: 0.6rem; align-items: center; margin-top: 0.6rem; }
+        .quick, .bet-row { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+        .bet-row input { width: 7.5rem; font: inherit; font-size: 1.1rem; padding: 0.5rem 0.7rem; border-radius: 12px; border: 1px solid var(--line); background: var(--ink); color: var(--white); text-align: center; }
+        .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+        .log li { font-size: 0.9rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 0.45rem 0.7rem; }
+        .log li.win { color: var(--white); border-color: rgba(56,245,160,0.35); }
+        .log li.lose { color: var(--white); border-color: rgba(255,84,112,0.35); }
+        .next-row { display: flex; justify-content: center; margin-top: 0.8rem; }
+        [hidden] { display: none !important; }
+    </style>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
+    <link rel="stylesheet" href="/theme.css">
+    <script src="/theme.js"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/fun.html">Movies</a></li>
+                    <li><a href="/recommend.html">Recommend</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/games.html" aria-current="page">Games</a></li>
+                    <li><a href="/personality.html">Personality Tests</a></li>
+                    <li><a href="/about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SETUP -->
+        <section id="setup">
+            <span class="pill">Card game · you vs the pot</span>
+            <h1 class="grad" style="margin-top:0.9rem">In-Between</h1>
+            <p class="lede">Also called Acey-Deucey or Yablon. Two cards are dealt face up. Bet that the third card lands strictly between them. Match a rank or land outside and you lose the bet.</p>
+
+            <div class="setup-grid">
+                <div class="panel">
+                    <p class="hint" style="margin:0 0 1rem">You start with 100 chips. Each round costs a 1-chip ante into the pot. You can bet up to the pot, or pass.</p>
+                    <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap">
+                        <button class="btn" id="startBtn">Deal me in</button>
+                    </div>
+                </div>
+                <div class="panel">
+                    <ul class="rules">
+                        <li><b>Cards:</b> one standard 52-card deck. Ace is low (1), King is high (13).</li>
+                        <li><b>Spread:</b> two cards are dealt face up. The gap between their ranks is the range the third card must fall into.</li>
+                        <li><b>Win:</b> the third card strictly between the two ranks wins your bet from the pot.</li>
+                        <li><b>Lose:</b> a card that matches either rank, or falls outside, takes your bet into the pot.</li>
+                        <li><b>No bet:</b> a pair is redrawn. Neighbouring ranks leave no gap, so you pass. You can always pass.</li>
+                        <li><b>Game end:</b> when your chips run out, or when you end the game.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLE -->
+        <section id="table" class="table-wrap" hidden>
+            <div class="table-top">
+                <span class="pill" id="roundPill">Round 1</span>
+                <div class="actions">
+                    <button class="btn ghost" id="quitBtn">End game</button>
+                </div>
+            </div>
+
+            <div class="panel" style="padding:1rem">
+                <div class="bank-row">
+                    <div class="stat"><span class="label">Your chips</span><b id="bankVal">100</b></div>
+                    <div class="stat"><span class="label">Pot</span><b id="potVal">0</b></div>
+                    <div class="stat"><span class="label">Won / lost</span><b id="recVal">0 / 0</b></div>
+                </div>
+
+                <div class="spread">
+                    <div class="slot"><span class="label">Low</span><div class="cardslot" id="lowSlot"></div></div>
+                    <div class="slot"><span class="label">Third card</span><div class="cardslot" id="thirdSlot"></div></div>
+                    <div class="slot"><span class="label">High</span><div class="cardslot" id="highSlot"></div></div>
+                </div>
+
+                <p class="status" id="status" aria-live="polite"></p>
+
+                <div class="bet-box" id="betBox" hidden>
+                    <div class="quick" role="group" aria-label="Quick bets">
+                        <button class="btn ghost" data-q="one">1</button>
+                        <button class="btn ghost" data-q="half">Half pot</button>
+                        <button class="btn ghost" data-q="all">All of pot</button>
+                    </div>
+                    <div class="bet-row">
+                        <input type="number" id="betInput" min="1" value="1" inputmode="numeric" aria-label="Bet amount">
+                        <button class="btn" id="betBtn">Bet</button>
+                        <button class="btn ghost" id="passBtn">Pass</button>
+                    </div>
+                </div>
+
+                <div class="next-row" id="nextRow" hidden>
+                    <button class="btn" id="nextBtn">Next round</button>
+                </div>
+            </div>
+
+            <div class="panel" style="padding:1rem">
+                <h2 style="margin:0 0 0.4rem;font-size:1.05rem">Recent rounds</h2>
+                <ul class="log" id="log"></ul>
+            </div>
+        </section>
+
+        <!-- GAME OVER -->
+        <section id="over" hidden>
+            <div class="panel">
+                <h2 style="margin-top:0">Game over</h2>
+                <p class="lede" id="overText"></p>
+                <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap">
+                    <button class="btn" id="againBtn">New game</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            var RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+            var SUITS = ['♠', '♥', '♦', '♣'];
+            var START = 100, ANTE = 1;
+
+            var deck = [];
+            var state = null;
+
+            function $(id) { return document.getElementById(id); }
+            function shuffle(a) {
+                for (var i = a.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var t = a[i]; a[i] = a[j]; a[j] = t;
+                }
+                return a;
+            }
+            function freshDeck() {
+                var d = [];
+                for (var s = 0; s < 4; s++) { for (var r = 0; r < 13; r++) { d.push({ r: r, s: s }); } }
+                return shuffle(d);
+            }
+            function draw() {
+                if (deck.length < 4) { deck = freshDeck(); }
+                return deck.pop();
+            }
+            function isRed(c) { return c.s === 1 || c.s === 2; }
+            function makeCard(c) {
+                var el = document.createElement('span');
+                el.className = 'pcard' + (isRed(c) ? ' red' : '');
+                var tl = document.createElement('span'); tl.className = 'corner tl';
+                tl.textContent = RANKS[c.r]; tl.appendChild(document.createElement('br'));
+                var sTl = document.createElement('span'); sTl.textContent = SUITS[c.s]; tl.appendChild(sTl);
+                var mid = document.createElement('span'); mid.className = 'mid'; mid.textContent = SUITS[c.s];
+                el.appendChild(tl); el.appendChild(mid);
+                return el;
+            }
+            function backCard() {
+                var el = document.createElement('span'); el.className = 'pcard back';
+                return el;
+            }
+            function setSlot(id, node) { var box = $(id); box.replaceChildren(node); }
+            function setStatus(t) { $('status').textContent = t; }
+            function money(n) { return n + (n === 1 ? ' chip' : ' chips'); }
+            function betMax() { return Math.min(state.pot, state.bank); }
+
+            function renderNumbers() {
+                $('bankVal').textContent = state.bank;
+                $('potVal').textContent = state.pot;
+                $('recVal').textContent = state.wins + ' / ' + state.losses;
+                $('roundPill').textContent = 'Round ' + state.rounds;
+            }
+            function show(id, on) { $(id).hidden = !on; }
+
+            function addLog(text, kind) {
+                var li = document.createElement('li');
+                if (kind) { li.className = kind; }
+                li.textContent = text;
+                var list = $('log');
+                list.insertBefore(li, list.firstChild);
+                while (list.children.length > 12) { list.removeChild(list.lastChild); }
+            }
+
+            function hideBetting() { show('betBox', false); show('nextRow', false); }
+
+            function startGame() {
+                state = { bank: START, pot: 0, rounds: 0, wins: 0, losses: 0 };
+                deck = freshDeck();
+                $('log').replaceChildren();
+                show('setup', false); show('over', false); show('table', true);
+                newRound();
+            }
+
+            function endGame(text) {
+                show('table', false);
+                $('overText').textContent = text;
+                show('over', true);
+            }
+
+            function newRound() {
+                hideBetting();
+                if (state.bank < ANTE) {
+                    endGame('You ran out of chips after ' + (state.rounds) + ' rounds, with ' + state.wins + ' bets won and ' + state.losses + ' lost.');
+                    return;
+                }
+                state.bank -= ANTE;
+                state.pot += ANTE;
+                state.rounds += 1;
+
+                var note = '';
+                var a = draw(), b = draw();
+                while (a.r === b.r) {
+                    note = 'A pair of ' + RANKS[a.r] + 's was redrawn. No bet. ';
+                    a = draw(); b = draw();
+                }
+                var low = a.r < b.r ? a : b;
+                var high = a.r < b.r ? b : a;
+                state.low = low; state.high = high;
+
+                setSlot('lowSlot', makeCard(low));
+                setSlot('highSlot', makeCard(high));
+                setSlot('thirdSlot', backCard());
+                renderNumbers();
+
+                if (high.r - low.r === 1) {
+                    addLog(RANKS[low.r] + ' and ' + RANKS[high.r] + ': no gap, passed.', '');
+                    setStatus(note + 'No room between ' + RANKS[low.r] + ' and ' + RANKS[high.r] + '. Passed, no bet.');
+                    finishRound();
+                    return;
+                }
+                if (betMax() < 1) {
+                    addLog(RANKS[low.r] + ' and ' + RANKS[high.r] + ': no chips to bet, passed.', '');
+                    setStatus(note + 'You have no chips to bet. Passed.');
+                    finishRound();
+                    return;
+                }
+
+                setStatus(note + 'Bet up to ' + money(betMax()) + ', or pass.');
+                var input = $('betInput');
+                input.max = betMax();
+                input.value = 1;
+                show('betBox', true);
+                input.focus();
+            }
+
+            function finishRound() {
+                renderNumbers();
+                var last = state.bank < ANTE;
+                $('nextBtn').textContent = last ? 'See result' : 'Next round';
+                show('nextRow', true);
+            }
+
+            function placeBet() {
+                var max = betMax();
+                var amt = parseInt($('betInput').value, 10);
+                if (!(amt >= 1 && amt <= max)) {
+                    setStatus('Enter a bet from 1 to ' + max + '.');
+                    return;
+                }
+                var low = state.low, high = state.high;
+                var third = draw();
+                setSlot('thirdSlot', makeCard(third));
+                var name = RANKS[low.r] + '-' + RANKS[high.r] + ' / ' + RANKS[third.r];
+                var inside = third.r > low.r && third.r < high.r;
+                hideBetting();
+                if (inside) {
+                    state.bank += amt; state.pot -= amt; state.wins += 1;
+                    setStatus(RANKS[third.r] + ' lands between. You win ' + money(amt) + '.');
+                    addLog(name + ': won ' + amt, 'win');
+                } else {
+                    state.bank -= amt; state.pot += amt; state.losses += 1;
+                    var why = (third.r === low.r || third.r === high.r) ? 'matches a rank' : 'lands outside';
+                    setStatus(RANKS[third.r] + ' ' + why + '. You lose ' + money(amt) + '.');
+                    addLog(name + ': lost ' + amt, 'lose');
+                }
+                finishRound();
+            }
+
+            function passRound() {
+                hideBetting();
+                setStatus('Passed. No bet.');
+                addLog(RANKS[state.low.r] + ' and ' + RANKS[state.high.r] + ': passed.', '');
+                finishRound();
+            }
+
+            $('startBtn').addEventListener('click', startGame);
+            $('againBtn').addEventListener('click', startGame);
+            $('betBtn').addEventListener('click', placeBet);
+            $('passBtn').addEventListener('click', passRound);
+            $('nextBtn').addEventListener('click', newRound);
+            $('quitBtn').addEventListener('click', function () {
+                endGame('You ended the game with ' + state.bank + ' chips after ' + state.rounds + ' rounds.');
+            });
+            $('betInput').addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); placeBet(); }
+            });
+            document.querySelectorAll('.quick [data-q]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var max = betMax();
+                    var q = b.getAttribute('data-q');
+                    var v = q === 'one' ? 1 : (q === 'half' ? Math.max(1, Math.floor(max / 2)) : max);
+                    $('betInput').value = Math.max(1, Math.min(max, v));
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
