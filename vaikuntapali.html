@@ -442,16 +442,23 @@
                     var dx = t.x - h.x, dy = t.y - h.y, len = Math.hypot(dx, dy);
                     var ux = dx / len, uy = dy / len, px = -uy, py = ux;
                     var waves = 2.2 + (idx % 2) * 0.5, amp = 24 - (idx % 3) * 3;
-                    var N = 60, pts = [];
+                    var N = 90, pts = [];
                     for (var i = 0; i <= N; i++) {
                         var s = i / N, wob = Math.sin(2 * Math.PI * waves * s) * amp * (1 - 0.3 * s);
                         pts.push({ x: h.x + dx * s + px * wob, y: h.y + dy * s + py * wob });
                     }
-                    var d = 'M' + pts.map(function (p) { return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L');
                     var skin = SKINS[idx % SKINS.length], dark = '#0b0d1a', W = 18;
-                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: dark, 'stroke-width': W + 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: skin.base, 'stroke-width': W, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-                    layer.appendChild(el('path', { d: d, fill: 'none', stroke: skin.pattern, 'stroke-width': W * skin.w, 'stroke-dasharray': skin.dash, 'stroke-linecap': 'round', opacity: 0.95 }));
+                    // Body is stamped as discs that shrink from head to tail, so it tapers.
+                    var dash = skin.dash.split(' '), on = +dash[0], period = on + (+dash[1]);
+                    var disc = pts.map(function (p, i) {
+                        var s = i / N;
+                        return { x: p.x.toFixed(1), y: p.y.toFixed(1), r: (W / 2) * (0.28 + 0.72 * Math.pow(1 - s, 0.8)), band: (i * len / N) % period < on };
+                    });
+                    disc.forEach(function (p) { layer.appendChild(el('circle', { cx: p.x, cy: p.y, r: (p.r + 2.5).toFixed(2), fill: dark })); });
+                    disc.forEach(function (p) { layer.appendChild(el('circle', { cx: p.x, cy: p.y, r: p.r.toFixed(2), fill: skin.base })); });
+                    disc.forEach(function (p) {
+                        if (p.band) layer.appendChild(el('circle', { cx: p.x, cy: p.y, r: (p.r * skin.w).toFixed(2), fill: skin.pattern, opacity: 0.95 }));
+                    });
                     // head points away from the body
                     var hx = pts[0].x - pts[1].x, hy = pts[0].y - pts[1].y, hl = Math.hypot(hx, hy);
                     var fx = hx / hl, fy = hy / hl, gx = -fy, gy = fx;
