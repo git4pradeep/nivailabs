@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaikuntapali | Niv AI Labs</title>
+    <title>Vaikuntapali (వైకుంఠపాళి) | Niv AI Labs</title>
     <meta name="description" content="Vaikuntapali, the Andhra snakes and ladders game. Roll the dice and race to 100 against the computer.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nivailabs.online/vaikuntapali.html">
@@ -247,6 +247,23 @@
         .stat .label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
         .stat b { font-size: 1.3rem; }
         .rules li { margin-bottom: 0.35rem; }
+            .te { font-size: 0.7em; color: var(--muted); font-weight: 700; }
+        .vk-stage { position: relative; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 432 / 640; }
+        .vk-img { width: 100%; height: 100%; display: block; border-radius: 12px; }
+        .vk-ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .vk-panel { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 1rem; align-items: start; }
+        @media (max-width: 760px) { .vk-panel { grid-template-columns: 1fr; } }
+        .vk-side { display: grid; gap: 0.6rem; justify-items: center; align-content: start; }
+        .vk-side .stat { width: 100%; }
+        .die { width: 4rem; height: 4rem; border-radius: 14px; display: grid; place-items: center; font-size: 1.8rem; font-weight: 900; background: var(--card); border: 2px solid var(--line); }
+        .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.9rem; }
+        .stat .label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .stat b { font-size: 1.3rem; }
+        .status { min-height: 2.4rem; font-weight: 700; margin: 0.2rem 0 0; text-align: center; }
+        .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; max-height: 280px; overflow-y: auto; }
+        .log li { font-size: 0.9rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; }
+        .log li.win { color: var(--white); border-color: rgba(198,255,61,0.35); }
+        .rules li { margin-bottom: 0.35rem; }
     </style>
     <link rel="stylesheet" href="/site-header.css">
     <script src="/site-header.js" defer></script>
@@ -279,26 +296,27 @@
     </header>
 
     <main>
-        <!-- SETUP -->
         <!-- Game title: always visible, also during play -->
-        <span class="pill">Traditional Andhra game · you vs computer</span>
-        <h1 class="grad" style="margin-top:0.9rem">Vaikuntapali</h1>
+        <span class="pill">Traditional Andhra game · సాంప్రదాయ తెలుగు ఆట</span>
+        <h1 class="grad" style="margin-top:0.9rem">Vaikuntapali <span class="te">వైకుంఠపాళి</span></h1>
+
+        <!-- SETUP -->
         <section id="setup">
-            <p class="lede">Snakes and ladders, the Andhra way. Roll the dice and race your token to 100. Climb ladders, slide down snakes, and finish with an exact roll.</p>
+            <p class="lede">Roll the die (పాచిక) and race your piece (పావు) to 132, Paramapada (పరమపదం). Climb ladders, slide down snakes, and finish with an exact roll.</p>
 
             <div class="setup-grid">
                 <div class="panel">
-                    <p class="hint" style="margin:0 0 1rem">You play first. The computer takes its turn automatically after yours.</p>
+                    <p class="hint" style="margin:0 0 1rem">You play first. The computer plays after you. Rolling a 6 gives you another roll.</p>
                     <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap">
-                        <button class="btn" id="startBtn">Start game</button>
+                        <button class="btn" id="startBtn">Start game · ఆట ప్రారంభించండి</button>
                     </div>
                 </div>
                 <div class="panel">
                     <ul class="rules">
-                        <li><b>Dice:</b> one die, 1 to 6.</li>
-                        <li><b>Ladders</b> (green): climb to the top.</li>
-                        <li><b>Snakes</b> (red): slide down to the tail.</li>
-                        <li><b>Finish:</b> reach 100 exactly. A roll that goes past 100 does not move you.</li>
+                        <li><b>Dice · పాచిక:</b> one die, 1 to 6.</li>
+                        <li><b>Ladders (green) · నిచ్చెనలు:</b> climb to the top.</li>
+                        <li><b>Snakes (red/orange) · పాములు:</b> slide down to the tail.</li>
+                        <li><b>Finish · చేరడం:</b> reach 132 exactly. A roll that goes past 132 does not move you.</li>
                     </ul>
                 </div>
             </div>
@@ -307,28 +325,28 @@
         <!-- TABLE -->
         <section id="table" class="table-wrap" hidden>
             <div class="table-top">
-                <span class="pill" id="turnPill">Your turn</span>
+                <span class="pill" id="turnPill">Your turn · మీ వంతు</span>
                 <div class="actions">
-                    <button class="btn ghost" id="quitBtn">End game</button>
+                    <button class="btn ghost" id="quitBtn">End game · ఆట ముగించండి</button>
                 </div>
             </div>
 
             <div class="panel vk-panel">
-                <div class="vk-wrap">
-                    <div class="vk-board" id="board" aria-label="Board, squares 1 to 100"></div>
-                    <svg id="snakes" class="vk-snakes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="vk-stage">
+                    <img src="images/Vaikuntapali.jpg" alt="Vaikuntapali board, squares 1 to 132" class="vk-img">
+                    <svg id="ov" class="vk-ov" viewBox="0 0 432 640" aria-hidden="true"></svg>
                 </div>
                 <div class="vk-side">
-                    <div class="stat"><span class="label">You</span><b id="youPos">0</b></div>
-                    <div class="stat"><span class="label">Computer</span><b id="cpuPos">0</b></div>
                     <div class="die" id="die" aria-live="polite">–</div>
-                    <button class="btn" id="rollBtn">Roll the dice</button>
+                    <button class="btn" id="rollBtn">Roll the die · పాచిక వేయండి</button>
+                    <div class="stat"><span class="label">You · మీరు</span><b id="youPos">0</b></div>
+                    <div class="stat"><span class="label">Computer · కంప్యూటర్</span><b id="cpuPos">0</b></div>
                     <p class="status" id="status" aria-live="polite"></p>
                 </div>
             </div>
 
             <div class="panel" style="padding:1rem">
-                <h2 style="margin:0 0 0.4rem;font-size:1.05rem">Moves</h2>
+                <h2 style="margin:0 0 0.4rem;font-size:1.05rem">Moves · ఎత్తులు</h2>
                 <ul class="log" id="log"></ul>
             </div>
         </section>
@@ -336,10 +354,10 @@
         <!-- GAME OVER -->
         <section id="over" hidden>
             <div class="panel">
-                <h2 style="margin-top:0">Game over</h2>
+                <h2 style="margin-top:0">Game over · ఆట ముగిసింది</h2>
                 <p class="lede" id="overText"></p>
                 <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap">
-                    <button class="btn" id="againBtn">Play again</button>
+                    <button class="btn" id="againBtn">Play again · మళ్ళీ ఆడండి</button>
                 </div>
             </div>
         </section>
@@ -351,85 +369,67 @@
 
     <script>
         (function () {
-            var SNAKES = { 16: 6, 47: 26, 49: 11, 56: 53, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 98: 78 };
-            var LADDERS = { 1: 38, 4: 14, 9: 31, 21: 42, 28: 84, 36: 44, 51: 67, 71: 91, 80: 100 };
-            var state = null;
-            var busy = false;
+            // Board is the picture in images/Vaikuntapali.jpg: 11 columns x 12 rows, 1 at bottom-left,
+            // 132 at top-left. Coordinates below are in picture pixels (432 x 640).
+            var X0 = 10.5, CW = 410 / 11, Y0 = 157.5, RH = 434.5 / 12;
+            var LAST = 132;
+            // Read from the picture. Snakes: head -> tail. Ladders: bottom -> top.
+            var SNAKES = { 111: 89, 113: 109, 119: 95, 121: 99, 105: 1, 97: 73, 59: 8, 55: 33, 47: 25, 43: 21, 26: 3, 17: 6 };
+            var LADDERS = { 19: 39, 16: 28, 30: 50, 41: 61, 63: 83, 65: 105, 74: 94, 79: 117 };
+            var S = { pos: { you: 0, cpu: 0 }, turn: 'you', over: false };
 
             function $(id) { return document.getElementById(id); }
             function show(id, on) { $(id).hidden = !on; }
+            function name(w) { return w === 'you' ? 'You' : 'Computer'; }
 
-            function buildBoard() {
-                var board = $('board');
-                board.replaceChildren();
-                for (var row = 9; row >= 0; row--) {
-                    for (var col = 0; col < 10; col++) {
-                        var n = row % 2 === 0 ? row * 10 + col + 1 : row * 10 + (10 - col);
-                        var cell = document.createElement('div');
-                        cell.className = 'vk-cell';
-                        if (SNAKES[n]) { cell.classList.add('snake'); }
-                        if (LADDERS[n]) { cell.classList.add('ladder'); }
-                        var label = document.createElement('span');
-                        label.className = 'vk-n';
-                        label.textContent = n;
-                        cell.appendChild(label);
-                        cell.setAttribute('data-n', n);
-                        board.appendChild(cell);
-                    }
-                }
+            // Centre of square n in picture pixels. Square 1 is bottom-left; odd rows run right to left.
+            function cen(n) {
+                var r = Math.floor((n - 1) / 11), k = (n - 1) % 11;
+                var col = r % 2 === 0 ? k : 10 - k;
+                return { x: X0 + (col + 0.5) * CW, y: Y0 + (11 - r + 0.5) * RH };
             }
 
-            // Cell centre in a 0-100 box: square n, row 0 at the bottom, odd rows run right to left.
-            function centre(n) {
-                var r = Math.floor((n - 1) / 10), c = (n - 1) % 10;
-                if (r % 2 === 1) { c = 9 - c; }
-                return { x: c * 10 + 5, y: (9 - r) * 10 + 5 };
+            function tokenPos(w) {
+                var p = S.pos[w];
+                if (p === 0) { var c = cen(1); return { x: c.x + (w === 'you' ? -9 : 9), y: c.y + 9 }; }
+                var q = cen(p), off = (S.pos.you === S.pos.cpu && p > 0) ? (w === 'you' ? -7 : 7) : 0;
+                return { x: q.x + off, y: q.y };
             }
 
-            function drawSnakesLadders() {
+            function drawOverlay() {
                 var out = [];
                 Object.keys(LADDERS).forEach(function (k) {
-                    var a = centre(+k), b = centre(LADDERS[k]);
+                    var a = cen(+k), b = cen(LADDERS[k]);
                     var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
-                    var px = -dy / len * 2.2, py = dx / len * 2.2;
+                    var px = -dy / len * 5, py = dx / len * 5;
                     out.push('<path d="M' + (a.x + px) + ' ' + (a.y + py) + ' L' + (b.x + px) + ' ' + (b.y + py) +
                              ' M' + (a.x - px) + ' ' + (a.y - py) + ' L' + (b.x - px) + ' ' + (b.y - py) +
-                             '" stroke="#38f5a0" stroke-width="1.2" stroke-linecap="round" fill="none"/>');
+                             '" stroke="#38f5a0" stroke-width="2.4" stroke-linecap="round" fill="none"/>');
                     for (var i = 1; i < 8; i++) {
                         var t = i / 8, cx = a.x + dx * t, cy = a.y + dy * t;
                         out.push('<line x1="' + (cx + px) + '" y1="' + (cy + py) + '" x2="' + (cx - px) + '" y2="' + (cy - py) +
-                                 '" stroke="#38f5a0" stroke-width="0.9" stroke-linecap="round"/>');
+                                 '" stroke="#38f5a0" stroke-width="2" stroke-linecap="round"/>');
                     }
                 });
                 Object.keys(SNAKES).forEach(function (k, idx) {
-                    var h = centre(+k), t = centre(SNAKES[k]);
+                    var h = cen(+k), t = cen(SNAKES[k]);
                     var dx = t.x - h.x, dy = t.y - h.y, len = Math.hypot(dx, dy);
-                    var px = -dy / len, py = dx / len, amp = idx % 2 ? 6 : -6;
+                    var px = -dy / len, py = dx / len, amp = idx % 2 ? 14 : -14;
                     var c1x = h.x + dx * 0.3 + px * amp, c1y = h.y + dy * 0.3 + py * amp;
                     var c2x = h.x + dx * 0.7 - px * amp, c2y = h.y + dy * 0.7 - py * amp;
                     var col = idx % 2 ? '#ff9f43' : '#ff5470';
                     out.push('<path d="M' + h.x + ' ' + h.y + ' C' + c1x + ' ' + c1y + ' ' + c2x + ' ' + c2y + ' ' + t.x + ' ' + t.y +
-                             '" stroke="' + col + '" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.92"/>');
-                    out.push('<circle cx="' + t.x + '" cy="' + t.y + '" r="1.1" fill="' + col + '"/>');
-                    out.push('<circle cx="' + h.x + '" cy="' + h.y + '" r="2.8" fill="' + col + '"/>');
-                    out.push('<circle cx="' + (h.x - 1) + '" cy="' + (h.y - 0.6) + '" r="0.6" fill="#fff"/>');
-                    out.push('<circle cx="' + (h.x + 1) + '" cy="' + (h.y - 0.6) + '" r="0.6" fill="#fff"/>');
+                             '" stroke="' + col + '" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>');
+                    out.push('<circle cx="' + h.x + '" cy="' + h.y + '" r="6" fill="' + col + '"/>');
                 });
-                $('snakes').innerHTML = out.join('');
-            }
-
-            function drawTokens() {
-                document.querySelectorAll('.vk-tok').forEach(function (t) { t.remove(); });
-                [['you', state.you], ['cpu', state.cpu]].forEach(function (p) {
-                    if (p[1] > 0) {
-                        var cell = document.querySelector('.vk-cell[data-n="' + p[1] + '"]');
-                        var tok = document.createElement('span');
-                        tok.className = 'vk-tok ' + p[0];
-                        cell.appendChild(tok);
-                    }
+                ['you', 'cpu'].forEach(function (w) {
+                    if (S.pos[w] === 0 && !S.started) { return; }
+                    var q = tokenPos(w);
+                    out.push('<circle cx="' + q.x + '" cy="' + q.y + '" r="8" fill="' + (w === 'you' ? '#c6ff3d' : '#ff3d9a') + '" stroke="#fff" stroke-width="2"/>');
                 });
-                $('youPos').textContent = state.you;
-                $('cpuPos').textContent = state.cpu;
+                $('ov').innerHTML = out.join('');
+                $('youPos').textContent = S.pos.you;
+                $('cpuPos').textContent = S.pos.cpu;
             }
 
             function addLog(text, kind) {
@@ -441,86 +441,68 @@
                 while (list.children.length > 30) { list.removeChild(list.lastChild); }
             }
 
-            // Moves a token for one roll. Returns a description of what happened.
-            function move(who, roll) {
-                var from = state[who];
-                var to = from + roll;
-                if (to > 100) { return { to: from, text: 'needs ' + (100 - from) + ' or less; stays on ' + from }; }
+            function setStatus(t) { $('status').textContent = t; }
+
+            function finish(w) {
+                S.over = true;
+                show('table', false); show('over', true);
+                $('overText').textContent = w === 'you'
+                    ? 'You reached Paramapada (132) first. · మీరు పరమపదం చేరారు. గెలిచారు!'
+                    : 'The computer reached Paramapada (132) first. · కంప్యూటర్ ముందుగా పరమపదం చేరింది.';
+            }
+
+            function move(w, roll) {
+                var from = S.pos[w], to = from + roll;
+                if (to > LAST) { return { to: from, text: 'needs ' + (LAST - from) + ' or less; stays on ' + from }; }
                 var text = 'moves to ' + to;
                 if (LADDERS[to]) { text += ', climbs a ladder to ' + LADDERS[to]; to = LADDERS[to]; }
                 else if (SNAKES[to]) { text += ', bitten by a snake, slides to ' + SNAKES[to]; to = SNAKES[to]; }
-                state[who] = to;
+                S.pos[w] = to;
                 return { to: to, text: text };
             }
 
-            function setStatus(t) { $('status').textContent = t; }
-
-            function finish(winner) {
-                state.over = true;
-                busy = false;
-                $('rollBtn').disabled = true;
-                show('table', false);
-                show('over', true);
-                $('overText').textContent = winner === 'you'
-                    ? 'You reached 100 first. Well played.'
-                    : 'The computer reached 100 first. Try again?';
-            }
-
-            function turnOver(who) {
-                if (state.over) { return; }
-                state.turn = who === 'you' ? 'cpu' : 'you';
-                $('turnPill').textContent = state.turn === 'you' ? 'Your turn' : 'Computer\u2019s turn';
-                $('rollBtn').disabled = state.turn !== 'you';
-                if (state.turn === 'cpu') {
-                    setStatus('Computer is rolling…');
-                    setTimeout(cpuRoll, 800);
-                } else {
-                    setStatus('Your turn. Roll the dice.');
-                }
-            }
-
-            function play(who) {
+            function play(w) {
                 var roll = 1 + Math.floor(Math.random() * 6);
                 $('die').textContent = roll;
-                var res = move(who, roll);
-                var name = who === 'you' ? 'You' : 'Computer';
-                var kind = who === 'you' ? 'win' : '';
-                addLog(name + ' rolled ' + roll + ' and ' + res.text + '.', kind);
-                drawTokens();
-                if (state[who] === 100) { finish(who); return; }
-                turnOver(who);
+                var res = move(w, roll);
+                addLog(name(w) + ' rolled ' + roll + ' and ' + res.text + '.', w === 'you' ? 'win' : '');
+                drawOverlay();
+                if (S.pos[w] === LAST) { finish(w); return; }
+                S.turn = roll === 6 ? w : (w === 'you' ? 'cpu' : 'you');
+                beginTurn();
             }
 
-            function cpuRoll() { if (!state.over) { play('cpu'); } }
+            function beginTurn() {
+                if (S.over) { return; }
+                $('turnPill').textContent = S.turn === 'you' ? 'Your turn · మీ వంతు' : 'Computer’s turn · కంప్యూటర్ వంతు';
+                $('rollBtn').disabled = S.turn !== 'you';
+                if (S.turn === 'you') { setStatus('Your turn. Roll the die.'); }
+                else { setStatus('Computer is rolling…'); setTimeout(cpuRoll, 800); }
+            }
+
+            function cpuRoll() { if (!S.over && S.turn === 'cpu') { play('cpu'); } }
 
             function startGame() {
-                state = { you: 0, cpu: 0, turn: 'you', over: false };
-                busy = false;
+                S.pos = { you: 0, cpu: 0 }; S.turn = 'you'; S.over = false; S.started = true;
                 $('log').replaceChildren();
                 $('die').textContent = '–';
                 show('setup', false); show('over', false); show('table', true);
-                $('rollBtn').disabled = false;
-                $('turnPill').textContent = 'Your turn';
-                setStatus('Your turn. Roll the dice.');
-                drawTokens();
+                drawOverlay();
+                beginTurn();
             }
 
             $('startBtn').addEventListener('click', startGame);
             $('againBtn').addEventListener('click', startGame);
             $('rollBtn').addEventListener('click', function () {
-                if (!state || state.over || state.turn !== 'you') { return; }
+                if (S.over || S.turn !== 'you') { return; }
                 play('you');
             });
             $('quitBtn').addEventListener('click', function () {
-                if (!state) { return; }
-                state.over = true;
-                show('table', false);
-                show('over', true);
-                $('overText').textContent = 'Game ended. You were on ' + state.you + ' and the computer on ' + state.cpu + '.';
+                if (S.over) { return; }
+                S.over = true;
+                show('table', false); show('over', true);
+                $('overText').textContent = 'Game ended. You were on ' + S.pos.you + ' and the computer on ' + S.pos.cpu + '.';
             });
-
-            buildBoard();
-            drawSnakesLadders();
         })();
     </script>
 </body>
