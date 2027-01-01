@@ -29,6 +29,8 @@ Contact: hello@nivailabs.online
 
 - [Vaikuntapali](https://nivailabs.online/vaikuntapali.html): Andhra snakes and ladders against the computer, race to 100 with an exact finish.
 - [Puli Meka](https://nivailabs.online/puli-meka.html): Andhra tigers and goats on a 33-point cross. Play the goats and trap the tigers.
+- [Ashta Chamma](https://nivailabs.online/ashta-chamma.html): Andhra cowrie-throw race game against the computer.
+- [Dadi](https://nivailabs.online/dadi.html): Nine Men's Morris mill game, against the computer or a friend.
 - [In-Between](https://nivailabs.online/in-between.html): In-Between (also called Acey-Deucey or Yablon) betting card game against the pot. Bet that the third card lands between the first two.
 - [Least Count](https://nivailabs.online/cards.html): Least Count card game against computer players. Keep your hand total low and call Show. The game ends at 101 points and the lowest score wins.
 

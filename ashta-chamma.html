@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashta Chamma | Niv AI Labs</title>
+    <meta name="description" content="Ashta Chamma, the Andhra cowrie-throw race game. Throw four cowries, bring your pieces home first.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/ashta-chamma.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Ashta Chamma | Niv AI Labs">
+    <meta property="og:description" content="Ashta Chamma: throw four cowries and race your pieces home.">
+    <meta property="og:url" content="https://nivailabs.online/ashta-chamma.html">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --line: rgba(255,255,255,0.09);
+            --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff; --amber: #ffc83d;
+            --white: #f5f7ff; --muted: #9aa3bd; --bad: #ff5470; --good: #38f5a0;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body {
+            font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white);
+            min-height: 100vh; overflow-x: hidden;
+        }
+        [hidden] { display: none !important; }
+        @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.12); } }
+
+        /* header / nav (same as the rest of the site) */
+        header { position: relative; z-index: 5; }
+        .banner { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem; max-width: 1100px; margin: 0 auto; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; color: var(--white); text-decoration: none; font-weight: 900; }
+        .logo img { height: 34px; }
+        .logo-ai { color: var(--lime); margin-left: 0.2rem; }
+        .logo-labs { color: var(--muted); margin-left: 0.2rem; }
+        .nav-links { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--white); border-bottom-color: var(--lime); }
+        .hamburger { display: none; background: none; border: 0; cursor: pointer; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; }
+        @media (max-width: 640px) {
+            .hamburger { display: block; }
+            .nav-links { display: none; position: absolute; right: 1rem; top: 60px; flex-direction: column; background: var(--card); padding: 1rem; border-radius: 12px; border: 1px solid var(--line); }
+            .nav-links.active { display: flex; }
+        }
+
+        main { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+        h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 900; line-height: 1; margin: 0.5rem 0; letter-spacing: -0.02em; }
+        .grad { background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink), var(--violet), var(--lime)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+        @keyframes shine { to { background-position: 300% 0; } }
+        .lede { color: var(--muted); font-size: 1.05rem; max-width: 40rem; line-height: 1.6; }
+        .pill { display: inline-flex; gap: 0.45rem; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: rgba(61,227,255,0.1); border: 1px solid rgba(61,227,255,0.45); color: var(--cyan); font-weight: 700; font-size: 0.85rem; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(1.1rem, 3.5vw, 2rem); box-shadow: 0 30px 60px -40px rgba(0,0,0,0.8); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            font: inherit; font-weight: 900; font-size: 0.98rem; border: 0; cursor: pointer; border-radius: 14px;
+            padding: 0.75rem 1.2rem; color: var(--ink); background: var(--lime); text-decoration: none;
+            transition: transform 0.12s ease, filter 0.2s;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+        .btn:focus-visible, .pile-btn:focus-visible, button.pcard:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+        .btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+        .btn.cyan { background: var(--cyan); }
+        .btn.pink { background: var(--pink); color: #fff; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* setup */
+        .setup-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; margin-top: 1.4rem; }
+        @media (max-width: 720px) { .setup-grid { grid-template-columns: minmax(0, 1fr); } }
+        .field label { display: block; font-weight: 800; margin-bottom: 0.5rem; }
+        .count-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        .count-btn { font: inherit; font-weight: 900; font-size: 1.1rem; cursor: pointer; color: var(--white); background: rgba(255,255,255,0.04); border: 2px solid var(--line); border-radius: 14px; padding: 0.7rem 0; }
+        .count-btn[aria-pressed="true"] { border-color: var(--cyan); background: rgba(61,227,255,0.12); }
+        .count-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+        .rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+        .rules li { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.65rem 0.85rem; }
+        .rules li b { color: var(--white); }
+        .setup-actions { margin-top: 1.4rem; display: flex; justify-content: flex-end; }
+
+        /* table */
+        .table-wrap { display: grid; gap: 1rem; min-width: 0; }
+        .table-top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .felt {
+            background: radial-gradient(ellipse at 50% 20%, #1a4a36 0%, #0d2a20 60%, #081813 100%);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 26px; padding: 1rem; display: grid; gap: 1rem; min-width: 0;
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.45);
+        }
+        .seats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 0.6rem; min-width: 0; }
+        .seat { background: rgba(0,0,0,0.25); border: 1px solid var(--line); border-radius: 16px; padding: 0.6rem 0.75rem; min-width: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+        .seat.turn { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime), 0 0 22px -6px var(--lime); }
+        .seat .nm { font-weight: 900; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .seat .sc { color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+        .seat .st { font-size: 0.8rem; font-weight: 700; color: var(--cyan); min-height: 1.1em; }
+        .seat .st.pos { color: var(--good); }
+        .seat .st.neg { color: var(--bad); }
+        .seat .backs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.35rem; }
+        .seat .you-count { color: var(--muted); font-size: 0.8rem; margin-top: 0.35rem; }
+
+        .status { text-align: center; font-weight: 900; font-size: 1.15rem; overflow-wrap: anywhere; }
+        .lastmove { text-align: center; color: var(--muted); font-size: 0.92rem; min-height: 1.2em; }
+
+        .piles { display: flex; justify-content: center; gap: 2.2rem; flex-wrap: wrap; }
+        .pile { display: grid; justify-items: center; gap: 0.4rem; }
+        .pile .label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .pile-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; border-radius: 12px; }
+        .pile-btn:disabled { cursor: default; opacity: 0.55; }
+        .pile-btn:not(:disabled):hover { transform: translateY(-2px); }
+
+        /* cards */
+        .pcard {
+            position: relative; width: 66px; height: 94px; border-radius: 10px; background: #fff; color: #15161c;
+            border: 0; font: inherit; font-weight: 900; padding: 0; flex: 0 0 auto; display: grid; place-items: center;
+            box-shadow: 0 10px 24px -10px rgba(0,0,0,0.75); transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .pcard.red { color: #d61f4b; }
+        .pcard .corner { position: absolute; font-size: 0.82rem; line-height: 1.05; display: grid; justify-items: center; }
+        .pcard .tl { top: 6px; left: 7px; }
+        .pcard .br { bottom: 6px; right: 7px; transform: rotate(180deg); }
+        .pcard .mid { font-size: 1.9rem; line-height: 1; }
+        .pcard.back { background: linear-gradient(135deg, #1b1f2e, var(--card)); border: 3px solid var(--lime); }
+        .pcard.back .corner, .pcard.back .mid { display: none; }
+        .pcard.empty { background: transparent; border: 2px dashed rgba(255,255,255,0.25); box-shadow: none; color: var(--muted); font-size: 0.8rem; font-weight: 700; }
+        .pcard.mini { width: 26px; height: 38px; border-width: 2px; border-radius: 5px; }
+        button.pcard { cursor: pointer; }
+        button.pcard:hover:not(:disabled) { transform: translateY(-4px); }
+        button.pcard.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px var(--lime), 0 16px 28px -10px rgba(0,0,0,0.85); }
+        button.pcard:disabled { cursor: default; }
+
+        .hand-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+        .hand-head h2 { margin: 0; font-size: 1.1rem; font-weight: 900; }
+        .hand { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.55rem; padding-top: 14px; min-height: 110px; min-width: 0; }
+        .hint { color: var(--muted); font-size: 0.85rem; text-align: center; }
+        .actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+
+        /* round result */
+        .round-panel { background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 20px; padding: 1rem; display: grid; gap: 0.8rem; }
+        .round-panel h2 { margin: 0; font-size: 1.5rem; font-weight: 900; }
+        .res-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        .res-table th, .res-table td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+        .res-table th { color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        .res-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+        .res-table tr.win td:first-child { color: var(--good); }
+        .mini-cards { color: var(--muted); font-size: 0.88rem; letter-spacing: 0.02em; }
+        .mini-cards .red { color: #ff7b9c; }
+        .round-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+        footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
+        footer a { color: var(--lime); text-decoration: none; }
+
+        /* phone: the table, hand and buttons fit one screen */
+        @media (max-width: 640px) {
+            .banner { padding: 0.7rem 1rem; }
+            main { padding: 0.9rem 0.7rem 3rem; }
+            h1 { font-size: 2.2rem; }
+            .panel { padding: 0.9rem; border-radius: 20px; }
+            .felt { padding: 0.7rem; border-radius: 20px; gap: 0.7rem; }
+            .seats { grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 0.4rem; }
+            .seat { padding: 0.45rem 0.55rem; border-radius: 12px; }
+            .seat .nm { font-size: 0.9rem; }
+            .pcard { width: 46px; height: 66px; border-radius: 8px; }
+            .pcard .corner { font-size: 0.6rem; }
+            .pcard .tl { top: 4px; left: 4px; }
+            .pcard .br { bottom: 4px; right: 4px; }
+            .pcard .mid { font-size: 1.2rem; }
+            .pcard.back { border-width: 2px; }
+            .pcard.mini { width: 20px; height: 30px; }
+            .hand { gap: 0.35rem; min-height: 84px; padding-top: 12px; }
+        .pslot { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+        .move { display: flex; gap: 0.3rem; }
+        .move button { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f5f7ff; border-radius: 6px; padding: 0.1rem 0.45rem; font-size: 0.8rem; cursor: pointer; }
+        .move button:hover:not(:disabled) { border-color: #c6ff3d; color: #c6ff3d; }
+        .move button:disabled { opacity: 0.3; cursor: default; }
+            .piles { gap: 1.2rem; }
+            .btn { padding: 0.6rem 0.85rem; font-size: 0.88rem; border-radius: 12px; }
+            .status { font-size: 1rem; }
+            .hint { display: none; }
+            .count-pick { grid-template-columns: repeat(4, 1fr); }
+        }
+        /* Laptop: compact hand so the cards show without scrolling */
+        @media (min-width: 900px) and (max-height: 960px) {
+            .hand-head { gap: 0.4rem; }
+            .hand-head h2 { font-size: 1rem; }
+            .hand-head .actions { gap: 0.4rem; }
+            .hand-head .btn { padding: 0.42rem 0.75rem; font-size: 0.85rem; }
+            .hand { min-height: 0; padding-top: 6px; gap: 0.4rem; }
+            .hand .pcard { width: 54px; height: 77px; }
+            .hand .pcard .mid { font-size: 1.5rem; }
+            .hand .pcard .corner { font-size: 0.7rem; }
+            .hint { display: none; }
+            .round-panel { padding: 0.7rem; gap: 0.5rem; }
+        }
+        /* Laptop: hand on top, players listed down the right side */
+        @media (min-width: 900px) {
+            .felt { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
+            .felt .seats { grid-column: 2; grid-row: 1; grid-template-columns: 1fr; max-height: 64vh; overflow-y: auto; }
+            .felt .felt-main { grid-column: 1; grid-row: 1; display: grid; gap: 1rem; min-width: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+        .bank-row { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: space-between; margin-bottom: 0.8rem; }
+        .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.9rem; min-width: 7rem; }
+        .stat .label, .slot .label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .stat b { font-size: 1.4rem; }
+        .spread { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; justify-items: center; margin: 0.6rem 0; }
+        .slot { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+        .cardslot { min-height: 96px; display: flex; align-items: center; justify-content: center; }
+        .status { min-height: 2.6rem; font-weight: 700; margin: 0.6rem 0 0.2rem; text-align: center; }
+        .bet-box { display: flex; flex-direction: column; gap: 0.6rem; align-items: center; margin-top: 0.6rem; }
+        .quick, .bet-row { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+        .bet-row input { width: 7.5rem; font: inherit; font-size: 1.1rem; padding: 0.5rem 0.7rem; border-radius: 12px; border: 1px solid var(--line); background: var(--ink); color: var(--white); text-align: center; }
+        .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+        .log li { font-size: 0.9rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 0.45rem 0.7rem; }
+        .log li.win { color: var(--white); border-color: rgba(56,245,160,0.35); }
+        .log li.lose { color: var(--white); border-color: rgba(255,84,112,0.35); }
+        .next-row { display: flex; justify-content: center; margin-top: 0.8rem; }
+        [hidden] { display: none !important; }
+            .ac-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 1rem; align-items: start; }
+        @media (max-width: 760px) { .ac-panel { grid-template-columns: 1fr; } }
+        .ac-ring { width: 100%; max-width: 440px; height: auto; margin: 0 auto; display: block; color: var(--white); }
+        .ac-side { display: grid; gap: 0.6rem; align-content: start; }
+        .cowries { display: flex; gap: 0.5rem; justify-content: center; min-height: 2.6rem; }
+        .cowrie { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.4rem; background: var(--card); border: 2px solid var(--line); color: var(--muted); }
+        .cowrie.up { color: var(--lime); border-color: var(--lime); }
+        .roll-line { text-align: center; font-weight: 800; }
+        .moves { display: grid; gap: 0.4rem; }
+        .moves .btn { width: 100%; font-size: 0.9rem; padding: 0.6rem 0.8rem; }
+        .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.9rem; }
+        .stat .label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .stat b { font-size: 1.2rem; }
+        .status { min-height: 2.4rem; font-weight: 700; margin: 0.2rem 0 0; }
+        .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; max-height: 280px; overflow-y: auto; }
+        .log li { font-size: 0.9rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 0.4rem 0.7rem; }
+        .log li.win { color: var(--white); border-color: rgba(56,245,160,0.35); }
+        .log li.lose { color: var(--white); border-color: rgba(255,84,112,0.35); }
+        .rules li { margin-bottom: 0.35rem; }
+    </style>
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
+    <link rel="stylesheet" href="/theme.css">
+    <script src="/theme.js"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/movies.html">Movies</a></li>
+                    <li><a href="/recommend.html">Recommend</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/games.html" aria-current="page">Games</a></li>
+                    <li><a href="/personality.html">Personality Tests</a></li>
+                    <li><a href="/about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SETUP -->
+        <section id="setup">
+            <span class="pill">Traditional Andhra game · you vs computer</span>
+            <h1 class="grad" style="margin-top:0.9rem">Ashta Chamma</h1>
+            <p class="lede">Throw four cowry shells, move your pieces round the ring, and bring all four home before the computer does.</p>
+
+            <div class="setup-grid">
+                <div class="panel">
+                    <p class="hint" style="margin:0 0 1rem">You play first. Each player has four pieces.</p>
+                    <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap">
+                        <button class="btn" id="startBtn">Start game</button>
+                    </div>
+                </div>
+                <div class="panel">
+                    <ul class="rules">
+                        <li><b>Throw:</b> four cowries. Each one lands mouth up or down. The number mouth up is your roll. No mouths up counts as 8.</li>
+                        <li><b>Enter and move:</b> a piece leaves home onto the ring with its roll, then moves round. You need an exact roll to finish.</li>
+                        <li><b>Capture:</b> landing on a computer piece sends it back home.</li>
+                        <li><b>Extra throw:</b> a roll of 4 or 8 gives you another throw. A roll you cannot use passes your turn.</li>
+                        <li><b>Win:</b> be the first to get all four pieces home.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLE -->
+        <section id="table" class="table-wrap" hidden>
+            <div class="table-top">
+                <span class="pill" id="turnPill">Your turn</span>
+                <div class="actions">
+                    <button class="btn ghost" id="quitBtn">End game</button>
+                </div>
+            </div>
+
+            <div class="panel ac-panel">
+                <svg id="ring" class="ac-ring" viewBox="0 0 460 460" role="img" aria-label="Ashta Chamma ring"></svg>
+                <div class="ac-side">
+                    <div class="cowries" id="cowries" aria-live="polite"></div>
+                    <div class="roll-line" id="rollText">Roll: –</div>
+                    <button class="btn" id="throwBtn">Throw cowries</button>
+                    <div class="moves" id="moves"></div>
+                    <div class="stat"><span class="label">You: home / ring / finished</span><b id="youCount">4 / 0 / 0</b></div>
+                    <div class="stat"><span class="label">Computer: home / ring / finished</span><b id="cpuCount">4 / 0 / 0</b></div>
+                    <p class="status" id="status" aria-live="polite"></p>
+                </div>
+            </div>
+
+            <div class="panel" style="padding:1rem">
+                <h2 style="margin:0 0 0.4rem;font-size:1.05rem">Moves</h2>
+                <ul class="log" id="log"></ul>
+            </div>
+        </section>
+
+        <!-- GAME OVER -->
+        <section id="over" hidden>
+            <div class="panel">
+                <h2 style="margin-top:0">Game over</h2>
+                <p class="lede" id="overText"></p>
+                <div class="setup-actions" style="gap:0.6rem;flex-wrap:wrap">
+                    <button class="btn" id="againBtn">Play again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            var RING = 32, FINISH = 32, CPU_OFFSET = 16, PIECES = 4;
+            var state = null;
+            var cpuTimer = null;
+
+            function $(id) { return document.getElementById(id); }
+            function show(id, on) { $(id).hidden = !on; }
+            function label(side) { return side === 'you' ? 'You' : 'Computer'; }
+
+            // Track square for a piece at progress p (1..31) on the shared ring.
+            function squareOf(side, p) {
+                var offset = side === 'you' ? 0 : CPU_OFFSET;
+                return (offset + p - 1 + RING) % RING;
+            }
+
+            function pieces(side) { return state.pieces.filter(function (x) { return x.side === side; }); }
+
+            // Legal moves for one side with a given roll.
+            function legalMoves(side, v) {
+                var out = [];
+                pieces(side).forEach(function (pc) {
+                    if (pc.p === FINISH) { return; }
+                    var np = pc.p === 0 ? v : pc.p + v;
+                    if (np > FINISH) { return; }
+                    if (np < FINISH) {
+                        var sq = squareOf(side, np);
+                        var own = pieces(side).some(function (o) { return o !== pc && o.p > 0 && o.p < FINISH && squareOf(side, o.p) === sq; });
+                        if (own) { return; }
+                    }
+                    out.push({ piece: pc, np: np });
+                });
+                return out;
+            }
+
+            function applyMove(mv, side) {
+                var pc = mv.piece;
+                var captured = null;
+                if (mv.np < FINISH) {
+                    var sq = squareOf(side, mv.np);
+                    state.pieces.forEach(function (o) {
+                        if (o.side !== side && o.p > 0 && o.p < FINISH && squareOf(o.side, o.p) === sq) {
+                            o.p = 0; captured = o;
+                        }
+                    });
+                }
+                pc.p = mv.np;
+                var text = label(side) + ' moved piece ' + (pc.id + 1) + (mv.np === FINISH ? ' home.' : ' to step ' + mv.np + '.');
+                if (captured) { text += ' Captured a ' + label(captured.side) + ' piece, sent home.'; }
+                addLog(text, side === 'you' ? 'win' : (captured ? 'lose' : ''));
+            }
+
+            function throwCowries() {
+                var up = 0, cells = [];
+                for (var i = 0; i < 4; i++) {
+                    var open = Math.random() < 0.5;
+                    if (open) { up++; }
+                    cells.push(open);
+                }
+                var value = up === 0 ? 8 : up;
+                return { cells: cells, value: value, extra: value === 8 || value === 4 };
+            }
+
+            function showCowries(res) {
+                var box = $('cowries');
+                box.replaceChildren();
+                res.cells.forEach(function (open) {
+                    var c = document.createElement('span');
+                    c.className = 'cowrie' + (open ? ' up' : '');
+                    c.textContent = open ? '●' : '○';
+                    box.appendChild(c);
+                });
+                $('rollText').textContent = 'Roll: ' + res.value + (res.extra ? ' (extra throw)' : '');
+            }
+
+            function addLog(text, kind) {
+                var li = document.createElement('li');
+                if (kind) { li.className = kind; }
+                li.textContent = text;
+                var list = $('log');
+                list.insertBefore(li, list.firstChild);
+                while (list.children.length > 40) { list.removeChild(list.lastChild); }
+            }
+
+            function setStatus(t) { $('status').textContent = t; }
+
+            function counts(side) {
+                var home = 0, ring = 0, done = 0;
+                pieces(side).forEach(function (pc) {
+                    if (pc.p === 0) { home++; } else if (pc.p === FINISH) { done++; } else { ring++; }
+                });
+                return home + ' / ' + ring + ' / ' + done;
+            }
+
+            function renderCounts() {
+                $('youCount').textContent = counts('you');
+                $('cpuCount').textContent = counts('cpu');
+            }
+
+            function drawRing() {
+                var svg = $('ring');
+                var cx = 230, cy = 230, R = 170, out = [];
+                for (var i = 0; i < RING; i++) {
+                    var a = -Math.PI / 2 + i * (2 * Math.PI / RING);
+                    out.push('<circle cx="' + (cx + R * Math.cos(a)).toFixed(1) + '" cy="' + (cy + R * Math.sin(a)).toFixed(1) + '" r="9" fill="rgba(70,50,20,0.12)" stroke="rgba(70,50,20,0.3)" stroke-width="1.5"/>');
+                }
+                // start markers
+                [[0, 'var(--lime)'], [CPU_OFFSET, 'var(--pink)']].forEach(function (s) {
+                    var a = -Math.PI / 2 + s[0] * (2 * Math.PI / RING);
+                    out.push('<circle cx="' + (cx + (R + 26) * Math.cos(a)).toFixed(1) + '" cy="' + (cy + (R + 26) * Math.sin(a)).toFixed(1) + '" r="5" fill="' + s[1] + '"/>');
+                });
+                // pieces on the ring
+                var occ = {};
+                state.pieces.forEach(function (pc) {
+                    if (pc.p > 0 && pc.p < FINISH) {
+                        var sq = squareOf(pc.side, pc.p);
+                        (occ[sq] = occ[sq] || []).push(pc);
+                    }
+                });
+                Object.keys(occ).forEach(function (sq) {
+                    var pcs = occ[sq], pc = pcs[0];
+                    var a = -Math.PI / 2 + Number(sq) * (2 * Math.PI / RING);
+                    var x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+                    var col = pc.side === 'you' ? 'var(--lime)' : 'var(--pink)';
+                    var t = pc.side === 'you' ? 'Y' : 'C';
+                    out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="14" fill="' + col + '" stroke="#fff" stroke-width="2"/>');
+                    out.push('<text x="' + x.toFixed(1) + '" y="' + (y + 5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#0b0d1a">' + t + (pcs.length > 1 ? pcs.length : '') + '</text>');
+                });
+                out.push('<text x="230" y="222" text-anchor="middle" font-size="22" font-weight="900" fill="currentColor" opacity="0.7">Ashta</text>');
+                out.push('<text x="230" y="248" text-anchor="middle" font-size="22" font-weight="900" fill="currentColor" opacity="0.7">Chamma</text>');
+                svg.innerHTML = out.join('');
+            }
+
+            function renderMoves(moves) {
+                var box = $('moves');
+                box.replaceChildren();
+                moves.forEach(function (mv) {
+                    var b = document.createElement('button');
+                    b.className = 'btn ghost';
+                    b.textContent = 'Move piece ' + (mv.piece.id + 1) + (mv.piece.p === 0 ? ' out' : ' (step ' + mv.piece.p + ')') + ' → ' + (mv.np === FINISH ? 'home' : 'step ' + mv.np);
+                    b.addEventListener('click', function () { chooseMove(mv); });
+                    box.appendChild(b);
+                });
+            }
+
+            function refresh() {
+                drawRing();
+                renderCounts();
+            }
+
+            function endIfWon() {
+                ['you', 'cpu'].forEach(function (s) {
+                    if (pieces(s).every(function (pc) { return pc.p === FINISH; })) {
+                        state.over = true;
+                        show('table', false);
+                        show('over', true);
+                        $('overText').textContent = s === 'you' ? 'All four of your pieces are home. Well played.' : 'The computer brought all four pieces home first.';
+                    }
+                });
+                return state.over;
+            }
+
+            function nextSide(extra) {
+                if (extra) { return state.turn; }
+                return state.turn === 'you' ? 'cpu' : 'you';
+            }
+
+            function beginTurn() {
+                if (state.over) { return; }
+                $('moves').replaceChildren();
+                $('throwBtn').disabled = state.turn !== 'you';
+                $('turnPill').textContent = state.turn === 'you' ? 'Your turn' : 'Computer\u2019s turn';
+                if (state.turn === 'you') {
+                    setStatus('Throw the cowries.');
+                } else {
+                    setStatus('Computer is throwing…');
+                    cpuTimer = setTimeout(cpuThrow, 700);
+                }
+            }
+
+            function handleThrow(side) {
+                var res = throwCowries();
+                state.lastRoll = res;
+                showCowries(res);
+                var moves = legalMoves(side, res.value);
+                if (!moves.length) {
+                    addLog(label(side) + ' threw ' + res.value + ' and has no move. Turn passes.', '');
+                    state.turn = side === 'you' ? 'cpu' : 'you';
+                    refresh();
+                    beginTurn();
+                    return;
+                }
+                if (side === 'you') {
+                    setStatus('Choose a piece to move.');
+                    $('throwBtn').disabled = true;
+                    renderMoves(moves);
+                } else {
+                    var best = moves.filter(function (mv) {
+                        var sq = squareOf('cpu', mv.np);
+                        return mv.np < FINISH && state.pieces.some(function (o) { return o.side === 'you' && o.p > 0 && o.p < FINISH && squareOf('you', o.p) === sq; });
+                    });
+                    var pool = best.length ? best : moves;
+                    var mv = pool[Math.floor(Math.random() * pool.length)];
+                    chooseMove(mv);
+                }
+            }
+
+            function chooseMove(mv) {
+                if (!state || state.over) { return; }
+                var side = state.turn;
+                applyMove(mv, side);
+                $('moves').replaceChildren();
+                refresh();
+                if (endIfWon()) { return; }
+                var extra = state.lastRoll && state.lastRoll.extra;
+                state.turn = nextSide(extra);
+                beginTurn();
+            }
+
+            function cpuThrow() {
+                if (!state || state.over) { return; }
+                handleThrow('cpu');
+            }
+
+            function startGame() {
+                if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
+                state = { pieces: [], turn: 'you', over: false, lastRoll: null };
+                for (var i = 0; i < PIECES; i++) {
+                    state.pieces.push({ side: 'you', id: i, p: 0 });
+                    state.pieces.push({ side: 'cpu', id: i, p: 0 });
+                }
+                $('log').replaceChildren();
+                $('cowries').replaceChildren();
+                $('rollText').textContent = 'Roll: –';
+                show('setup', false); show('over', false); show('table', true);
+                refresh();
+                beginTurn();
+            }
+
+            $('startBtn').addEventListener('click', startGame);
+            $('againBtn').addEventListener('click', startGame);
+            $('throwBtn').addEventListener('click', function () {
+                if (!state || state.over || state.turn !== 'you') { return; }
+                handleThrow('you');
+            });
+            $('quitBtn').addEventListener('click', function () {
+                if (!state) { return; }
+                if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
+                state.over = true;
+                show('table', false);
+                show('over', true);
+                $('overText').textContent = 'Game ended. You had ' + counts('you') + ' and the computer ' + counts('cpu') + ' (home / ring / finished).';
+            });
+        })();
+    </script>
+</body>
+</html>

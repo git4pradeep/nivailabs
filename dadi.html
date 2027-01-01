@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dadi (Nine Men's Morris) | Niv AI Labs</title>
+<meta name="description" content="Dadi, the Nine Men's Morris mill game. Play against the computer at three levels, or two players on one screen.">
+<link rel="canonical" href="https://nivailabs.online/dadi.html">
+<meta property="og:title" content="Dadi (Nine Men's Morris) | Niv AI Labs">
+<meta property="og:description" content="Dadi, the Nine Men's Morris mill game. Play against the computer or a friend.">
+<meta property="og:url" content="https://nivailabs.online/dadi.html">
+<style>
+:root{--ink:#f3e7d3;--muted:#b9a68a;--gold:#d9a441;--panel:#241b15;--line:#5b4530}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at top,#3a2a1e,#140e0a 70%);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px;gap:18px}
+.back{align-self:flex-start;color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--gold)}
+header{text-align:center}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.04em;margin:0;font-size:clamp(26px,4vw,40px);color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.layout{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;align-items:flex-start;width:100%;max-width:1060px}
+.boardCard{position:relative;background:linear-gradient(145deg,#8a5a34,#5c3820);border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15);width:min(640px,96vw)}
+.boardInner{background:radial-gradient(circle at 30% 20%,#c99a62,#a8733f 70%);border-radius:12px;padding:8px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+svg{width:100%;height:auto;display:block;user-select:none}
+#lines rect{fill:none;stroke:#2a1808;stroke-width:7;stroke-linejoin:round}
+#lines line{stroke:#2a1808;stroke-width:7;stroke-linecap:round}
+.dot{fill:#2a1808;opacity:.85}
+.hit{fill:transparent;cursor:pointer}
+.hit:hover{fill:rgba(255,236,180,.12)}
+.piece{transition:transform .2s;transform-box:fill-box;transform-origin:center;filter:url(#sh)}
+.piece.hu{fill:url(#gHu);stroke:#7a5520;stroke-width:2}
+.piece.ai{fill:url(#gAi);stroke:#070a10;stroke-width:2}
+.piece.mill{stroke:#ffd76a;stroke-width:4}
+.piece.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.ring{fill:none;stroke-width:4}
+.ring.sel{stroke:#ffd76a}
+.ring.rm{stroke:#ff6b5b;animation:pulse 1s ease-in-out infinite}
+.ring.sb{stroke:#ffd76a;stroke-dasharray:6 6;opacity:.6}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.target{fill:#8fd19e;opacity:.85;pointer-events:none}
+.target.faint{opacity:.35}
+.lastmark{fill:none;stroke:#8fd19e;stroke-width:2;stroke-dasharray:3 5;opacity:.8;pointer-events:none}
+#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,3,.6);border-radius:18px}
+#overlay.show{display:flex}
+.ovBox{background:#241b15;border:1px solid var(--line);border-radius:16px;padding:26px 30px;text-align:center;max-width:80%;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.ovBox h2{margin:0 0 8px;font-family:Georgia,serif;color:var(--gold);font-size:30px}
+.ovBox p{margin:0 0 18px;color:var(--ink);line-height:1.45}
+.panel{background:var(--panel);border:1px solid #3d2e22;border-radius:16px;padding:20px;width:min(340px,96vw);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.phase{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.status{margin-top:10px;padding:12px 14px;border-radius:12px;background:#2e2219;border-left:4px solid var(--gold);font-size:15px;line-height:1.4;min-height:60px}
+.side{padding:12px;border-radius:12px;background:#1d1611;border:1px solid #3a2b1f;margin-top:10px;transition:border-color .2s,box-shadow .2s}
+.side.active{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,164,65,.4)}
+.side .name{font-weight:600;display:flex;align-items:center;gap:8px}
+.chip{width:14px;height:14px;border-radius:50%;display:inline-block}
+.chip.hu{background:radial-gradient(circle at 35% 30%,#fffaf0,#b88a45)}
+.chip.ai{background:radial-gradient(circle at 35% 30%,#7d8aa3,#121621)}
+.pips{display:flex;gap:5px;margin:10px 0 6px;flex-wrap:wrap}
+.pips i{width:13px;height:13px;border-radius:50%;display:block}
+.pips i.on.hu{background:#efd9a8}
+.pips i.on.ai{background:#4a5468}
+.pips i.hand.hu{border:2px solid #efd9a8}
+.pips i.hand.ai{border:2px solid #7d8aa3}
+.pips i.gone{background:#2b2019}
+.nums{font-size:13px;color:var(--muted)}
+.label{margin-top:18px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.seg{display:flex;gap:6px;margin-top:8px}
+button{font:inherit;color:var(--ink);background:#33261c;border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;transition:background .15s}
+button:hover{background:#43321f}
+button:disabled{opacity:.4;cursor:default}
+.seg button{flex:1}
+.seg button.on{background:#6b4a2b;border-color:var(--gold)}
+.btns{display:flex;gap:8px;margin-top:18px}
+.btns button{flex:1}
+button.primary{background:linear-gradient(#e0b050,#b8832e);color:#2a1808;border-color:#e0b050;font-weight:600}
+button.primary:hover{background:linear-gradient(#e9be62,#c48f36)}
+.toggle{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--muted);font-size:14px;cursor:pointer}
+.hidden{display:none!important}
+details{margin-top:16px;color:var(--muted);font-size:14px;line-height:1.5}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+details ul{padding-left:18px;margin:8px 0 0}
+details li{margin-bottom:6px}
+.hint{font-size:12px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/games.html">← Back to games</a>
+  <header>
+    <h1>Nine Men's Morris</h1>
+    <div class="sub" id="sub">You (gold pieces) vs. the Computer</div>
+  </header>
+
+  <div class="layout">
+    <div class="boardCard">
+      <div class="boardInner">
+        <svg id="board" viewBox="0 0 720 720" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="gHu" cx="35%" cy="30%" r="75%">
+              <stop offset="0" stop-color="#fffaf0"/>
+              <stop offset=".6" stop-color="#efd9a8"/>
+              <stop offset="1" stop-color="#b88a45"/>
+            </radialGradient>
+            <radialGradient id="gAi" cx="35%" cy="30%" r="75%">
+              <stop offset="0" stop-color="#7d8aa3"/>
+              <stop offset=".55" stop-color="#2f3646"/>
+              <stop offset="1" stop-color="#121621"/>
+            </radialGradient>
+            <filter id="sh" x="-40%" y="-40%" width="180%" height="190%">
+              <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".55"/>
+            </filter>
+          </defs>
+          <g id="lines">
+            <rect x="60" y="60" width="600" height="600"/>
+            <rect x="160" y="160" width="400" height="400"/>
+            <rect x="260" y="260" width="200" height="200"/>
+            <line x1="360" y1="60" x2="360" y2="260"/>
+            <line x1="360" y1="460" x2="360" y2="660"/>
+            <line x1="60" y1="360" x2="260" y2="360"/>
+            <line x1="460" y1="360" x2="660" y2="360"/>
+          </g>
+          <g id="layer"></g>
+        </svg>
+      </div>
+      <div id="overlay">
+        <div class="ovBox">
+          <h2 id="ovTitle"></h2>
+          <p id="ovText"></p>
+          <button class="primary" id="ovBtn">Play again</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="label" style="margin-top:0">Game mode</div>
+      <div class="seg" style="margin-bottom:16px">
+        <button class="mode" data-m="ai">Vs. computer</button>
+        <button class="mode" data-m="2p">Two players</button>
+      </div>
+
+      <div class="phase" id="phase">Placement phase</div>
+      <div class="status" id="status"></div>
+
+      <div class="side" id="sideH">
+        <div class="name"><span class="chip hu"></span><span id="nameH">You</span></div>
+        <div class="pips" id="pipH"></div>
+        <div class="nums" id="numH"></div>
+      </div>
+      <div class="side" id="sideA">
+        <div class="name"><span class="chip ai"></span><span id="nameA">Computer</span></div>
+        <div class="pips" id="pipA"></div>
+        <div class="nums" id="numA"></div>
+      </div>
+
+      <div id="diffBox">
+        <div class="label">Difficulty</div>
+        <div class="seg">
+          <button class="diff" data-d="easy">Easy</button>
+          <button class="diff" data-d="medium">Medium</button>
+          <button class="diff" data-d="hard">Hard</button>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button id="undoBtn">Undo</button>
+        <button id="newBtn" class="primary">New game</button>
+      </div>
+
+      <label class="toggle"><input type="checkbox" id="sndChk" checked> Sound effects</label>
+
+      <details>
+        <summary>How to play</summary>
+        <ul>
+          <li>Each side has nine pieces. Players alternate placing them on any empty point. Gold moves first.</li>
+          <li>A <b>mill</b> is three of your pieces in a row along one line. Forming a mill lets you remove an opponent piece.</li>
+          <li>Pieces inside a finished mill are protected unless every opponent piece is in a mill.</li>
+          <li>After all pieces are placed, slide a piece one step along a line to an adjacent empty point.</li>
+          <li>With exactly three pieces you may <b>fly</b> to any empty point.</li>
+          <li>You lose when you are reduced to two pieces or cannot make a legal move. Fifty moves without a capture is a draw.</li>
+          <li><b>Two players</b> mode: share the mouse and take turns. The highlighted panel shows whose turn it is.</li>
+        </ul>
+        <div class="hint">Shortcuts: U to undo, N for a new game.</div>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ===================== GAME LOGIC ===================== */
+const HUMAN=1, AI=2;   // player 1 = gold, player 2 = dark
+// Board points 0..23 on a 7x7 grid (outer ring 0-7, middle 8-15, inner 16-23)
+const POS=[[0,0],[3,0],[6,0],[6,3],[6,6],[3,6],[0,6],[0,3],[1,1],[3,1],[5,1],[5,3],[5,5],[3,5],[1,5],[1,3],[2,2],[3,2],[4,2],[4,3],[4,4],[3,4],[2,4],[2,3]];
+const ADJ=[[1,7],[0,2,9],[1,3],[2,4,11],[3,5],[4,6,13],[5,7],[6,0,15],[9,15],[8,10,1,17],[9,11],[10,12,3,19],[11,13],[12,14,5,21],[13,15],[14,8,7,23],[17,23],[16,18,9],[17,19],[18,20,11],[19,21],[20,22,13],[21,23],[22,16,15]];
+const MILLS=[[0,1,2],[2,3,4],[4,5,6],[6,7,0],[8,9,10],[10,11,12],[12,13,14],[14,15,8],[16,17,18],[18,19,20],[20,21,22],[22,23,16],[1,9,17],[3,11,19],[5,13,21],[7,15,23]];
+const DIFFS={
+  easy:  {depth:2, ms:250, noise:0.3, label:'Easy'},
+  medium:{depth:4, ms:700, noise:0,   label:'Medium'},
+  hard:  {depth:8, ms:2200,noise:0,   label:'Hard'}
+};
+const X=i=>60+POS[i][0]*100, Y=i=>60+POS[i][1]*100;
+
+function newState(){return {b:Array(24).fill(0),hand:[0,9,9],turn:HUMAN,winner:0,quiet:0};}
+function cnt(b,p){let c=0;for(let i=0;i<24;i++)if(b[i]===p)c++;return c;}
+function millAt(b,i){const c=b[i];if(!c)return false;return MILLS.some(m=>m.includes(i)&&m.every(k=>b[k]===c));}
+
+function legalTurns(s){
+  const p=s.turn,o=3-p,b=s.b;
+  const placing=s.hand[p]>0;
+  const flying=!placing&&cnt(b,p)===3;
+  const froms=[];
+  if(placing)froms.push(-1);
+  else for(let i=0;i<24;i++)if(b[i]===p)froms.push(i);
+  const out=[];
+  for(const f of froms){
+    let tos=[];
+    if(placing||flying){for(let j=0;j<24;j++)if(!b[j])tos.push(j);}
+    else tos=ADJ[f].filter(j=>!b[j]);
+    for(const t of tos){
+      const nb=b.slice();
+      if(f>=0)nb[f]=0;
+      nb[t]=p;
+      if(millAt(nb,t)){
+        const opp=[];for(let i=0;i<24;i++)if(nb[i]===o)opp.push(i);
+        let rem=opp.filter(i=>!millAt(nb,i));
+        if(!rem.length)rem=opp;
+        if(!rem.length)out.push({from:f,to:t,remove:-1});
+        else for(const r of rem)out.push({from:f,to:t,remove:r});
+      }else out.push({from:f,to:t,remove:-1});
+    }
+  }
+  return out;
+}
+
+function applyTurn(s,t){
+  const p=s.turn,o=3-p;
+  const b=s.b.slice(),hand=s.hand.slice();
+  if(t.from<0)hand[p]--;else b[t.from]=0;
+  b[t.to]=p;
+  if(t.remove>=0)b[t.remove]=0;
+  const n={b,hand,turn:o,winner:0,quiet:t.remove>=0?0:s.quiet+1};
+  if(n.quiet>=50)n.winner=-1;               // draw: 50 plies without a capture
+  else if(hand[o]===0){
+    if(cnt(b,o)<3)n.winner=p;               // opponent reduced below three
+    else if(!legalTurns(n).length)n.winner=p; // opponent blocked
+  }
+  return n;
+}
+
+// Evaluation from the computer's (AI) point of view
+function evaluate(s){
+  if(s.winner===AI)return 1e6;
+  if(s.winner===HUMAN)return -1e6;
+  if(s.winner===-1)return 0;
+  const b=s.b;let sc=0;
+  const mat=p=>cnt(b,p)+s.hand[p];
+  sc+=100*(mat(AI)-mat(HUMAN));
+  for(const m of MILLS){
+    let a=0,h=0;
+    for(const k of m){if(b[k]===AI)a++;else if(b[k]===HUMAN)h++;}
+    if(a&&h)continue;
+    if(a===3)sc+=40;else if(a===2)sc+=18;else if(a===1)sc+=3;
+    if(h===3)sc-=40;else if(h===2)sc-=18;else if(h===1)sc-=3;
+  }
+  const mob=[0,0,0];
+  for(let i=0;i<24;i++){const c=b[i];if(!c)continue;let e=0;for(const j of ADJ[i])if(!b[j])e++;mob[c]+=e;}
+  sc+=3*(mob[AI]-mob[HUMAN]);
+  if(s.hand[AI]===0&&cnt(b,AI)===3)sc+=35;     // AI can fly
+  if(s.hand[HUMAN]===0&&cnt(b,HUMAN)===3)sc-=35;
+  return sc;
+}
+
+const TIMEOUT={};
+let deadline=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function orderTurns(ts){return ts.sort((a,b)=>(b.remove>=0)-(a.remove>=0));}
+
+function minimax(s,depth,alpha,beta){
+  if(s.winner||depth<=0)return evaluate(s);
+  if(performance.now()>deadline)throw TIMEOUT;
+  const turns=orderTurns(legalTurns(s));
+  if(!turns.length)return s.turn===AI?-1e6:1e6;
+  if(s.turn===AI){
+    let best=-Infinity;
+    for(const t of turns){
+      const v=minimax(applyTurn(s,t),depth-1,alpha,beta);
+      if(v>best)best=v;
+      if(best>alpha)alpha=best;
+      if(alpha>=beta)break;
+    }
+    return best;
+  }
+  let best=Infinity;
+  for(const t of turns){
+    const v=minimax(applyTurn(s,t),depth-1,alpha,beta);
+    if(v<best)best=v;
+    if(best<beta)beta=best;
+    if(alpha>=beta)break;
+  }
+  return best;
+}
+
+// Iterative deepening alpha-beta search with a time budget
+function chooseAIMove(s,cfg){
+  const root=shuffle(legalTurns(s));
+  if(cfg.noise&&Math.random()<cfg.noise)return root[0];
+  deadline=performance.now()+cfg.ms;
+  let best=root[0];
+  for(let d=1;d<=cfg.depth;d++){
+    let bestV=-Infinity,bestM=null,alpha=-Infinity;
+    try{
+      for(const t of orderTurns(root.slice())){
+        const v=minimax(applyTurn(s,t),d-1,alpha,Infinity);
+        if(v>bestV){bestV=v;bestM=t;}
+        if(bestV>alpha)alpha=bestV;
+      }
+    }catch(e){if(e===TIMEOUT)break;throw e;}
+    best=bestM;
+    if(bestV>=1e5)break;
+  }
+  return best;
+}
+
+/*UI*/
+/* ===================== UI ===================== */
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+const game={s:newState(),history:[],selected:-1,pending:null,busy:false,last:null,
+  diff:store.get('nmm.diff','medium'),mode:store.get('nmm.mode','ai'),popId:-1,gen:0};
+if(!DIFFS[game.diff])game.diff='medium';
+if(game.mode!=='ai'&&game.mode!=='2p')game.mode='ai';
+let soundOn=true,actx=null;
+
+const two=()=>game.mode==='2p';
+const isHumanSide=p=>two()||p===HUMAN;
+function pname(p){return two()?(p===HUMAN?'Player 1 (gold)':'Player 2 (dark)'):(p===HUMAN?'You':'Computer');}
+function shortName(p){return two()?(p===HUMAN?'Player 1':'Player 2'):(p===HUMAN?'You':'Computer');}
+
+function tone(f,d,type,vol,when){
+  if(!soundOn)return;
+  try{
+    actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+    const t0=actx.currentTime+(when||0);
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t0);
+    g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+    o.connect(g);g.connect(actx.destination);
+    o.start(t0);o.stop(t0+d+0.05);
+  }catch(e){}
+}
+function sfx(k){
+  switch(k){
+    case 'place':tone(520,.12,'triangle',.12);break;
+    case 'move':tone(380,.09,'sine',.12);break;
+    case 'capture':tone(180,.3,'sawtooth',.06);break;
+    case 'mill':[660,784,988].forEach((f,i)=>tone(f,.28,'triangle',.12,i*.09));break;
+    case 'win':[523,659,784,1046].forEach((f,i)=>tone(f,.32,'triangle',.12,i*.12));break;
+    case 'lose':[392,330,262].forEach((f,i)=>tone(f,.4,'sine',.12,i*.2));break;
+  }
+}
+
+function play(t){
+  const who=game.s.turn;
+  if(isHumanSide(who))game.history.push(game.s);
+  game.s=applyTurn(game.s,t);
+  game.last=t;game.selected=-1;game.pending=null;
+  game.popId=t.to;
+  if(t.remove>=0){sfx('mill');setTimeout(()=>sfx('capture'),200);}
+  else sfx(t.from<0?'place':'move');
+  game.busy=false;
+  if(game.s.winner){render();showOver();return;}
+  if(!two()&&game.s.turn===AI){
+    game.busy=true;render();
+    const gen=game.gen;
+    setTimeout(()=>{if(gen===game.gen)aiTurn();},450);
+  }
+  else render();
+}
+
+function aiTurn(){
+  if(two()||game.s.turn!==AI||game.s.winner)return;
+  const t=chooseAIMove(game.s,DIFFS[game.diff]);
+  play(t);
+}
+
+function onPoint(i){
+  const s=game.s;
+  if(game.busy||s.winner||!isHumanSide(s.turn))return;
+  const me=s.turn;
+  game.popId=-1;
+  if(game.pending){
+    const t=game.pending.find(x=>x.remove===i);
+    if(t)play(t);
+    return;
+  }
+  const placing=s.hand[me]>0;
+  if(!placing&&s.b[i]===me){
+    game.selected=(game.selected===i)?-1:i;
+    render();return;
+  }
+  const from=placing?-1:game.selected;
+  const turns=legalTurns(s);
+  const cands=turns.filter(t=>t.to===i&&t.from===from);
+  if(!cands.length){render();return;}
+  if(cands[0].remove<0)play(cands[0]);
+  else{game.pending=cands;render();}
+}
+
+function undo(){
+  if(game.busy||!game.history.length)return;
+  game.s=game.history.pop();
+  game.selected=-1;game.pending=null;game.last=null;game.popId=-1;
+  hideOver();render();
+}
+
+function newGame(){
+  game.gen++;
+  game.s=newState();game.history=[];game.selected=-1;game.pending=null;
+  game.last=null;game.busy=false;game.popId=-1;
+  hideOver();render();
+}
+
+function setMode(m){
+  if(m===game.mode)return;
+  game.mode=m;store.set('nmm.mode',m);
+  newGame();
+}
+
+function showOver(){
+  const s=game.s,w=s.winner;
+  let t,x;
+  const reason=l=>cnt(s.b,l)<3?' was reduced below three pieces.':' has no legal move left.';
+  if(w===-1){
+    t='Draw';
+    x='Fifty moves passed without a capture. Neither side could break through.';
+  }else if(two()){
+    const l=3-w;
+    t=shortName(w)+' wins!';
+    x=pname(w)+' won. '+shortName(l)+reason(l);
+    sfx('win');
+  }else if(w===HUMAN){
+    t='Victory!';
+    x='You won. The computer'+reason(AI);
+    sfx('win');
+  }else{
+    t='Defeat';
+    x='The computer won. '+(cnt(s.b,HUMAN)<3?'You were reduced below three pieces.':'You have no legal move left.');
+    sfx('lose');
+  }
+  $('ovTitle').textContent=t;
+  $('ovText').textContent=x;
+  $('overlay').classList.add('show');
+}
+function hideOver(){$('overlay').classList.remove('show');}
+
+function statusText(){
+  const s=game.s;
+  if(s.winner){
+    if(s.winner===-1)return 'Draw.';
+    if(two())return shortName(s.winner)+' wins!';
+    return s.winner===HUMAN?'You win!':'The computer wins this round.';
+  }
+  if(game.busy)return 'Computer is thinking…';
+  const me=s.turn;
+  const who=two()?shortName(me)+': ':'';
+  if(game.pending)return who+'Mill! Click one of '+(two()?shortName(3-me)+'\u2019s':'the computer\u2019s')+' pieces to remove it.';
+  const placing=s.hand[me]>0;
+  const flying=!placing&&cnt(s.b,me)===3;
+  if(placing)return `${who}Place a piece on any empty point. ${s.hand[me]} left to place.`;
+  if(game.selected>=0)return who+(flying
+    ?'Flying: click any empty point. Click the selected piece again to cancel.'
+    :'Click an adjacent empty point. Click the selected piece again to cancel.');
+  return who+(flying?'Flying: select one of your pieces, then any empty point.':'Select one of your pieces to move.');
+}
+
+function pips(p){
+  const b=game.s.b,h=game.s.hand[p],on=cnt(b,p);
+  let o='';
+  for(let k=0;k<9;k++)o+=`<i class="${k<on?'on':k<on+h?'hand':'gone'} ${p===HUMAN?'hu':'ai'}"></i>`;
+  return o;
+}
+function numText(p){
+  const s=game.s,on=cnt(s.b,p),h=s.hand[p];
+  const fly=s.hand[p]===0&&on===3;
+  return `${on} on board, ${h} in hand${fly?' (flying)':''}`;
+}
+
+function render(){
+  const s=game.s,b=s.b,last=game.last,me=s.turn;
+  const placing=s.hand[HUMAN]>0||s.hand[AI]>0;
+  const myTurn=isHumanSide(me)&&!s.winner&&!game.busy;
+  const turns=myTurn?legalTurns(s):[];
+  const removable=new Set(),targets=new Set(),selectable=new Set();
+  if(myTurn){
+    if(game.pending)game.pending.forEach(t=>removable.add(t.remove));
+    else{
+      turns.forEach(t=>selectable.add(t.from));
+      if(game.selected>=0)turns.forEach(t=>{if(t.from===game.selected)targets.add(t.to);});
+      else if(s.hand[me]>0)turns.forEach(t=>targets.add(t.to));
+    }
+  }
+  const millSet=new Set();
+  if(last&&b[last.to]){
+    MILLS.forEach(m=>{if(m.includes(last.to)&&m.every(k=>b[k]===b[last.to]))m.forEach(k=>millSet.add(k));});
+  }
+
+  const parts=[];
+  for(let i=0;i<24;i++)parts.push(`<circle class="dot" cx="${X(i)}" cy="${Y(i)}" r="6"/>`);
+  if(last){
+    for(const k of [last.from,last.to])
+      if(k>=0)parts.push(`<circle class="lastmark" cx="${X(k)}" cy="${Y(k)}" r="36"/>`);
+  }
+  for(let i=0;i<24;i++){
+    const x=X(i),y=Y(i);
+    if(game.selected===i)parts.push(`<circle class="ring sel" cx="${x}" cy="${y}" r="38"/>`);
+    if(removable.has(i))parts.push(`<circle class="ring rm" cx="${x}" cy="${y}" r="38"/>`);
+    else if(myTurn&&!game.pending&&game.selected<0&&b[i]===me&&selectable.has(i))
+      parts.push(`<circle class="ring sb" cx="${x}" cy="${y}" r="38"/>`);
+    if(b[i]){
+      const cls=['piece',b[i]===HUMAN?'hu':'ai'];
+      if(millSet.has(i))cls.push('mill');
+      if(game.popId===i)cls.push('pop');
+      parts.push(`<circle class="${cls.join(' ')}" cx="${x}" cy="${y}" r="27"/>`);
+    }else if(targets.has(i)){
+      parts.push(`<circle class="target${placing&&game.selected<0?' faint':''}" cx="${x}" cy="${y}" r="11"/>`);
+    }
+  }
+  for(let i=0;i<24;i++)parts.push(`<circle class="hit" data-i="${i}" cx="${X(i)}" cy="${Y(i)}" r="34"/>`);
+  $('layer').innerHTML=parts.join('');
+
+  const flyH=!placing&&cnt(b,HUMAN)===3,flyA=!placing&&cnt(b,AI)===3;
+  $('phase').textContent=placing?'Placement phase':(flyH||flyA?'Flying phase':'Movement phase');
+  $('pipH').innerHTML=pips(HUMAN);$('pipA').innerHTML=pips(AI);
+  $('numH').textContent=numText(HUMAN);$('numA').textContent=numText(AI);
+  $('nameH').textContent=pname(HUMAN);$('nameA').textContent=pname(AI);
+  $('sub').textContent=two()?'Two players: gold vs. dark, taking turns':'You (gold pieces) vs. the Computer';
+  $('diffBox').classList.toggle('hidden',two());
+  $('status').textContent=statusText();
+  $('undoBtn').disabled=game.busy||!game.history.length;
+  document.querySelectorAll('.diff').forEach(x=>x.classList.toggle('on',x.dataset.d===game.diff));
+  document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x.dataset.m===game.mode));
+  $('sideH').classList.toggle('active',s.turn===HUMAN&&!s.winner);
+  $('sideA').classList.toggle('active',s.turn===AI&&!s.winner);
+}
+
+$('board').addEventListener('click',e=>{
+  const h=e.target.closest('.hit');
+  if(h)onPoint(+h.dataset.i);
+});
+document.querySelectorAll('.diff').forEach(btn=>btn.addEventListener('click',()=>{
+  game.diff=btn.dataset.d;store.set('nmm.diff',game.diff);render();
+}));
+document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>setMode(btn.dataset.m)));
+$('undoBtn').addEventListener('click',undo);
+$('newBtn').addEventListener('click',newGame);
+$('ovBtn').addEventListener('click',newGame);
+$('sndChk').addEventListener('change',e=>{soundOn=e.target.checked;});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='u'||e.key==='U')undo();
+  else if(e.key==='n'||e.key==='N')newGame();
+});
+
+render();
+</script>
+</body>
+</html>
