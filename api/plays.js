@@ -12,6 +12,7 @@ const GAMES = {
     '102': 'Team Trivia · Telugu movies & songs',
     '103': 'Family Games · for kids and parents',
     '104': 'Countries Mix',
+    '105': 'Spot the Flaw',
     '106': 'Trivia Challenge',
     '201': 'In-Between',
     '202': 'Least Count with friends',

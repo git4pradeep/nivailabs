@@ -35,7 +35,7 @@
     try {
         var IDLE_MS = 2 * 60 * 1000;
         var PAGE_IDS = { '/family-games.html': '103', '/in-between.html': '201', '/cards-room.html': '202', '/dots-and-boxes.html': '203', '/vaikuntapali.html': '204', '/ashta-chamma.html': '205', '/puli-meka.html': '206', '/dadi.html': '207', '/rangoli.html': '208' };
-        var QUIZ_IDS = { mix: '104', trivia: '106' };
+        var QUIZ_IDS = { mix: '104', flaws: '105', trivia: '106' };
         var TEST_IDS = { iq: '301', leader: '302', lr: '303', type: '304', job: '305' };
         var TRIVIA_IDS = { general: '101', telugu: '102' };
         var current = null, active = 0, lastTick = Date.now();

@@ -1073,6 +1073,8 @@
         #about p { margin: 0.4rem 0; font-size: 0.95rem; line-height: 1.5; }
         #about h3[style] { margin-top: 1rem !important; font-size: 1.05rem; }
         #about ul[style] { margin: 0.4rem 0 0.6rem !important; }
+        #plays-table a.play-link { color: var(--primary-blue); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+        #plays-table a.play-link:hover, #plays-table a.play-link:focus-visible { color: var(--ink); }
         @media (max-width: 768px) {
             section { padding: 1.2rem 0.9rem; }
             section h2 { font-size: 1.45rem; }
@@ -1212,6 +1214,28 @@
                     td.textContent = text;
                     return td;
                 }
+                // Where each numbered item lives on the site (the name links there)
+                var LINKS = {
+                    '101': '/trivia.html?set=general', '102': '/trivia.html?set=telugu', '103': '/family-games.html',
+                    '104': '/quizzes.html', '105': '/quizzes.html', '106': '/quizzes.html',
+                    '201': '/in-between.html', '202': '/cards-room.html', '203': '/dots-and-boxes.html',
+                    '204': '/vaikuntapali.html', '205': '/ashta-chamma.html', '206': '/puli-meka.html',
+                    '207': '/dadi.html', '208': '/rangoli.html',
+                    '301': '/personality.html', '302': '/personality.html', '303': '/personality.html',
+                    '304': '/personality.html', '305': '/personality.html'
+                };
+                function nameCell(item) {
+                    var td = cell(item.name);
+                    if (LINKS[item.id]) {
+                        td.textContent = '';
+                        var a = document.createElement('a');
+                        a.href = LINKS[item.id];
+                        a.textContent = item.name;
+                        a.className = 'play-link';
+                        td.appendChild(a);
+                    }
+                    return td;
+                }
                 fetch('/api/plays', { cache: 'no-cache' })
                     .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
                     .then(function (data) {
@@ -1222,7 +1246,7 @@
                         items.forEach(function (i) {
                             var tr = document.createElement('tr');
                             tr.appendChild(cell(i.id));
-                            tr.appendChild(cell(i.name));
+                            tr.appendChild(nameCell(i));
                             tr.appendChild(cell(i.plays + (i.plays === 1 ? ' time' : ' times'), 'left'));
                             tr.appendChild(cell(i.plays ? ago(i.last) : '—'));
                             tr.appendChild(cell(i.plays ? spent(i.secs) : '—'));
