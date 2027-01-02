@@ -1154,6 +1154,7 @@
                         <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Game</th>
                         <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Plays</th>
                         <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Last played</th>
+                        <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Last played by</th>
                         <th style="text-align:left; padding:0.45rem 0.5rem; border-bottom:1px solid var(--line);">Time</th>
                     </tr></thead>
                     <tbody></tbody>
@@ -1252,6 +1253,7 @@
                             tr.appendChild(nameCell(i));
                             tr.appendChild(cell(i.plays + (i.plays === 1 ? ' time' : ' times'), 'left'));
                             tr.appendChild(cell(i.plays ? ago(i.last) : '—'));
+                            tr.appendChild(cell(i.plays && i.lastBy ? i.lastBy : '—'));
                             tr.appendChild(cell(i.plays ? spent(i.secs) : '—'));
                             body.appendChild(tr);
                         });

@@ -2,7 +2,8 @@
 // Game, quiz and personality test plays. Routes (under /api/plays):
 //   POST { id, event: "start" }          -> one play of that item, and its last-played time
 //   POST { id, event: "end", secs }      -> adds active seconds to that item (the browser sends this)
-//   GET                                   -> { items: [{ id, name, plays, last, secs }] } for every item
+//   POST { id, event: "start", token }   -> the token (from sign-in, optional) names the player who started it
+//   GET                                   -> { items: [{ id, name, plays, last, secs, lastBy }] } for every item
 // Only numbered items in GAMES are accepted. No IP address, cookie or user detail is stored.
 //
 // Storage: the same Upstash Redis as the other APIs (see api/visits.js).
@@ -28,6 +29,7 @@ const GAMES = {
     '304': '16 Personality Types',
     '305': 'Which Job Suits You?',
 };
+const auth = require('../lib/auth');
 const MAX_SECS = 4 * 60 * 60; // one report covers at most four hours of active time
 
 function json(res, status, body) {
@@ -79,6 +81,9 @@ module.exports = async (req, res) => {
             if (body.event === 'start') {
                 await redis(['HINCRBY', key, 'plays', '1']);
                 await redis(['HSET', key, 'last', String(Date.now())]);
+                // the signed-in player who started it, if any (an anonymous play clears the name)
+                const who = body.token ? await auth.sessionUser({ headers: { authorization: 'Bearer ' + body.token } }) : null;
+                await redis(['HSET', key, 'lastBy', who || '']);
                 return json(res, 200, { ok: true });
             }
             if (body.event === 'end') {
@@ -95,7 +100,7 @@ module.exports = async (req, res) => {
             const results = await Promise.all(ids.map((id) => redis(['HGETALL', 'plays:' + id])));
             const items = ids.map((id, i) => {
                 const f = pairsToObject(results[i]);
-                return { id, name: GAMES[id], plays: Number(f.plays || 0), last: Number(f.last || 0), secs: Number(f.secs || 0) };
+                return { id, name: GAMES[id], plays: Number(f.plays || 0), last: Number(f.last || 0), secs: Number(f.secs || 0), lastBy: f.lastBy || '' };
             });
             return json(res, 200, { items });
         }

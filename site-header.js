@@ -41,6 +41,9 @@
         var current = null, active = 0, lastTick = Date.now();
 
         function send(body) {
+            if (body.event === 'start') {
+                try { var saved = JSON.parse(localStorage.getItem('nvSession:v1') || 'null'); if (saved && saved.token) body.token = saved.token; } catch (e) { }
+            }
             var data = JSON.stringify(body);
             if (navigator.sendBeacon) {
                 navigator.sendBeacon('/api/plays', new Blob([data], { type: 'application/json' }));
