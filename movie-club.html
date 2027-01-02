@@ -184,6 +184,18 @@
         #notListedBox { margin-top: 0.45rem; padding-top: 0.45rem; }
         #notListedBox .row { margin-top: 0.2rem; }
         footer { padding: 0.6rem; font-size: 0.72rem; }
+        .rank-end { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+        @media (max-width: 560px) { .rank-end { grid-column: 2; } }
+        .rules-box { margin-top: 0.5rem; background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 12px; padding: 0.45rem 0.7rem; }
+        .rules-box summary { cursor: pointer; font-weight: 800; font-size: 0.86rem; color: var(--lime); list-style: none; }
+        .rules-box summary::-webkit-details-marker { display: none; }
+        .rules-box summary::after { content: "+"; float: right; font-weight: 900; }
+        .rules-box[open] summary::after { content: "\2212"; }
+        .rules-body { margin-top: 0.45rem; font-size: 0.8rem; line-height: 1.45; color: var(--white); }
+        .rules-body h3 { font-size: 0.8rem; margin: 0.55rem 0 0.2rem; color: var(--lime); }
+        .rules-body ol { margin: 0; padding-left: 1.2rem; }
+        .rules-body li { margin: 0.15rem 0; }
+        .rules-note { color: var(--muted); margin: 0.5rem 0 0; font-size: 0.76rem; }
     </style>
     <link rel="stylesheet" href="/site-header.css">
     <script src="/site-header.js" defer></script>
@@ -243,6 +255,34 @@
             <span class="pill">Movie Club</span>
             <h1 class="grad">Movie Club</h1>
             <p class="lede">Start a challenge, share its link with friends, and see who has seen the most Telugu movies. Each person adds the films they have watched, and the rankings update as they go.</p>
+            <details class="rules-box" id="clubRules">
+                <summary>Read the rules</summary>
+                <div class="rules-body">
+                    <h3>Starting and joining</h3>
+                    <ol>
+                        <li>Create an account or log in. Names are unique, so once a name is taken no one else can use it.</li>
+                        <li>To start a challenge, type a name for it (for example KKD Cinemas-27). You get a code and a link. You are added to it straight away.</li>
+                        <li>To join, log in and enter the code or paste the link. The challenge list only shows names, so you need the code or link to get in.</li>
+                    </ol>
+                    <h3>Adding movies</h3>
+                    <ol>
+                        <li>Add only films you have actually watched or seen.</li>
+                        <li>Search the movie list and press Add. Each film counts once per person.</li>
+                        <li>If a film is not in the list, enter its title and release year under "Add as not listed". It then appears in the Not listed movies tab on the Movies page.</li>
+                    </ol>
+                    <h3>Rankings</h3>
+                    <ol>
+                        <li>People are ranked by the total number of movies they have seen. The year breakdown is shown next to each name.</li>
+                        <li>Equal totals share a rank, so two people on 21 movies are both rank 1.</li>
+                    </ol>
+                    <h3>Privacy</h3>
+                    <ol>
+                        <li>Anyone with a challenge's link can see its rankings. Only members can add movies and see each other's movie lists.</li>
+                        <li>Your challenges and their codes are shown only to your own account.</li>
+                    </ol>
+                    <p class="rules-note">Keep it friendly. Ask the person who started a challenge if you have a question about it.</p>
+                </div>
+            </details>
 
             <div class="two">
                 <form class="panel" id="createForm" autocomplete="off">
@@ -312,6 +352,15 @@
                 <h2>Rankings</h2>
                 <p class="note">Ranked by total movies seen. Equal totals share a rank.</p>
                 <div id="rankings"></div>
+            </div>
+
+            <!-- one member's movie list, for members only -->
+            <div class="panel" id="playerPanel" hidden>
+                <div class="toolbar-line">
+                    <h2 id="playerTitle"></h2>
+                    <button class="link-btn" type="button" id="playerClose">Close</button>
+                </div>
+                <div class="results" id="playerList"></div>
             </div>
 
             <!-- movies, for members only -->
@@ -494,10 +543,46 @@
                     if (me) { name.appendChild(el('small', '', '(you)')); }
                     row.appendChild(name);
                     row.appendChild(el('span', 'rank-years', yearsText(r.byYear)));
-                    row.appendChild(el('span', 'rank-total', 'Total - ' + r.total));
+                    var end = el('div', 'rank-end');
+                    end.appendChild(el('span', 'rank-total', 'Total - ' + r.total));
+                    if (state.you) {
+                        var view = el('button', 'btn ghost small', 'View list');
+                        view.type = 'button';
+                        view.addEventListener('click', function () { showPlayer(r.name); });
+                        end.appendChild(view);
+                    }
+                    row.appendChild(end);
                     box.appendChild(row);
                 });
             }
+
+            // Another member's movies, shown to members of the same challenge only
+            function showPlayer(name) {
+                var box = $('playerList');
+                box.textContent = '';
+                $('playerTitle').textContent = name + '\'s movies';
+                $('playerPanel').hidden = false;
+                box.appendChild(el('p', 'empty', 'Loading...'));
+                api('GET', '/api/club?code=' + encodeURIComponent(state.code) + '&player=' + encodeURIComponent(name)).then(function (d) {
+                    var items = d.seen || [];
+                    $('playerTitle').textContent = d.name + '\'s movies (' + items.length + ')';
+                    box.textContent = '';
+                    if (!items.length) { box.appendChild(el('p', 'empty', 'No movies added yet.')); return; }
+                    items.forEach(function (m) {
+                        var row = el('div', 'item');
+                        var t = el('div', '');
+                        t.appendChild(el('span', 't', m.title));
+                        t.appendChild(el('span', 'y', '(' + m.year + ')'));
+                        if (String(m.key).indexOf('nl:') === 0) { t.appendChild(el('span', 'tag', 'not listed')); }
+                        row.appendChild(t);
+                        box.appendChild(row);
+                    });
+                }).catch(function (e) {
+                    box.textContent = '';
+                    box.appendChild(el('p', 'empty', e.code === 'not_a_member' ? 'Join this challenge to see other members\' lists.' : 'Could not load this list.'));
+                });
+            }
+            $('playerClose').addEventListener('click', function () { $('playerPanel').hidden = true; });
 
             function renderSeen() {
                 var box = $('mySeen');

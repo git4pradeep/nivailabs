@@ -9,6 +9,7 @@
 //   POST { action: "remove", code, key }                          -> removes a movie (members only)
 //   POST { action: "addUnlisted", code, title, year }             -> adds a movie that is not in the movie list (members only)
 //   GET  ?notlisted=1                                             -> { items: [{ key, title, year, count }] }
+//   GET  ?code=CODE&player=NAME                                   -> { name, seen }  (signed in and a member; another member's list)
 //   GET  ?mine=1                                                 -> { items: [{ code, name, created }] }  (signed in; the challenges this account started or joined)
 //   GET  ?list=1                                                  -> { items: [{ name, created, members }] }  (names only, no codes)
 // Storage: the same Upstash Redis as the other APIs. Names and titles are stored as typed and are only ever shown as text.
@@ -283,6 +284,15 @@ module.exports = async (req, res) => {
             if (url.searchParams.get('notlisted')) return json(res, 200, await notListed());
             if (url.searchParams.get('list')) return json(res, 200, await listChallenges());
             const code = cleanCode(url.searchParams.get('code'));
+            // A member's list, for other members of the same challenge only
+            if (url.searchParams.get('player')) {
+                const viewer = await auth.requireUser(req);
+                const membersNow = await getMembers(code);
+                if (!membersNow[auth.lower(viewer)]) throw fail(403, 'not_a_member');
+                const who = auth.lower(String(url.searchParams.get('player') || '').slice(0, 30));
+                if (!membersNow[who]) throw fail(404, 'no_such_member');
+                return json(res, 200, { name: membersNow[who].name, seen: seenList(await getSeen(code, who)) });
+            }
             const room = await getRoom(code);
             const members = await getMembers(code);
             const out = { room: { code, name: room.name }, rankings: await rankings(code, members), you: false, seen: [] };
