@@ -790,9 +790,12 @@ def main():
     apply_abroad(movies, load_abroad_entries(os.path.join(here, "abroad_ott.json")))
 
     manual_override = load_json_file(os.path.join(here, "rating_overrides.json"))
+    # Link to each review score (review_urls.json): shown with the rating so a reader can check it
+    review_urls = load_json_file(os.path.join(here, "review_urls.json"))
     sources = {"review": review, "imdb": imdb, "google": manual_google, "override": manual_override}
     sources["not_recommended"] = set(load_json_file(os.path.join(here, "not_recommended.json")).get("titles", []))
     for m in movies:
+        m["rating_links"] = review_urls.get(m["title"], {})
         if m.get("auto_score") is not None:
             sources["review"].setdefault(m["title"], {}).setdefault("GreatAndhra", m["auto_score"])
         tag(m, today, sources)

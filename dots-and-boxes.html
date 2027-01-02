@@ -104,6 +104,8 @@
 
         .status { text-align: center; font-weight: 900; font-size: 1.15rem; overflow-wrap: anywhere; }
         .lastmove { text-align: center; color: var(--muted); font-size: 0.92rem; min-height: 1.2em; }
+        .last-halo { stroke: #fff; stroke-linecap: round; animation: lastPulse 1.3s ease-in-out infinite; }
+        @keyframes lastPulse { 0%, 100% { stroke-opacity: 0.95; } 50% { stroke-opacity: 0.35; } }
 
         .piles { display: flex; justify-content: center; gap: 2.2rem; flex-wrap: wrap; }
         .pile { display: grid; justify-items: center; gap: 0.4rem; }
@@ -398,7 +400,7 @@
                 S.H = grid(n, n - 1);
                 S.V = grid(n - 1, n);
                 S.OWN = grid(n - 1, n - 1).map(function (row) { return row.map(function () { return null; }); });
-                S.turn = 'you'; S.over = false; S.scores = { you: 0, cpu: 0 };
+                S.turn = 'you'; S.over = false; S.scores = { you: 0, cpu: 0 }; S.last = null;
             }
 
             function sideCount(r, c) {
@@ -415,6 +417,7 @@
             // Draw an edge for player w. Returns how many boxes were closed.
             function apply(kind, r, c, w) {
                 setEdge(kind, r, c, w);
+                S.last = { kind: kind, r: r, c: c, w: w };
                 var got = 0;
                 affected(kind, r, c).forEach(function (b) {
                     if (sideCount(b[0], b[1]) === 4 && S.OWN[b[0]][b[1]] === null) { S.OWN[b[0]][b[1]] = w; got++; }
@@ -501,6 +504,14 @@
                             out.push('<text x="' + (X(bc) + sp / 2) + '" y="' + (Y(br) + sp / 2 + 10) + '" text-anchor="middle" font-size="30" font-weight="900" fill="' + COL[w] + '">' + mark(w) + '</text>');
                         }
                     }
+                }
+                // Halo under the most recently drawn line, so the other player can see where it was
+                if (S.last) {
+                    var L = S.last;
+                    // Horizontal edge: runs along x from column c to c+1. Vertical edge: runs along y from row r to r+1.
+                    var hx1 = X(L.c), hx2 = L.kind === 'h' ? X(L.c + 1) : X(L.c);
+                    var hy1 = Y(L.r), hy2 = L.kind === 'h' ? Y(L.r) : Y(L.r + 1);
+                    out.push('<line class="last-halo" x1="' + hx1 + '" y1="' + hy1 + '" x2="' + hx2 + '" y2="' + hy2 + '" stroke-width="24" pointer-events="none"/>');
                 }
                 var humanTurn = !S.over && (S.turn === 'you' || S.mode === '2p');
                 for (var r = 0; r < n; r++) {

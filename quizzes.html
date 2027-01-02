@@ -272,6 +272,12 @@
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>Visual</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
+                <button class="quiz-card c-violet" data-quiz="mix" style="--poster:url(images/posters/quiz-capitals.svg)">
+                    <h2>104 + 105 + 106 · Countries Mix</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
+                    <p>Capitals, currencies and flags in one quiz. Random mix, equal share of each.</p>
+                    <div class="meta"><span>10 Qs</span><span>5 min</span><span>All three</span></div>
+                    <span class="play" aria-hidden="true">Play →</span>
+                </button>
                 <button class="quiz-card c-violet" data-quiz="flaws" style="--poster:url(images/posters/quiz-spot-flaw.svg)">
                     <h2>107 · Spot the Flaw</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Every claim sounds reasonable. Can you find the hidden mistake?</p>
@@ -508,6 +514,11 @@
                     answer: function (c) { return c.n; },
                     flag: true
                 },
+                mix: {
+                    title: 'Countries Mix', color: 'c-violet', emoji: '🌍',
+                    lede: 'Capitals, currencies and flags in one quiz. Random mix of all three, 10 questions. Watch out for the Euro countries.',
+                    ask: null, answer: null, mix: true
+                },
                 // Reasoning quiz: no memorizing. Each item: options[0] is the correct answer (shuffled at runtime).
                 flaws: {
                     title: 'Spot the Flaw', color: 'c-violet', emoji: '🔍', noDifficulty: true,
@@ -743,32 +754,55 @@
                 });
             }
 
-            function buildQuestions(quiz) {
-                if (quiz.bank) return buildBankQuestions(quiz);
-                // easy: all well-known; medium: 4 less-known + 6 well-known; hard: 7 less-known + 3 well-known
+            // One multiple-choice question about country c, using the quiz's own ask/answer rules.
+            function makeQuestion(quiz, c) {
+                var correct = quiz.answer(c);
+                var pool = shuffle(COUNTRIES.filter(function (o) {
+                    return o !== c && quiz.answer(o) !== correct;
+                }));
+                var wrong = [];
+                pool.forEach(function (o) {
+                    var a = quiz.answer(o);
+                    if (wrong.length < 3 && wrong.indexOf(a) === -1) wrong.push(a);
+                });
+                return {
+                    prompt: quiz.ask(c),
+                    flag: quiz.flag ? c.c.toLowerCase() : '',
+                    options: shuffle([correct].concat(wrong)),
+                    correct: correct,
+                    hard: !!c.h,
+                    picked: null
+                };
+            }
+
+            // Countries for one quiz: easy = all well-known; medium = 4 less-known + 6 well-known; hard = 7 less-known + 3 well-known
+            function pickCountries() {
                 var obscureCount = difficulty === 'hard' ? 7 : (difficulty === 'medium' ? 4 : 0);
                 var obscure = shuffle(COUNTRIES.filter(function (c) { return c.h; })).slice(0, obscureCount);
                 var usual = shuffle(COUNTRIES.filter(function (c) { return !c.h; })).slice(0, QUESTIONS - obscureCount);
-                var picks = shuffle(obscure.concat(usual));
-                return picks.map(function (c) {
-                    var correct = quiz.answer(c);
-                    var pool = shuffle(COUNTRIES.filter(function (o) {
-                        return o !== c && quiz.answer(o) !== correct;
-                    }));
-                    var wrong = [];
-                    pool.forEach(function (o) {
-                        var a = quiz.answer(o);
-                        if (wrong.length < 3 && wrong.indexOf(a) === -1) wrong.push(a);
-                    });
-                    return {
-                        prompt: quiz.ask(c),
-                        flag: quiz.flag ? c.c.toLowerCase() : '',
-                        options: shuffle([correct].concat(wrong)),
-                        correct: correct,
-                        hard: !!c.h,
-                        picked: null
-                    };
+                return shuffle(obscure.concat(usual));
+            }
+
+            // Combined quiz (104 + 105 + 106): the 10 questions come from all three, split as evenly as possible
+            // (3 + 3 + 4 with the extra one drawn at random), in random order. Each country is asked once.
+            var MIX_KEYS = ['capitals', 'currencies', 'flags'];
+            function buildMixQuestions() {
+                var extra = MIX_KEYS[Math.floor(Math.random() * MIX_KEYS.length)];
+                var kinds = [];
+                MIX_KEYS.forEach(function (k) {
+                    var n = Math.floor(QUESTIONS / MIX_KEYS.length) + (k === extra ? QUESTIONS % MIX_KEYS.length : 0);
+                    for (var i = 0; i < n; i++) kinds.push(k);
                 });
+                kinds = shuffle(kinds);
+                return pickCountries().map(function (c, i) {
+                    return makeQuestion(QUIZZES[kinds[i]], c);
+                });
+            }
+
+            function buildQuestions(quiz) {
+                if (quiz.bank) return buildBankQuestions(quiz);
+                if (quiz.mix) return buildMixQuestions();
+                return pickCountries().map(function (c) { return makeQuestion(quiz, c); });
             }
 
             // ---------- hub and intro ----------
