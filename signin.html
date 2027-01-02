@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Niv AI Labs</title>
+    <meta name="description" content="Sign in to Niv AI Labs to keep your watched movies and join Movie Club challenges.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/signin.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Sign in | Niv AI Labs">
+    <meta property="og:description" content="Sign in to keep your watched movies and join Movie Club challenges.">
+    <meta property="og:url" content="https://nivailabs.online/signin.html">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
+    <script src="/account.js"></script>
+    <link rel="stylesheet" href="/theme.css">
+    <script src="/theme.js"></script>
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --card2: #171a28; --line: rgba(255,255,255,0.08);
+            --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff;
+            --white: #f5f7ff; --muted: #9aa3bd; --bad: #ff5470; --good: #38f5a0;
+        }
+        html[data-theme="cream"] { --card2: #fffdf7; }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body { font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white); min-height: 100vh; font-size: 15px; }
+        [hidden] { display: none !important; }
+        main { max-width: 620px; margin: 0 auto; padding: 0.6rem 0.8rem 2rem; }
+        h1 { font-size: clamp(1.35rem, 3.4vw, 1.8rem); margin: 0.2rem 0 0.2rem; }
+        h2 { font-size: 0.95rem; margin: 0 0 0.35rem; }
+        p { margin: 0.3rem 0; }
+        .lede { color: var(--muted); font-size: 0.84rem; margin: 0 0 0.5rem; }
+        .panel { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 14px; padding: 0.7rem 0.8rem; margin-top: 0.5rem; }
+        .row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+        input[type="text"], input[type="password"] { flex: 1 1 160px; height: 36px; font: inherit; font-size: 0.86rem; border-radius: 9px; padding: 0 0.6rem; border: 1px solid var(--line); background: var(--ink); color: var(--white); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 0.8rem; font: inherit; font-size: 0.82rem; font-weight: 800; border: 0; border-radius: 9px; cursor: pointer; color: var(--ink); background: var(--lime); }
+        .btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--line); }
+        .btn:disabled { opacity: 0.5; cursor: default; }
+        .link-btn { background: none; border: 0; color: var(--cyan); font: inherit; font-weight: 700; cursor: pointer; padding: 0; }
+        .note { color: var(--muted); font-size: 0.76rem; margin-top: 0.4rem; }
+        .msg { min-height: 1em; margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--bad); }
+        .msg.good { color: var(--good); }
+        .who { font-size: 0.95rem; }
+        .who b { color: var(--lime); }
+        .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+        .links a { color: var(--cyan); font-weight: 700; font-size: 0.86rem; text-decoration: none; border: 1px solid var(--line); border-radius: 9px; padding: 0.35rem 0.7rem; }
+        footer { text-align: center; color: var(--muted); padding: 0.8rem; font-size: 0.74rem; }
+        footer a { color: var(--cyan); }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/movies.html">Movies</a></li>
+                    <li><a href="/movie-club.html">Movie Club</a></li>
+                    <li><a href="/recommend.html">Recommend</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/games.html">Games</a></li>
+                    <li><a href="/personality.html">Personality Tests</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/signin.html" aria-current="page">Sign in</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Sign in</h1>
+        <p class="lede">One account works on Movies and Movie Club. Your watched movies are saved to it, so they follow you to any device.</p>
+
+        <section class="panel" id="outView">
+            <h2>Log in or create an account</h2>
+            <form id="signinForm" autocomplete="off">
+                <div class="row">
+                    <input type="text" id="sName" maxlength="20" placeholder="Name" autocomplete="username" aria-label="Name" required>
+                    <input type="password" id="sPass" maxlength="200" placeholder="Password (8+ characters)" autocomplete="current-password" aria-label="Password" required>
+                </div>
+                <div class="row" style="margin-top:0.5rem">
+                    <button class="btn" type="submit" id="logBtn">Log in</button>
+                    <button class="btn ghost" type="button" id="signBtn">Create account</button>
+                </div>
+            </form>
+            <p class="note">Names are 3 to 20 letters, numbers, spaces, dots, dashes or underscores. Each name can be used only once.</p>
+            <p class="msg" id="msg" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" id="inView" hidden>
+            <h2>Your account</h2>
+            <p class="who">Signed in as <b id="who"></b></p>
+            <div class="links">
+                <a href="/movies.html">Movies</a>
+                <a href="/movie-club.html">Movie Club</a>
+            </div>
+            <p class="note">Your watched movies and Movie Club challenges are saved to this account.</p>
+            <div class="row" style="margin-top:0.6rem">
+                <button class="btn ghost" type="button" id="outBtn">Log out</button>
+            </div>
+            <p class="msg good" id="okMsg" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            function $(id) { return document.getElementById(id); }
+            var msgs = {
+                name_taken: 'That name is already taken. Please choose another.',
+                bad_username: 'Names are 3 to 20 letters, numbers, spaces, dots, dashes or underscores.',
+                bad_password: 'Password must be 8 to 200 characters.',
+                too_many_tries: 'Too many tries. Wait 15 minutes and try again.'
+            };
+            function say(text, good) {
+                $('msg').textContent = good ? '' : text;
+                $('msg').className = good ? 'msg good' : 'msg';
+            }
+            function render() {
+                var name = NvAccount.user();
+                $('outView').hidden = !!name;
+                $('inView').hidden = !name;
+                $('who').textContent = name;
+                $('okMsg').textContent = '';
+            }
+            function go(action) {
+                var name = $('sName').value.trim();
+                var pass = $('sPass').value;
+                if (!name || !pass) { say('Enter a name and a password.'); return; }
+                $('logBtn').disabled = true;
+                $('signBtn').disabled = true;
+                say('');
+                NvAccount[action](name, pass).then(function () {
+                    $('sPass').value = '';
+                    render();
+                }).catch(function (e) {
+                    say(msgs[e.code] || (action === 'signup' ? 'Could not create the account. Please try again.' : 'Could not sign in. Check your name and password.'));
+                }).then(function () {
+                    $('logBtn').disabled = false;
+                    $('signBtn').disabled = false;
+                });
+            }
+            $('signinForm').addEventListener('submit', function (e) { e.preventDefault(); go('login'); });
+            $('signBtn').addEventListener('click', function () { go('signup'); });
+            $('outBtn').addEventListener('click', function () {
+                NvAccount.logout().then(function () {
+                    render();
+                    say('', true);
+                    $('okMsg').textContent = '';
+                });
+            });
+            NvAccount.onChange(render);
+            render();
+            NvAccount.check().then(render);
+        })();
+    </script>
+</body>
+</html>
