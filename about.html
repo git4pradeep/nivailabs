@@ -1067,6 +1067,16 @@
         }
         header .nav-links a:hover { color: #fff !important; border-bottom-color: #c6f432; }
 
+        /* compact layout */
+        section { padding: 1.6rem 1rem; }
+        section h2 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+        #about p { margin: 0.4rem 0; font-size: 0.95rem; line-height: 1.5; }
+        #about h3[style] { margin-top: 1rem !important; font-size: 1.05rem; }
+        #about ul[style] { margin: 0.4rem 0 0.6rem !important; }
+        @media (max-width: 768px) {
+            section { padding: 1.2rem 0.9rem; }
+            section h2 { font-size: 1.45rem; }
+        }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }

@@ -197,6 +197,19 @@
         .result-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.5rem; }
         footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem; }
         footer a { color: var(--lime); text-decoration: none; }
+        /* compact layout */
+        main { padding-top: 1rem; }
+        h1 { font-size: clamp(1.9rem, 5.5vw, 2.8rem); margin: 0.3rem 0; }
+        .pill { font-size: 0.78rem; padding: 0.3rem 0.7rem; }
+        .lede { font-size: 0.95rem; line-height: 1.5; }
+        .quiz-grid { gap: 0.6rem; margin-top: 0.8rem; }
+        .quiz-card { border-radius: 16px; padding: 0.75rem 0.8rem 0.8rem; }
+        .quiz-card h2 { margin: 0.4rem 0 0.2rem; font-size: 0.98rem; }
+        .quiz-card .meta { margin-top: 0.45rem; gap: 0.3rem; }
+        .quiz-card .play { margin-top: 0.45rem; font-size: 0.85rem; }
+        .section-title { font-size: 1.15rem; margin: 1.4rem 0 0; }
+        .section-lede { font-size: 0.85rem; margin: 0.15rem 0 0; }
+        @media (max-width: 900px) { .quiz-grid { gap: 0.5rem; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         /* Games hub */
         a.quiz-card { text-decoration: none; color: inherit; display: block; }

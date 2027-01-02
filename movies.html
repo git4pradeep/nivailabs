@@ -633,6 +633,17 @@
         .detail .d-links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
         .detail .d-links a { color: #c6ff3d; font-weight: 600; font-size: 0.92rem; text-decoration: none; border-bottom: 1px solid transparent; }
         .detail .d-links a:hover { border-bottom-color: #c6ff3d; }
+        /* compact layout */
+        main { padding-top: 0.6rem; }
+        .grid { gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+        .toolbar { margin-bottom: 0.6rem; }
+        .meta-line { margin-bottom: 0.5rem; }
+        .panel-note { margin: 0 0 0.6rem; font-size: 0.8rem; }
+        .page-note { margin-top: 1.4rem; font-size: 0.75rem; }
+        @media (max-width: 600px) {
+            main { padding: 0.6rem 0.75rem 2rem; }
+            .grid { gap: 0.4rem; }
+        }
         @media (max-width: 560px) {
             .detail-top { flex-direction: column; }
             .detail-top .poster { width: 60%; flex-basis: auto; margin: 0 auto; }
