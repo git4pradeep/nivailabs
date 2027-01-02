@@ -478,7 +478,16 @@ def load_google_ratings(path: str) -> dict:
 
 
 MIN_TMDB_VOTES = 50  # below this, TMDB's score is too noisy to use on its own
-MIN_IMDB_VOTES = 100  # IMDb scores with few votes are often 9+ and meaningless (e.g. 9.5 from 0 votes)
+MIN_IMDB_VOTES = 1  # any IMDb score is fetched; released films with few votes are adjusted down (see imdb_factor)
+
+
+def imdb_factor(votes: int) -> float:
+    """Adjustment for an IMDb-only score, by number of IMDb votes: <100 halved, 100-999 x2/3, 1000+ x3/4."""
+    if votes < 100:
+        return 0.5
+    if votes < 1000:
+        return 2 / 3
+    return 0.75
 
 
 def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
@@ -518,7 +527,7 @@ RECHECK_AT = 6.0      # a rating at or above this must be confirmed by 2 indepen
 MIN_CONFIRMATIONS = 2
 
 
-def combine_rating(info: dict, sources: dict) -> tuple[float | None, str, int]:
+def combine_rating(info: dict, sources: dict, released: bool = True) -> tuple[float | None, str, int]:
     """Rating on a 10-point scale, using the first source that has a score:
       1. Average of review-site scores (out of 5, doubled): GreatAndhra, Tupaki, IdleBrain, M9, 123Telugu.
       2. Average of TMDB (if 10+ votes) and IMDb (from OMDb).
@@ -549,6 +558,11 @@ def combine_rating(info: dict, sources: dict) -> tuple[float | None, str, int]:
     if imdb and imdb.get("rating"):
         parts.append(float(imdb["rating"]))
         names.append("IMDb")
+    if parts and names == ["IMDb"] and released:
+        # IMDb only, for a released film: adjusted by the number of IMDb votes (rule set by the user)
+        votes = imdb.get("votes", 0)
+        f = imdb_factor(votes)
+        return round(parts[0] * f, 1), f"IMDb only (adjusted x{f:.2f}, {votes:,} votes)", 1
     if parts:
         return round(sum(parts) / len(parts), 1), " + ".join(names), len(parts)
 
@@ -566,7 +580,7 @@ def tag(info: dict, today: date, sources: dict) -> dict:
     ott = info["ott_date"] or ""
     released = (theatre and theatre <= t) or (ott and ott <= t)
 
-    info["rating"], info["rating_source"], confirmations = combine_rating(info, sources)
+    info["rating"], info["rating_source"], confirmations = combine_rating(info, sources, released)
     # Rule: a rating of 6 or more needs at least 2 independent sources. Otherwise it is flagged
     # for recheck, is not shown as Recommended, and is listed in the run log.
     info["recheck"] = bool(info["rating"] is not None and info["rating"] >= RECHECK_AT
