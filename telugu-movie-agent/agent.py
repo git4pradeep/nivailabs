@@ -478,16 +478,8 @@ def load_google_ratings(path: str) -> dict:
 
 
 MIN_TMDB_VOTES = 50  # below this, TMDB's score is too noisy to use on its own
-MIN_IMDB_VOTES = 1  # any IMDb score is fetched; released films with few votes are adjusted down (see imdb_factor)
+MIN_IMDB_VOTES = 1  # any IMDb score is fetched (OMDb); it is not used as the main rating on its own
 
-
-def imdb_factor(votes: int) -> float:
-    """Adjustment for an IMDb-only score, by number of IMDb votes: <100 halved, 100-999 x2/3, 1000+ x3/4."""
-    if votes < 100:
-        return 0.5
-    if votes < 1000:
-        return 2 / 3
-    return 0.75
 
 
 def fetch_imdb_ratings(movies: list[dict], omdb_key: str) -> dict:
@@ -558,12 +550,9 @@ def combine_rating(info: dict, sources: dict, released: bool = True) -> tuple[fl
     if imdb and imdb.get("rating"):
         parts.append(float(imdb["rating"]))
         names.append("IMDb")
-    if parts and names == ["IMDb"] and released:
-        # IMDb only, for a released film: adjusted by the number of IMDb votes (rule set by the user)
-        votes = imdb.get("votes", 0)
-        f = imdb_factor(votes)
-        return round(parts[0] * f, 1), f"IMDb only (adjusted x{f:.2f}, {votes:,} votes)", 1
-    if parts:
+    # Main rating is left blank when only IMDb has a score (user decision, 2027-01-02): the IMDb number is shown
+    # on its own line from imdb_manual.json instead. TMDB + IMDb together still give a rating.
+    if len(parts) > 1:
         return round(sum(parts) / len(parts), 1), " + ".join(names), len(parts)
 
     g = sources.get("google", {}).get(title) or sources.get("google", {}).get(orig)
@@ -808,8 +797,11 @@ def main():
     review_urls = load_json_file(os.path.join(here, "review_urls.json"))
     sources = {"review": review, "imdb": imdb, "google": manual_google, "override": manual_override}
     sources["not_recommended"] = set(load_json_file(os.path.join(here, "not_recommended.json")).get("titles", []))
+    imdb_manual = load_json_file(os.path.join(here, "imdb_manual.json")).get("ratings", {})
     for m in movies:
         m["rating_links"] = review_urls.get(m["title"], {})
+        if imdb_manual.get(m["title"]):
+            m["imdb_manual"] = imdb_manual[m["title"]]  # IMDb rating and votes, entered by hand (shown, not used as the rating)
         if m.get("auto_score") is not None:
             sources["review"].setdefault(m["title"], {}).setdefault("GreatAndhra", m["auto_score"])
         tag(m, today, sources)

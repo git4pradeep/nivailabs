@@ -935,6 +935,7 @@
                 body.appendChild(row);
 
                 var metaBits = [];
+                if (!m.rating && m.imdb_manual) { metaBits.push('IMDb ' + Number(m.imdb_manual.rating).toFixed(1) + ' · ' + Number(m.imdb_manual.votes).toLocaleString('en-IN') + ' votes'); }
                 if (m.director && m.director.length) { metaBits.push(m.director.slice(0, 2).join(', ')); }
                 if (m.genres && m.genres.length) { metaBits.push(m.genres.slice(0, 2).join(' · ')); }
                 if (m.media_type === 'tv' && m.seasons) { metaBits.unshift(m.seasons + (m.seasons === 1 ? ' season' : ' seasons')); }
@@ -1411,6 +1412,7 @@
                     head.appendChild(r);
                 }
                 if (m.rating_source) { head.appendChild(el('p', 'd-rating-src', 'Rating from: ' + m.rating_source)); }
+                if (!m.rating && m.imdb_manual) { head.appendChild(el('p', 'd-rating-src', 'IMDb: ' + Number(m.imdb_manual.rating).toFixed(1) + ' / 10 from ' + Number(m.imdb_manual.votes).toLocaleString('en-IN') + ' votes (IMDb page, not a review score)')); }
                 if (m.recommended) { head.appendChild(el('span', 'd-badge pick', 'Recommended')); }
                 if (m.recheck) { head.appendChild(el('span', 'd-badge check', 'Needs a second source')); }
                 if (m.one_time_watch) { head.appendChild(el('span', 'd-badge', 'One Time Watch')); }
