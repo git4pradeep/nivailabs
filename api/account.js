@@ -5,7 +5,7 @@
 //   POST { action: "logout" }      (Bearer token)             -> { ok }
 //   GET                            (Bearer token)             -> { username }  or 401 when not signed in
 //   GET  ?watched=1                (Bearer token)             -> { items: { [key]: { title, year, at } } }
-//   POST { action: "watch", key, title, year, on }  (Bearer)  -> { ok }   on: true adds, false removes
+//   POST { action: "watch", key, title, year, on }  (Bearer)  -> { ok }   on: true adds (and to every challenge you are in), false removes
 // The token comes from login or signup and is sent as "Authorization: Bearer <token>".
 
 const auth = require('../lib/auth');
@@ -45,8 +45,22 @@ async function watchAdd(req, body) {
         await redis(['HDEL', k, key]);
     } else {
         await redis(['HSET', k, key, JSON.stringify({ title, year, at: Date.now() })]);
+        if (key.startsWith('tmdb:')) await addToChallenges(name, key, title, year);
     }
     return { ok: true };
+}
+
+// Marking a listed movie as watched also adds it to every challenge this account is a member of.
+// Only movies with a movie-list id (tmdb:...) are copied; unmarking does not change challenges.
+async function addToChallenges(name, key, title, year) {
+    const me = auth.lower(name);
+    const codes = (await redis(['SMEMBERS', 'club:mine:' + me])) || [];
+    for (const code of codes) {
+        if (!/^[A-Z2-9]{6}$/.test(code)) continue;
+        const member = await redis(['HGET', 'club:members:' + code, me]);
+        if (!member) continue;
+        await redis(['HSETNX', 'club:seen:' + code + ':' + me, key, JSON.stringify({ title, year: Number(year) })]);
+    }
 }
 
 async function watchedList(req) {
