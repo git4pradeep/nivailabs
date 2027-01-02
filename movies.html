@@ -733,6 +733,9 @@
             <button type="button" role="tab" id="tab-upvoted" class="tab" aria-selected="false" aria-controls="panel-upvoted" tabindex="-1">
                 Most upvoted <span class="count" id="n-upvoted">0</span>
             </button>
+            <button type="button" role="tab" id="tab-norating" class="tab" aria-selected="false" aria-controls="panel-norating" tabindex="-1">
+                No rating yet <span class="count" id="n-norating">0</span>
+            </button>
         </div>
         <div class="meta-line">
             <span class="eyebrow">[ Fun ]</span>
@@ -768,6 +771,10 @@
             <p class="panel-note">Ranked by upvotes minus downvotes. Tap ▲ or ▼ on a movie card to vote. Each browser can vote once per movie.</p>
             <div id="list-upvoted"></div>
         </div>
+        <div role="tabpanel" id="panel-norating" aria-labelledby="tab-norating" hidden>
+            <p class="panel-note">Movies with no rating yet: no review-site score, TMDB or IMDb rating. Ratings are added when a review comes out.</p>
+            <div id="list-norating"></div>
+        </div>
         <div role="tabpanel" id="panel-search" aria-label="Search results" hidden>
             <p class="panel-note" id="search-note"></p>
             <div id="list-search"></div>
@@ -796,7 +803,7 @@
                 hamburger.setAttribute('aria-expanded', String(open));
             });
 
-            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'onetime', 'series', 'upvoted'];
+            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'onetime', 'series', 'upvoted', 'norating'];
             var activeTab = 'ott', allMovies = [];
             var tabs = {}, panels = {}, lists = {}, counts = {};
             names.forEach(function (n) {
@@ -1253,6 +1260,9 @@
                 fill('upcoming', upcoming, 'upcoming', 'No upcoming OTT releases listed yet.');
                 fill('series', series.sort(function (a, b) { return dateFor(b, 'series').localeCompare(dateFor(a, 'series')); }), 'series', 'No Telugu web series on OTT yet.');
                 fillUpvoted();
+                var noRating = movies.filter(function (m) { return m.rating === null || m.rating === undefined || m.rating === ''; })
+                    .sort(byDateDesc);
+                fill('norating', noRating, 'norating', 'Every movie has a rating.');
 
                 var updated = '';
                 if (data.generated) {

@@ -148,7 +148,10 @@
     "M9": 2.25,
     "123Telugu": 3.25
   },
-  "Aadarsha Kutumbam House No 47": {"Letterboxd": 2.2, "Tupaki": 2.5, "GreatAndhra": 2.5, 
+  "Aadarsha Kutumbam House No 47": {
+    "Letterboxd": 2.2,
+    "Tupaki": 2.5,
+    "GreatAndhra": 2.5,
     "IdleBrain": 2.75,
     "M9": 2.5,
     "123Telugu": 3.0
@@ -226,7 +229,8 @@
   "The Breaking News": {
     "TheHansIndia": 3.0
   },
-  "Rayavalasa": {"123Telugu": 2.5, 
+  "Rayavalasa": {
+    "123Telugu": 2.5,
     "TheHansIndia": 3.0
   },
   "Bhootham Preytham": {
@@ -411,13 +415,22 @@
   "Drishyam 3": {
     "Gulte": 2.25
   },
-    "Dada":  {
-                  "GreatAndhra":  2.0
-              },
-    "Vrushakarma":  {
-                      "GreatAndhra":  2.75
-                  },
+  "Dada": {
+    "GreatAndhra": 2.0
+  },
+  "Vrushakarma": {
+    "GreatAndhra": 2.75
+  },
   "G.O.A.T": {
     "M9": 1.0
+  },
+  "VISA - Vintara Saradaga": {
+    "GreatAndhra": 2.0
+  },
+  "Mysaa": {
+    "GreatAndhra": 1.5
+  },
+  "Reality": {
+    "GreatAndhra": 3.0
   }
 }
