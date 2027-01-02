@@ -633,6 +633,19 @@
         .detail .d-links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
         .detail .d-links a { color: #c6ff3d; font-weight: 600; font-size: 0.92rem; text-decoration: none; border-bottom: 1px solid transparent; }
         .detail .d-links a:hover { border-bottom-color: #c6ff3d; }
+        /* Login bar and watched buttons */
+        .user-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; font-size: 0.88rem; }
+        .user-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+        .user-form label { font-weight: 700; }
+        .user-form input { font: inherit; font-size: 0.88rem; padding: 0.35rem 0.6rem; border-radius: 10px; border: 1px solid rgba(127,127,127,0.4); background: transparent; color: inherit; min-width: 0; width: 170px; }
+        .user-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+        .user-note { font-size: 0.8rem; opacity: 0.7; }
+        .user-btn { font: inherit; font-size: 0.82rem; font-weight: 800; padding: 0.35rem 0.8rem; border-radius: 10px; border: 0; cursor: pointer; background: #c6ff3d; color: #07080d; }
+        .user-btn.ghost { background: transparent; color: inherit; border: 1px solid rgba(127,127,127,0.4); }
+        .watch-btn { font: inherit; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; margin-top: 0.4rem; border-radius: 999px; border: 1px solid rgba(127,127,127,0.5); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+        .watch-btn.on { background: #c6ff3d; color: #07080d; border-color: transparent; }
+        .watch-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .watch-btn:focus-visible { outline: 2px solid #3de3ff; outline-offset: 2px; }
         /* Not listed movies tab */
         .nl-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.55rem 0.8rem; margin-bottom: 0.4rem; border: 1px solid rgba(127,127,127,0.3); border-radius: 12px; }
         .nl-title { font-weight: 700; }
@@ -686,6 +699,19 @@
 
 
     <main>
+        <div class="user-bar" id="userBar">
+            <form id="loginForm" class="user-form" autocomplete="off">
+                <label for="loginName">Log in with your name</label>
+                <input type="text" id="loginName" maxlength="30" placeholder="Your name" required>
+                <button type="submit" class="user-btn">Log in</button>
+                <span class="user-note">Your watched list is saved on this device only.</span>
+            </form>
+            <div class="user-in" id="loggedIn" hidden>
+                <span>Signed in as <b id="userName"></b></span>
+                <span class="user-note" id="watchedCount"></span>
+                <button type="button" class="user-btn ghost" id="logoutBtn">Log out</button>
+            </div>
+        </div>
         <div class="sticky-nav">
         <form class="search" id="search-form" role="search">
             <input type="search" id="search-input" placeholder="Search movies, actors, directors, genres..." aria-label="Search movies" autocomplete="off">
@@ -756,6 +782,9 @@
             <button type="button" role="tab" id="tab-notlisted" class="tab" aria-selected="false" aria-controls="panel-notlisted" tabindex="-1">
                 Not listed movies <span class="count" id="n-notlisted">0</span>
             </button>
+            <button type="button" role="tab" id="tab-watched" class="tab" aria-selected="false" aria-controls="panel-watched" tabindex="-1">
+                My watched <span class="count" id="n-watched">0</span>
+            </button>
         </div>
         <div class="meta-line">
             <span class="eyebrow">[ Fun ]</span>
@@ -799,6 +828,10 @@
             <p class="panel-note">Movies that Movie Club members have seen but that are not in our list yet. Titles come from members and are not checked. Find the Movie Club tab in the menu to add your own.</p>
             <div id="list-notlisted" class="nl-list"></div>
         </div>
+        <div role="tabpanel" id="panel-watched" aria-labelledby="tab-watched" hidden>
+            <p class="panel-note" id="watched-note">Mark movies as watched with the Watched button on each card or row. Your list is kept on this device.</p>
+            <div id="list-watched" class="nl-list"></div>
+        </div>
         <div role="tabpanel" id="panel-search" aria-label="Search results" hidden>
             <p class="panel-note" id="search-note"></p>
             <div id="list-search"></div>
@@ -827,7 +860,7 @@
                 hamburger.setAttribute('aria-expanded', String(open));
             });
 
-            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'onetime', 'series', 'upvoted', 'norating', 'notlisted'];
+            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'onetime', 'series', 'upvoted', 'norating', 'notlisted', 'watched'];
             var activeTab = 'ott', allMovies = [];
             var tabs = {}, panels = {}, lists = {}, counts = {};
             names.forEach(function (n) {
@@ -994,6 +1027,7 @@
                     body.appendChild(el('div', 'meta', 'Original: ' + orig + (m.dubbed_telugu ? ' · Telugu dub' : '')));
                 }
 
+                body.appendChild(watchButton(m));
                 body.appendChild(voteBar(m));
                 if (m.story) { body.appendChild(el('p', 'summary', m.story)); }
 
@@ -1096,7 +1130,8 @@
                     [mode === 'theatres' ? 'Theatre date' : 'OTT date', 'date', 'desc'],
                     ['Director', 'director', 'asc'],
                     ['Genre', 'genre', 'asc'],
-                    ['OTT platforms', null, null]
+                    ['OTT platforms', null, null],
+                    ['Watched', null, null]
                 ];
                 cols.forEach(function (c) {
                     var th = document.createElement('th');
@@ -1140,6 +1175,9 @@
                     if (!seen[name]) { seen[name] = true; names.push(name); }
                 });
                 tr.appendChild(cell(names.join(', ')));
+                var wt = document.createElement('td');
+                wt.appendChild(watchButton(m));
+                tr.appendChild(wt);
                 return tr;
             }
 
@@ -1310,6 +1348,7 @@
                 activeTab = name;
                 refreshYearOptions();
                 renderTab(name);
+                if (name === 'watched') { renderWatchedTab(); }
                 names.forEach(function (n) {
                     var active = n === name;
                     tabs[n].setAttribute('aria-selected', String(active));
@@ -1488,6 +1527,104 @@
                     if (e.target._movie) { openDetail(e.target._movie); }
                 }
             });
+
+            // ----- Login (name only, kept on this device) and the watched list -----
+            var USER_KEY = 'nvUser:v1', WATCH_KEY = 'nvWatched:v1';
+            var currentUser = '';
+            try { currentUser = (localStorage.getItem(USER_KEY) || '').trim(); } catch (e) { currentUser = ''; }
+            function readAllWatched() { try { return JSON.parse(localStorage.getItem(WATCH_KEY) || '{}') || {}; } catch (e) { return {}; } }
+            function writeAllWatched(all) { try { localStorage.setItem(WATCH_KEY, JSON.stringify(all)); } catch (e) { } }
+            function myWatched() { var all = readAllWatched(); return currentUser && all[currentUser] ? all[currentUser] : {}; }
+            function movieKey(m) { return m.tmdb_id ? 'tmdb:' + m.tmdb_id : 'title:' + (m.title || '') + '|' + (m.release_date || '').slice(0, 4); }
+            function movieYear(m) { return (m.release_date || m.theatre_date || m.ott_date || '').slice(0, 4); }
+            function isWatched(m) { return !!myWatched()[movieKey(m)]; }
+            function toggleWatched(m) {
+                if (!currentUser) { return; }
+                var all = readAllWatched();
+                all[currentUser] = all[currentUser] || {};
+                var k = movieKey(m);
+                if (all[currentUser][k]) { delete all[currentUser][k]; }
+                else { all[currentUser][k] = { title: m.title || 'Untitled', year: movieYear(m), at: Date.now() }; }
+                writeAllWatched(all);
+                refreshWatchedUI();
+            }
+            function paintWatch(b) {
+                var m = b._movie;
+                var on = !!currentUser && isWatched(m);
+                b.textContent = on ? '\u2713 Watched' : '+ Watched';
+                b.setAttribute('aria-pressed', String(on));
+                b.classList.toggle('on', on);
+                b.disabled = !currentUser;
+                b.title = currentUser ? '' : 'Log in to mark movies as watched';
+            }
+            function watchButton(m) {
+                var b = el('button', 'watch-btn', '');
+                b.type = 'button';
+                b._movie = m;
+                b.addEventListener('click', function (e) { e.stopPropagation(); toggleWatched(m); });
+                paintWatch(b);
+                return b;
+            }
+            function paintAllWatchButtons() {
+                document.querySelectorAll('.watch-btn').forEach(paintWatch);
+            }
+            function updateUserBar() {
+                document.getElementById('loginForm').hidden = !!currentUser;
+                document.getElementById('loggedIn').hidden = !currentUser;
+                document.getElementById('userName').textContent = currentUser;
+                var count = Object.keys(myWatched()).length;
+                document.getElementById('watchedCount').textContent = count + (count === 1 ? ' movie watched' : ' movies watched');
+            }
+            function renderWatchedTab() {
+                var box = document.getElementById('list-watched');
+                var note = document.getElementById('watched-note');
+                box.textContent = '';
+                var items = myWatched();
+                var keys = Object.keys(items).sort(function (a, b) { return (items[b].at || 0) - (items[a].at || 0); });
+                if (!currentUser) { note.textContent = 'Log in above to keep a watched list.'; return; }
+                note.textContent = 'Movies you have marked as watched on this device.';
+                if (!keys.length) { box.appendChild(el('div', 'empty', 'Nothing marked yet. Use the Watched button on a movie.')); return; }
+                keys.forEach(function (k) {
+                    var it = items[k];
+                    var row = el('div', 'nl-row');
+                    var left = el('div', '');
+                    left.appendChild(el('span', 'nl-title', it.title));
+                    left.appendChild(el('span', 'nl-year', ' (' + it.year + ')'));
+                    row.appendChild(left);
+                    var btn = el('button', 'watch-btn on', 'Remove');
+                    btn.type = 'button';
+                    btn.addEventListener('click', function () {
+                        var all = readAllWatched();
+                        if (all[currentUser]) { delete all[currentUser][k]; }
+                        writeAllWatched(all);
+                        refreshWatchedUI();
+                    });
+                    row.appendChild(btn);
+                    box.appendChild(row);
+                });
+            }
+            function refreshWatchedUI() {
+                updateUserBar();
+                var count = Object.keys(myWatched()).length;
+                document.getElementById('n-watched').textContent = count;
+                if (activeTab === 'watched') { renderWatchedTab(); }
+                paintAllWatchButtons();
+            }
+            document.getElementById('loginForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var name = document.getElementById('loginName').value.trim().slice(0, 30);
+                if (!name) { return; }
+                currentUser = name;
+                try { localStorage.setItem(USER_KEY, name); } catch (err) { }
+                document.getElementById('loginName').value = '';
+                refreshWatchedUI();
+            });
+            document.getElementById('logoutBtn').addEventListener('click', function () {
+                currentUser = '';
+                try { localStorage.removeItem(USER_KEY); } catch (err) { }
+                refreshWatchedUI();
+            });
+            refreshWatchedUI();
 
             // Not listed movies: titles that Movie Club members added (kept apart from the movie list)
             function loadNotListed() {
