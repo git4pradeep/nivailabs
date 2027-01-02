@@ -9,6 +9,7 @@
 //   POST { action: "remove", code, key }                          -> removes a movie (members only)
 //   POST { action: "addUnlisted", code, title, year }             -> adds a movie that is not in the movie list (members only)
 //   GET  ?notlisted=1                                             -> { items: [{ key, title, year, count }] }
+//   GET  ?mine=1                                                 -> { items: [{ code, name, created }] }  (signed in; the challenges this account started or joined)
 //   GET  ?list=1                                                  -> { items: [{ name, created, members }] }  (names only, no codes)
 // Storage: the same Upstash Redis as the other APIs. Names and titles are stored as typed and are only ever shown as text.
 
@@ -128,12 +129,16 @@ function seenList(seen) {
 async function create(req, body) {
     await auth.requireUser(req);
     const name = clean(body.name, MAX_ROOM_NAME, 'name');
+    const user = await auth.sessionUser(req);
     for (let attempt = 0; attempt < 5; attempt++) {
         const code = randomCode();
         const room = { code, name, created: Date.now() };
         // SET ... NX only writes when the code is free
         const ok = await redis(['SET', 'club:room:' + code, JSON.stringify(room), 'NX']);
-        if (ok === 'OK') return { code, name };
+        if (ok === 'OK') {
+            await redis(['SADD', 'club:mine:' + auth.lower(user), code]);
+            return { code, name };
+        }
     }
     throw new Error('Could not create a code, try again.');
 }
@@ -144,6 +149,7 @@ async function join(req, body) {
     await getRoom(code);
     // HSETNX: joining twice is harmless and keeps the first join time
     await redis(['HSETNX', 'club:members:' + code, auth.lower(user), JSON.stringify({ name: user, joined: Date.now() })]);
+    await redis(['SADD', 'club:mine:' + auth.lower(user), code]);
     return { name: user };
 }
 
@@ -190,6 +196,39 @@ async function removeMovie(req, body) {
         await redis(['HINCRBY', 'club:unlisted:count', key, '-1']);
     }
     return { ok: true };
+}
+
+// The challenges this account started or joined, with codes. Only the signed-in account sees them.
+async function myChallenges(req) {
+    const user = await auth.requireUser(req);
+    const me = auth.lower(user);
+    const codes = new Set((await redis(['SMEMBERS', 'club:mine:' + me])) || []);
+    // Challenges started before this list existed: look for this account among their members, then remember them
+    let cursor = '0';
+    for (let i = 0; i < 50; i++) {
+        const reply = await redis(['SCAN', cursor, 'MATCH', 'club:room:*', 'COUNT', '200']);
+        cursor = String(reply[0]);
+        for (const key of reply[1] || []) {
+            const code = key.slice('club:room:'.length);
+            if (!CODE_RE.test(code) || codes.has(code)) continue;
+            const member = await redis(['HGET', 'club:members:' + code, me]);
+            if (member) {
+                codes.add(code);
+                await redis(['SADD', 'club:mine:' + me, code]);
+            }
+        }
+        if (cursor === '0') break;
+    }
+    const items = [];
+    for (const code of codes) {
+        if (!CODE_RE.test(code)) continue;
+        const raw = await redis(['GET', 'club:room:' + code]);
+        if (!raw) continue;
+        const room = JSON.parse(raw);
+        items.push({ code, name: room.name, created: room.created });
+    }
+    items.sort((a, b) => (b.created || 0) - (a.created || 0));
+    return { items };
 }
 
 async function notListed() {
@@ -240,6 +279,7 @@ module.exports = async (req, res) => {
 
         if (req.method === 'GET') {
             const url = new URL(req.url, 'http://local');
+            if (url.searchParams.get('mine')) return json(res, 200, await myChallenges(req));
             if (url.searchParams.get('notlisted')) return json(res, 200, await notListed());
             if (url.searchParams.get('list')) return json(res, 200, await listChallenges());
             const code = cleanCode(url.searchParams.get('code'));

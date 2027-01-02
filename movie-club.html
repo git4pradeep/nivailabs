@@ -267,6 +267,12 @@
             </div>
             <p class="msg" id="setupMsg" aria-live="polite"></p>
 
+            <section class="panel" id="myClubs" aria-labelledby="myClubsHeading" hidden>
+                <h2 id="myClubsHeading">My challenges</h2>
+                <p class="note">Only you can see these codes. Share a code or link with the people you want to join.</p>
+                <div id="myClubList" class="club-list"></div>
+            </section>
+
             <section class="panel" id="clubList-wrap" aria-labelledby="clubsHeading">
                 <h2 id="clubsHeading">Challenges</h2>
                 <p class="note">Names only. To join one you need its code or its link. Ask the person who started it.</p>
@@ -397,6 +403,7 @@
                 state.user = name || '';
                 renderAccount();
                 renderMembership();
+                loadMyClubs();
             }
             function accountDone(name) {
                 setUser(name);
@@ -426,6 +433,7 @@
                 $('setup').hidden = false;
                 history.replaceState(null, '', '/movie-club.html');
                 loadChallenges();
+                loadMyClubs();
                 if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
             }
             function openRoom(code) {
@@ -645,6 +653,40 @@
                     $('clubList').appendChild(el('p', 'empty', 'The challenge list is unavailable right now.'));
                 });
             }
+            // The challenges this account started or joined. Codes are shown only here, to the signed-in account.
+            function loadMyClubs() {
+                var box = $('myClubList');
+                $('myClubs').hidden = !state.user;
+                box.textContent = '';
+                if (!state.user) { return Promise.resolve(); }
+                return api('GET', '/api/club?mine=1').then(function (d) {
+                    var items = d.items || [];
+                    if (!items.length) { box.appendChild(el('p', 'empty', 'You have not started or joined a challenge yet.')); return; }
+                    items.forEach(function (c) {
+                        var row = el('div', 'club-row');
+                        var left = el('div', '');
+                        left.appendChild(el('span', 'cn', c.name));
+                        left.appendChild(el('span', 'cm', ' ? code ' + c.code));
+                        row.appendChild(left);
+                        var actions = el('div', 'row');
+                        var open = el('button', 'btn small', 'Open');
+                        open.type = 'button';
+                        open.addEventListener('click', function () { openRoom(c.code); });
+                        var copy = el('button', 'btn ghost small', 'Copy link');
+                        copy.type = 'button';
+                        copy.addEventListener('click', function () {
+                            var link = linkFor(c.code);
+                            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(link).then(function () { msg('setupMsg', 'Link copied for ' + c.name + '.', 'good'); }, function () { msg('setupMsg', link, ''); }); }
+                            else { msg('setupMsg', link, ''); }
+                        });
+                        actions.appendChild(open);
+                        actions.appendChild(copy);
+                        row.appendChild(actions);
+                        box.appendChild(row);
+                    });
+                }).catch(function () { box.appendChild(el('p', 'empty', 'Your challenges are unavailable right now.')); });
+            }
+
             function loadUnlisted() {
                 return api('GET', '/api/club?notlisted=1').then(function (d) { state.unlisted = d.items || []; }).catch(function () { state.unlisted = []; });
             }
