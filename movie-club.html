@@ -76,6 +76,10 @@
 
         /* share box */
         .share { display: grid; gap: 0.4rem; }
+        .club-list { display: grid; gap: 0.35rem; margin-top: 0.4rem; }
+        .club-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.5rem 0.7rem; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); cursor: default; }
+        .club-row .cn { font-weight: 800; overflow-wrap: anywhere; }
+        .club-row .cm { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
         .share-code { font-size: 1.6rem; font-weight: 900; letter-spacing: 0.12em; color: var(--lime); }
         .share-link { display: flex; gap: 0.5rem; align-items: center; }
         .share-link input { font-size: 0.8rem; }
@@ -175,6 +179,12 @@
                 </form>
             </div>
             <p class="msg" id="setupMsg" aria-live="polite"></p>
+
+            <section class="panel" id="clubList-wrap" aria-labelledby="clubsHeading">
+                <h2 id="clubsHeading">Challenges</h2>
+                <p class="note">Names only. To join one you need its code or its link. Ask the person who started it.</p>
+                <div id="clubList" class="club-list"></div>
+            </section>
         </section>
 
         <!-- ROOM: one challenge -->
@@ -296,10 +306,30 @@
             }
             function linkFor(code) { return location.origin + '/movie-club.html?room=' + code; }
 
+            function loadChallenges() {
+                var box = $('clubList');
+                return api('GET', '/api/club?list=1').then(function (d) {
+                    var items = d.items || [];
+                    box.textContent = '';
+                    if (!items.length) { box.appendChild(el('p', 'empty', 'No challenges yet. Start one above.')); return; }
+                    items.forEach(function (c) {
+                        var row = el('div', 'club-row');
+                        row.appendChild(el('span', 'cn', c.name));
+                        var when = c.created ? new Date(c.created).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+                        row.appendChild(el('span', 'cm', c.members + (c.members === 1 ? ' member' : ' members') + (when ? ' · started ' + when : '')));
+                        box.appendChild(row);
+                    });
+                }).catch(function () {
+                    $('clubList').textContent = '';
+                    $('clubList').appendChild(el('p', 'empty', 'The challenge list is unavailable right now.'));
+                });
+            }
+
             function showSetup() {
                 $('room').hidden = true;
                 $('setup').hidden = false;
                 history.replaceState(null, '', '/movie-club.html');
+                loadChallenges();
                 if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
             }
             var pollTimer = null;
@@ -538,6 +568,8 @@
                 if (fromLink) {
                     $('joinCode').value = fromLink;
                     openRoom(fromLink);
+                } else {
+                    loadChallenges();
                 }
             });
         })();

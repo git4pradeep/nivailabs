@@ -8,6 +8,7 @@
 //   POST { action: "remove", code, member, key }                  -> removes a movie from the member's seen list
 //   POST { action: "addUnlisted", code, member, title, year }     -> adds a movie that is not in the movie list
 //   GET  ?notlisted=1                                             -> { items: [{ key, title, year, count }] }
+//   GET  ?list=1                                                  -> { items: [{ name, created, members }] }  (names only, no codes)
 // Storage: the same Upstash Redis as the other APIs (see api/visits.js). No IP address, cookie or account is stored.
 // Names and titles are stored as typed and are only ever shown as text.
 
@@ -220,6 +221,29 @@ async function removeMovie(body) {
     return { ok: true };
 }
 
+// Challenge names only, for the list on the set-up screen. Codes and links are never included,
+// so a name in this list does not let anyone in: joining still needs the code or the link.
+async function listChallenges() {
+    const items = [];
+    let cursor = '0';
+    for (let i = 0; i < 50; i++) {
+        const reply = await redis(['SCAN', cursor, 'MATCH', 'club:room:*', 'COUNT', '200']);
+        cursor = String(reply[0]);
+        for (const key of reply[1] || []) {
+            const code = key.slice('club:room:'.length);
+            if (!CODE_RE.test(code)) continue;
+            const raw = await redis(['GET', key]);
+            if (!raw) continue;
+            const room = JSON.parse(raw);
+            const members = Number(await redis(['HLEN', 'club:members:' + code]) || 0);
+            items.push({ name: room.name, created: room.created, members });
+        }
+        if (cursor === '0') break;
+    }
+    items.sort((a, b) => (b.created || 0) - (a.created || 0));
+    return { items: items.slice(0, 100) };
+}
+
 async function notListed() {
     const titles = pairsToObject(await redis(['HGETALL', 'club:unlisted']));
     const counts = pairsToObject(await redis(['HGETALL', 'club:unlisted:count']));
@@ -246,6 +270,7 @@ module.exports = async (req, res) => {
         if (req.method === 'GET') {
             const url = new URL(req.url, 'http://local');
             if (url.searchParams.get('notlisted')) return json(res, 200, await notListed());
+            if (url.searchParams.get('list')) return json(res, 200, await listChallenges());
             const code = cleanCode(url.searchParams.get('code'));
             const room = await getRoom(code);
             const members = await getMembers(code);
