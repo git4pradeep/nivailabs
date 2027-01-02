@@ -633,6 +633,11 @@
         .detail .d-links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
         .detail .d-links a { color: #c6ff3d; font-weight: 600; font-size: 0.92rem; text-decoration: none; border-bottom: 1px solid transparent; }
         .detail .d-links a:hover { border-bottom-color: #c6ff3d; }
+        /* Not listed movies tab */
+        .nl-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.55rem 0.8rem; margin-bottom: 0.4rem; border: 1px solid rgba(127,127,127,0.3); border-radius: 12px; }
+        .nl-title { font-weight: 700; }
+        .nl-year { opacity: 0.7; }
+        .nl-count { font-size: 0.8rem; opacity: 0.75; }
         /* compact layout */
         main { padding-top: 0.6rem; }
         .grid { gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
@@ -672,6 +677,7 @@
                     <li><a href="/quizzes.html">Quizzes</a></li>
                     <li><a href="/games.html">Games</a></li>
                     <li><a href="/personality.html">Personality Tests</a></li>
+                    <li><a href="/movie-club.html">Movie Club</a></li>
                     <li><a href="/about.html">About</a></li>
                 </ul>
             </nav>
@@ -747,6 +753,9 @@
             <button type="button" role="tab" id="tab-norating" class="tab" aria-selected="false" aria-controls="panel-norating" tabindex="-1">
                 No rating yet <span class="count" id="n-norating">0</span>
             </button>
+            <button type="button" role="tab" id="tab-notlisted" class="tab" aria-selected="false" aria-controls="panel-notlisted" tabindex="-1">
+                Not listed movies <span class="count" id="n-notlisted">0</span>
+            </button>
         </div>
         <div class="meta-line">
             <span class="eyebrow">[ Fun ]</span>
@@ -786,6 +795,10 @@
             <p class="panel-note">Movies with no rating yet: no review-site score, TMDB or IMDb rating. Ratings are added when a review comes out.</p>
             <div id="list-norating"></div>
         </div>
+        <div role="tabpanel" id="panel-notlisted" aria-labelledby="tab-notlisted" hidden>
+            <p class="panel-note">Movies that Movie Club members have seen but that are not in our list yet. Titles come from members and are not checked. Find the Movie Club tab in the menu to add your own.</p>
+            <div id="list-notlisted" class="nl-list"></div>
+        </div>
         <div role="tabpanel" id="panel-search" aria-label="Search results" hidden>
             <p class="panel-note" id="search-note"></p>
             <div id="list-search"></div>
@@ -814,7 +827,7 @@
                 hamburger.setAttribute('aria-expanded', String(open));
             });
 
-            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'onetime', 'series', 'upvoted', 'norating'];
+            var names = ['ott', 'upcoming', 'theatres', 'recommended', 'onetime', 'series', 'upvoted', 'norating', 'notlisted'];
             var activeTab = 'ott', allMovies = [];
             var tabs = {}, panels = {}, lists = {}, counts = {};
             names.forEach(function (n) {
@@ -1475,6 +1488,35 @@
                     if (e.target._movie) { openDetail(e.target._movie); }
                 }
             });
+
+            // Not listed movies: titles that Movie Club members added (kept apart from the movie list)
+            function loadNotListed() {
+                var box = document.getElementById('list-notlisted');
+                var count = document.getElementById('n-notlisted');
+                return fetch('/api/club?notlisted=1', { cache: 'no-cache' })
+                    .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+                    .then(function (d) {
+                        var items = d.items || [];
+                        count.textContent = items.length;
+                        box.textContent = '';
+                        if (!items.length) { box.appendChild(el('div', 'empty', 'No not listed movies yet.')); return; }
+                        items.forEach(function (i) {
+                            var row = el('div', 'nl-row');
+                            var left = el('div', '');
+                            left.appendChild(el('span', 'nl-title', i.title));
+                            left.appendChild(el('span', 'nl-year', ' (' + i.year + ')'));
+                            row.appendChild(left);
+                            row.appendChild(el('span', 'nl-count', 'seen by ' + i.count + (i.count === 1 ? ' member' : ' members')));
+                            box.appendChild(row);
+                        });
+                    })
+                    .catch(function () {
+                        count.textContent = '0';
+                        box.textContent = '';
+                        box.appendChild(el('div', 'empty', 'Not listed movies are unavailable right now.'));
+                    });
+            }
+            loadNotListed();
 
             fetch('/data/telugu-movies.json', { cache: 'no-cache' })
                 .then(function (r) {
