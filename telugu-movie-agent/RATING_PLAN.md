@@ -33,7 +33,7 @@ Goal: every released film gets a rating from the most trustworthy source availab
 
 ## Changes to the plan, and why
 
-- **Do not reduce the IMDb score.** A fixed cut (for example minus 0.5) is an invented number. It would look like a rating from a site when it is not. Show the real IMDb score, marked "IMDb only".
+- **IMDb-only scores are adjusted by vote count (set by the user, 2027-01-02).** For a released film with no review score and no TMDB average: fewer than 100 IMDb votes, rating = IMDb x 1/2; 100 to 999 votes, IMDb x 2/3; 1000 or more, IMDb x 3/4. Shown as "IMDb only (adjusted ...)" with the vote count. This replaces the earlier rule of showing the raw IMDb score.
 - **A review score is final.** Once group 1 or group 2 has a score, the rating is that average and no further step runs. A review-site score counts as confirmed, so the two-source recheck does not flag it.
 - **IMDb-only films are never Recommended.** A rating of 6 or more from IMDb or TMDB alone is flagged for recheck and stays out of Recommended until a review-site score (or a checked override) is added. Decided by the user, 2026-12-24.
 - **Keep the source and the link for every score.** Each rating in the data says which sites it came from, with the URL. A reader can then check it.
