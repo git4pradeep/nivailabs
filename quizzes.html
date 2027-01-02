@@ -254,38 +254,20 @@
                     <div class="meta"><span>Kids + parents</span><span>Moderator scores</span><span>Easy to play</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </a>
-                <button class="quiz-card c-lime" data-quiz="capitals" style="--poster:url(images/posters/quiz-capitals.svg)">
-                    <h2>104 · Countries &amp; Capitals</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
-                    <p>Can you name the capital city of every country on the board?</p>
-                    <div class="meta"><span>10 Qs</span><span>5 min</span><span>Easy → Hard</span></div>
-                    <span class="play" aria-hidden="true">Play →</span>
-                </button>
-                <button class="quiz-card c-pink" data-quiz="currencies" style="--poster:url(images/posters/quiz-currencies.svg)">
-                    <h2>105 · Countries &amp; Currencies</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
-                    <p>Rupees, yen, dollars, dirhams. Which money belongs where?</p>
-                    <div class="meta"><span>10 Qs</span><span>5 min</span><span>Money talk</span></div>
-                    <span class="play" aria-hidden="true">Play →</span>
-                </button>
-                <button class="quiz-card c-cyan" data-quiz="flags" style="--poster:url(images/posters/quiz-flags.svg)">
-                    <h2>106 · Countries &amp; Flags</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
-                    <p>Spot the flag, name the nation. No pressure. (Okay, some pressure.)</p>
-                    <div class="meta"><span>10 Qs</span><span>5 min</span><span>Visual</span></div>
-                    <span class="play" aria-hidden="true">Play →</span>
-                </button>
                 <button class="quiz-card c-violet" data-quiz="mix" style="--poster:url(images/posters/quiz-capitals.svg)">
-                    <h2>104 + 105 + 106 · Countries Mix</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
+                    <h2>104 · Countries Mix</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Capitals, currencies and flags in one quiz. Random mix, equal share of each.</p>
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>All three</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
                 <button class="quiz-card c-violet" data-quiz="flaws" style="--poster:url(images/posters/quiz-spot-flaw.svg)">
-                    <h2>107 · Spot the Flaw</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
+                    <h2>105 · Spot the Flaw</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Every claim sounds reasonable. Can you find the hidden mistake?</p>
                     <div class="meta"><span>10 Qs</span><span>5 min</span><span>Think it through</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
                 </button>
                 <button class="quiz-card c-amber" data-quiz="trivia" style="--poster:url(images/posters/quiz-trivia-challenge.svg)">
-                    <h2>108 · Trivia Challenge</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
+                    <h2>106 · Trivia Challenge</h2><p class="eta" style="margin:0.2rem 0 0;color:var(--muted);font-size:0.85rem;font-weight:700">⏱ About 5 min</p>
                     <p>Science, history, music, sports, food and space. Three levels, with clues when you're stuck.</p>
                     <div class="meta"><span>10 Qs</span><span>Easy → Expert</span><span>Hints</span></div>
                     <span class="play" aria-hidden="true">Play →</span>
@@ -783,7 +765,7 @@
                 return shuffle(obscure.concat(usual));
             }
 
-            // Combined quiz (104 + 105 + 106): the 10 questions come from all three, split as evenly as possible
+            // Countries Mix (104): the 10 questions come from all three, split as evenly as possible
             // (3 + 3 + 4 with the extra one drawn at random), in random order. Each country is asked once.
             var MIX_KEYS = ['capitals', 'currencies', 'flags'];
             function buildMixQuestions() {
