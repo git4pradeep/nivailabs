@@ -1588,7 +1588,9 @@
       "watch_link_in": "https://www.themoviedb.org/movie/1322273-akasm-lo-ok-tar/watch?locale=IN",
       "in_theatres": false,
       "on_ott": true,
-      "rating_links": {},
+      "rating_links": {
+        "GreatAndhra": "https://www.greatandhra.com/movies/reviews/aakasamlo-oka-tara-review-a-film-with-a-good-message/"
+      },
       "rating": 6.0,
       "rating_source": "Reviews: GreatAndhra",
       "recheck": false,
@@ -13023,9 +13025,11 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating_links": {},
-      "rating": null,
-      "rating_source": "",
+      "rating_links": {
+        "GreatAndhra": "https://www.greatandhra.com/movies/reviews/sigma-movie-review-tests-patience/"
+      },
+      "rating": 3.0,
+      "rating_source": "Reviews: GreatAndhra",
       "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
@@ -13253,15 +13257,17 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating_links": {},
-      "rating": null,
-      "rating_source": "",
+      "rating_links": {
+        "123Telugu": "https://www.123telugu.com/reviews/keerthy-suresh-dorothy-movie-review-and-rating.html"
+      },
+      "rating": 5.0,
+      "rating_source": "Reviews: 123Telugu",
       "recheck": false,
       "now_in_theatres": false,
       "now_on_ott": true,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
+      "one_time_watch": true,
       "theatre_date_us": "2026-09-24"
     },
     {
@@ -13427,15 +13433,17 @@
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,
-      "rating_links": {},
-      "rating": null,
-      "rating_source": "",
+      "rating_links": {
+        "123Telugu": "https://www.123telugu.com/reviews/vishnu-vishals-rendu-aakashalu-movie-review-and-rating.html"
+      },
+      "rating": 5.5,
+      "rating_source": "Reviews: 123Telugu",
       "recheck": false,
       "now_in_theatres": true,
       "now_on_ott": false,
       "upcoming_ott": false,
       "recommended": false,
-      "one_time_watch": false,
+      "one_time_watch": true,
       "theatre_date_us": "2026-12-24"
     },
     {
@@ -14061,7 +14069,7 @@
     },
     {
       "tmdb_id": 1680033,
-      "title": "Appa Kutty",
+      "title": "Nanna Kutti",
       "ott_date_abroad": "",
       "ott_region_abroad": "",
       "original_title": "அப்பா குட்டி",
@@ -14099,7 +14107,10 @@
       "ott_platforms_in": [],
       "rent_buy_in": [],
       "watch_link_in": "",
-      "telugu_titles": [],
+      "telugu_titles": [
+        "Nanna Kutti",
+        "Appa Kutty"
+      ],
       "in_theatres": false,
       "on_ott": true,
       "dubbed_telugu": true,

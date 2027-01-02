@@ -155,7 +155,10 @@
       "tmdb_id": 1318314,
       "title": "Irandu Vaanam",
       "display_title": "Rendu Aakasalu",
-      "telugu_titles": ["Rendu Aakasalu", "Rendu Aakashalu"],
+      "telugu_titles": [
+        "Rendu Aakasalu",
+        "Rendu Aakashalu"
+      ],
       "original_language": "ta",
       "note": "Tamil film with Vishnu Vishal and Mamitha Baiju. Telugu version titled Rendu Aakashalu, released in theatres 2026-12-25 (Hollywood Reporter India, Gulte; one review source). Some listings spell it Rendu Aakasalu. TMDB id given by the user, 2026-12-29."
     },
@@ -229,7 +232,12 @@
       "tmdb_id": 1680033,
       "title": "Appa Kutty",
       "original_language": "ta",
-      "note": "Tamil film. Telugu version titled Nanna Kutti, Prime Video from about 2026-12-18 (unofficial reports, per an earlier roundup; not checked on the platform). Added 2026-12-30 at the user's request."
+      "note": "Tamil film. Telugu version titled Nanna Kutti (shown under this name; searchable as Appa Kutty), Prime Video from about 2026-12-18 (unofficial reports, per an earlier roundup; not checked on the platform). Added 2026-12-30 at the user's request.",
+      "display_title": "Nanna Kutti",
+      "telugu_titles": [
+        "Nanna Kutti",
+        "Appa Kutty"
+      ]
     },
     {
       "tmdb_id": 1431738,

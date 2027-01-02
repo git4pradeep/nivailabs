@@ -11,9 +11,6 @@
     "GreatAndhra": 1.5,
     "Tupaki": 1.5
   },
-  "Aakasamlo Oka Tara": {
-    "GreatAndhra": 3.0
-  },
   "ENE Repeat": {
     "GreatAndhra": 2.75
   },
@@ -431,6 +428,18 @@
     "GreatAndhra": 1.5
   },
   "Reality": {
+    "GreatAndhra": 3.0
+  },
+  "Sigma": {
+    "GreatAndhra": 1.5
+  },
+  "Dorothy": {
+    "123Telugu": 2.5
+  },
+  "Rendu Aakasalu": {
+    "123Telugu": 2.75
+  },
+  "Aakasamlo Oka Tara": {
     "GreatAndhra": 3.0
   }
 }
