@@ -151,6 +151,7 @@ async function join(req, body) {
     // HSETNX: joining twice is harmless and keeps the first join time
     await redis(['HSETNX', 'club:members:' + code, auth.lower(user), JSON.stringify({ name: user, joined: Date.now() })]);
     await redis(['SADD', 'club:mine:' + auth.lower(user), code]);
+    await auth.copyWatchedInto(user, code);
     return { name: user };
 }
 

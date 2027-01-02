@@ -65,6 +65,7 @@ async function addToChallenges(name, key, title, year) {
 
 async function watchedList(req) {
     const name = await auth.requireUser(req);
+    await auth.copyWatchedToAllChallenges(name);
     const flat = pairsToObject(await redis(['HGETALL', 'watch:' + auth.lower(name)]));
     const items = {};
     Object.keys(flat).forEach((key) => { items[key] = JSON.parse(flat[key]); });
