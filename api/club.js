@@ -1,25 +1,26 @@
 'use strict';
-// Movie Club: challenges that people join with a link and a name, and the movies each member has seen.
+// Movie Club: challenges that people join with a code or link, and the movies each member has seen.
+// People must be signed in (see api/account.js) to create, join or add movies. Their account name is their name in the challenge.
 // Routes (under /api/club):
-//   POST { action: "create", name }                               -> { code, name }  (a new challenge and its code)
-//   POST { action: "join", code, name }                           -> { memberId, name }  (the name must be new in that challenge)
-//   GET  ?code=CODE[&member=ID]                                   -> { room, rankings, seen }  (seen only for a valid member)
-//   POST { action: "add", code, member, key, title, year }        -> adds a listed or unlisted movie to the member's seen list
-//   POST { action: "remove", code, member, key }                  -> removes a movie from the member's seen list
-//   POST { action: "addUnlisted", code, member, title, year }     -> adds a movie that is not in the movie list
+//   POST { action: "create", name }                               -> { code, name }         (signed in)
+//   POST { action: "join", code }                                 -> { name }               (signed in)
+//   GET  ?code=CODE                                               -> { room, rankings, you, seen }  (seen only for a member who is signed in)
+//   POST { action: "add", code, key, title, year }                -> adds a listed or unlisted movie (members only)
+//   POST { action: "remove", code, key }                          -> removes a movie (members only)
+//   POST { action: "addUnlisted", code, title, year }             -> adds a movie that is not in the movie list (members only)
 //   GET  ?notlisted=1                                             -> { items: [{ key, title, year, count }] }
+//   GET  ?reset=KEY                                              -> one-time clear of all challenges (needs CLUB_RESET_KEY)
 //   GET  ?list=1                                                  -> { items: [{ name, created, members }] }  (names only, no codes)
-// Storage: the same Upstash Redis as the other APIs (see api/visits.js). No IP address, cookie or account is stored.
-// Names and titles are stored as typed and are only ever shown as text.
+// Storage: the same Upstash Redis as the other APIs. Names and titles are stored as typed and are only ever shown as text.
 
 const crypto = require('crypto');
+const auth = require('../lib/auth');
 
+const { redis, fail } = auth;
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 letters and digits, no I, O, 0 or 1
 const CODE_RE = /^[A-Z2-9]{6}$/;
-const MEMBER_RE = /^[a-f0-9]{16}$/;
 const KEY_RE = /^(tmdb:\d{1,12}|nl:[^|]{1,130}\|\d{4})$/;
 const MAX_ROOM_NAME = 60;
-const MAX_PERSON_NAME = 30;
 const MAX_TITLE = 120;
 
 function json(res, status, body) {
@@ -27,29 +28,6 @@ function json(res, status, body) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
     res.end(JSON.stringify(body));
-}
-
-function fail(status, error) {
-    return Object.assign(new Error(error), { status, clientError: error });
-}
-
-function envFirst(names) {
-    for (const n of names) if (process.env[n]) return process.env[n];
-    return '';
-}
-
-async function redis(command) {
-    const url = envFirst(['UPSTASH_REDIS_REST_URL', 'KV_REST_API_URL', 'PRADEEP_KOTHAKOTA_VERCEL_UPSTASH_REDIS_KV_REST_API_URL']);
-    const token = envFirst(['UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_TOKEN', 'PRADEEP_KOTHAKOTA_VERCEL_UPSTASH_REDIS_KV_REST_API_TOKEN']);
-    if (!url || !token) throw Object.assign(new Error('Storage is not configured.'), { status: 503 });
-    const r = await fetch(url, {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify(command),
-    });
-    const body = await r.json().catch(() => ({}));
-    if (!r.ok || body.error) throw new Error('Storage error: ' + (body.error || r.status));
-    return body.result;
 }
 
 function pairsToObject(flat) {
@@ -88,12 +66,6 @@ function cleanCode(value) {
     return code;
 }
 
-function cleanMember(value) {
-    const id = String(value || '').toLowerCase();
-    if (!MEMBER_RE.test(id)) throw fail(400, 'bad_member');
-    return id;
-}
-
 // Letters and digits only, lower case: "Baahubali 2!" and "baahubali 2" are the same movie
 function normTitle(title) {
     return title.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -112,6 +84,7 @@ async function getRoom(code) {
     return JSON.parse(raw);
 }
 
+// Members are keyed by lower-case account name, so one account can only be one member
 async function getMembers(code) {
     const flat = pairsToObject(await redis(['HGETALL', 'club:members:' + code]));
     const out = {};
@@ -119,8 +92,8 @@ async function getMembers(code) {
     return out;
 }
 
-async function getSeen(code, memberId) {
-    const flat = pairsToObject(await redis(['HGETALL', 'club:seen:' + code + ':' + memberId]));
+async function getSeen(code, memberKey) {
+    const flat = pairsToObject(await redis(['HGETALL', 'club:seen:' + code + ':' + memberKey]));
     const out = {};
     Object.keys(flat).forEach((key) => { out[key] = JSON.parse(flat[key]); });
     return out;
@@ -153,7 +126,8 @@ function seenList(seen) {
         .sort((a, b) => (b.year - a.year) || a.title.localeCompare(b.title));
 }
 
-async function create(body) {
+async function create(req, body) {
+    await auth.requireUser(req);
     const name = clean(body.name, MAX_ROOM_NAME, 'name');
     for (let attempt = 0; attempt < 5; attempt++) {
         const code = randomCode();
@@ -165,35 +139,34 @@ async function create(body) {
     throw new Error('Could not create a code, try again.');
 }
 
-async function join(body) {
+async function join(req, body) {
+    const user = await auth.requireUser(req);
     const code = cleanCode(body.code);
-    const name = clean(body.name, MAX_PERSON_NAME, 'name');
     await getRoom(code);
-    const members = await getMembers(code);
-    const wanted = name.toLowerCase();
-    if (Object.values(members).some((m) => m.name.toLowerCase() === wanted)) throw fail(409, 'name_taken');
-    const memberId = crypto.randomBytes(8).toString('hex');
-    await redis(['HSET', 'club:members:' + code, memberId, JSON.stringify({ name, joined: Date.now() })]);
-    return { memberId, name };
+    // HSETNX: joining twice is harmless and keeps the first join time
+    await redis(['HSETNX', 'club:members:' + code, auth.lower(user), JSON.stringify({ name: user, joined: Date.now() })]);
+    return { name: user };
 }
 
-async function requireMember(code, memberId) {
+// The signed-in account must already be a member of the challenge
+async function requireMember(req, code) {
+    const user = await auth.requireUser(req);
     const members = await getMembers(code);
-    if (!members[memberId]) throw fail(403, 'not_a_member');
-    return members;
+    const key = auth.lower(user);
+    if (!members[key]) throw fail(403, 'not_a_member');
+    return key;
 }
 
-async function addMovie(body) {
+async function addMovie(req, body) {
     const code = cleanCode(body.code);
-    const memberId = cleanMember(body.member);
     const title = clean(body.title, MAX_TITLE, 'title');
     const year = cleanYear(body.year);
     const key = String(body.key || '');
     if (!KEY_RE.test(key)) throw fail(400, 'bad_key');
     if (key.startsWith('nl:') && key !== 'nl:' + normTitle(title) + '|' + year) throw fail(400, 'bad_key');
     await getRoom(code);
-    await requireMember(code, memberId);
-    const added = await redis(['HSETNX', 'club:seen:' + code + ':' + memberId, key, JSON.stringify({ title, year })]);
+    const memberKey = await requireMember(req, code);
+    const added = await redis(['HSETNX', 'club:seen:' + code + ':' + memberKey, key, JSON.stringify({ title, year })]);
     if (added === 1 && key.startsWith('nl:')) {
         await redis(['HSETNX', 'club:unlisted', key, JSON.stringify({ title, year, added: Date.now() })]);
         await redis(['HINCRBY', 'club:unlisted:count', key, '1']);
@@ -201,24 +174,53 @@ async function addMovie(body) {
     return { ok: true, added: added === 1 };
 }
 
-async function addUnlisted(body) {
+async function addUnlisted(req, body) {
     const title = clean(body.title, MAX_TITLE, 'title');
     const year = cleanYear(body.year);
-    return addMovie({ code: body.code, member: body.member, title, year, key: 'nl:' + normTitle(title) + '|' + year });
+    return addMovie(req, { code: body.code, title, year, key: 'nl:' + normTitle(title) + '|' + year });
 }
 
-async function removeMovie(body) {
+async function removeMovie(req, body) {
     const code = cleanCode(body.code);
-    const memberId = cleanMember(body.member);
     const key = String(body.key || '');
     if (!KEY_RE.test(key)) throw fail(400, 'bad_key');
     await getRoom(code);
-    await requireMember(code, memberId);
-    const removed = await redis(['HDEL', 'club:seen:' + code + ':' + memberId, key]);
+    const memberKey = await requireMember(req, code);
+    const removed = await redis(['HDEL', 'club:seen:' + code + ':' + memberKey, key]);
     if (removed === 1 && key.startsWith('nl:')) {
         await redis(['HINCRBY', 'club:unlisted:count', key, '-1']);
     }
     return { ok: true };
+}
+
+// One-time clear of all challenges, members and their movie lists. Off unless CLUB_RESET_KEY is set in Vercel,
+// and only with the same key. Leaves the Not listed movies alone.
+async function resetChallenges(given) {
+    const want = process.env.CLUB_RESET_KEY || '';
+    const ok = want && given && given.length === want.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(want));
+    if (!ok) throw fail(404, 'not_found');
+    let deleted = 0;
+    for (const pattern of ['club:room:*', 'club:members:*', 'club:seen:*']) {
+        let cursor = '0';
+        do {
+            const reply = await redis(['SCAN', cursor, 'MATCH', pattern, 'COUNT', '500']);
+            cursor = String(reply[0]);
+            const keys = reply[1] || [];
+            if (keys.length) deleted += Number(await redis(['DEL', ...keys]) || 0);
+        } while (cursor !== '0');
+    }
+    return { ok: true, deleted };
+}
+
+async function notListed() {
+    const titles = pairsToObject(await redis(['HGETALL', 'club:unlisted']));
+    const counts = pairsToObject(await redis(['HGETALL', 'club:unlisted:count']));
+    const items = Object.keys(titles).map((key) => {
+        const m = JSON.parse(titles[key]);
+        return { key, title: m.title, year: m.year, count: Math.max(0, Number(counts[key] || 0)) };
+    });
+    items.sort((a, b) => (b.year - a.year) || a.title.localeCompare(b.title));
+    return { items };
 }
 
 // Challenge names only, for the list on the set-up screen. Codes and links are never included,
@@ -244,41 +246,31 @@ async function listChallenges() {
     return { items: items.slice(0, 100) };
 }
 
-async function notListed() {
-    const titles = pairsToObject(await redis(['HGETALL', 'club:unlisted']));
-    const counts = pairsToObject(await redis(['HGETALL', 'club:unlisted:count']));
-    const items = Object.keys(titles).map((key) => {
-        const m = JSON.parse(titles[key]);
-        return { key, title: m.title, year: m.year, count: Math.max(0, Number(counts[key] || 0)) };
-    });
-    items.sort((a, b) => (b.year - a.year) || a.title.localeCompare(b.title));
-    return { items };
-}
-
 module.exports = async (req, res) => {
     try {
         if (req.method === 'POST') {
             const body = await readBody(req);
-            if (body.action === 'create') return json(res, 200, await create(body));
-            if (body.action === 'join') return json(res, 200, await join(body));
-            if (body.action === 'add') return json(res, 200, await addMovie(body));
-            if (body.action === 'addUnlisted') return json(res, 200, await addUnlisted(body));
-            if (body.action === 'remove') return json(res, 200, await removeMovie(body));
+            if (body.action === 'create') return json(res, 200, await create(req, body));
+            if (body.action === 'join') return json(res, 200, await join(req, body));
+            if (body.action === 'add') return json(res, 200, await addMovie(req, body));
+            if (body.action === 'addUnlisted') return json(res, 200, await addUnlisted(req, body));
+            if (body.action === 'remove') return json(res, 200, await removeMovie(req, body));
             return json(res, 400, { error: 'bad_action' });
         }
 
         if (req.method === 'GET') {
             const url = new URL(req.url, 'http://local');
+            if (url.searchParams.has('reset')) return json(res, 200, await resetChallenges(url.searchParams.get('reset')));
             if (url.searchParams.get('notlisted')) return json(res, 200, await notListed());
             if (url.searchParams.get('list')) return json(res, 200, await listChallenges());
             const code = cleanCode(url.searchParams.get('code'));
             const room = await getRoom(code);
             const members = await getMembers(code);
-            const out = { room: { code, name: room.name }, rankings: await rankings(code, members), seen: [] };
-            const memberParam = url.searchParams.get('member');
-            if (memberParam) {
-                const memberId = cleanMember(memberParam);
-                if (members[memberId]) out.seen = seenList(await getSeen(code, memberId));
+            const out = { room: { code, name: room.name }, rankings: await rankings(code, members), you: false, seen: [] };
+            const user = await auth.sessionUser(req);
+            if (user && members[auth.lower(user)]) {
+                out.you = true;
+                out.seen = seenList(await getSeen(code, auth.lower(user)));
             }
             return json(res, 200, out);
         }

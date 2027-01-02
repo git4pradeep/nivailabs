@@ -76,6 +76,8 @@
 
         /* share box */
         .share { display: grid; gap: 0.4rem; }
+        .account-box { margin-top: 0.4rem; }
+        .account-box input[type="text"], .account-box input[type="password"] { max-width: 260px; }
         .club-list { display: grid; gap: 0.35rem; margin-top: 0.4rem; }
         .club-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.5rem 0.7rem; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); cursor: default; }
         .club-row .cn { font-weight: 800; overflow-wrap: anywhere; }
@@ -120,6 +122,7 @@
     </style>
     <link rel="stylesheet" href="/site-header.css">
     <script src="/site-header.js" defer></script>
+    <script src="/account.js"></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
 </head>
@@ -150,6 +153,26 @@
     </header>
 
     <main>
+        <section class="panel account-box" id="accountBox" aria-labelledby="accHeading">
+            <h2 id="accHeading">Your account</h2>
+            <div id="accLoggedOut">
+                <form id="accForm" autocomplete="off">
+                    <div class="row">
+                        <input type="text" id="accName" maxlength="20" placeholder="Name" autocomplete="username" aria-label="Name" required>
+                        <input type="password" id="accPass" maxlength="200" placeholder="Password (8+ characters)" autocomplete="current-password" aria-label="Password" required>
+                        <button class="btn" type="submit">Log in</button>
+                        <button class="btn ghost" type="button" id="accSignup">Create account</button>
+                    </div>
+                </form>
+                <p class="note">You need an account to start, join or add movies. Your name is shown in the rankings.</p>
+            </div>
+            <div class="toolbar-line" id="accLoggedIn" hidden>
+                <span>Signed in as <b id="accUser"></b></span>
+                <button class="link-btn" type="button" id="accLogout">Log out</button>
+            </div>
+            <p class="msg" id="accMsg" aria-live="polite"></p>
+        </section>
+
         <!-- SETUP: start or join a challenge -->
         <section id="setup">
             <span class="pill">Movie Club</span>
@@ -171,11 +194,10 @@
                     <h2>Join a challenge</h2>
                     <label for="joinCode">Challenge code or link</label>
                     <input type="text" id="joinCode" maxlength="120" placeholder="e.g. K7QW3M" required>
-                    <label for="joinName">Your name</label>
                     <div class="row">
-                        <input type="text" id="joinName" maxlength="30" placeholder="How you want to appear" required>
                         <button class="btn" type="submit">Join</button>
                     </div>
+                    <p class="note">You join with your account name.</p>
                 </form>
             </div>
             <p class="msg" id="setupMsg" aria-live="polite"></p>
@@ -191,7 +213,6 @@
         <section id="room" hidden>
             <div class="toolbar-line">
                 <button class="link-btn" type="button" id="backToSetup">← All challenges</button>
-                <button class="link-btn" type="button" id="leaveBtn" hidden>Forget me on this device</button>
             </div>
 
             <span class="pill" style="margin-top:0.4rem">Challenge</span>
@@ -208,12 +229,11 @@
 
             <!-- joining (shown when this browser is not yet a member) -->
             <form class="panel" id="roomJoinForm" autocomplete="off" hidden>
-                <h2>Join with your name</h2>
+                <h2>Join this challenge</h2>
                 <div class="row">
-                    <input type="text" id="roomJoinName" maxlength="30" placeholder="Your name" required>
-                    <button class="btn" type="submit">Join challenge</button>
+                    <button class="btn" type="submit" id="roomJoinBtn">Join challenge</button>
                 </div>
-                <p class="note">Pick a name nobody else in this challenge is using.</p>
+                <p class="note" id="roomJoinNote"></p>
             </form>
 
             <!-- rankings -->
@@ -258,7 +278,6 @@
 
     <script>
         (function () {
-            var STORE_KEY = 'mcMembers:v1';
             var POLL_MS = 60000;
             var MAX_RESULTS = 12;
             function $(id) { return document.getElementById(id); }
@@ -273,58 +292,70 @@
                 n.textContent = text || '';
                 n.className = 'msg' + (kind ? ' ' + kind : '');
             }
-            function api(method, path, body) {
-                var opts = { method: method, cache: 'no-cache', headers: {} };
-                if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
-                return fetch(path, opts).then(function (r) {
-                    return r.json().catch(function () { return {}; }).then(function (d) {
-                        if (!r.ok) { var e = new Error(d.error || ('HTTP ' + r.status)); e.code = d.error; throw e; }
-                        return d;
-                    });
-                });
-            }
             var ERRORS = {
                 no_such_challenge: 'No challenge has that code. Check the code or link.',
-                name_taken: 'Someone in this challenge already uses that name. Pick another.',
                 bad_code: 'That code does not look right. Codes are 6 letters or numbers.',
-                missing_name: 'Please enter a name.',
+                missing_name: 'Please give the challenge a name.',
                 missing_title: 'Please enter a movie title.',
                 bad_year: 'Enter a release year between 1900 and 2100.',
-                not_a_member: 'This browser is no longer joined to the challenge. Join again with your name.',
+                not_signed_in: 'Log in first, using the box at the top of this page.',
+                not_a_member: 'Join this challenge first.',
                 bad_key: 'That movie could not be saved. Try again.'
             };
             function errText(e) { return ERRORS[e.code] || 'Something went wrong. Please try again.'; }
 
-            var state = { code: '', roomName: '', memberId: '', name: '', rankings: [], seen: [], seenKeys: {}, movies: [], unlisted: [] };
+            var state = { code: '', roomName: '', user: '', you: false, rankings: [], seen: [], seenKeys: {}, movies: [], unlisted: [] };
+            var pollTimer = null;
 
-            function loadMembers() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { return {}; } }
-            function saveMembers(m) { try { localStorage.setItem(STORE_KEY, JSON.stringify(m)); } catch (e) { } }
             function codeFrom(value) {
                 var v = String(value || '').trim();
                 var m = v.match(/[?&]room=([A-Za-z0-9]+)/);
                 return (m ? m[1] : v.replace(/\s+/g, '')).toUpperCase();
             }
             function linkFor(code) { return location.origin + '/movie-club.html?room=' + code; }
+            function api(method, path, body) { return NvAccount.call(method, path, body); }
 
-            function loadChallenges() {
-                var box = $('clubList');
-                return api('GET', '/api/club?list=1').then(function (d) {
-                    var items = d.items || [];
-                    box.textContent = '';
-                    if (!items.length) { box.appendChild(el('p', 'empty', 'No challenges yet. Start one above.')); return; }
-                    items.forEach(function (c) {
-                        var row = el('div', 'club-row');
-                        row.appendChild(el('span', 'cn', c.name));
-                        var when = c.created ? new Date(c.created).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-                        row.appendChild(el('span', 'cm', c.members + (c.members === 1 ? ' member' : ' members') + (when ? ' · started ' + when : '')));
-                        box.appendChild(row);
-                    });
-                }).catch(function () {
-                    $('clubList').textContent = '';
-                    $('clubList').appendChild(el('p', 'empty', 'The challenge list is unavailable right now.'));
-                });
+            // ----- Account box (log in, create account, log out) -----
+            var ACCOUNT_ERRORS = {
+                wrong_login: 'Wrong name or password.',
+                too_many_tries: 'Too many tries. Wait 15 minutes and try again.',
+                name_taken: 'That name is already taken. Please choose another.',
+                bad_username: 'Names are 3 to 20 letters, numbers, spaces, dots, dashes or underscores.',
+                bad_password: 'The password must be 8 to 200 characters.'
+            };
+            function renderAccount() {
+                $('accLoggedOut').hidden = !!state.user;
+                $('accLoggedIn').hidden = !state.user;
+                $('accUser').textContent = state.user;
             }
+            function setUser(name) {
+                state.user = name || '';
+                renderAccount();
+                renderMembership();
+            }
+            function accountDone(name) {
+                setUser(name);
+                msg('accMsg', 'Signed in as ' + name + '.', 'good');
+                $('accPass').value = '';
+                if (state.code) { refresh(); }
+            }
+            function accountFail(e) { msg('accMsg', ACCOUNT_ERRORS[e.code] || 'Something went wrong. Please try again.', 'bad'); }
+            $('accForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                NvAccount.login($('accName').value.trim(), $('accPass').value).then(function (d) { accountDone(d.username); }).catch(accountFail);
+            });
+            $('accSignup').addEventListener('click', function () {
+                NvAccount.signup($('accName').value.trim(), $('accPass').value).then(function (d) { accountDone(d.username); }).catch(accountFail);
+            });
+            $('accLogout').addEventListener('click', function () {
+                NvAccount.logout().then(function () {
+                    setUser('');
+                    msg('accMsg', 'Logged out.', '');
+                    if (state.code) { refresh(); }
+                });
+            });
 
+            // ----- Views -----
             function showSetup() {
                 $('room').hidden = true;
                 $('setup').hidden = false;
@@ -332,12 +363,8 @@
                 loadChallenges();
                 if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
             }
-            var pollTimer = null;
             function openRoom(code) {
                 state.code = code;
-                var mine = loadMembers()[code];
-                state.memberId = mine ? mine.memberId : '';
-                state.name = mine ? mine.name : '';
                 $('setup').hidden = true;
                 $('room').hidden = false;
                 history.replaceState(null, '', '/movie-club.html?room=' + code);
@@ -345,21 +372,21 @@
                 refresh();
                 if (!pollTimer) { pollTimer = setInterval(refresh, POLL_MS); }
             }
-
             function renderMembership() {
-                var member = !!state.memberId;
-                $('memberArea').hidden = !member;
-                $('roomJoinForm').hidden = member;
-                $('leaveBtn').hidden = !member;
-                if (!member) { $('roomJoinName').value = ''; }
+                $('memberArea').hidden = !state.you;
+                $('roomJoinForm').hidden = state.you;
+                $('roomJoinBtn').disabled = !state.user;
+                $('roomJoinNote').textContent = state.user
+                    ? 'You will join as ' + state.user + '.'
+                    : 'Log in at the top of this page to join.';
             }
 
             function refresh() {
                 if (!state.code) { return Promise.resolve(); }
-                var path = '/api/club?code=' + encodeURIComponent(state.code) + (state.memberId ? '&member=' + encodeURIComponent(state.memberId) : '');
-                return api('GET', path).then(function (d) {
+                return api('GET', '/api/club?code=' + encodeURIComponent(state.code)).then(function (d) {
                     state.roomName = d.room.name;
                     state.rankings = d.rankings || [];
+                    state.you = !!d.you;
                     state.seen = d.seen || [];
                     state.seenKeys = {};
                     state.seen.forEach(function (m) { state.seenKeys[m.key] = true; });
@@ -367,6 +394,7 @@
                     $('roomCode').textContent = d.room.code;
                     $('roomLink').value = linkFor(d.room.code);
                     renderRankings();
+                    renderMembership();
                     renderSeen();
                     renderSearch();
                 }).catch(function (e) {
@@ -385,7 +413,7 @@
                 box.textContent = '';
                 if (!state.rankings.length) { box.appendChild(el('p', 'empty', 'No one has joined yet. Be the first.')); return; }
                 state.rankings.forEach(function (r) {
-                    var me = state.name && r.name === state.name;
+                    var me = state.user && r.name === state.user;
                     var row = el('div', 'rank-row' + (me ? ' me' : '') + (r.rank === 1 && r.total > 0 ? ' top' : ''));
                     row.appendChild(el('span', 'rank-badge', 'Rank ' + r.rank));
                     var name = el('div', 'rank-name');
@@ -425,12 +453,13 @@
                 });
             }
             function renderSearch() {
-                var q = $('movieSearch').value.trim().toLowerCase();
+                var raw = $('movieSearch').value.trim();
+                var q = raw.toLowerCase();
                 var box = $('searchResults');
                 box.textContent = '';
                 var hint = $('notListedBox');
-                if (!state.memberId) { hint.hidden = true; return; }
-                if (!q) { $('notListedHint').textContent = ''; hint.hidden = true; return; }
+                if (!state.you) { hint.hidden = true; return; }
+                if (!q) { hint.hidden = true; return; }
                 var pool = state.movies.concat(state.unlisted.map(function (u) { return { key: u.key, title: u.title, original: '', year: u.year, lang: '', unlisted: true }; }));
                 var hits = pool.filter(function (m) {
                     return m.title.toLowerCase().indexOf(q) >= 0 || m.original.toLowerCase().indexOf(q) >= 0;
@@ -452,45 +481,32 @@
                 });
                 if (!hits.length) { box.appendChild(el('p', 'empty', 'No match in our list yet.')); }
                 hint.hidden = false;
-                $('notListedHint').textContent = 'Not in the list? Add "' + $('movieSearch').value.trim() + '" with its year.';
-                if (!$('nlTitle').value) { $('nlTitle').value = $('movieSearch').value.trim(); }
+                $('notListedHint').textContent = 'Not in the list? Add "' + raw + '" with its year.';
+                if (!$('nlTitle').value) { $('nlTitle').value = raw; }
             }
 
             function addMovie(m) {
                 msg('addMsg', '');
-                api('POST', '/api/club', { action: 'add', code: state.code, member: state.memberId, key: m.key, title: m.title, year: m.year })
+                api('POST', '/api/club', { action: 'add', code: state.code, key: m.key, title: m.title, year: m.year })
                     .then(function () { msg('addMsg', 'Added: ' + m.title + ' (' + m.year + ')', 'good'); return refresh(); })
                     .catch(handleMemberError);
             }
             function removeMovie(key) {
                 msg('addMsg', '');
-                api('POST', '/api/club', { action: 'remove', code: state.code, member: state.memberId, key: key })
+                api('POST', '/api/club', { action: 'remove', code: state.code, key: key })
                     .then(function () { return refresh(); })
                     .catch(handleMemberError);
             }
             function handleMemberError(e) {
-                if (e.code === 'not_a_member') { forgetMembership(); }
+                if (e.code === 'not_a_member') { state.you = false; renderMembership(); }
                 msg('addMsg', errText(e), 'bad');
             }
-            function forgetMembership() {
-                var all = loadMembers();
-                delete all[state.code];
-                saveMembers(all);
-                state.memberId = '';
-                state.name = '';
-                renderMembership();
-                refresh();
-            }
 
-            function joinRoom(code, name, msgId) {
+            function joinRoom(code, msgId) {
                 msg(msgId, '');
-                api('POST', '/api/club', { action: 'join', code: code, name: name })
-                    .then(function (d) {
-                        var all = loadMembers();
-                        all[code] = { memberId: d.memberId, name: d.name };
-                        saveMembers(all);
-                        openRoom(code);
-                    })
+                if (!state.user) { msg(msgId, ERRORS.not_signed_in, 'bad'); return; }
+                api('POST', '/api/club', { action: 'join', code: code })
+                    .then(function () { openRoom(code); })
                     .catch(function (e) { msg(msgId, errText(e), 'bad'); });
             }
 
@@ -498,30 +514,29 @@
                 e.preventDefault();
                 var name = $('roomName').value.trim();
                 if (!name) { msg('setupMsg', 'Give the challenge a name.', 'bad'); return; }
+                if (!state.user) { msg('setupMsg', ERRORS.not_signed_in, 'bad'); return; }
                 api('POST', '/api/club', { action: 'create', name: name })
-                    .then(function (d) { $('roomName').value = ''; openRoom(d.code); msg('roomMsg', 'Challenge created. Share the link, then join with your name.', 'good'); })
+                    .then(function (d) {
+                        $('roomName').value = '';
+                        // The person who starts a challenge joins it straight away
+                        return api('POST', '/api/club', { action: 'join', code: d.code }).then(function () {
+                            openRoom(d.code);
+                            msg('roomMsg', 'Challenge created. Share the link with friends.', 'good');
+                        });
+                    })
                     .catch(function (e2) { msg('setupMsg', errText(e2), 'bad'); });
             });
             $('joinForm').addEventListener('submit', function (e) {
                 e.preventDefault();
                 var code = codeFrom($('joinCode').value);
-                var name = $('joinName').value.trim();
                 if (!code) { msg('setupMsg', 'Enter the challenge code or link.', 'bad'); return; }
-                if (!name) { msg('setupMsg', 'Enter your name.', 'bad'); return; }
-                joinRoom(code, name, 'setupMsg');
+                joinRoom(code, 'setupMsg');
             });
             $('roomJoinForm').addEventListener('submit', function (e) {
                 e.preventDefault();
-                var name = $('roomJoinName').value.trim();
-                if (!name) { msg('roomMsg', 'Enter your name.', 'bad'); return; }
-                joinRoom(state.code, name, 'roomMsg');
+                joinRoom(state.code, 'roomMsg');
             });
             $('backToSetup').addEventListener('click', function () { showSetup(); });
-            $('leaveBtn').addEventListener('click', function () {
-                if (confirm('Forget your name and list on this device? Your movies stay in the challenge, but you will need to join again with your name to add more.')) {
-                    forgetMembership();
-                }
-            });
             $('copyBtn').addEventListener('click', function () {
                 var input = $('roomLink');
                 var done = function () { msg('roomMsg', 'Link copied.', 'good'); };
@@ -538,7 +553,7 @@
                 var year = Number($('nlYear').value);
                 if (!title) { msg('addMsg', 'Please enter a movie title.', 'bad'); return; }
                 if (!(year >= 1900 && year <= 2100)) { msg('addMsg', 'Enter a release year between 1900 and 2100.', 'bad'); return; }
-                api('POST', '/api/club', { action: 'addUnlisted', code: state.code, member: state.memberId, title: title, year: year })
+                api('POST', '/api/club', { action: 'addUnlisted', code: state.code, title: title, year: year })
                     .then(function () {
                         msg('addMsg', 'Added as a not listed movie: ' + title + ' (' + year + ')', 'good');
                         $('nlTitle').value = ''; $('nlYear').value = ''; $('movieSearch').value = '';
@@ -547,6 +562,24 @@
                     .catch(handleMemberError);
             });
 
+            function loadChallenges() {
+                var box = $('clubList');
+                return api('GET', '/api/club?list=1').then(function (d) {
+                    var items = d.items || [];
+                    box.textContent = '';
+                    if (!items.length) { box.appendChild(el('p', 'empty', 'No challenges yet. Start one above.')); return; }
+                    items.forEach(function (c) {
+                        var row = el('div', 'club-row');
+                        row.appendChild(el('span', 'cn', c.name));
+                        var when = c.created ? new Date(c.created).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+                        row.appendChild(el('span', 'cm', c.members + (c.members === 1 ? ' member' : ' members') + (when ? ' · started ' + when : '')));
+                        box.appendChild(row);
+                    });
+                }).catch(function () {
+                    $('clubList').textContent = '';
+                    $('clubList').appendChild(el('p', 'empty', 'The challenge list is unavailable right now.'));
+                });
+            }
             function loadUnlisted() {
                 return api('GET', '/api/club?notlisted=1').then(function (d) { state.unlisted = d.items || []; }).catch(function () { state.unlisted = []; });
             }
@@ -562,9 +595,10 @@
                     .catch(function () { state.movies = []; });
             }
 
-            // Start: open a challenge from its link, or show the set-up screen
+            // Start: read the saved session, then open a challenge from its link or show the set-up screen
             var fromLink = codeFrom(new URLSearchParams(location.search).get('room') || '');
-            Promise.all([loadMovies(), loadUnlisted()]).then(function () {
+            Promise.all([loadMovies(), loadUnlisted(), NvAccount.check()]).then(function (results) {
+                setUser(results[2]);
                 if (fromLink) {
                     $('joinCode').value = fromLink;
                     openRoom(fromLink);

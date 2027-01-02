@@ -640,6 +640,7 @@
         .user-form input { font: inherit; font-size: 0.88rem; padding: 0.35rem 0.6rem; border-radius: 10px; border: 1px solid rgba(127,127,127,0.4); background: transparent; color: inherit; min-width: 0; width: 170px; }
         .user-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
         .user-note { font-size: 0.8rem; opacity: 0.7; }
+        .user-form input[type="password"] { width: 200px; }
         .user-btn { font: inherit; font-size: 0.82rem; font-weight: 800; padding: 0.35rem 0.8rem; border-radius: 10px; border: 0; cursor: pointer; background: #c6ff3d; color: #07080d; }
         .user-btn.ghost { background: transparent; color: inherit; border: 1px solid rgba(127,127,127,0.4); }
         .watch-btn { font: inherit; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; margin-top: 0.4rem; border-radius: 999px; border: 1px solid rgba(127,127,127,0.5); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
@@ -669,6 +670,7 @@
     </style>
     <link rel="stylesheet" href="/site-header.css">
     <script src="/site-header.js" defer></script>
+    <script src="/account.js"></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
 </head>
@@ -701,10 +703,12 @@
     <main>
         <div class="user-bar" id="userBar">
             <form id="loginForm" class="user-form" autocomplete="off">
-                <label for="loginName">Log in with your name</label>
-                <input type="text" id="loginName" maxlength="30" placeholder="Your name" required>
+                <label for="loginName">Log in or create an account</label>
+                <input type="text" id="loginName" maxlength="20" placeholder="Name" autocomplete="username" required>
+                <input type="password" id="loginPass" maxlength="200" placeholder="Password (8+ characters)" autocomplete="current-password" required>
                 <button type="submit" class="user-btn">Log in</button>
-                <span class="user-note">Your watched list is saved on this device only.</span>
+                <button type="button" class="user-btn ghost" id="signupBtn">Create account</button>
+                <span class="user-note" id="userMsg" aria-live="polite"></span>
             </form>
             <div class="user-in" id="loggedIn" hidden>
                 <span>Signed in as <b id="userName"></b></span>
@@ -1528,25 +1532,21 @@
                 }
             });
 
-            // ----- Login (name only, kept on this device) and the watched list -----
-            var USER_KEY = 'nvUser:v1', WATCH_KEY = 'nvWatched:v1';
-            var currentUser = '';
-            try { currentUser = (localStorage.getItem(USER_KEY) || '').trim(); } catch (e) { currentUser = ''; }
-            function readAllWatched() { try { return JSON.parse(localStorage.getItem(WATCH_KEY) || '{}') || {}; } catch (e) { return {}; } }
-            function writeAllWatched(all) { try { localStorage.setItem(WATCH_KEY, JSON.stringify(all)); } catch (e) { } }
-            function myWatched() { var all = readAllWatched(); return currentUser && all[currentUser] ? all[currentUser] : {}; }
-            function movieKey(m) { return m.tmdb_id ? 'tmdb:' + m.tmdb_id : 'title:' + (m.title || '') + '|' + (m.release_date || '').slice(0, 4); }
+            // ----- Account and watched list: the list is saved on the server for each account -----
+            var watchedCache = {}, currentUser = '';
+            var userMsgId = 'userMsg';
+            function movieKey(m) { return m.tmdb_id ? 'tmdb:' + m.tmdb_id : 'title:' + String(m.title || '').replace(/\|/g, ' ') + '|' + (m.release_date || '').slice(0, 4); }
             function movieYear(m) { return (m.release_date || m.theatre_date || m.ott_date || '').slice(0, 4); }
-            function isWatched(m) { return !!myWatched()[movieKey(m)]; }
+            function isWatched(m) { return !!watchedCache[movieKey(m)]; }
             function toggleWatched(m) {
                 if (!currentUser) { return; }
-                var all = readAllWatched();
-                all[currentUser] = all[currentUser] || {};
                 var k = movieKey(m);
-                if (all[currentUser][k]) { delete all[currentUser][k]; }
-                else { all[currentUser][k] = { title: m.title || 'Untitled', year: movieYear(m), at: Date.now() }; }
-                writeAllWatched(all);
+                var on = !watchedCache[k];
+                if (on) { watchedCache[k] = { title: m.title || 'Untitled', year: movieYear(m), at: Date.now() }; }
+                else { delete watchedCache[k]; }
                 refreshWatchedUI();
+                NvAccount.call('POST', '/api/account', { action: 'watch', key: k, title: m.title || 'Untitled', year: movieYear(m), on: on })
+                    .catch(function () { loadWatched(); });
             }
             function paintWatch(b) {
                 var m = b._movie;
@@ -1568,24 +1568,30 @@
             function paintAllWatchButtons() {
                 document.querySelectorAll('.watch-btn').forEach(paintWatch);
             }
+            function loadWatched() {
+                if (!currentUser) { watchedCache = {}; refreshWatchedUI(); return Promise.resolve(); }
+                return NvAccount.call('GET', '/api/account?watched=1')
+                    .then(function (d) { watchedCache = d.items || {}; })
+                    .catch(function () { watchedCache = {}; })
+                    .then(refreshWatchedUI);
+            }
             function updateUserBar() {
                 document.getElementById('loginForm').hidden = !!currentUser;
                 document.getElementById('loggedIn').hidden = !currentUser;
                 document.getElementById('userName').textContent = currentUser;
-                var count = Object.keys(myWatched()).length;
+                var count = Object.keys(watchedCache).length;
                 document.getElementById('watchedCount').textContent = count + (count === 1 ? ' movie watched' : ' movies watched');
             }
             function renderWatchedTab() {
                 var box = document.getElementById('list-watched');
                 var note = document.getElementById('watched-note');
                 box.textContent = '';
-                var items = myWatched();
-                var keys = Object.keys(items).sort(function (a, b) { return (items[b].at || 0) - (items[a].at || 0); });
+                var keys = Object.keys(watchedCache).sort(function (a, b) { return (watchedCache[b].at || 0) - (watchedCache[a].at || 0); });
                 if (!currentUser) { note.textContent = 'Log in above to keep a watched list.'; return; }
-                note.textContent = 'Movies you have marked as watched on this device.';
+                note.textContent = 'Movies you have marked as watched. Your list follows your account on any device.';
                 if (!keys.length) { box.appendChild(el('div', 'empty', 'Nothing marked yet. Use the Watched button on a movie.')); return; }
                 keys.forEach(function (k) {
-                    var it = items[k];
+                    var it = watchedCache[k];
                     var row = el('div', 'nl-row');
                     var left = el('div', '');
                     left.appendChild(el('span', 'nl-title', it.title));
@@ -1594,10 +1600,11 @@
                     var btn = el('button', 'watch-btn on', 'Remove');
                     btn.type = 'button';
                     btn.addEventListener('click', function () {
-                        var all = readAllWatched();
-                        if (all[currentUser]) { delete all[currentUser][k]; }
-                        writeAllWatched(all);
+                        var item = { key: k, title: it.title, year: it.year };
+                        delete watchedCache[k];
                         refreshWatchedUI();
+                        NvAccount.call('POST', '/api/account', { action: 'watch', key: item.key, title: item.title, year: item.year, on: false })
+                            .catch(function () { loadWatched(); });
                     });
                     row.appendChild(btn);
                     box.appendChild(row);
@@ -1605,26 +1612,48 @@
             }
             function refreshWatchedUI() {
                 updateUserBar();
-                var count = Object.keys(myWatched()).length;
-                document.getElementById('n-watched').textContent = count;
+                document.getElementById('n-watched').textContent = Object.keys(watchedCache).length;
                 if (activeTab === 'watched') { renderWatchedTab(); }
                 paintAllWatchButtons();
             }
+            var ACCOUNT_ERRORS = {
+                wrong_login: 'Wrong name or password.',
+                too_many_tries: 'Too many tries. Wait 15 minutes and try again.',
+                name_taken: 'That name is already taken. Please choose another.',
+                bad_username: 'Names are 3 to 20 letters, numbers, spaces, dots, dashes or underscores.',
+                bad_password: 'The password must be 8 to 200 characters.'
+            };
+            function accountError(e) {
+                var m = document.getElementById(userMsgId);
+                m.textContent = ACCOUNT_ERRORS[e.code] || 'Something went wrong. Please try again.';
+            }
+            function accountDone(name) {
+                currentUser = name;
+                document.getElementById(userMsgId).textContent = '';
+                document.getElementById('loginPass').value = '';
+                document.getElementById('loginName').value = '';
+                loadWatched();
+            }
             document.getElementById('loginForm').addEventListener('submit', function (e) {
                 e.preventDefault();
-                var name = document.getElementById('loginName').value.trim().slice(0, 30);
-                if (!name) { return; }
-                currentUser = name;
-                try { localStorage.setItem(USER_KEY, name); } catch (err) { }
-                document.getElementById('loginName').value = '';
-                refreshWatchedUI();
+                var name = document.getElementById('loginName').value.trim();
+                var pass = document.getElementById('loginPass').value;
+                NvAccount.login(name, pass).then(function (d) { accountDone(d.username); }).catch(accountError);
+            });
+            document.getElementById('signupBtn').addEventListener('click', function () {
+                var name = document.getElementById('loginName').value.trim();
+                var pass = document.getElementById('loginPass').value;
+                NvAccount.signup(name, pass).then(function (d) { accountDone(d.username); }).catch(accountError);
             });
             document.getElementById('logoutBtn').addEventListener('click', function () {
-                currentUser = '';
-                try { localStorage.removeItem(USER_KEY); } catch (err) { }
-                refreshWatchedUI();
+                NvAccount.logout().then(function () { currentUser = ''; watchedCache = {}; refreshWatchedUI(); });
             });
+            currentUser = NvAccount.user();
             refreshWatchedUI();
+            NvAccount.check().then(function (name) {
+                currentUser = name || '';
+                loadWatched();
+            });
 
             // Not listed movies: titles that Movie Club members added (kept apart from the movie list)
             function loadNotListed() {
