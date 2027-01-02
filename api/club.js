@@ -9,7 +9,6 @@
 //   POST { action: "remove", code, key }                          -> removes a movie (members only)
 //   POST { action: "addUnlisted", code, title, year }             -> adds a movie that is not in the movie list (members only)
 //   GET  ?notlisted=1                                             -> { items: [{ key, title, year, count }] }
-//   GET  ?reset=KEY                                              -> one-time clear of all challenges (needs CLUB_RESET_KEY)
 //   GET  ?list=1                                                  -> { items: [{ name, created, members }] }  (names only, no codes)
 // Storage: the same Upstash Redis as the other APIs. Names and titles are stored as typed and are only ever shown as text.
 
@@ -193,25 +192,6 @@ async function removeMovie(req, body) {
     return { ok: true };
 }
 
-// One-time clear of all challenges, members and their movie lists. Off unless CLUB_RESET_KEY is set in Vercel,
-// and only with the same key. Leaves the Not listed movies alone.
-async function resetChallenges(given) {
-    const want = process.env.CLUB_RESET_KEY || '';
-    const ok = want && given && given.length === want.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(want));
-    if (!ok) throw fail(404, 'not_found');
-    let deleted = 0;
-    for (const pattern of ['club:room:*', 'club:members:*', 'club:seen:*']) {
-        let cursor = '0';
-        do {
-            const reply = await redis(['SCAN', cursor, 'MATCH', pattern, 'COUNT', '500']);
-            cursor = String(reply[0]);
-            const keys = reply[1] || [];
-            if (keys.length) deleted += Number(await redis(['DEL', ...keys]) || 0);
-        } while (cursor !== '0');
-    }
-    return { ok: true, deleted };
-}
-
 async function notListed() {
     const titles = pairsToObject(await redis(['HGETALL', 'club:unlisted']));
     const counts = pairsToObject(await redis(['HGETALL', 'club:unlisted:count']));
@@ -260,7 +240,6 @@ module.exports = async (req, res) => {
 
         if (req.method === 'GET') {
             const url = new URL(req.url, 'http://local');
-            if (url.searchParams.has('reset')) return json(res, 200, await resetChallenges(url.searchParams.get('reset')));
             if (url.searchParams.get('notlisted')) return json(res, 200, await notListed());
             if (url.searchParams.get('list')) return json(res, 200, await listChallenges());
             const code = cleanCode(url.searchParams.get('code'));
