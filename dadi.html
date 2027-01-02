@@ -427,6 +427,7 @@ function setMode(m){
 }
 
 function showOver(){
+  if(window.NvAccount) NvAccount.submitScore('207', 1);
   const s=game.s,w=s.winner;
   let t,x;
   const reason=l=>cnt(s.b,l)<3?' was reduced below three pieces.':' has no legal move left.';

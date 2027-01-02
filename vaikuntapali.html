@@ -269,6 +269,7 @@
     <script src="/site-header.js" defer></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
+    <script src="/account.js"></script>
 </head>
 <body>
 
@@ -633,6 +634,7 @@
             function setStatus(t) { $('status').textContent = t; }
 
             function finish(w) {
+                if (window.NvAccount) NvAccount.submitScore('204', 1);
                 S.over = true;
                 show('table', false); show('over', true);
                 $('overText').textContent = w === 'you'

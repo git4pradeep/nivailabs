@@ -42,6 +42,25 @@
         });
     }
 
+    // Nav: the "Sign in" link reads "Log out" while a session is saved in this browser
+    function paintNav() {
+        var name = read() ? read().username : '';
+        document.querySelectorAll('a[href="/signin.html"]').forEach(function (link) {
+            if (name) {
+                link.textContent = 'Log out';
+                link.onclick = function (e) {
+                    e.preventDefault();
+                    window.NvAccount.logout().then(function () { location.href = '/'; });
+                };
+            } else {
+                link.textContent = 'Sign in';
+                link.onclick = null;
+            }
+        });
+    }
+
+    function NvAccount_user() { var s = read(); return s ? s.username : ''; }
+
     window.NvAccount = {
         user: function () { var s = read(); return s ? s.username : ''; },
         call: call,
@@ -58,6 +77,20 @@
                 return '';
             });
         },
+        // Saves a game result for the signed-in player (their best is kept). Signed-out players are not recorded.
+        // Resolves with { saved, best, improved } or { saved: false, reason }; it never rejects.
+        submitScore: function (gameId, value) {
+            if (!NvAccount_user()) { return Promise.resolve({ saved: false, reason: 'signed_out' }); }
+            return call('POST', '/api/scores', { id: gameId, value: value })
+                .then(function (d) { return { saved: true, best: d.best, improved: d.improved }; })
+                .catch(function (e) { return { saved: false, reason: e.code || 'error' }; });
+        },
         onChange: function (fn) { listeners.push(fn); }
     };
+    listeners.push(paintNav);
+    document.addEventListener('DOMContentLoaded', function () {
+        paintNav();
+        // a saved session the server no longer accepts is cleared, and the link goes back to Sign in
+        window.NvAccount.check().then(paintNav);
+    });
 })();

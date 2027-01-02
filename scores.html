@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highest scores | Niv AI Labs</title>
+    <meta name="description" content="Highest scores for every Niv AI Labs game and quiz, for signed-in players.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nivailabs.online/scores.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niv AI Labs">
+    <meta property="og:title" content="Highest scores | Niv AI Labs">
+    <meta property="og:description" content="Highest scores for every Niv AI Labs game and quiz.">
+    <meta property="og:url" content="https://nivailabs.online/scores.html">
+    <link rel="icon" href="/images/fevicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site-header.css">
+    <script src="/site-header.js" defer></script>
+    <script src="/account.js"></script>
+    <link rel="stylesheet" href="/theme.css">
+    <script src="/theme.js"></script>
+    <style>
+        :root {
+            --ink: #07080d; --card: #11131c; --card2: #171a28; --line: rgba(255,255,255,0.08);
+            --lime: #c6ff3d; --pink: #ff3d9a; --violet: #7b5cff; --cyan: #3de3ff;
+            --white: #f5f7ff; --muted: #9aa3bd; --bad: #ff5470; --good: #38f5a0;
+        }
+        html[data-theme="cream"] { --card2: #fffdf7; }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body { font-family: 'Outfit', system-ui, sans-serif; background: var(--ink); color: var(--white); min-height: 100vh; font-size: 15px; }
+        [hidden] { display: none !important; }
+        main { max-width: 760px; margin: 0 auto; padding: 0.6rem 0.8rem 2rem; }
+        h1 { font-size: clamp(1.35rem, 3.4vw, 1.8rem); margin: 0.2rem 0; }
+        p { margin: 0.3rem 0; }
+        .lede { color: var(--muted); font-size: 0.84rem; margin: 0 0 0.5rem; }
+        .panel { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.7rem; margin-top: 0.5rem; }
+        details > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center; padding: 0.35rem 0; }
+        details > summary::-webkit-details-marker { display: none; }
+        .gname { font-weight: 800; font-size: 0.9rem; }
+        .gmeasure { color: var(--muted); font-size: 0.72rem; }
+        .top { font-size: 0.84rem; text-align: right; }
+        .top b { color: var(--lime); }
+        .board { margin: 0.3rem 0 0.4rem; }
+        .board table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        .board td { padding: 0.25rem 0.3rem; border-top: 1px solid var(--line); }
+        .board td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .empty { color: var(--muted); font-size: 0.8rem; margin: 0.3rem 0; }
+        .note { color: var(--muted); font-size: 0.76rem; margin-top: 0.4rem; }
+        .msg { color: var(--bad); font-size: 0.8rem; }
+        .links a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+        footer { text-align: center; color: var(--muted); padding: 0.8rem; font-size: 0.74rem; }
+        footer a { color: var(--cyan); }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="banner">
+            <a href="/" class="logo" aria-label="Niv AI Labs home">
+                <img src="/images/logo.png" alt="">
+                <span><span>Niv</span><span class="logo-ai">AI</span><span class="logo-labs">Labs</span></span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <nav aria-label="Primary">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/movies.html">Movies</a></li>
+                    <li><a href="/movie-club.html">Movie Club</a></li>
+                    <li><a href="/recommend.html">Recommend</a></li>
+                    <li><a href="/quizzes.html">Quizzes</a></li>
+                    <li><a href="/games.html">Games</a></li>
+                    <li><a href="/personality.html">Personality Tests</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/signin.html">Sign in</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Highest scores</h1>
+        <p class="lede">Each player's best result for every game and quiz. Only signed-in players are recorded. <span class="links"><a href="/signin.html">Sign in</a> to save yours.</span></p>
+        <p class="msg" id="err" hidden>The scores are unavailable right now.</p>
+        <div id="list"></div>
+        <p class="note">Tap a game to see its top 10. Scores are saved when a game finishes.</p>
+    </main>
+
+    <footer>
+        &copy; 2026 Niv AI. All rights reserved. | <a href="/">Back to home</a>
+    </footer>
+
+    <script>
+        (function () {
+            var list = document.getElementById('list');
+            function el(tag, cls, text) {
+                var n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text != null) n.textContent = text;
+                return n;
+            }
+            function fmt(v) { return Number.isInteger(v) ? String(v) : v.toFixed(1); }
+            function boardFor(game, box) {
+                box.textContent = '';
+                box.appendChild(el('p', 'empty', 'Loading...'));
+                fetch('/api/scores?id=' + encodeURIComponent(game.id), { cache: 'no-cache' })
+                    .then(function (r) { return r.json(); })
+                    .then(function (d) {
+                        box.textContent = '';
+                        if (!d.items || !d.items.length) { box.appendChild(el('p', 'empty', 'No scores yet. Sign in and play to be first.')); return; }
+                        var wrap = el('div', 'board');
+                        var table = el('table');
+                        d.items.forEach(function (it, i) {
+                            var tr = el('tr');
+                            tr.appendChild(el('td', '', (i + 1) + '.'));
+                            tr.appendChild(el('td', '', it.name));
+                            tr.appendChild(el('td', 'num', fmt(it.value)));
+                            table.appendChild(tr);
+                        });
+                        wrap.appendChild(table);
+                        box.appendChild(wrap);
+                    })
+                    .catch(function () { box.textContent = ''; box.appendChild(el('p', 'empty', 'Could not load this board.')); });
+            }
+            fetch('/api/scores?all=1', { cache: 'no-cache' })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    (d.games || []).forEach(function (g) {
+                        var det = el('details', 'panel');
+                        var sum = el('summary');
+                        var left = el('div');
+                        left.appendChild(el('div', 'gname', g.name));
+                        left.appendChild(el('div', 'gmeasure', 'Measured by ' + g.measure));
+                        var right = el('div', 'top');
+                        if (g.top) { right.appendChild(el('div', '', g.top.name)); right.appendChild(el('b', '', fmt(g.top.value))); }
+                        else { right.appendChild(el('span', 'gmeasure', 'No scores yet')); }
+                        sum.appendChild(left);
+                        sum.appendChild(right);
+                        det.appendChild(sum);
+                        var box = el('div');
+                        det.appendChild(box);
+                        var loaded = false;
+                        det.addEventListener('toggle', function () {
+                            if (det.open && !loaded) { loaded = true; boardFor(g, box); }
+                        });
+                        list.appendChild(det);
+                    });
+                })
+                .catch(function () { document.getElementById('err').hidden = false; });
+        })();
+    </script>
+</body>
+</html>

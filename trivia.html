@@ -183,6 +183,7 @@
     <script src="/site-header.js" defer></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
+    <script src="/account.js"></script>
 </head>
 <body>
 
@@ -2492,6 +2493,8 @@
                 var top = Math.max.apply(null, state.scores);
                 var winners = [];
                 for (var k = 0; k < n; k++) { if (state.scores[k] === top) { winners.push(k); } }
+                // highest team score for this set is saved for the signed-in player
+                if (window.NvAccount) { NvAccount.submitScore(chosenSet === 'telugu' ? '102' : '101', top).then(function (r) { if (r.saved && r.improved) $('winnerText').textContent += ' Saved to highest scores.'; }); }
                 if (n === 1) {
                     $('winnerText').textContent = teamName(0) + ' finished with ' + top + ' points!';
                 } else if (winners.length > 1) {

@@ -214,6 +214,7 @@
     <script src="/site-header.js" defer></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
+    <script src="/account.js"></script>
 </head>
 <body>
 
@@ -243,6 +244,7 @@
     </header>
 
     <main>
+        <p class="lede" style="margin:0.4rem 0 0.6rem"><a href="/scores.html" style="color:var(--cyan);font-weight:700">See the highest scores</a></p>
         <!-- HUB: pick a quiz -->
         <section id="hub">
             <span class="pill">10 questions · 5 minutes · instant score</span>
@@ -1046,6 +1048,9 @@
                 var small = document.createElement('small');
                 small.textContent = ' /10';
                 $('scoreBig').appendChild(small);
+
+                // correct answers are saved for the signed-in player (104 Countries Mix, 105 Spot the Flaw, 106 Trivia Challenge)
+                if (window.NvAccount) { var quizGameId = { mix: '104', flaws: '105', trivia: '106' }[state.key]; if (quizGameId) NvAccount.submitScore(quizGameId, score).then(function (r) { if (r.saved && r.improved) $('resultNote').textContent += ' Saved to highest scores.'; }); }
 
                 var verdicts = [
                     [10, 'Legend. Flawless. 👑', 'You can take this on a quiz show.'],

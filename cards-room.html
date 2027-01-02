@@ -190,6 +190,7 @@
     <script src="/site-header.js" defer></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
+    <script src="/account.js"></script>
 </head>
 <body>
 
@@ -887,9 +888,15 @@
                 return sorted;
             }
 
+            var leastCountSaved = '';
             function renderRoundResult() {
                 var r = view.result;
                 var over = view.status === 'over';
+                // once per finished game: your final score (lowest wins) is saved if you are signed in
+                if (over && view.you && window.NvAccount && leastCountSaved !== view.code + ':' + view.round) {
+                    leastCountSaved = view.code + ':' + view.round;
+                    NvAccount.submitScore('202', view.you.score);
+                }
                 var lowest = Math.min.apply(null, view.players.map(function (p) { return p.score; }));
                 var winners = view.players.filter(function (p) { return p.score === lowest; });
                 $('roundTitle').textContent = over

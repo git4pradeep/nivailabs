@@ -250,6 +250,7 @@
     <script src="/site-header.js" defer></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
+    <script src="/account.js"></script>
 </head>
 <body>
 
@@ -582,6 +583,7 @@
             }
 
             function finish(winner) {
+                if (window.NvAccount) NvAccount.submitScore('205', 1);
                 S.over = true;
                 if (cpuTimer) { clearTimeout(cpuTimer); cpuTimer = null; }
                 show('table', false); show('over', true);

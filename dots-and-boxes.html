@@ -270,6 +270,7 @@
     <script src="/site-header.js" defer></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
+    <script src="/account.js"></script>
 </head>
 <body>
 
@@ -484,6 +485,7 @@
             function finish() {
                 S.over = true;
                 var a = S.scores.you, b = S.scores.cpu;
+                if (window.NvAccount) NvAccount.submitScore('203', a); // boxes you won
                 var text;
                 if (a === b) { text = 'A tie, ' + a + ' boxes each.'; }
                 else {

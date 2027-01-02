@@ -225,6 +225,7 @@
     <script src="/site-header.js" defer></script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/theme.js"></script>
+    <script src="/account.js"></script>
 </head>
 <body>
 
@@ -328,7 +329,7 @@
     }
     function finish(w) {
         busy = true;
-        if (w === 'X') { score.y++; msg.textContent = 'You win this round!'; }
+        if (w === 'X') { score.y++; msg.textContent = 'You win this round!'; if (window.NvAccount) { var xMoves = board.filter(function (c) { return c === 'X'; }).length; NvAccount.submitScore('402', xMoves).then(function (r) { if (r.saved && r.improved) msg.textContent += ' Saved to highest scores.'; }); } }
         else if (w === 'O') { score.c++; msg.textContent = 'Computer wins this round.'; }
         else { score.d++; msg.textContent = 'It is a draw.'; }
         render();
